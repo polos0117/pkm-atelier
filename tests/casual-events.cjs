@@ -131,5 +131,12 @@ assert(new Set(seen).size >= Math.min(seen.length, 12) && repeats <= 2, '사건�
   }
   for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p) && !/her eyes are on whatever the event/.test(p) && (!/^EXPRESSION: /m.test(p) || /Show it mildly/.test(p)), x.cut + '번 보통 컷은 그대로'); }
 }
+/* 4. 도감 장면 풀이(tools/casual-detail.cjs, 2026-11-29 사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어」) — 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다 */
+{
+  const detail = require('../tools/casual-detail.cjs')(ROOT), base = { treeV: 2, era: 'now', place: 'street_rooftop', ofam: 'swimwear', posture: 'sit_floor', preset: 'floor_horizon', frame: 'environmental', body: 'side', gaze: 'horizon', camera: 'high', expr: 'surprised' };
+  const plain = detail(base, {}, '쟝고'), ev = detail({ ...base, event: 'umbrella_flip' }, {}, '쟝고');
+  assert(plain.act && plain.act !== row('umbrella_flip').ko && plain.gz && plain.bd, '보통 컷은 자세 · 시선 · 몸 방향');
+  assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(사건 컷 ' + planned.join('') + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
