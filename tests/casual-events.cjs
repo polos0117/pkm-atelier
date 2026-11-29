@@ -110,13 +110,16 @@ assert(new Set(seen).size >= Math.min(seen.length, 12) && repeats <= 2, '사건�
   const run = a => cp.execFileSync('node', ['tools/prompt-pack.cjs', ...a], { cwd: ROOT, stdio: 'pipe' }).toString();
   run(['init', '팬텀', '--dir', dir, '--plan', pf, '--repos', tmp]); run(['build', '--dir', dir]);
   const text = n => fs.readFileSync(path.join(dir, 'casual' + n + '-prompt.txt'), 'utf8'), cuts = pl.characters[0].cuts;
-  const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|GAZE|LOOK-BACK): /m;
+  const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK): /m;
   const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind), plain = cuts.filter(x => !x.event && !x.sfree && !x.xfree);
   assert(ev.length && fk.length && plain.length, '사건 컷 · 자유 장면 · 보통 컷이 다 있는 계획');
   for (const x of ev) {
     const p = text(x.cut), r = row(x.event);
     assert(p.includes('EVENT — the picture is about this instant, caught mid-way: ' + r.en + '.') && /^ACTION: she is caught in the middle of the event, not posing/m.test(p), x.cut + '번 EVENT · ACTION 줄\n' + p);
     assert(!BODY.test(p), x.cut + '번 사건 컷엔 자세 · 손 · 다리 · 시선 줄이 없다 — ' + (p.match(BODY) || [''])[0]);
+    const gz = p.match(/^GAZE: .*$/gm) || [];
+    assert(gz.length === 1 && gz[0].startsWith('GAZE: her eyes are on whatever the event is about') && /never on the viewer/.test(gz[0]), x.cut + '번 시선 줄은 사건 시선 하나(2026-11-29 API 시험) — ' + gz);
+    assert(!/^EXPRESSION: /m.test(p) || /Show it clearly — the feeling of the event reads at once/.test(p), x.cut + '번 표정은 분명하게');
     assert(/^COMPOSITION: /m.test(p) && /^Place: /m.test(p) && /^Outfit/m.test(p) && /action_level: mostly active/.test(p), x.cut + '번 장소 · 옷 · 구도 줄은 그대로');
     assert(x.frame !== 'environmental' || /she takes up no more than about a third of the frame/.test(p), x.cut + '번 환경 컷은 인물이 삼분의 일까지');
     assert(!r.world || p.includes(r.world) || /The Pokémon of this place/.test(p), x.cut + '번 주변의 반응(world)');
@@ -126,7 +129,7 @@ assert(new Set(seen).size >= Math.min(seen.length, 12) && repeats <= 2, '사건�
     const f = path.join(dir, 'casual' + x.cut + '-prompt.txt'), p = fs.readFileSync(f, 'utf8'), kd = KD.find(k => k.key === x.evkind);
     assert(p.includes('Event (required — kind: ' + kd.en + ')'), x.cut + '번 자유 장면의 사건 종류 주문\n' + p.slice(0, 1500));
   }
-  for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p), x.cut + '번 보통 컷은 그대로'); }
+  for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p) && !/her eyes are on whatever the event/.test(p) && (!/^EXPRESSION: /m.test(p) || /Show it mildly/.test(p)), x.cut + '번 보통 컷은 그대로'); }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(사건 컷 ' + planned.join('') + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
