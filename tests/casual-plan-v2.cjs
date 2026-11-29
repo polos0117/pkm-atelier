@@ -419,8 +419,9 @@ let shn = 0;
 {
   const FD = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'face-design.json'), 'utf8')).faces, CARDS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'card.json'), 'utf8')).cards.character;
   const T2 = require('../tools/casual-plan.cjs'), c = CARDS.find(x => FD[x.no].alt), picked = { ...FD, [c.no]: { ...FD[c.no], pick: { light: 2 } } };
-  assert.deepEqual(T2.subjectOf(c, FD), { gen: c.gen, color: c.color }, '1안 — 머리색 글 없음');
-  assert.deepEqual(T2.subjectOf(c, picked), { gen: c.gen, color: c.color, hair: FD[c.no].alt.hair_color }, '2안을 고르면 2안 머리색');
+  const types = [c.element, c.element2].filter(Boolean);   /* 캐릭터 타입(2026-11-29 — 타입 사건) */
+  assert.deepEqual(T2.subjectOf(c, FD), { gen: c.gen, color: c.color, types }, '1안 — 머리색 글 없음');
+  assert.deepEqual(T2.subjectOf(c, picked), { gen: c.gen, color: c.color, types, hair: FD[c.no].alt.hair_color }, '2안을 고르면 2안 머리색');
 }
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('PASS 계획기 버전2(고른 2안 머리색 subject 포함): 버전1 열 명 위에 ' + N_V2 + '명(다시 정한 횟수 ' + tries + ') · 묶음 ' + groups.size + ' · 장소 ' + places.size + ' · 생성기 주소 · 피할 값 · 만든 컷 · 장부 비교 열쇠 · 예약 칸 · 게임 코스프레 ' + gcn + '가지(옛 구성 열여섯 명 그대로) · 구체 색 ' + shn + '가지');

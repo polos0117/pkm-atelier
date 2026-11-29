@@ -49,6 +49,12 @@ const EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key);
     const r = P.eventRowOf(tree2, tp.key + '.' + ps[0].key);
     assert(r && r.kind === tp.kind && !/\{/.test(r.en + r.ko) && r.en.includes('her ' + ps[0].en.replace(/^(a|an|the)\s+/i, '')) || /\{her_gift\}/.test(tp.en), '틀 풀이 ' + tp.key + ' ' + JSON.stringify(r));
   }
+  /* 캐릭터 타입 사건(types, 2026-11-29 「케릭터 특징에서도 넣어줘」) — 열여덟 타입마다 둘 이상, 그 타입 캐릭터에게만 */
+  const TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
+  for (const r of EV) for (const ty of r.types || []) assert(TYPES.includes(ty), '사건 ' + r.key + ' 타입 ' + ty);
+  for (const ty of TYPES) assert(EV.filter(r => (r.types || []).includes(ty)).length >= 2, '타입 ' + ty + ' 사건');
+  { const r = EV.find(x => x.types), cc = { place: 'street_park', era: 'now', ofam: 'everyday', frame: 'environmental', weather: '', time: '' };
+    assert(!P.eventOk(t, cc, r) && !P.eventOk(t, cc, r, { types: ['__'] }), '타입이 다르면 타입 사건 안 됨'); }
   assert.equal(P.eventRowOf(tree2, 'nope.cup'), null); assert.equal(P.eventRowOf(tree2, TP[0].key + '.nope'), null);
   /* 장소마다 고를 사건 — 넓은 컷 기준. 사건이 하나도 없는 장소는 없고, 셋 이상인 곳이 대부분 */
   const here = C2.allPlaces(t).filter(p => tree2.places[p.key]).map(p => EV.filter(r => P.eventOk(t, { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', weather: '', time: '' }, r)).length);
@@ -64,6 +70,7 @@ const check = (entries, plan) => {
   try { cp.execFileSync('python3', ['tools/casual-ledger.py', 'check', PLAN, '--ledger', LEDGER, '--repos', tmp], { cwd: ROOT, stdio: 'pipe' }); return ''; } catch (e) { return String(e.stdout); }
 };
 const at = i => new Date(Date.UTC(2026, 10, 1) + i * 36e5).toISOString();
+const TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
 function planOne(entries, card, opts = {}) {
   let last = '';
   for (let k = 0; k < 40; k++) {
@@ -76,15 +83,17 @@ function planOne(entries, card, opts = {}) {
 }
 const kindOf = x => P.eventKind(t, x), row = k => P.eventRowOf(tree2, k);
 const entries = [], N = 12, seen = [], planned = [], totals = [];
-let repeats = 0, reqN = 0, tplN = 0, ofN = 0;
+let repeats = 0, reqN = 0, tplN = 0, ofN = 0, tyN = 0;
 let firstPlan = null;
 for (let i = 0; i < N; i++) {
-  const card = 'E' + i, { p, pl } = planOne(entries, card), cuts = p.cuts, w = card + ' ';
+  const sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]] };
+  const card = 'E' + i, { p, pl } = planOne(entries, card, { subject: sub }), cuts = p.cuts, w = card + ' ';
   if (!firstPlan) firstPlan = pl;
   assert.equal(cuts.length, 10, w + '열 장');
   const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
   assert(ev.length <= P.EVENT_N, w + '계획 장면 사건은 ' + P.EVENT_N + '장까지');
   assert(ev.filter(x => P.isRequired(tree, x)).length <= P.REQ_EVENT_MAX, w + '필수 갈래 컷의 사건은 ' + P.REQ_EVENT_MAX + '장까지');
+  assert(ev.filter(x => (row(x.event) || {}).types).length <= P.TYPE_EVENT_MAX, w + '타입 사건은 ' + P.TYPE_EVENT_MAX + '장까지');
   totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
   for (const x of ev) {
     const r = row(x.event);
@@ -92,7 +101,9 @@ for (let i = 0; i < N; i++) {
     assert(!r.ofams || r.ofams.includes(x.ofam), w + x.cut + '번 필수 갈래 사건은 그 옷 갈래 컷에만');
     assert(P.EVENT_FRAMES.includes(x.frame), w + x.cut + '번 사건 컷은 넓은 프레이밍 — ' + x.frame);
     assert(!x.situ && !x.moment && !x.sfree && !x.xfree && !x.cosplay && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 코스튬과 안 겹친다');
-    assert(P.eventOk(t, x, r), w + x.cut + '번 그 장소 · 날씨 · 시간대에 되는 사건 — ' + x.event + ' @ ' + x.place + ' ' + (x.weather || '-') + ' ' + (x.time || '-'));
+    assert(!r.types || r.types.some(ty => sub.types.includes(ty)), w + x.cut + '번 타입 사건은 그 타입 캐릭터에게만 — ' + x.event + ' ' + sub.types);
+    if (r.types) tyN++;
+    assert(P.eventOk(t, x, r, sub), w + x.cut + '번 그 장소 · 날씨 · 시간대에 되는 사건 — ' + x.event + ' @ ' + x.place + ' ' + (x.weather || '-') + ' ' + (x.time || '-'));
     assert(!x.expr || r.exprs.includes(x.expr), w + x.cut + '번 표정은 사건의 exprs 에서(없으면 빈 칸) — ' + x.expr);
     assert.equal(x.axes.action_level, 'mostly active', w + x.cut + '번 사건 컷은 움직이는 컷');
     assert.equal(C2.repair(t, x, subject).frame, x.frame, w + x.cut + '번 넓힌 프레이밍이 모듈 검사에 맞는다');
@@ -110,6 +121,7 @@ for (let i = 0; i < N; i++) {
 }
 assert(planned.reduce((a, b) => a + b, 0) / N >= 2.5 && Math.max(...planned) <= 4, '계획 장면 사건이 캐릭터마다 평균 2.5장 이상 · 넷까지 — ' + planned);
 assert(totals.every(n => n <= 6) && totals.filter(n => n >= 4).length >= N - 2, '사건 컷(자유 장면 종류 포함)은 4 ~ 6장 — ' + totals);
+assert(tyN >= N / 2, '캐릭터 타입 사건이 캐릭터 둘에 하나는 — ' + tyN);
 assert(reqN >= N && tplN >= 3 && ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
 assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
 /* 피할 값 — 사건 · 종류 */
@@ -159,4 +171,4 @@ assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건�
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
