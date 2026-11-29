@@ -11,6 +11,9 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 생성기 낱말 — 새 옷 특징 · 카메라 사유
+- lib/words.js — 2026-11-27 에 더한 옷 특징(allure · undies · heels · legwear · 그 앞의 underlayer)과 카메라 프레이밍 사유(why.frame)의 한글 낱말이 빠져 있었다(prompt.v2.feature.* · prompt.v2.why.frame — 새 도시 설계 에이전트가 screen 검사 「생성기 콘솔」 실패로 찾았다). words.js ?v= 올림
+
 ## 2026-11-27 · claude · 크게 올려다보는 전신 구도 · 뒷태는 살짝 튼 쪽으로
 - data/casual-tree-v2.json — 사용자 「전신샷인데 카메라가 아래에서 위로 찍는 구도가 없었나?」 → 「응 넣어줘. 그리고 뒷태구도도 완전 뒤로 나오는 비율을 줄이고, 살짝 틀은 뒷태가 더 많이 나오게 해줘.」 카메라 worm(무릎 아래에서 크게 올려다봄 — 다리가 렌즈 쪽으로 길게, 뒤로 하늘 · 천장. 서기 · 걷기, 3/4 · 전신 · 풍경 속)과 추천 일곱(서 있는 전신 · 풍경 속 · 걸어오기 · 돌아보는 뒷태 · 벽에 기대 · 머리 넘기며 · 허리 젖혀).
 - lib/casual-tree-v2.js — 공용 모듈 나눔(카메라 frames). prompt.html casual-tree-v2 ?v=worm1
