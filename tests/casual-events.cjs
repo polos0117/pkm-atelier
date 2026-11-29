@@ -36,6 +36,20 @@ const EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key);
     assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
   }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
+  /* 필수 갈래 사건(ofams, 2026-11-29) — 필수 갈래 셋마다 열 개 안팎 */
+  for (const r of EV) for (const o of r.ofams || []) assert(tree.required.outfits.includes(o), '사건 ' + r.key + ' ofams ' + o);
+  for (const o of tree.required.outfits) assert(EV.filter(r => (r.ofams || []).includes(o)).length >= 8, '필수 갈래 ' + o + ' 의 사건');
+  /* 틀(event_templates) — {her} 는 영어 칸에, {prop} 은 한국어 칸에. 틀마다 풀린 사건이 있다 */
+  const TP = tree2.event_templates;
+  assert(TP.length >= 10 && new Set(TP.map(x => x.key)).size === TP.length && TP.every(x => !EV.some(r => r.key === x.key)), '틀 열쇠');
+  for (const tp of TP) {
+    assert(kinds.includes(tp.kind) && /\{prop\}/.test(tp.ko) && /\{her(_gift)?\}/.test(tp.en) && !HAN.test(tp.en) && tp.exprs.every(e => exprs.includes(e)), '틀 ' + tp.key);
+    const ps = tree2.props.filter(pr => !tp.rx || new RegExp(tp.rx, 'i').test(pr.en || ''));
+    assert(ps.length >= 2, '틀 ' + tp.key + ' 에 맞는 소품 ' + ps.length);
+    const r = P.eventRowOf(tree2, tp.key + '.' + ps[0].key);
+    assert(r && r.kind === tp.kind && !/\{/.test(r.en + r.ko) && r.en.includes('her ' + ps[0].en.replace(/^(a|an|the)\s+/i, '')) || /\{her_gift\}/.test(tp.en), '틀 풀이 ' + tp.key + ' ' + JSON.stringify(r));
+  }
+  assert.equal(P.eventRowOf(tree2, 'nope.cup'), null); assert.equal(P.eventRowOf(tree2, TP[0].key + '.nope'), null);
   /* 장소마다 고를 사건 — 넓은 컷 기준. 사건이 하나도 없는 장소는 없고, 셋 이상인 곳이 대부분 */
   const here = C2.allPlaces(t).filter(p => tree2.places[p.key]).map(p => EV.filter(r => P.eventOk(t, { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', weather: '', time: '' }, r)).length);
   assert(here.every(n => n >= 1), '사건이 하나도 없는 장소가 있다'); assert(here.filter(n => n >= 3).length / here.length > 0.85, '장소 대부분에 사건이 셋은 있어야 한다');
@@ -60,19 +74,22 @@ function planOne(entries, card, opts = {}) {
   }
   throw new Error('40번 안에 못 맞췄다: ' + card + '\n' + last);
 }
-const kindOf = x => P.eventKind(t, x), row = k => EV.find(r => r.key === k);
-const entries = [], N = 12, seen = [], planned = [];
-let repeats = 0;
+const kindOf = x => P.eventKind(t, x), row = k => P.eventRowOf(tree2, k);
+const entries = [], N = 12, seen = [], planned = [], totals = [];
+let repeats = 0, reqN = 0, tplN = 0, ofN = 0;
 let firstPlan = null;
 for (let i = 0; i < N; i++) {
   const card = 'E' + i, { p, pl } = planOne(entries, card), cuts = p.cuts, w = card + ' ';
   if (!firstPlan) firstPlan = pl;
   assert.equal(cuts.length, 10, w + '열 장');
   const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
-  assert(ev.length <= P.EVENT_N, w + '사건 컷은 ' + P.EVENT_N + '장까지');
+  assert(ev.length <= P.EVENT_N, w + '계획 장면 사건은 ' + P.EVENT_N + '장까지');
+  assert(ev.filter(x => P.isRequired(tree, x)).length <= P.REQ_EVENT_MAX, w + '필수 갈래 컷의 사건은 ' + P.REQ_EVENT_MAX + '장까지');
+  totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
   for (const x of ev) {
     const r = row(x.event);
     assert(r, w + '표에 없는 사건 ' + x.event);
+    assert(!r.ofams || r.ofams.includes(x.ofam), w + x.cut + '번 필수 갈래 사건은 그 옷 갈래 컷에만');
     assert(P.EVENT_FRAMES.includes(x.frame), w + x.cut + '번 사건 컷은 넓은 프레이밍 — ' + x.frame);
     assert(!x.situ && !x.moment && !x.sfree && !x.xfree && !x.cosplay && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 코스튬과 안 겹친다');
     assert(P.eventOk(t, x, r), w + x.cut + '번 그 장소 · 날씨 · 시간대에 되는 사건 — ' + x.event + ' @ ' + x.place + ' ' + (x.weather || '-') + ' ' + (x.time || '-'));
@@ -87,11 +104,14 @@ for (let i = 0; i < N; i++) {
   assert(cuts.filter(x => x.frame === 'environmental').length >= P.WIDE_MIN, w + '환경 컷 ' + P.WIDE_MIN + '장');
   assert.deepEqual(p.why.event.map(x => x.cut).sort((a, b) => a - b), ev.concat(fk).map(x => x.cut).sort((a, b) => a - b), w + 'why.event');
   /* 바로 앞 캐릭터들이 쓴 사건은 다른 후보가 있으면 안 나온다 — 드물게만 겹친다(그 장소에 되는 사건이 그것뿐일 때) */
-  ev.forEach(x => { if (seen.slice(-4).includes(x.event)) repeats++; seen.push(x.event); }); planned.push(ev.length);
+  const fam = k => k.split('.')[0];
+  ev.forEach(x => { if (seen.slice(-4).includes(fam(x.event))) repeats++; seen.push(fam(x.event)); }); planned.push(ev.length);
   entries.push({ card, status: 'done', at: at(i), cuts });
 }
-assert(planned.reduce((a, b) => a + b, 0) / N >= 1.5, '사건 컷이 캐릭터마다 평균 1.5장은 돼야 한다 — ' + planned);
-assert(new Set(seen).size >= Math.min(seen.length, 12) && repeats <= 2, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
+assert(planned.reduce((a, b) => a + b, 0) / N >= 2.5 && Math.max(...planned) <= 4, '계획 장면 사건이 캐릭터마다 평균 2.5장 이상 · 넷까지 — ' + planned);
+assert(totals.every(n => n <= 6) && totals.filter(n => n >= 4).length >= N - 2, '사건 컷(자유 장면 종류 포함)은 4 ~ 6장 — ' + totals);
+assert(reqN >= N && tplN >= 3 && ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
+assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
 /* 피할 값 — 사건 · 종류 */
 {
   const a = planOne(entries, 'AV').p, e0 = a.cuts.find(x => x.event);
@@ -139,4 +159,4 @@ assert(new Set(seen).size >= Math.min(seen.length, 12) && repeats <= 2, '사건�
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(사건 컷 ' + planned.join('') + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
