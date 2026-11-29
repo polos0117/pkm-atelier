@@ -11,6 +11,9 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
+- lib/casual-tree-v2.js(공용 모듈 sync) — 사건 풀이 · 조건 · 후보(eventRowOf · eventOk · eventCands · propFits)가 공용 모듈로 갔다(사용자 「다른 공방에도 적용해줘」). lib/casual-plan.js 는 같은 이름으로 공용 모듈을 부른다. lib/prompt-anthro.js · tools/casual-detail.cjs(네 공방 같은 글)도 공용 모듈 eventRowOf 로 푼다.
+
 ## 2026-11-29 · claude · 일상컷 사건 — 캐릭터 타입 사건
 - 사용자 「케릭터 특징에서도 넣어줘. 넣으면 재밌는 컷들이 더 나올거 같네」.
 - data/casual-tree-v2.json — 타입 사건 44(types — 열여덟 타입마다 두세 개: 전기 손대자 켜진 불빛 · 정전기 머리 · 폰 충전 줄, 불꽃 저절로 켜진 촛불 · 재채기 불꽃, 물 혼자만 내리는 비, 풀 걸음마다 피는 꽃, 얼음 얼어 버린 음료, 격투 한 손으로 받은 상자, 에스퍼 떠오른 물건들, 고스트 문 반쯤 통과, 악 졸졸 따라오는 고양이들, 강철 손에 붙는 열쇠 …). 「kids-free」 같은 어색한 반응 글을 다듬었다.
