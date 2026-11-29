@@ -11,6 +11,15 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 외형 문구 늘리기 — core v9 의 pkm 판(새 얼굴 값 · 광대 · 눈매 디테일, 보조개 없음) · 그림 없는 288종 다듬기
+- lib/prompt-spec.js — 얼굴 항목에 새 값: 눈매 fox · doe · sleepy half-lidded · double-lidded, 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 youthful baby-cheeked(한글 이름 · 풀이 · 눈매 윤곽), 새 칸 cheeks(광대 · 볼) · eye detail(눈매 디테일)을 FACE_KEYS 에(사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」 — 영어는 core v9 글). 화장 표식(sun_kissed · mole_cheek)은 pkm 에 표식 칸이 없어 뺐다. core v9 블록
+- lib/prompt-anthro.js — FACE 줄: 광대는 턱 바로 뒤, 눈매 디테일은 눈 묶음 바로 뒤, 빈 값이면 없다
+- tools/face-design.py — 광대 · 눈매 디테일을 윤곽 · 눈 묶음에(빈 값 허용), 새 값 맞춤 규칙(compatible), 한 번만 도는 `reface`(그림 없는 종만 — 비슷한 옛 값을 종 이름 해시 몫으로 새 값으로, 인상 분위기 · 원작 단서가 쪽을 정함, 광대 · 눈매 디테일 더함, 고칠 때마다 1,025종 규칙을 봄), 문서 FACE 줄 · 칸
+- data/face-design.json — reface: 그림 없는 288종 중 268종이 바뀜. 그림 있는 737종(img.json)은 FACE 줄 그대로(빈 광대 · 눈매 디테일만)
+- docs/CHARACTER_FACE_DESIGNS.md — render 로 다시 그림
+- tests/face-design.cjs — 묶음에 광대 · 눈매 디테일 · 빈 값 허용 · 모든 얼굴 값에 풀이 · 앵커 예산 680 → 700
+- prompt.html — ?v=face9
+
 ## 2026-11-29 · claude · 얼굴 줄 보통 값 빼기 · 화풍 얼굴 말 · core v8
 - lib/prompt-anthro.js — FACE 줄에서 보통 값(얼굴 길이 balanced · 폭 medium · 눈 크기 medium)을 싣지 않는다(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」)
 - lib/prompt-spec.js — anime_25d_gloss 화풍 「A bright, adorable adult anime face」 → 「An adult anime face」(갑주 · 일상), core v8 블록

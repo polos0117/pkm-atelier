@@ -15,13 +15,17 @@ const doc = fs.readFileSync('docs/CHARACTER_FACE_DESIGNS.md', 'utf8');
 const tree = read('data/casual-tree.json'), tree2 = read('data/casual-tree-v2.json');
 const CASUAL = { tree, era: 'now', place: 'home_living', act: tree.activities.find(a => (a.places || []).includes('home_living')).key, ofam: 'everyday' };
 const CASUAL2 = { tree, tree2, treeV: 2, era: 'now', place: 'home_living', ofam: 'everyday', posture: 'stand', support: 'none', frame: 'waist_up', body: 'front', head: 'with_body', camera: 'eye' };
-const GROUPS = [['face shape', 'face length', 'face width', 'jaw & chin'], ['eye shape', 'eye size', 'eye tilt', 'eye spacing'], ['eyebrows'], ['nose character'], ['lips']];
+/* 광대(cheeks) · 눈매 디테일(eye detail)이 윤곽 · 눈 묶음에 들어갔다 — 빈 값이면 FACE 줄에 없다(2026-11-29 외형 문구 늘리기) */
+const GROUPS = [['face shape', 'face length', 'face width', 'jaw & chin', 'cheeks'], ['eye shape', 'eye size', 'eye tilt', 'eye spacing', 'eye detail'], ['eyebrows'], ['nose character'], ['lips']];
+const OPTIONAL = ['cheeks', 'eye detail'];
 const sig = t => GROUPS.map(g => g.map(k => t[k]).join('|'));
 const diff = (a, b) => a.reduce((n, x, i) => n + (x !== b[i]), 0);
 
 /* 1. 자료 */
 assert.equal(JSON.stringify(S.FACE_KEYS), JSON.stringify(GROUPS.flat()), 'FACE_KEYS 차례');
 const opts = Object.fromEntries(S.FACE_KEYS.map(k => [k, S.PARAM_DEFS.find(d => d.key === k).options.map(o => o[0]).filter(v => v && v !== '__custom__')]));
+const allowed = k => OPTIONAL.includes(k) ? [''].concat(opts[k]) : opts[k];
+for (const k of S.FACE_KEYS) assert(S.PARAM_GUIDES[k] && opts[k].every(v => S.PARAM_GUIDES[k][v]), k + ' 안내');   /* 모든 얼굴 항목 값에 풀이(2026-11-29) */
 for (const k of ['eye spacing', 'eyebrows']) assert(S.PARAM_GUIDES[k] && opts[k].every(v => S.PARAM_GUIDES[k][v]), k + ' 안내');
 assert.equal(Object.keys(F).length, cards.length, '1025종');
 const byName = Object.fromEntries(cards.map(c => [c.name, c])), root = {};
@@ -29,7 +33,7 @@ for (const c of cards) { let r = c.name, seen = new Set(); while (byName[r] && b
 const S5 = {};
 for (const c of cards) {
   const f = F[c.no]; assert(f, c.name + ' 없음'); assert.equal(f.name, c.name);
-  for (const k of S.FACE_KEYS) assert(opts[k].includes(f.face[k]), c.name + ' ' + k + '=' + f.face[k] + ' 는 생성기에 없는 값');
+  for (const k of S.FACE_KEYS) assert(allowed(k).includes(f.face[k]), c.name + ' ' + k + '=' + f.face[k] + ' 는 생성기에 없는 값');
   /* 그림은 날마다 올라온다 — build 뒤에 등록된 종은 다음 build(tools/face-design.py build)까지 registered 가 거짓이어도 된다. 거꾸로는 틀렸다 */
   if (f.registered) assert(img[c.name], c.name + ' registered 인데 img.json 에 없다');
   S5[c.no] = sig(f.face);
@@ -262,7 +266,7 @@ for (const c of cards) {
   const w = P.words(t); if (w > most[0]) most = [w, c.en];
 }
 // BODY 줄(2026-10-27, 약 40낱말)로 440 → 460 · 카메라 수평 3/4 줄(2026-11-06, 약 20낱말 늘었다)로 460 → 480 · 경장 폼 줄 「몸을 가늘게 하지 않는다」(2026-11-07, +7)로 480 → 490 · ANATOMY 7.5등신(+14)로 → 505
-assert(most[0] <= 680, '얼굴·머리 줄을 더한 앵커 예산: ' + most.join(' '));   // 2026-11-09 +30 — IMPRESSION 줄 · 2026-11-08 +105 — 경장 판 · ARMOR 줄 · 2026-11-08 +30 — 메카 노출 줄(두 곳만 열린 장갑)
+assert(most[0] <= 700, '얼굴·머리 줄을 더한 앵커 예산: ' + most.join(' '));   // 2026-11-29 외형 문구 늘리기 680 → 700 — 광대 · 눈매 디테일 두 마디(최대 약 15낱말)   // 2026-11-09 +30 — IMPRESSION 줄 · 2026-11-08 +105 — 경장 판 · ARMOR 줄 · 2026-11-08 +30 — 메카 노출 줄(두 곳만 열린 장갑)
 
 /* 6. 칸 꼴(2026-11-11 — 실제로 나가는 지시문) — 줄 꼴의 FACE · HAIR · HAIR COLOR · IMPRESSION 문단이 2칸에 한 줄씩 글 그대로(줄 머리만 Face — · Hair · Hair color · Impression),
    차례도 그대로. 1칸 화풍 문장의 「FACE line」 은 「Face line」(얼굴 줄이 없으면 「her own face」). 이어가기 · 개방 · 끔 · 자료 없음에는 셋 다 없다 */

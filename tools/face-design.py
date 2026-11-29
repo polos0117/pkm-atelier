@@ -6,6 +6,7 @@
     python3 tools/face-design.py impression                         # 인상(나이감 · 분위기 · 눈 색)만 고쳐 쓴다(2026-11-09)
     python3 tools/face-design.py relong                             # 긴 얼굴 특징을 셋 이상 겹친 종만 얼굴 값을 다시 고른다(2026-11-09)
     python3 tools/face-design.py spread                             # 체형 · 피부(그림 없는 진화 가족) · 앞머리 나누기(2026-11-16)
+    python3 tools/face-design.py reface                             # 외형 문구 늘리기(2026-11-29, core v9 의 pkm 판) — 그림 없는 종만 비슷한 옛 값을 새 값으로 · 광대 · 눈매 디테일
     python3 tools/face-design.py --check                            # 쓰지 않고 규칙만 본다(검사가 부른다)
 
 값은 생성기의 얼굴 항목(lib/prompt-spec.js 의 PARAM_DEFS, group face)의 열쇠 그대로다 — 생성기가 그대로 싣는다.
@@ -22,15 +23,19 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DATA = os.path.join(ROOT, 'data', 'face-design.json')
 DOC = os.path.join(ROOT, 'docs', 'CHARACTER_FACE_DESIGNS.md')
 
-GROUPS = [('윤곽', ['face shape', 'face length', 'face width', 'jaw & chin']),
-          ('눈', ['eye shape', 'eye size', 'eye tilt', 'eye spacing']),
+GROUPS = [('윤곽', ['face shape', 'face length', 'face width', 'jaw & chin', 'cheeks']),
+          ('눈', ['eye shape', 'eye size', 'eye tilt', 'eye spacing', 'eye detail']),
           ('눈썹', ['eyebrows']), ('코', ['nose character']), ('입', ['lips'])]
 LINE_MIN, GLOBAL_MIN = 3, 2      # 계열 안·전체에서 달라야 할 묶음 수
 
 BASE = {'face shape': {'oval': .3}, 'face length': {'balanced': .4}, 'face width': {'medium': .4},
         'jaw & chin': {'balanced jawline': .3}, 'eye shape': {'almond': .3}, 'eye size': {'medium': .5},
         'eye tilt': {'level outer corners': .5}, 'eye spacing': {'average eye spacing': .6},
-        'eyebrows': {'straight medium brows': .3}, 'nose character': {'balanced nose': .3}, 'lips': {'medium lips': .3}}
+        'eyebrows': {'straight medium brows': .3}, 'nose character': {'balanced nose': .3}, 'lips': {'medium lips': .3},
+        'cheeks': {'': .6}, 'eye detail': {'': .6}}
+# 빈 값(FACE 줄에 없음)이 있는 칸(2026-11-29 외형 문구 늘리기) — 광대 · 눈매 디테일
+OPTIONAL = ('cheeks', 'eye detail')
+BF = 'youthful baby-cheeked'
 
 # 낱말 표 — (정규식, 사람이 읽는 단서 이름, {항목: {값: 점수}}). 특징 문장 하나에 걸리면 그 문장을 단서로 적는다
 R, A, L = 'softly rounded', 'angular', 'elongated'
@@ -433,8 +438,8 @@ def spec():
                           "process.stdout.write(JSON.stringify({keys:S.FACE_KEYS,defs:S.PARAM_DEFS.filter(d=>S.FACE_KEYS.includes(d.key))}))"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
     j = json.loads(out)
-    opts = {d['key']: [o[0] for o in d['options'] if o[0] and o[0] != '__custom__'] for d in j['defs']}
-    ko = {d['key']: {o[0]: o[1].split('— ', 1)[-1] for o in d['options']} for d in j['defs']}
+    opts = {d['key']: ([''] if d['key'] in OPTIONAL else []) + [o[0] for o in d['options'] if o[0] and o[0] != '__custom__'] for d in j['defs']}
+    ko = {d['key']: {**{o[0]: o[1].split('— ', 1)[-1] for o in d['options']}, **({'': '없음'} if d['key'] in OPTIONAL else {})} for d in j['defs']}
     name = {d['key']: d['ko'] for d in j['defs']}
     return j['keys'], opts, ko, name
 
@@ -886,12 +891,12 @@ def check_hair(faces, cards, img, H, quiet=False):
 
 def compatible(t):
     s, ln, w, j = t['face shape'], t['face length'], t['face width'], t['jaw & chin']
-    if s in (R, 'compact') and (ln == 'long' or j in ('long chin with defined jaw', 'angular defined jaw', 'narrow tapered chin', 'square broad jaw')): return False
+    if s in (R, 'compact', BF) and (ln == 'long' or j in ('long chin with defined jaw', 'angular defined jaw', 'narrow tapered chin', 'square broad jaw')): return False
     if s == L and (ln != 'long' or w == 'wide' or j in ('wide heavy chin', 'receding soft chin', 'soft rounded jaw')): return False
     if s in (A, 'sharp') and j in ('soft rounded jaw', 'receding soft chin'): return False
     if s == 'heart-shaped' and (j not in ('narrow tapered chin', 'soft rounded jaw', 'balanced jawline') or w == 'narrow'): return False
     if ln == 'long' and s not in (L, 'oval', 'sharp', A): return False
-    if ln == 'short' and s not in (R, 'compact', 'heart-shaped', 'oval'): return False
+    if ln == 'short' and s not in (R, 'compact', 'heart-shaped', 'oval', BF): return False
     if w == 'narrow' and j in ('square broad jaw', 'wide heavy chin'): return False
     if w == 'wide' and j in ('narrow tapered chin', 'long chin with defined jaw'): return False
     # 긴 얼굴 겹침(2026-11-09 사용자 「너무 긴 얼굴은 길이를 좀 줄이자」 → 「설계표도 다시 짜줘」) — 길쭉한 얼굴형 · 긴 길이 · 긴 턱끝 · 좁은 폭 가운데 둘까지
@@ -908,6 +913,17 @@ def compatible(t):
     if e == 'phoenix' and (tl != 'upturned outer corners' or z == 'large'): return False
     if e == 'cat' and tl == 'downturned outer corners': return False
     if e == 'peach-blossom' and tl == 'upturned outer corners': return False
+    # 외형 문구 늘리기(2026-11-29) — 새 눈 · 아기 볼 얼굴 · 광대 · 눈매 디테일
+    ck, dt = t.get('cheeks', ''), t.get('eye detail', '')
+    if e == 'fox' and (tl == 'downturned outer corners' or z == 'large'): return False
+    if e == 'doe' and z == 'small': return False
+    if e == 'sleepy half-lidded' and z == 'large': return False
+    if e == 'double-lidded' and z == 'small': return False
+    if s == BF and (ck or w == 'narrow'): return False          # 얼굴형 글에 이미 볼이 있다
+    if ck == 'soft full cheeks' and (s in (A, 'sharp', 'inverted triangle', 'v-line', L) or j == 'angular defined jaw'): return False
+    if ck.startswith('lean cheeks') and s in (R, 'compact', BF): return False
+    if ck == 'high prominent cheekbones' and s in (A, 'inverted triangle'): return False   # 얼굴형 글에 이미 광대가 있다
+    if dt == 'heavy upper lids' and (e in ('large', 'doe', 'hooded', 'sleepy half-lidded') or z == 'large'): return False
     return True
 
 
@@ -967,6 +983,117 @@ def relong():
     with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
         json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
     print(f'[긴 얼굴] 셋 이상 겹친 종 {len(bad)} · 다시 고른 종 {moved_n}')
+
+
+# ── 외형 문구 늘리기(2026-11-29) ─────────────────────────────────────────────────────
+# 사용자 「얼굴이 다 비슷비슷한 느낌」 → 시험 → 「e넣고 2번만 먼저하자」 → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」(core v9 — pkm 은 제 얼굴 항목에 같은 뜻을 더했다).
+# 그림이 하나도 없는 종만(data/img.json 에 없는 종 — registered · hair_locked 종은 그 그림이 정본이라 FACE 줄을 그대로 둔다).
+# 비슷한 옛 값만 새 값으로(종 이름 해시 몫, 인상 분위기 · 원작 단서가 쪽을 정한다), 새 칸 광대 · 눈매 디테일은 얼굴형 · 눈 · 분위기에 맞춰 더한다.
+REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]}
+    'face shape': {R: [(BF, 40)], 'compact': [(BF, 30)]},
+    'eye shape': {'narrow': [('fox', 60)], 'sharp': [('fox', 25)], 'cat': [('fox', 30)], 'upturned': [('fox', 30)],
+                  'large': [('doe', 60)], 'peach-blossom': [('doe', 15), ('double-lidded', 20)], 'almond': [('double-lidded', 40)],
+                  'hooded': [('sleepy half-lidded', 50)], 'drooping': [('sleepy half-lidded', 30)]},
+    'eyebrows': {'thin straight brows': [('short straight brows', 50)], 'short rounded brows': [('short straight brows', 30)],
+                 'straight medium brows': [('short straight brows', 15)], 'long arched brows': [('thick arched brows', 40)],
+                 'feathered full brows': [('thick arched brows', 30)], 'fine soft arches': [('faint pale brows', 35)]},
+    'nose character': {'short nose with upturned tip': [('short snub nose', 50)], 'small delicate nose': [('short snub nose', 20), ('slim nose with a pointed tip', 20)],
+                       'rounded soft tip': [('short snub nose', 20)], 'straight slender bridge': [('slim nose with a pointed tip', 40)]},
+    'lips': {'medium lips': [('cat-like mouth', 35), ('softly downturned lips', 30)], 'thin lips': [('cat-like mouth', 15), ('softly downturned lips', 15)],
+             'small mouth': [('cat-like mouth', 25)], 'straight even lips': [('softly downturned lips', 30)],
+             'full lips': [('M-shaped upper lip', 35)], 'bow-shaped upper lip': [('M-shaped upper lip', 40)]},
+}
+VIBE_LIKE = {'fox': {'mischievous', 'clever', 'sassy', 'femme_fatale', 'seductive', 'provocative', 'haughty'},
+             'doe': {'shy', 'gentle', 'cheerful', 'dreamy', 'wistful'}, 'sleepy half-lidded': {'sleepy', 'dreamy', 'decadent', 'melancholic'},
+             'softly downturned lips': {'melancholic', 'wistful', 'stoic', 'icy', 'cool', 'mysterious', 'haughty'},
+             'cat-like mouth': {'playful', 'mischievous', 'sassy', 'coquettish', 'cheerful', 'clever', 'provocative'}}
+VIBE_NOT = {'softly downturned lips': {'cheerful', 'playful', 'sassy', 'coquettish', 'mischievous', 'passionate'},
+            'cat-like mouth': {'melancholic', 'wistful', 'stoic', 'icy'}, 'doe': {'fierce', 'icy', 'haughty', 'femme_fatale'},
+            'sleepy half-lidded': {'fierce', 'passionate', 'cheerful', 'playful'}, BF: {'regal', 'femme_fatale', 'icy', 'haughty', 'fierce'}}
+REFACE_CUES = [(r'\b(fox|vulpine)', 'eye shape', 'fox'), (r'\b(deer|fawn|doe|antelope)\b', 'eye shape', 'doe'),
+               (r'\beyelash', 'eye detail', 'long thick lashes'), (r'\bcheek', 'cheeks', 'soft full cheeks')]
+CHEEK_OF = {'oval': ['high prominent cheekbones', 'soft full cheeks', 'lean cheeks with a slight hollow beneath the cheekbones'],
+            'heart-shaped': ['high prominent cheekbones', 'soft full cheeks'], L: ['lean cheeks with a slight hollow beneath the cheekbones', 'high prominent cheekbones'],
+            'sharp': ['high prominent cheekbones', 'lean cheeks with a slight hollow beneath the cheekbones'], 'v-line': ['lean cheeks with a slight hollow beneath the cheekbones', 'high prominent cheekbones'],
+            R: ['soft full cheeks', 'high prominent cheekbones'], 'compact': ['soft full cheeks', 'high prominent cheekbones']}
+SOFT_V = {'gentle', 'shy', 'cheerful', 'playful', 'dreamy', 'wistful', 'coquettish'}
+SHARP_V = {'icy', 'cool', 'stoic', 'haughty', 'fierce', 'regal', 'femme_fatale', 'confident'}
+LIDS_V = {'sleepy', 'decadent', 'seductive', 'provocative', 'mysterious', 'femme_fatale', 'melancholic'}
+REFACE_DATE = '2026-11-29'
+
+
+def reface():
+    """그림 없는 종만 — 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈매 디테일을 더한다. 한 번만(reface 칸이 있으면 건너뛴다).
+    한 종을 고칠 때마다 다른 1,024종의 지금 값과 규칙(같은 얼굴 없음 · 넷 이상 같지 않음 · 계열 셋 이상 다름 · compatible)을 보고, 걸리면 그 바꿈을 뺀다"""
+    keys, opts, ko, name = spec()
+    cards, app, img = load_inputs()
+    data = json.load(open(DATA)); faces = data['faces']
+    for f in faces.values():
+        for k in OPTIONAL: f['face'].setdefault(k, '')
+        f['face'] = {k: f['face'][k] for k in keys}   # 칸 차례 = FACE_KEYS
+    root = lines_of(cards)
+    line = {}
+    for c in cards: line.setdefault(root[c['name']], []).append(str(c['no']))
+    def valid(no, t):
+        if not compatible(t): return False
+        g = groups(t)
+        for o, f in faces.items():
+            if o == no: continue
+            h = groups(f['face'])
+            if diff(g, h) < GLOBAL_MIN: return False
+        return all(diff(g, groups(faces[m]['face'])) >= LINE_MIN for m in line[root[faces[no]['name']]] if m != no)
+    cnt, n_done, n_skip = {}, 0, 0
+    for c in sorted(cards, key=lambda c: c['no']):
+        no = str(c['no']); f = faces[no]
+        if c['name'] in img or f.get('registered') or f.get('hair_locked') or f.get('reface'): continue
+        vibe = (f.get('impression') or {}).get('vibe', '')
+        text = ' '.join((x.get('part', '') + ' ' + x.get('detail', '')) for x in (app.get(no) or {}).get('features', [])).lower()
+        cue = {k: v for rx, k, v in REFACE_CUES if re.search(rx, text)}
+        t, notes = dict(f['face']), []
+        def put(k, v, why=''):
+            if v == t[k]: return
+            trial = dict(t, **{k: v})
+            if compatible(trial) and valid(no, trial):
+                notes.append(f"{name[k]} {ko[k][t[k]]} → {ko[k][v]}" + (f'({why})' if why else ''))
+                t[k] = v
+        for k in ('face shape', 'eye shape', 'eyebrows', 'nose character', 'lips'):
+            if cue.get(k):
+                put(k, cue[k], '원작 단서'); continue
+            r = h01(c['name'] + '|v9|' + k) * 100
+            for new, pct in REFINE[k].get(t[k], []):
+                if vibe in VIBE_NOT.get(new, ()): continue
+                if vibe in VIBE_LIKE.get(new, ()): pct = min(100, pct * 2)
+                if r < pct: put(k, new); break
+                r -= pct
+        ck = ''
+        if cue.get('cheeks'): ck = cue['cheeks']
+        elif h01(c['name'] + '|v9|cheeks') < .55:
+            pool = CHEEK_OF.get(t['face shape'], [])
+            if vibe in SOFT_V and 'soft full cheeks' in pool: pool = ['soft full cheeks']
+            elif vibe in SHARP_V: pool = [x for x in pool if x != 'soft full cheeks']
+            if pool: ck = pool[int(h01(c['name'] + '|v9|ck') * len(pool)) % len(pool)]
+        if ck:
+            put('cheeks', ck, '원작 단서' if cue.get('cheeks') else '')
+            if not t['cheeks'] and ck == 'soft full cheeks': put('cheeks', 'high prominent cheekbones')
+        dt = ''
+        if cue.get('eye detail'): dt = cue['eye detail']
+        elif h01(c['name'] + '|v9|detail') < .5:
+            r = h01(c['name'] + '|v9|dt')   # 분위기가 정하지 않으면 속눈썹 60 · 애교살 25 · 무거운 눈꺼풀 15
+            dt = ('soft plump aegyo-sal fold under the eyes' if vibe in SOFT_V else 'heavy upper lids' if vibe in LIDS_V else
+                  'long thick lashes' if r < .6 else 'soft plump aegyo-sal fold under the eyes' if r < .85 else 'heavy upper lids')
+        if dt:
+            put('eye detail', dt, '원작 단서' if cue.get('eye detail') else '')
+            if not t['eye detail'] and dt == 'heavy upper lids': put('eye detail', 'long thick lashes')
+        for k in keys:
+            if t[k] != f['face'][k]: cnt[(k, t[k])] = cnt.get((k, t[k]), 0) + 1
+        if notes: n_done += 1
+        else: n_skip += 1
+        f['face'] = t
+        f['reface'] = REFACE_DATE + ' 외형 문구 늘리기 — ' + (', '.join(notes) or '그대로')
+    with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[외형 문구 늘리기] 그림 없는 종 {n_done + n_skip} · 바뀐 종 {n_done} · 그대로 {n_skip}')
+    for (k, v), x in sorted(cnt.items(), key=lambda kv: (kv[0][0], -kv[1])): print(f'  {name[k]} {ko[k][v]} {x}')
 
 
 def groups(t):
@@ -1133,6 +1260,7 @@ def build(seed_doc=None):
                           'cues': cues[:6], 'adjusted': ' '.join(clash) or (face_adjusted((prev or {}).get('adjusted', '')) if prev and prev.get('face') == chosen else '')}
         for k in LOOK_KEEP:   # 체형 · 피부(spread 가 정한다 — build 는 그대로 이어받는다)
             if (prev or {}).get(k) is not None: faces[str(no)][k] = prev[k]
+        if (prev or {}).get('reface'): faces[str(no)]['reface'] = prev['reface']   # 외형 문구 늘리기(2026-11-29)는 한 번만 — 다시 build 해도 reface 가 또 돌지 않게
     H = hair_spec()
     hair, hres, locked = design_hair(cards, app, img, old, root, H)
     for c in cards:
@@ -1580,10 +1708,10 @@ def face_line(f, keys, opts):
     raw = f['face']   # 보통 값(길이 balanced · 폭 medium · 눈 크기 medium)은 싣지 않는다(2026-11-29 「e넣고」 — 생성기와 같이)
     shape = ', '.join([f"{t['face shape']} face"] + ([f"{t['face length']} length"] if raw['face length'] != 'balanced' else [])
                       + ([f"{t['face width']} width"] if raw['face width'] != 'medium' else []))
-    part = [shape + (' — only gently longer than average, never stretched or gaunt' if long_face else ''), t['jaw & chin'],
-            ', '.join([f"{eye} eyes"] + ([f"{t['eye size']} size"] if raw['eye size'] != 'medium' else []) + [t['eye tilt'], space]), t['eyebrows'],
-            t['nose character'] if 'nose' in t['nose character'] else t['nose character'] + ' nose', t['lips']]
-    return "FACE (her own structure, not the style's default face): " + '; '.join(part) + '.'
+    part = [shape + (' — only gently longer than average, never stretched or gaunt' if long_face else ''), t['jaw & chin'], t.get('cheeks', ''),
+            ', '.join([f"{eye} eyes"] + ([f"{t['eye size']} size"] if raw['eye size'] != 'medium' else []) + [t['eye tilt'], space]), t.get('eye detail', ''), t['eyebrows'],
+            t['nose character'] if 'nose' in t['nose character'] else t['nose character'] + ' nose', t['lips']]   # 광대 · 눈매 디테일은 빈 값이면 없다(2026-11-29)
+    return "FACE (her own structure, not the style's default face): " + '; '.join(p for p in part if p) + '.'
 
 
 def imp_row(m, J):
@@ -1655,6 +1783,7 @@ def render():
         f'- 피부는 외형 칸 skin tone 의 여덟 값에서, 한 값은 {int(SKIN_CAP * 100)}% 까지. 새 인물(경장 ①)의 IMPRESSION 줄에 「… in her twenties with <피부>」 로 실리고, 피부를 직접 고르면 빠진다.',
         '- 앞머리 넷(시스루 · 베이비 뱅 · 얼굴을 감싸는 옆머리 · 뒤로 넘긴 앞머리)을 더하고, 잠기지 않은 종에서 많이 쓰인 값부터 고르게 옮겼다.',
         '- 얼굴형 둘(V라인 · 역삼각형) · 눈매 넷(봉황눈 · 덮인 눈 · 고양이 눈 · 도화눈)을 더하고, 그림 없는 종에서 한 얼굴형은 20% · 턱은 22% · 눈매는 17% 까지(`FACE_CAP` — 계란형 40% · 둥근 턱 39% · 가는 눈 32% 였다). 그림 있는 종의 얼굴은 움직이지 않는다.',
+        '- 외형 문구 늘리기(2026-11-29 — core v9 의 pkm 판, 보조개는 뺐다): 눈매 넷(여우눈 · 사슴눈 · 나른한 눈 · 쌍꺼풀 눈) · 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 하나(아기 볼)를 더하고, 새 칸 광대(윤곽 묶음) · 눈매 디테일(눈 묶음)은 빈 값이면 FACE 줄에 없다. `reface` 가 **그림이 하나도 없는 종만** 비슷한 옛 값을 종 이름 해시 몫으로 새 값으로 다듬고(인상 분위기 · 원작 단서가 고르는 쪽을 정한다) 광대 · 눈매 디테일을 더했다. 그림 있는 종의 FACE 줄은 그대로다.',
         '',
         '## 지금 상태',
         '',
@@ -1681,8 +1810,8 @@ def render():
             meta = f"계열 기준: {f['line']} · 설계: {'직접 쓴 설계' if f['how'] == 'species' else '원작 단서 규칙'} · {'**그림 있음 — ①이 정본**' if f['registered'] else '새 경장에 적용'}"
             out += [head, '', meta, '',
                     '| 묶음 | 설계 |', '|---|---|',
-                    f"| 윤곽 | {ko['face shape'][t['face shape']]} · 길이 {ko['face length'][t['face length']]} · 폭 {ko['face width'][t['face width']]} · {ko['jaw & chin'][t['jaw & chin']]} |",
-                    f"| 눈 | {ko['eye shape'][t['eye shape']]} · 크기 {ko['eye size'][t['eye size']]} · {ko['eye tilt'][t['eye tilt']]} · {ko['eye spacing'][t['eye spacing']]} |",
+                    f"| 윤곽 | {ko['face shape'][t['face shape']]} · 길이 {ko['face length'][t['face length']]} · 폭 {ko['face width'][t['face width']]} · {ko['jaw & chin'][t['jaw & chin']]}" + (f" · 광대 {ko['cheeks'][t['cheeks']]}" if t.get('cheeks') else '') + " |",
+                    f"| 눈 | {ko['eye shape'][t['eye shape']]} · 크기 {ko['eye size'][t['eye size']]} · {ko['eye tilt'][t['eye tilt']]} · {ko['eye spacing'][t['eye spacing']]}" + (f" · {ko['eye detail'][t['eye detail']]}" if t.get('eye detail') else '') + " |",
                     f"| 눈썹 | {ko['eyebrows'][t['eyebrows']]} |",
                     f"| 코 | {ko['nose character'][t['nose character']]} |",
                     f"| 입 | {ko['lips'][t['lips']]} |",
@@ -1696,6 +1825,7 @@ def render():
             if f['cues']: out += ['**원작 단서:** ' + ' · '.join(f['cues']), '']
             if f.get('look_cues'): out += ['**체형 · 피부 단서:** ' + ' · '.join(f['look_cues']), '']
             if f['adjusted']: out += [f"**조정:** {f['adjusted']}", '']
+            if f.get('reface') and not f['reface'].endswith('그대로'): out += [f"**외형 문구 늘리기:** {f['reface'].split(' — ', 1)[-1]}", '']
             out += ['```text', face_line(f, keys, opts), '```', '']
             if hair_line(f['hair'], H['limits'], H['bold']): out += ['```text', hair_line(f['hair'], H['limits'], H['bold']), '```', '']
     with open(DOC, 'w', encoding='utf-8') as fh:
@@ -1705,7 +1835,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface'])
     ap.add_argument('--seed-doc')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--fresh-hair', action='store_true')
@@ -1716,6 +1846,7 @@ if __name__ == '__main__':
     elif a.cmd == 'impression': impression()
     elif a.cmd == 'relong': relong()
     elif a.cmd == 'spread': spread()
+    elif a.cmd == 'reface': reface()
     if a.check or not a.cmd:
         bad, _ = check()
         sys.exit(1 if bad else 0)

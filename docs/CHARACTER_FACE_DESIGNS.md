@@ -49,13 +49,14 @@
 - 피부는 외형 칸 skin tone 의 여덟 값에서, 한 값은 20% 까지. 새 인물(경장 ①)의 IMPRESSION 줄에 「… in her twenties with <피부>」 로 실리고, 피부를 직접 고르면 빠진다.
 - 앞머리 넷(시스루 · 베이비 뱅 · 얼굴을 감싸는 옆머리 · 뒤로 넘긴 앞머리)을 더하고, 잠기지 않은 종에서 많이 쓰인 값부터 고르게 옮겼다.
 - 얼굴형 둘(V라인 · 역삼각형) · 눈매 넷(봉황눈 · 덮인 눈 · 고양이 눈 · 도화눈)을 더하고, 그림 없는 종에서 한 얼굴형은 20% · 턱은 22% · 눈매는 17% 까지(`FACE_CAP` — 계란형 40% · 둥근 턱 39% · 가는 눈 32% 였다). 그림 있는 종의 얼굴은 움직이지 않는다.
+- 외형 문구 늘리기(2026-11-29 — core v9 의 pkm 판, 보조개는 뺐다): 눈매 넷(여우눈 · 사슴눈 · 나른한 눈 · 쌍꺼풀 눈) · 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 하나(아기 볼)를 더하고, 새 칸 광대(윤곽 묶음) · 눈매 디테일(눈 묶음)은 빈 값이면 FACE 줄에 없다. `reface` 가 **그림이 하나도 없는 종만** 비슷한 옛 값을 종 이름 해시 몫으로 새 값으로 다듬고(인상 분위기 · 원작 단서가 고르는 쪽을 정한다) 광대 · 눈매 디테일을 더했다. 그림 있는 종의 FACE 줄은 그대로다.
 
 ## 지금 상태
 
 - 서로 다른 얼굴 1025 / 1025 · 넷 이상 같은 쌍 0 · 규칙 위반 0
 - 직접 쓴 설계 651종, 원작 단서 규칙으로 고른 것 372종 · 겹침을 풀며 옮긴 종 903 · 머리를 옮긴 종 444
 - 그림이 이미 있는 종(①이 정본) 737
-- 항목별로 쓰인 값의 수: 얼굴형 9/9 · 얼굴 길이 3/3 · 얼굴 폭 3/3 · 턱선 · 턱끝 8/8 · 눈매 10/10 · 눈 크기 3/3 · 눈꼬리 각도 3/3 · 눈 간격 3/3 · 눈썹 8/8 · 코 9/9 · 입술 8/8
+- 항목별로 쓰인 값의 수: 얼굴형 10/10 · 얼굴 길이 3/3 · 얼굴 폭 3/3 · 턱선 · 턱끝 8/8 · 광대 · 볼 4/4 · 눈매 14/14 · 눈 크기 3/3 · 눈꼬리 각도 3/3 · 눈 간격 3/3 · 눈매 디테일 4/4 · 눈썹 11/11 · 코 11/11 · 입술 11/11
 - 머리: 확정 그림으로 잠근 종 300(기록값 있음 300) · 새로 고른 종 725
 - 헤어스타일 분포(잠금 포함): 웨이브 헤어 77 · 단정한 보브컷 33 · 곧은 생머리 32 · 높이 묶은 포니테일 31 · 뾰족 솟은 머리 29 · 잎사귀 층 머리 27 · 바위 단층 머리 26 · 칼날 직선 머리 24 · 한 갈래 땋은 머리 22 · 불꽃처럼 솟은 머리 21 · 트윈테일 21 · 짧고 가벼운 픽시컷 20 · 바람 날개 머리 20 · 마디 묶음 꼬리 19 · 사방 뻗친 머리 18 · 번개 지그재그 머리 18 · 좌우 길이가 다른 비대칭컷 17 · 끝을 일자로 자른 컷 17 · 굵은 곱슬 17 · 뿔 모양 머리 17 · 뾰족 끝 포니테일 17 · 바람에 날린 듯한 스타일 17 · 날개 옆머리 17 · 구름 머리 15 · 물방울 끝 머리 15 · 끝을 가볍게 친 페더컷 15 · 바닥까지 긴 머리 15 · 층을 살린 레이어드 15 · 포니테일 15 · 파도 끝 머리 15 · 층감이 강한 울프컷 15 · 동물귀 번 14 · 사자 갈기 14 · 꽃잎 컬 13 · 끝이 퍼진 보브 12 · 떠 있는 머리 12 · 인어 웨이브 12 · 두피에 붙여 땋은 콘로 11 · 드릴 롤 11 · 반묶음 11 · 거대 한 갈래 땋기 10 · 세로로 말린 드릴 컬 10 · 양갈래 땋은 머리 10 · 고리 트윈테일 9 · 높은 퐁파두르 9 · 어깨로 넘긴 땋은 머리 9 · 양쪽 동그란 번 9 · 느슨한 해변 웨이브 8 · 머리를 둘러 땋은 왕관형 8 · 옆머리만 드릴 8 · 파우호크 8 · 레트로 웨이브 8 · 짝짝이 트윈테일 8 · 목덜미 낮은 번 8 · 흐트러진 번 8 · 세 갈래 포니테일 8 · 둥글게 부풀린 아프로 7 · 단정하게 말아 올린 시뇽 7 · 거대 트윈테일 7 · 한쪽만 밀고 나머지는 긴 머리 7 · 옆/뒤를 밀어낸 언더컷 7 · 양쪽 아프로 퍼프 6 · 가는 박스 브레이드 6 · 꼬리 달린 번 6 · 히메컷 6 · 덥수룩하게 흐트러진 컷 6 · 정수리에 묶어 올린 번 6 · 사이드 포니테일 5 · 뒤로 넘긴 스타일 5 · 젖은 듯 넘긴 스타일 5 · 한쪽으로 넘긴 피시테일 4 · 해파리컷 4 · 로크스 / 드레드풍 3 · 잔곱슬 / 아프로 3
 
@@ -21134,8 +21135,8 @@ HAIR: long slicked back, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 아몬드형 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 넓은 |
@@ -21155,8 +21156,10 @@ HAIR: long slicked back, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈 간격 눈 하나 너비 안팎 → 눈 사이가 가까운 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 눈매 아몬드형 눈 → 쌍꺼풀이 또렷한 눈, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; wide heavy chin; almond eyes, downturned outer corners, close-set; thick low brows; rounded soft tip nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, wide width; wide heavy chin; high prominent cheekbones; double-lidded eyes, downturned outer corners, close-set; thick low brows; rounded soft tip nose; wide mouth.
 ```
 
 ```text
@@ -21204,11 +21207,11 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 위엄 · 눈 honey-gold · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
@@ -21223,8 +21226,10 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴 길이 짧은 얼굴 → 보통, 눈썹 가늘고 완만한 곡선 → 짧고 둥근
 
+**외형 문구 늘리기:** 눈매 큰 눈 → 크고 둥근 사슴눈, 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, wide width; soft rounded jaw; open rounded eyes, level outer corners, wide-set; short rounded brows; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, wide width; soft rounded jaw; high prominent cheekbones; doe eyes, level outer corners, wide-set; short rounded brows; rounded soft tip nose; M-shaped upper lip.
 ```
 
 ```text
@@ -21238,7 +21243,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-sw
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 턱끝이 길고 턱선이 또렷한 |
-| 눈 | 아몬드형 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
@@ -21258,8 +21263,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-sw
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바닥까지 긴 머리 → 곧은 생머리
 
+**외형 문구 늘리기:** 눈매 아몬드형 눈 → 쌍꺼풀이 또렷한 눈, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, downturned outer corners, close-set; long arched brows; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; double-lidded eyes, downturned outer corners, close-set; heavy upper lids; long arched brows; balanced nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -21273,7 +21280,7 @@ HAIR: very long straight, parted bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
@@ -21291,8 +21298,10 @@ HAIR: very long straight, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; sharp eyes, level outer corners, average spacing; straight medium brows; balanced nose; straight even lips.
+FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; sharp eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; straight even lips.
 ```
 
 ```text
@@ -22389,11 +22398,11 @@ HAIR: side-shaved long hair, asymmetric bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 작고 여린 코 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 rose pink · a soft flick of eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -22410,8 +22419,10 @@ HAIR: side-shaved long hair, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 양쪽 아프로 퍼프
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; open rounded eyes, large size, level outer corners, wide-set; long arched brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; open rounded eyes, large size, level outer corners, wide-set; thick arched brows; small delicate nose; M-shaped upper lip.
 ```
 
 ```text
@@ -22425,8 +22436,8 @@ HAIR: medium afro puffs, straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
@@ -22443,8 +22454,10 @@ HAIR: medium afro puffs, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; open rounded eyes, level outer corners, close-set; fine soft arches; rounded soft tip nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; open rounded eyes, level outer corners, close-set; long thick lashes; faint pale brows; rounded soft tip nose; small mouth.
 ```
 
 ```text
@@ -22459,9 +22472,9 @@ HAIR: long afro puffs, straight bangs.
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 작고 여린 코 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 구름 머리 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
 | 체형 · 피부 | 피부 pale |
@@ -22476,8 +22489,10 @@ HAIR: long afro puffs, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 입술 윗입술이 활 모양인 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; open rounded eyes, level outer corners, close-set; fine soft arches; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; open rounded eyes, level outer corners, close-set; faint pale brows; small delicate nose; M-shaped upper lip.
 ```
 
 ```text
@@ -22490,10 +22505,10 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), straight bangs
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 코끝이 둥근 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 구름 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
@@ -22509,8 +22524,10 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), straight bangs
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 양쪽 아프로 퍼프 → 구름 머리
 
+**외형 문구 늘리기:** 눈매 큰 눈 → 크고 둥근 사슴눈, 코 코끝이 둥근 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; open rounded eyes, large size, level outer corners, average spacing; fine soft arches; rounded soft tip nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; doe eyes, large size, level outer corners, average spacing; long thick lashes; fine soft arches; short snub nose; thin lips.
 ```
 
 ```text
@@ -22523,8 +22540,8 @@ HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), swept-back fr
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입이 작은 |
@@ -22542,8 +22559,10 @@ HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), swept-back fr
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난
 
+**외형 문구 늘리기:** 눈매 큰 눈 → 크고 둥근 사슴눈, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; open rounded eyes, level outer corners, average spacing; short rounded brows; prominent defined nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; soft full cheeks; doe eyes, level outer corners, average spacing; long thick lashes; short rounded brows; prominent defined nose; small mouth.
 ```
 
 ```text
@@ -22556,11 +22575,11 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
 | 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 도발 · 눈 deep navy-blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
@@ -22575,8 +22594,10 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난
 
+**외형 문구 늘리기:** 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; almond eyes, level outer corners, average spacing; straight medium brows; balanced nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; high prominent cheekbones; almond eyes, level outer corners, average spacing; straight medium brows; balanced nose; M-shaped upper lip.
 ```
 
 ```text
@@ -22590,7 +22611,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
-| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 넓은 |
@@ -22610,8 +22631,10 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 레트로 웨이브
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; almond eyes, large size, level outer corners, close-set; straight medium brows; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; almond eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; small delicate nose; wide mouth.
 ```
 
 ```text
@@ -22658,10 +22681,10 @@ HAIR: medium undercut, no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 수줍음 · 눈 warm hazel · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
@@ -22676,8 +22699,10 @@ HAIR: medium undercut, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 뾰족 솟은 머리
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 도톰한 입술 → 윗입술이 M자인, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, wide-set; angled brows; long nose with low tip; full lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; fox eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; long nose with low tip; M-shaped upper lip.
 ```
 
 ```text
@@ -22724,10 +22749,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 작고 여린 코 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 온화 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
@@ -22742,8 +22767,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 강하게 치켜올라간 눈, 눈썹 바깥에서 꺾이는 사선 → 굵고 눈 가까이 낮은 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 끝을 일자로 자른 컷
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 보통 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, level outer corners, average spacing; thick low brows; small delicate nose; medium lips.
+FACE (her own structure, not the style's default face): angular face; square broad jaw; fox eyes, level outer corners, average spacing; thick low brows; small delicate nose; cat-like mouth.
 ```
 
 ```text
@@ -22757,7 +22784,7 @@ HAIR: short blunt cut, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
 | 입 | 도톰한 입술 |
@@ -22775,8 +22802,10 @@ HAIR: short blunt cut, choppy bangs.
 
 **조정:** [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 파도 끝 머리 → 곧은 생머리
 
+**외형 문구 늘리기:** 눈매 아몬드형 눈 → 쌍꺼풀이 또렷한 눈, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; almond eyes, level outer corners, average spacing; angled brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; double-lidded eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; small delicate nose; full lips.
 ```
 
 ```text
@@ -22791,7 +22820,7 @@ HAIR: long straight, choppy bangs.
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 짧고 코끝이 들린 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 |
@@ -22810,8 +22839,10 @@ HAIR: long straight, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 코 작고 여린 코 → 짧고 코끝이 들린
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; almond eyes, large size, level outer corners, average spacing; fine soft arches; short nose with upturned tip; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; almond eyes, large size, level outer corners, average spacing; faint pale brows; short nose with upturned tip; small mouth.
 ```
 
 ```text
@@ -22825,9 +22856,9 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), as
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 짧고 코끝이 들린 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 긴 머리 · 앞머리 짧은 베이비 뱅 |
 | 인상 | 20대 중반 · 장난기 · 눈 amber gold · a small flick of eyeliner |
@@ -22845,8 +22876,10 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), as
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 코 짧고 코끝이 들린 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, wide-set; angled brows; short nose with upturned tip; thin lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; short snub nose; thin lips.
 ```
 
 ```text
@@ -22895,7 +22928,7 @@ HAIR: medium wolf cut, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
@@ -22915,8 +22948,10 @@ HAIR: medium wolf cut, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 끝을 가볍게 친 페더컷 → 층감이 강한 울프컷
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; thick low brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; fox eyes, small size, level outer corners, average spacing; long thick lashes; thick low brows; long nose with low tip; thin lips.
 ```
 
 ```text
@@ -22929,11 +22964,11 @@ HAIR: long wolf cut, wispy see-through bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 곧은 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 중간 길이 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 deep navy-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
@@ -22948,8 +22983,10 @@ HAIR: long wolf cut, wispy see-through bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 큰 눈
 
+**외형 문구 늘리기:** 눈썹 가늘고 곧은 → 짧고 곧은, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; open rounded eyes, level outer corners, wide-set; thin straight brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, level outer corners, wide-set; short straight brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -22962,11 +22999,11 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 눈썹 | 짧고 곧은 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 짧은 베이비 뱅 |
 | 인상 | 20대 중반 · 사나움 · 눈 deep navy-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
@@ -22981,8 +23018,10 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 큰 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 곧은 생머리
 
+**외형 문구 늘리기:** 눈썹 중간 두께의 직선 → 짧고 곧은, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; open rounded eyes, level outer corners, wide-set; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, level outer corners, wide-set; short straight brows; slim nose with a pointed tip; cat-like mouth.
 ```
 
 ```text
@@ -22995,8 +23034,8 @@ HAIR: very long straight, short baby bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 크고 또렷한 코 |
 | 입 | 윗입술이 활 모양인 |
@@ -23014,8 +23053,10 @@ HAIR: very long straight, short baby bangs.
 
 **조정:** 같은 계열 이브이·에브이와 겹쳐 원작 단서의 다음 후보로 옮김 — 코 작고 여린 코 → 크고 또렷한 코 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 트윈테일 → 양갈래 땋은 머리
 
+**외형 문구 늘리기:** 눈매 큰 눈 → 크고 둥근 사슴눈, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; open rounded eyes, large size, level outer corners, wide-set; long arched brows; prominent defined nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; high prominent cheekbones; doe eyes, large size, level outer corners, wide-set; long arched brows; prominent defined nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -23028,7 +23069,7 @@ HAIR: long twin braids, side-swept bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
@@ -23049,8 +23090,10 @@ HAIR: long twin braids, side-swept bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, level outer corners, close-set; angled brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; sharp eyes, level outer corners, close-set; angled brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -23064,7 +23107,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
@@ -23084,8 +23127,10 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 번개 지그재그 머리 → 사이드 포니테일
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; open rounded eyes, small size, level outer corners, average spacing; fine soft arches; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; open rounded eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; small delicate nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -23100,9 +23145,9 @@ HAIR: long side ponytail, asymmetric bangs.
 |---|---|
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 나른함 · 눈 steel blue · a soft smudged liner |
 | 체형 · 피부 | 피부 medium |
@@ -23117,8 +23162,10 @@ HAIR: long side ponytail, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 꽃잎 컬
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; peach-blossom eyes, level outer corners, wide-set; fine soft arches; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; peach-blossom eyes, level outer corners, wide-set; faint pale brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -23132,7 +23179,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), straig
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
 | 입 | 보통 |
@@ -23150,8 +23197,10 @@ HAIR: short petal curls (soft curls opening like petals around her face), straig
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; angled brows; small delicate nose; medium lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; small delicate nose; medium lips.
 ```
 
 ```text
@@ -23165,7 +23214,7 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 코끝이 둥근 |
 | 입 | 도톰한 입술 |
@@ -23181,8 +23230,10 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 
 **체형 · 피부 단서:** 체형 ← 키 2m · 무게 150.5kg · 능력치 특방 · 드래곤 타입 · 피부 ← 도감 색 purple · 가족 미끄메라(대표 미끄래곤)
 
+**외형 문구 늘리기:** 눈매 큰 눈 → 크고 둥근 사슴눈, 눈매 디테일 없음 → 길고 짙은 속눈썹(원작 단서)
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; open rounded eyes, level outer corners, average spacing; angled brows; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; doe eyes, level outer corners, average spacing; long thick lashes; angled brows; rounded soft tip nose; full lips.
 ```
 
 ```text
@@ -23196,9 +23247,9 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 위엄 · 눈 violet · a bold, defined eyeliner |
@@ -23214,8 +23265,10 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, average spacing; angled brows; straight slender bridge nose; full lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, average spacing; long thick lashes; angled brows; slim nose with a pointed tip; full lips.
 ```
 
 ```text
@@ -23229,9 +23282,9 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), no bang
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 silver grey · a thin, cold eyeliner |
@@ -23249,8 +23302,10 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), no bang
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 굵은 곱슬 → 양쪽 아프로 퍼프
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; open rounded eyes, level outer corners, close-set; straight medium brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; open rounded eyes, level outer corners, close-set; long thick lashes; straight medium brows; slim nose with a pointed tip; small mouth.
 ```
 
 ```text
@@ -23264,9 +23319,9 @@ HAIR: medium afro puffs, straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 초반 · 우수 · 눈 warm hazel · a soft dark liner |
@@ -23282,8 +23337,10 @@ HAIR: medium afro puffs, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; hooded eyes, level outer corners, wide-set; long arched brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; sleepy half-lidded eyes, level outer corners, wide-set; long thick lashes; thick arched brows; short snub nose; small mouth.
 ```
 
 ```text
@@ -23297,8 +23354,8 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
@@ -23315,8 +23372,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈썹 가늘고 완만한 곡선 → 옅고 흐린
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; hooded eyes, level outer corners, average spacing; fine soft arches; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; sleepy half-lidded eyes, level outer corners, average spacing; faint pale brows; small delicate nose; small mouth.
 ```
 
 ```text
@@ -23329,10 +23388,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 초반 · 우수 · 눈 warm hazel · a soft dark liner |
@@ -23350,8 +23409,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈 간격 눈 사이가 넓은 → 눈 사이가 가까운 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 사방 뻗친 머리
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 코 작고 여린 코 → 가늘고 코끝이 뾰족한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; open rounded eyes, large size, level outer corners, close-set; fine soft arches; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; balanced jawline; open rounded eyes, large size, level outer corners, close-set; fine soft arches; slim nose with a pointed tip; small mouth.
 ```
 
 ```text
@@ -23364,8 +23425,8 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), long
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
@@ -23385,8 +23446,10 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), long
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 부드럽고 둥근 얼굴형, 얼굴 길이 긴 얼굴 → 보통 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 곧은 생머리 → 어깨로 넘긴 땋은 머리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; drooping eyes, downturned outer corners, wide-set; feathered full brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; soft full cheeks; drooping eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -23400,10 +23463,10 @@ HAIR: long side braid (a single thick braid draped over one shoulder), long side
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 작고 여린 코 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 둥글게 부풀린 아프로 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 deep navy-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
@@ -23420,8 +23483,10 @@ HAIR: long side braid (a single thick braid draped over one shoulder), long side
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈썹 중간 두께의 직선 → 짧고 둥근 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 솟은 머리 → 둥글게 부풀린 아프로
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; open rounded eyes, level outer corners, wide-set; short rounded brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; open rounded eyes, level outer corners, wide-set; long thick lashes; short rounded brows; small delicate nose; softly downturned lips.
 ```
 
 ```text
@@ -23469,10 +23534,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), wispy s
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 곧고 가는 콧대 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 당당 · 눈 violet · a clean, defined eyeliner |
@@ -23488,8 +23553,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), wispy s
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바람 날개 머리 → 잔곱슬 / 아프로
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 큰 눈 → 크고 둥근 사슴눈, 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; open rounded eyes, level outer corners, close-set; fine soft arches; straight slender bridge nose; full lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; receding soft chin; doe eyes, level outer corners, close-set; long thick lashes; faint pale brows; slim nose with a pointed tip; full lips.
 ```
 
 ```text
@@ -23503,8 +23570,8 @@ HAIR: short tight curls, side-swept bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
-| 눈썹 | 숱 많고 결이 보이는 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 코끝이 둥근 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
@@ -23521,8 +23588,10 @@ HAIR: short tight curls, side-swept bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 층감이 강한 울프컷 → 사자 갈기
 
+**외형 문구 늘리기:** 눈썹 숱 많고 결이 보이는 → 굵고 시원하게 휜, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; phoenix eyes, upturned outer corners, close-set; feathered full brows; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; phoenix eyes, upturned outer corners, close-set; long thick lashes; thick arched brows; rounded soft tip nose; full lips.
 ```
 
 ```text
@@ -23535,11 +23604,11 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), choppy 
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 중반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
@@ -23556,8 +23625,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), choppy 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 세로로 말린 드릴 컬
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 쌍꺼풀이 또렷한 눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 입술 보통 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, downturned outer corners, close-set; long arched brows; long nose with low tip; medium lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; double-lidded eyes, downturned outer corners, close-set; long thick lashes; thick arched brows; long nose with low tip; cat-like mouth.
 ```
 
 ```text
@@ -23571,7 +23642,7 @@ HAIR: very long ringlet curls, parted bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
@@ -23591,8 +23662,10 @@ HAIR: very long ringlet curls, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; cat eyes, upturned outer corners, close-set; angled brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; fox eyes, upturned outer corners, close-set; heavy upper lids; angled brows; long nose with low tip; thin lips.
 ```
 
 ```text
@@ -23605,11 +23678,11 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 위엄 · 눈 emerald green · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
@@ -23626,8 +23699,10 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, level outer corners, average spacing; long arched brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, level outer corners, average spacing; long thick lashes; thick arched brows; broad low bridge nose; cat-like mouth.
 ```
 
 ```text
@@ -23641,10 +23716,10 @@ HAIR: very long braid, no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 보통 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 과묵 · 눈 rose pink · no eyeliner, natural strong brows |
 | 체형 · 피부 | 피부 pale |
@@ -23659,8 +23734,10 @@ HAIR: very long braid, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 칼날 직선 머리
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 쌍꺼풀이 또렷한 눈, 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 입술 윗입술이 활 모양인 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): angular face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; fine soft arches; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): angular face; balanced jawline; double-lidded eyes, level outer corners, average spacing; faint pale brows; balanced nose; M-shaped upper lip.
 ```
 
 ```text
@@ -23675,8 +23752,8 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 신비 · 눈 amethyst purple · a dark smoky liner |
@@ -23694,8 +23771,10 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈 간격 눈 하나 너비 안팎 → 눈 사이가 가까운 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 바닥까지 긴 머리
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 작고 여린 코 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, upturned outer corners, close-set; long arched brows; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, upturned outer corners, close-set; thick arched brows; short snub nose; wide mouth.
 ```
 
 ```text
@@ -24566,8 +24645,8 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), no bang
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 크고 또렷한 코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 짧은 베이비 뱅 |
@@ -24584,8 +24663,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), no bang
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 인어 웨이브
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): compact face; balanced jawline; sharp eyes, large size, level outer corners, wide-set; fine soft arches; prominent defined nose; full lips.
+FACE (her own structure, not the style's default face): compact face; balanced jawline; sharp eyes, large size, level outer corners, wide-set; long thick lashes; faint pale brows; prominent defined nose; full lips.
 ```
 
 ```text
@@ -24599,10 +24680,10 @@ HAIR: mermaid waves (loose mermaid waves to the waist), short baby bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
@@ -24619,8 +24700,10 @@ HAIR: mermaid waves (loose mermaid waves to the waist), short baby bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 입술 얇은 입술 → 도톰한 입술
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 입술 도톰한 입술 → 윗입술이 M자인, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; drooping eyes, downturned outer corners, wide-set; angled brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; angled brows; small delicate nose; M-shaped upper lip.
 ```
 
 ```text
@@ -24633,10 +24716,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 매우 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 중반 · 팜파탈 · 눈 sapphire blue · a long winged eyeliner |
@@ -24652,8 +24735,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 뾰족 솟은 머리 → 떠 있는 머리
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; hooded eyes, level outer corners, average spacing; angled brows; small delicate nose; fuller lower lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; high prominent cheekbones; hooded eyes, level outer corners, average spacing; angled brows; short snub nose; fuller lower lip.
 ```
 
 ```text
@@ -24668,7 +24753,7 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 동물귀 번 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 |
@@ -24685,8 +24770,10 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; sharp eyes, large size, level outer corners, wide-set; fine soft arches; broad low bridge nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; sharp eyes, large size, level outer corners, wide-set; faint pale brows; broad low bridge nose; full lips.
 ```
 
 ```text
@@ -24699,8 +24786,8 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입이 넓은 |
@@ -24720,8 +24807,10 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, level outer corners, wide-set; thick low brows; broad low bridge nose; wide mouth.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, level outer corners, wide-set; long thick lashes; thick low brows; broad low bridge nose; wide mouth.
 ```
 
 ```text
@@ -24734,10 +24823,10 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 온화 · 눈 emerald green · no eyeliner |
@@ -24755,8 +24844,10 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; sharp eyes, large size, level outer corners, close-set; straight medium brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; sharp eyes, large size, level outer corners, close-set; straight medium brows; short snub nose; small mouth.
 ```
 
 ```text
@@ -24803,7 +24894,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 얇은 입술 |
@@ -24821,8 +24912,10 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; peach-blossom eyes, level outer corners, average spacing; long arched brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; doe eyes, level outer corners, average spacing; long thick lashes; long arched brows; small delicate nose; thin lips.
 ```
 
 ```text
@@ -24836,10 +24929,10 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 보통 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 중간 길이 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 나른함 · 눈 rose pink · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
@@ -24850,8 +24943,10 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 같은 계열 종과 머리가 똑같아 잎사귀 층 머리 → 사방 뻗친 머리
 
+**외형 문구 늘리기:** 입술 윗입술이 활 모양인 → 윗입술이 M자인, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; peach-blossom eyes, level outer corners, close-set; long arched brows; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; peach-blossom eyes, level outer corners, close-set; heavy upper lids; long arched brows; balanced nose; M-shaped upper lip.
 ```
 
 ```text
@@ -24865,8 +24960,8 @@ HAIR: medium wild flare (wild, untamed hair flaring out in every direction), cur
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 |
@@ -24883,8 +24978,10 @@ HAIR: medium wild flare (wild, untamed hair flaring out in every direction), cur
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 한 갈래 땋은 머리 → 양갈래 땋은 머리
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; peach-blossom eyes, large size, level outer corners, average spacing; long arched brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; doe eyes, large size, level outer corners, average spacing; long thick lashes; thick arched brows; small delicate nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -24897,7 +24994,7 @@ HAIR: long twin braids, wispy see-through bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 보통 |
@@ -24916,8 +25013,10 @@ HAIR: long twin braids, wispy see-through bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 해파리컷 → 머리를 둘러 땋은 왕관형
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; sharp eyes, level outer corners, average spacing; fine soft arches; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; sharp eyes, level outer corners, average spacing; fine soft arches; balanced nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -24931,10 +25030,10 @@ HAIR: long crown braid, face-framing side locks.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 윗입술이 활 모양인 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 짧고 곧은 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 수줍음 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 피부 deep |
@@ -24949,8 +25048,10 @@ HAIR: long crown braid, face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈썹 중간 두께의 직선 → 짧고 곧은, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 윗입술이 활 모양인 → 윗입술이 M자인, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; hooded eyes, small size, level outer corners, wide-set; straight medium brows; straight slender bridge nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; sleepy half-lidded eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short straight brows; slim nose with a pointed tip; M-shaped upper lip.
 ```
 
 ```text
@@ -24963,10 +25064,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 섹시 · 눈 charcoal grey · a smoky winged eyeliner |
@@ -24982,8 +25083,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; hooded eyes, small size, level outer corners, average spacing; long arched brows; straight slender bridge nose; full lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, small size, level outer corners, average spacing; long thick lashes; long arched brows; slim nose with a pointed tip; full lips.
 ```
 
 ```text
@@ -24996,8 +25099,8 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 코끝이 둥근 |
 | 입 | 윗입술이 활 모양인 |
@@ -25017,8 +25120,10 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 살짝 처진 부드러운 눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; drooping eyes, downturned outer corners, wide-set; feathered full brows; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; balanced jawline; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; feathered full brows; rounded soft tip nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -25032,7 +25137,7 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 보통 |
@@ -25050,8 +25155,10 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형, 눈매 큰 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; sharp eyes, level outer corners, average spacing; thick low brows; straight slender bridge nose; medium lips.
+FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; fox eyes, level outer corners, average spacing; thick low brows; straight slender bridge nose; medium lips.
 ```
 
 ```text
@@ -25064,10 +25171,10 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 보통 · 보통 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 나른함 · 눈 violet · a soft smudged liner |
@@ -25085,8 +25192,10 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; peach-blossom eyes, small size, level outer corners, close-set; fine soft arches; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; peach-blossom eyes, small size, level outer corners, close-set; heavy upper lids; fine soft arches; slim nose with a pointed tip; bow-shaped upper lip.
 ```
 
 ```text
@@ -25099,10 +25208,10 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 온화 · 눈 violet · no eyeliner |
@@ -25116,8 +25225,10 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹(원작 단서)
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; peach-blossom eyes, level outer corners, close-set; thick low brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, level outer corners, close-set; long thick lashes; thick low brows; slim nose with a pointed tip; bow-shaped upper lip.
 ```
 
 ```text
@@ -25131,10 +25242,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 턱끝이 길고 턱선이 또렷한 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 보통 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 온화 · 눈 amethyst purple · no eyeliner |
 | 체형 · 피부 | 피부 olive |
@@ -25149,8 +25260,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형 [머리] 같은 계열 종과 머리가 똑같아 잎사귀 층 머리 → 머리를 둘러 땋은 왕관형
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 도톰한 입술 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, upturned outer corners, average spacing; long arched brows; balanced nose; full lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, upturned outer corners, average spacing; long arched brows; balanced nose; M-shaped upper lip.
 ```
 
 ```text
@@ -25163,11 +25276,11 @@ HAIR: long crown braid, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 코끝이 둥근 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 섹시 · 눈 jade green · a smoky winged eyeliner |
 | 체형 · 피부 | 피부 olive |
@@ -25182,8 +25295,10 @@ HAIR: long crown braid, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 꽃잎 컬 → 양쪽 아프로 퍼프
 
+**외형 문구 늘리기:** 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; peach-blossom eyes, level outer corners, wide-set; fine soft arches; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; soft full cheeks; peach-blossom eyes, level outer corners, wide-set; fine soft arches; rounded soft tip nose; M-shaped upper lip.
 ```
 
 ```text
@@ -25200,7 +25315,7 @@ HAIR: long afro puffs, straight bangs.
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 가늘고 곧은 |
 | 코 | 코끝이 둥근 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 초반 · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
@@ -25217,8 +25332,10 @@ HAIR: long afro puffs, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 마디 묶음 꼬리 → 옆머리만 드릴
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; drooping eyes, downturned outer corners, average spacing; thin straight brows; rounded soft tip nose; medium lips.
+FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; drooping eyes, downturned outer corners, average spacing; thin straight brows; rounded soft tip nose; cat-like mouth.
 ```
 
 ```text
@@ -25264,10 +25381,10 @@ HAIR: long half-up, long side bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
+| 눈썹 | 짧고 곧은 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 밝음 · 눈 silver grey · no eyeliner |
@@ -25285,8 +25402,10 @@ HAIR: long half-up, long side bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 솟은 머리 → 좌우 길이가 다른 비대칭컷
 
+**외형 문구 늘리기:** 눈썹 중간 두께의 직선 → 짧고 곧은, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; sharp eyes, small size, level outer corners, average spacing; short straight brows; slim nose with a pointed tip; thin lips.
 ```
 
 ```text
@@ -25300,10 +25419,10 @@ HAIR: short asymmetric cut, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 우아함 · 눈 steel blue · a fine winged eyeliner |
 | 체형 · 피부 | 피부 olive |
@@ -25320,8 +25439,10 @@ HAIR: short asymmetric cut, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 도톰한 입술 → 윗입술이 M자인, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, close-set; thick low brows; balanced nose; full lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; fox eyes, level outer corners, close-set; long thick lashes; thick low brows; balanced nose; M-shaped upper lip.
 ```
 
 ```text
@@ -25335,9 +25456,9 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 초반 · 우수 · 눈 chestnut brown · a soft dark liner |
@@ -25355,8 +25476,10 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 한 갈래 땋은 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; hooded eyes, small size, level outer corners, average spacing; fine soft arches; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; sleepy half-lidded eyes, small size, level outer corners, average spacing; long thick lashes; fine soft arches; short snub nose; wide mouth.
 ```
 
 ```text
@@ -25370,7 +25493,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
@@ -25390,8 +25513,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; drooping eyes, downturned outer corners, average spacing; straight medium brows; balanced nose; small mouth.
+FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; sleepy half-lidded eyes, downturned outer corners, average spacing; long thick lashes; straight medium brows; balanced nose; small mouth.
 ```
 
 ```text
@@ -25405,7 +25530,7 @@ HAIR: very long braid, long side bangs covering one eye.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
@@ -25425,8 +25550,10 @@ HAIR: very long braid, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 각지고 또렷한 턱, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 솟은 머리 → 둥글게 부풀린 아프로
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; short rounded brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; small delicate nose; small mouth.
 ```
 
 ```text
@@ -25440,10 +25567,10 @@ HAIR: short afro, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 위엄 · 눈 steel blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
@@ -25458,8 +25585,10 @@ HAIR: short afro, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 입술 도톰한 입술 → 윗입술이 M자인, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, wide-set; angled brows; balanced nose; full lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, wide-set; heavy upper lids; angled brows; balanced nose; M-shaped upper lip.
 ```
 
 ```text
@@ -25473,9 +25602,9 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 짧고 코끝이 들린 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 위엄 · 눈 steel blue · a bold, defined eyeliner |
@@ -25491,8 +25620,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 부드럽고 둥근 턱 → 각지고 또렷한 턱, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 동물귀 번 → 층을 살린 레이어드
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 짧고 코끝이 들린 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; sharp eyes, level outer corners, wide-set; fine soft arches; short nose with upturned tip; straight even lips.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; fox eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; faint pale brows; short snub nose; straight even lips.
 ```
 
 ```text
@@ -25506,10 +25637,10 @@ HAIR: long layered, side-swept bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 크고 또렷한 코 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
@@ -25524,8 +25655,10 @@ HAIR: long layered, side-swept bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, wide-set; angled brows; prominent defined nose; thin lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; fox eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; softly downturned lips.
 ```
 
 ```text
@@ -25538,11 +25671,11 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 보통 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 초반 · 나른함 · 눈 deep navy-blue · a soft smudged liner |
 | 체형 · 피부 | 피부 light |
@@ -25557,8 +25690,10 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 입술 보통 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; sharp eyes, level outer corners, average spacing; feathered full brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; balanced jawline; sharp eyes, level outer corners, average spacing; heavy upper lids; feathered full brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -25572,7 +25707,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 코끝이 둥근 |
 | 입 | 보통 |
@@ -25590,8 +25725,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 솟은 머리 → 뾰족 끝 포니테일
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; angled brows; rounded soft tip nose; medium lips.
+FACE (her own structure, not the style's default face): angular face, wide width; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; long thick lashes; angled brows; rounded soft tip nose; medium lips.
 ```
 
 ```text
@@ -25604,11 +25741,11 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), chop
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 입이 작은 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 밝음 · 눈 silver grey · no eyeliner |
 | 체형 · 피부 | 피부 medium |
@@ -25625,8 +25762,10 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), chop
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 입술 입이 작은 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; sharp eyes, large size, level outer corners, average spacing; angled brows; straight slender bridge nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; cat-like mouth.
 ```
 
 ```text
@@ -25639,8 +25778,8 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입이 작은 |
@@ -25660,8 +25799,10 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; hooded eyes, downturned outer corners, average spacing; fine soft arches; prominent defined nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; soft full cheeks; sleepy half-lidded eyes, downturned outer corners, average spacing; fine soft arches; prominent defined nose; small mouth.
 ```
 
 ```text
@@ -25674,11 +25815,11 @@ HAIR: very long straight, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 곧은 |
-| 코 | 작고 여린 코 |
-| 입 | 도톰한 입술 |
+| 코 | 짧고 뭉툭한 들창코 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 웨이브 헤어 · 머리 길이 중간 길이 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 아련함 · 눈 soft magenta · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
@@ -25693,8 +25834,10 @@ HAIR: very long straight, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코, 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; cat eyes, level outer corners, wide-set; thin straight brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; soft full cheeks; cat eyes, level outer corners, wide-set; thin straight brows; short snub nose; M-shaped upper lip.
 ```
 
 ```text
@@ -25708,10 +25851,10 @@ HAIR: medium wavy, curtain bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 코끝이 둥근 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 목덜미 낮은 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
@@ -25726,8 +25869,10 @@ HAIR: medium wavy, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 한 갈래 땋은 머리 → 목덜미 낮은 번
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, average spacing; angled brows; rounded soft tip nose; thin lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; fox eyes, level outer corners, average spacing; angled brows; rounded soft tip nose; softly downturned lips.
 ```
 
 ```text
@@ -25740,8 +25885,8 @@ HAIR: long low bun, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 굴곡 없이 곧은 |
@@ -25759,8 +25904,10 @@ HAIR: long low bun, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 부드럽고 둥근 얼굴형, 얼굴 길이 긴 얼굴 → 보통, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 마디 묶음 꼬리 → 떠 있는 머리
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; hooded eyes, small size, level outer corners, average spacing; straight medium brows; broad low bridge nose; straight even lips.
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; soft full cheeks; sleepy half-lidded eyes, small size, level outer corners, average spacing; straight medium brows; broad low bridge nose; straight even lips.
 ```
 
 ```text
@@ -25774,7 +25921,7 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 윗입술이 활 모양인 |
@@ -25792,8 +25939,10 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, upturned outer corners, average spacing; angled brows; prominent defined nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, upturned outer corners, average spacing; long thick lashes; angled brows; prominent defined nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -25807,10 +25956,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 도발 · 눈 silver grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
@@ -25825,8 +25974,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, level outer corners, average spacing; angled brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, level outer corners, average spacing; heavy upper lids; angled brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -25840,7 +25991,7 @@ HAIR: long high ponytail, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 얇은 입술 |
@@ -25858,8 +26009,10 @@ HAIR: long high ponytail, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, level outer corners, close-set; angled brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, level outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; thin lips.
 ```
 
 ```text
@@ -25872,11 +26025,11 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), shor
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 보통 · 폭 보통 · 보통 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 짧고 둥근 |
-| 코 | 코끝이 둥근 |
-| 입 | 윗입술이 활 모양인 |
+| 코 | 짧고 뭉툭한 들창코 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
@@ -25891,8 +26044,10 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), shor
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 드릴 롤 → 양쪽 아프로 퍼프
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 코 코끝이 둥근 → 짧고 뭉툭한 들창코, 입술 윗입술이 활 모양인 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; short rounded brows; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; short rounded brows; short snub nose; M-shaped upper lip.
 ```
 
 ```text
@@ -25906,9 +26061,9 @@ HAIR: long afro puffs, straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 중반 · 영리함 · 눈 rose pink · a thin, neat eyeliner |
@@ -25924,8 +26079,10 @@ HAIR: long afro puffs, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 도감 바로 옆 다른 계열과 헤어스타일이 겹쳐 드릴 롤 → 세로로 말린 드릴 컬
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; fine soft arches; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; faint pale brows; slim nose with a pointed tip; thin lips.
 ```
 
 ```text
@@ -25939,7 +26096,7 @@ HAIR: very long ringlet curls, wispy see-through bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입이 넓은 |
@@ -25959,8 +26116,10 @@ HAIR: very long ringlet curls, wispy see-through bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 머리를 둘러 땋은 왕관형
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; peach-blossom eyes, level outer corners, average spacing; thick low brows; prominent defined nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; peach-blossom eyes, level outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; wide mouth.
 ```
 
 ```text
@@ -25976,8 +26135,8 @@ HAIR: very long crown braid, parted bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
-| 입 | 도톰한 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 웨이브 헤어 · 머리 길이 매우 긴 머리 · 앞머리 짧은 베이비 뱅 |
 | 인상 | 20대 중반 · 위엄 · 눈 violet · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
@@ -25992,8 +26151,10 @@ HAIR: very long crown braid, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 입술 도톰한 입술 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, average spacing; angled brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, average spacing; angled brows; slim nose with a pointed tip; M-shaped upper lip.
 ```
 
 ```text
@@ -26007,9 +26168,9 @@ HAIR: very long wavy, short baby bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 곧은 |
-| 코 | 작고 여린 코 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 짧고 곧은 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 초반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
@@ -26027,8 +26188,10 @@ HAIR: very long wavy, short baby bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈썹 가늘고 곧은 → 짧고 곧은, 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; cat eyes, small size, level outer corners, wide-set; thin straight brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; cat eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short straight brows; slim nose with a pointed tip; small mouth.
 ```
 
 ```text
@@ -26042,7 +26205,7 @@ HAIR: pixie cut, parted bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
@@ -26062,8 +26225,10 @@ HAIR: pixie cut, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 부드럽고 둥근 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통 [머리] 같은 계열 종과 머리가 똑같아 짧고 가벼운 픽시컷 → 단정한 보브컷
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; balanced jawline; drooping eyes, downturned outer corners, wide-set; straight medium brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face; balanced jawline; drooping eyes, downturned outer corners, wide-set; heavy upper lids; straight medium brows; broad low bridge nose; thin lips.
 ```
 
 ```text
@@ -26077,7 +26242,7 @@ HAIR: bob, parted bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 곧은 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -26097,8 +26262,10 @@ HAIR: bob, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 마디 묶음 꼬리 → 바닥까지 긴 머리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; cat eyes, level outer corners, wide-set; thin straight brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; cat eyes, level outer corners, wide-set; long thick lashes; thin straight brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -26113,8 +26280,8 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 짧고 코끝이 들린 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 매우 긴 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 중반 · 신비 · 눈 amethyst purple · a dark smoky liner |
@@ -26132,8 +26299,10 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바람 날개 머리 → 떠 있는 머리
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 짧고 코끝이 들린 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; hooded eyes, downturned outer corners, close-set; long arched brows; short nose with upturned tip; thin lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; hooded eyes, downturned outer corners, close-set; thick arched brows; short snub nose; thin lips.
 ```
 
 ```text
@@ -26147,10 +26316,10 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 매우 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 중반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
@@ -26167,8 +26336,10 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 해파리컷 → 로크스 / 드레드풍
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, large size, level outer corners, average spacing; fine soft arches; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -26182,7 +26353,7 @@ HAIR: very long locs, wispy see-through bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
@@ -26202,8 +26373,10 @@ HAIR: very long locs, wispy see-through bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 날개 옆머리 → 뾰족 끝 포니테일
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; sharp eyes, level outer corners, average spacing; thick low brows; long nose with low tip; wide mouth.
+FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; fox eyes, level outer corners, average spacing; long thick lashes; thick low brows; long nose with low tip; wide mouth.
 ```
 
 ```text
@@ -26216,11 +26389,11 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 수줍음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
@@ -26235,8 +26408,10 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 날개 옆머리 → 머리를 둘러 땋은 왕관형
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, level outer corners, average spacing; long arched brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; sharp eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick arched brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -26249,11 +26424,11 @@ HAIR: very long crown braid, side-swept bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 짧고 코끝이 들린 |
-| 입 | 도톰한 입술 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 deep |
@@ -26268,8 +26443,10 @@ HAIR: very long crown braid, side-swept bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 마디 묶음 꼬리 → 사이드 포니테일
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, level outer corners, average spacing; fine soft arches; short nose with upturned tip; full lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, level outer corners, average spacing; faint pale brows; short nose with upturned tip; M-shaped upper lip.
 ```
 
 ```text
@@ -26285,8 +26462,8 @@ HAIR: very long side ponytail, asymmetric bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 중반 · 냉미녀 · 눈 jade green · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
@@ -26303,8 +26480,10 @@ HAIR: very long side ponytail, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 강하게 치켜올라간 눈, 눈꼬리 각도 처진 눈꼬리 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, average spacing; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, average spacing; straight medium brows; slim nose with a pointed tip; softly downturned lips.
 ```
 
 ```text
@@ -26318,10 +26497,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), choppy 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 나른함 · 눈 pale ice-blue · a soft smudged liner |
 | 체형 · 피부 | 피부 pale |
@@ -26338,8 +26517,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), choppy 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, small size, level outer corners, wide-set; angled brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; slim nose with a pointed tip; softly downturned lips.
 ```
 
 ```text
@@ -26388,7 +26569,7 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
@@ -26408,8 +26589,10 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, small size, level outer corners, average spacing; straight medium brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; fox eyes, small size, level outer corners, average spacing; heavy upper lids; straight medium brows; broad low bridge nose; thin lips.
 ```
 
 ```text
@@ -26422,11 +26605,11 @@ HAIR: long chignon, choppy bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 콧대가 볼록한 매부리코 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 중반 · 도도 · 눈 steel blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 피부 medium |
@@ -26443,8 +26626,10 @@ HAIR: long chignon, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 세로로 말린 드릴 컬
 
+**외형 문구 늘리기:** 입술 윗입술이 활 모양인 → 윗입술이 M자인, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; long arched brows; aquiline nose with convex bridge; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; high prominent cheekbones; peach-blossom eyes, level outer corners, average spacing; long arched brows; aquiline nose with convex bridge; M-shaped upper lip.
 ```
 
 ```text
@@ -26458,10 +26643,10 @@ HAIR: very long ringlet curls, wispy see-through bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
-| 코 | 작고 여린 코 |
-| 입 | 얇은 입술 |
+| 코 | 짧고 뭉툭한 들창코 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 당당 · 눈 steel blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
@@ -26476,8 +26661,10 @@ HAIR: very long ringlet curls, wispy see-through bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈썹 바깥에서 꺾이는 사선 → 굵고 눈 가까이 낮은 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 드릴 롤 → 정수리에 묶어 올린 번
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; drooping eyes, downturned outer corners, average spacing; thick low brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sleepy half-lidded eyes, downturned outer corners, average spacing; thick low brows; short snub nose; softly downturned lips.
 ```
 
 ```text
@@ -26490,11 +26677,11 @@ HAIR: medium top knot, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
-| 입 | 입이 작은 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 팜파탈 · 눈 amethyst purple · a long winged eyeliner |
 | 체형 · 피부 | 피부 olive |
@@ -26511,8 +26698,10 @@ HAIR: medium top knot, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 입술 입이 작은 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; hooded eyes, downturned outer corners, average spacing; angled brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; high prominent cheekbones; sleepy half-lidded eyes, downturned outer corners, average spacing; long thick lashes; angled brows; small delicate nose; cat-like mouth.
 ```
 
 ```text
@@ -26525,8 +26714,8 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 아랫입술이 더 도톰한 |
@@ -26546,8 +26735,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 입술 얇은 입술 → 아랫입술이 더 도톰한 긴 얼굴 겹침을 줄임(2026-11-09) — 얼굴 폭 좁은 얼굴 → 보통, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 각지고 또렷한 턱 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 끝 포니테일 → 층감이 강한 울프컷
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, close-set; angled brows; long nose with low tip; fuller lower lip.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, close-set; heavy upper lids; angled brows; long nose with low tip; fuller lower lip.
 ```
 
 ```text
@@ -26564,7 +26755,7 @@ HAIR: long wolf cut, choppy bangs.
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
@@ -26579,8 +26770,10 @@ HAIR: long wolf cut, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, level outer corners, wide-set; straight medium brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, level outer corners, wide-set; straight medium brows; broad low bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -26593,8 +26786,8 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 넓은 |
@@ -26614,8 +26807,10 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 불꽃처럼 솟은 머리 → 바닥까지 긴 머리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; hooded eyes, large size, level outer corners, average spacing; long arched brows; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; hooded eyes, large size, level outer corners, average spacing; long thick lashes; long arched brows; small delicate nose; wide mouth.
 ```
 
 ```text
@@ -26628,7 +26823,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 곧고 가는 콧대 |
@@ -26649,8 +26844,10 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈, 눈썹 바깥에서 꺾이는 사선 → 숱 많고 결이 보이는 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 번개 지그재그 머리 → 사이드 포니테일
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; narrow tapered chin; sharp eyes, level outer corners, average spacing; feathered full brows; straight slender bridge nose; full lips.
+FACE (her own structure, not the style's default face): sharp face; narrow tapered chin; high prominent cheekbones; sharp eyes, level outer corners, average spacing; feathered full brows; straight slender bridge nose; full lips.
 ```
 
 ```text
@@ -26664,7 +26861,7 @@ HAIR: very long side ponytail, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 작고 여린 코 |
 | 입 | 굴곡 없이 곧은 |
@@ -26684,8 +26881,10 @@ HAIR: very long side ponytail, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, average spacing; straight medium brows; small delicate nose; straight even lips.
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, average spacing; long thick lashes; straight medium brows; small delicate nose; straight even lips.
 ```
 
 ```text
@@ -26699,7 +26898,7 @@ HAIR: pixie cut, straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -26719,8 +26918,10 @@ HAIR: pixie cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 거대 트윈테일
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, level outer corners, average spacing; straight medium brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, level outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -27407,8 +27608,8 @@ HAIR: long braid, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 도톰한 입술 |
@@ -27426,8 +27627,10 @@ HAIR: long braid, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; peach-blossom eyes, level outer corners, wide-set; fine soft arches; prominent defined nose; full lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; receding soft chin; doe eyes, level outer corners, wide-set; fine soft arches; prominent defined nose; full lips.
 ```
 
 ```text
@@ -27440,10 +27643,10 @@ HAIR: long messy bun, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 코끝이 둥근 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 거대 트윈테일 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 초반 · 밝음 · 눈 pale ice-blue · no eyeliner |
@@ -27461,8 +27664,10 @@ HAIR: long messy bun, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 살짝 처진 부드러운 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 트윈테일 → 거대 트윈테일
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 코 코끝이 둥근 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; drooping eyes, downturned outer corners, wide-set; fine soft arches; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; balanced jawline; drooping eyes, downturned outer corners, wide-set; fine soft arches; short snub nose; full lips.
 ```
 
 ```text
@@ -27475,11 +27680,11 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 피부 pale |
@@ -27496,8 +27701,10 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 뿔 모양 머리 → 마디 묶음 꼬리
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; sharp eyes, level outer corners, wide-set; thick low brows; rounded soft tip nose; medium lips.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; rounded soft tip nose; cat-like mouth.
 ```
 
 ```text
@@ -27543,8 +27750,8 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), no ban
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
@@ -27562,8 +27769,10 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), no ban
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; sharp eyes, level outer corners, wide-set; angled brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, level outer corners, wide-set; angled brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -27576,8 +27785,8 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), no bang
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
@@ -27595,8 +27804,10 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), no bang
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈, 입술 보통 → 윗입술이 활 모양인 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 옆/뒤를 밀어낸 언더컷
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; sharp eyes, level outer corners, average spacing; thick low brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; soft full cheeks; fox eyes, level outer corners, average spacing; thick low brows; small delicate nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -27609,11 +27820,11 @@ HAIR: short undercut, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
@@ -27628,8 +27839,10 @@ HAIR: short undercut, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, upturned outer corners, average spacing; angled brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; cat-like mouth.
 ```
 
 ```text
@@ -27642,11 +27855,11 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), swe
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 초반 · 과묵 · 눈 charcoal grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
@@ -27661,8 +27874,10 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), swe
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 단정한 보브컷
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; sharp eyes, small size, level outer corners, wide-set; straight medium brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; high prominent cheekbones; sharp eyes, small size, level outer corners, wide-set; long thick lashes; straight medium brows; broad low bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -27675,8 +27890,8 @@ HAIR: bob, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 얇은 입술 |
@@ -27694,8 +27909,10 @@ HAIR: bob, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; angled brows; aquiline nose with convex bridge; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; long thick lashes; angled brows; aquiline nose with convex bridge; thin lips.
 ```
 
 ```text
@@ -27709,7 +27926,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 얇은 입술 |
@@ -27727,8 +27944,10 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 솟은 머리 → 바람에 날린 듯한 스타일
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, small size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
 ```
 
 ```text
@@ -27741,8 +27960,8 @@ HAIR: long windswept, short baby bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
 | 입 | 아랫입술이 더 도톰한 |
@@ -27760,8 +27979,10 @@ HAIR: long windswept, short baby bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; peach-blossom eyes, level outer corners, average spacing; short rounded brows; rounded soft tip nose; fuller lower lip.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; receding soft chin; doe eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; fuller lower lip.
 ```
 
 ```text
@@ -27775,7 +27996,7 @@ HAIR: very long braid, curtain bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 보통 |
@@ -27793,8 +28014,10 @@ HAIR: very long braid, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 잎사귀 층 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; phoenix eyes, upturned outer corners, close-set; angled brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; phoenix eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; medium lips.
 ```
 
 ```text
@@ -27810,7 +28033,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), curtain
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 보통 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 온화 · 눈 emerald green · no eyeliner |
@@ -27824,8 +28047,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), curtain
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 잎사귀 층 머리 → 어깨로 넘긴 땋은 머리
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; peach-blossom eyes, level outer corners, wide-set; angled brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; peach-blossom eyes, level outer corners, wide-set; angled brows; short snub nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -27838,11 +28063,11 @@ HAIR: very long side braid (a single thick braid draped over one shoulder), curt
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 초반 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
@@ -27857,8 +28082,10 @@ HAIR: very long side braid (a single thick braid draped over one shoulder), curt
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 얼굴 길이 긴 얼굴 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 한 갈래 땋은 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; sharp eyes, level outer corners, average spacing; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, level outer corners, average spacing; long thick lashes; straight medium brows; slim nose with a pointed tip; cat-like mouth.
 ```
 
 ```text
@@ -27871,11 +28098,11 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 과묵 · 눈 jade green · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
@@ -27890,8 +28117,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 얼굴 폭 좁은 얼굴 → 보통, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, small size, level outer corners, average spacing; straight medium brows; straight slender bridge nose; medium lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; sharp eyes, small size, level outer corners, average spacing; long thick lashes; straight medium brows; straight slender bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -27905,7 +28134,7 @@ HAIR: very long braid, long side bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
@@ -27923,8 +28152,10 @@ HAIR: very long braid, long side bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바람 날개 머리 → 날개 옆머리
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; sharp eyes, small size, level outer corners, close-set; straight medium brows; prominent defined nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; fox eyes, small size, level outer corners, close-set; long thick lashes; straight medium brows; prominent defined nose; thin lips.
 ```
 
 ```text
@@ -27938,9 +28169,9 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
 | 인상 | 20대 초반 · 몽환 · 눈 chestnut brown · a soft shimmer liner |
@@ -27956,8 +28187,10 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 인어 웨이브
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; sharp eyes, large size, level outer corners, wide-set; thick low brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; sharp eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; short snub nose; full lips.
 ```
 
 ```text
@@ -27972,8 +28205,8 @@ HAIR: mermaid waves (loose mermaid waves to the waist), face-framing side locks.
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 쿨함 · 눈 chestnut brown · a thin, sharp eyeliner |
@@ -27989,8 +28222,10 @@ HAIR: mermaid waves (loose mermaid waves to the waist), face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 아래로 갈수록 좁아지는 턱끝, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 작고 여린 코 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, level outer corners, wide-set; long arched brows; small delicate nose; fuller lower lip.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, level outer corners, wide-set; thick arched brows; short snub nose; fuller lower lip.
 ```
 
 ```text
@@ -28006,7 +28241,7 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 장난기 · 눈 amethyst purple · a small flick of eyeliner |
@@ -28024,8 +28259,10 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; drooping eyes, downturned outer corners, average spacing; angled brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; drooping eyes, downturned outer corners, average spacing; angled brows; slim nose with a pointed tip; full lips.
 ```
 
 ```text
@@ -28038,7 +28275,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), ch
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 크고 또렷한 코 |
@@ -28059,8 +28296,10 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), ch
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 코 보통 → 크고 또렷한 코
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, average spacing; angled brows; prominent defined nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, upturned outer corners, average spacing; angled brows; prominent defined nose; wide mouth.
 ```
 
 ```text
@@ -28073,8 +28312,8 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 작은 |
@@ -28094,8 +28333,10 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, small size, level outer corners, wide-set; angled brows; long nose with low tip; small mouth.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, level outer corners, wide-set; long thick lashes; angled brows; long nose with low tip; small mouth.
 ```
 
 ```text
@@ -28109,10 +28350,10 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
-| 입 | 입이 작은 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 사나움 · 눈 garnet red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
@@ -28129,8 +28370,10 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 입술 입이 넓은 → 입이 작은 긴 얼굴 겹침을 줄임(2026-11-09) — 얼굴 폭 좁은 얼굴 → 보통, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 아래로 갈수록 좁아지는 턱끝
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 입이 작은 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, upturned outer corners, average spacing; thick low brows; balanced nose; small mouth.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; fox eyes, upturned outer corners, average spacing; long thick lashes; thick low brows; balanced nose; cat-like mouth.
 ```
 
 ```text
@@ -28143,10 +28386,10 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 초반 · 도발 · 눈 chestnut brown · a sharp winged eyeliner |
@@ -28164,8 +28407,10 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 로크스 / 드레드풍 → 가는 박스 브레이드
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; sharp eyes, large size, level outer corners, close-set; angled brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; sharp eyes, large size, level outer corners, close-set; angled brows; short snub nose; full lips.
 ```
 
 ```text
@@ -28179,10 +28424,10 @@ HAIR: long box braids, no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
-| 입 | 입이 작은 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 중반 · 사나움 · 눈 sapphire blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
@@ -28199,8 +28444,10 @@ HAIR: long box braids, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 넓고 묵직한 턱끝 → 보통, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 입이 작은 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; sharp eyes, level outer corners, average spacing; thick low brows; balanced nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; fox eyes, level outer corners, average spacing; heavy upper lids; thick low brows; balanced nose; cat-like mouth.
 ```
 
 ```text
@@ -28213,9 +28460,9 @@ HAIR: long box braids, choppy bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
@@ -28234,8 +28481,10 @@ HAIR: long box braids, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; drooping eyes, downturned outer corners, wide-set; long arched brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; thick arched brows; small delicate nose; small mouth.
 ```
 
 ```text
@@ -28248,9 +28497,9 @@ HAIR: bob, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
@@ -28269,8 +28518,10 @@ HAIR: bob, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 부드럽고 둥근 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 드릴 롤 → 굵은 곱슬
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; hooded eyes, downturned outer corners, wide-set; long arched brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; high prominent cheekbones; hooded eyes, downturned outer corners, wide-set; thick arched brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -28283,11 +28534,11 @@ HAIR: short curly, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 코끝이 둥근 |
-| 입 | 입이 작은 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 짧고 뭉툭한 들창코 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 영리함 · 눈 rose pink · a thin, neat eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -28304,8 +28555,10 @@ HAIR: short curly, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 코 작고 여린 코 → 코끝이 둥근 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 끝이 퍼진 보브
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 코끝이 둥근 → 짧고 뭉툭한 들창코, 입술 입이 작은 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; drooping eyes, downturned outer corners, close-set; fine soft arches; rounded soft tip nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; soft full cheeks; drooping eyes, downturned outer corners, close-set; long thick lashes; faint pale brows; short snub nose; cat-like mouth.
 ```
 
 ```text
@@ -28319,10 +28572,10 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
-| 입 | 윗입술이 활 모양인 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 히메컷 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 영리함 · 눈 rose pink · a thin, neat eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -28339,8 +28592,10 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 넓고 각진 사각 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈, 눈꼬리 각도 처진 눈꼬리 → 수평 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 곧은 생머리 → 히메컷
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 입술 윗입술이 활 모양인 → 윗입술이 M자인, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; cat eyes, level outer corners, close-set; long arched brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; fox eyes, level outer corners, close-set; heavy upper lids; thick arched brows; slim nose with a pointed tip; M-shaped upper lip.
 ```
 
 ```text
@@ -28355,9 +28610,9 @@ HAIR: very long hime cut, straight bangs.
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 곧은 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 영리함 · 눈 soft magenta · a thin, neat eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -28374,8 +28629,10 @@ HAIR: very long hime cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 부드럽고 둥근 얼굴형, 얼굴 길이 긴 얼굴 → 보통, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 떠 있는 머리 → 곧은 생머리
 
+**외형 문구 늘리기:** 눈썹 가늘고 곧은 → 짧고 곧은, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; peach-blossom eyes, downturned outer corners, average spacing; thin straight brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; peach-blossom eyes, downturned outer corners, average spacing; short straight brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -28389,7 +28646,7 @@ HAIR: very long straight, straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
@@ -28407,8 +28664,10 @@ HAIR: very long straight, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; cat eyes, level outer corners, average spacing; angled brows; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; cat eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -28422,7 +28681,7 @@ HAIR: short twin tail, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
@@ -28440,8 +28699,10 @@ HAIR: short twin tail, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 곧은 생머리 → 고리 트윈테일
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, level outer corners, close-set; straight medium brows; balanced nose; straight even lips.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; fox eyes, level outer corners, close-set; straight medium brows; balanced nose; straight even lips.
 ```
 
 ```text
@@ -28454,8 +28715,8 @@ HAIR: long looped twin tails (twin tails looped back up into two rings), asymmet
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
@@ -28475,8 +28736,10 @@ HAIR: long looped twin tails (twin tails looped back up into two rings), asymmet
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 넓고 묵직한 턱끝 → 보통, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; cat eyes, small size, level outer corners, close-set; thick low brows; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; high prominent cheekbones; fox eyes, small size, level outer corners, close-set; thick low brows; balanced nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -28490,10 +28753,10 @@ HAIR: long twin tail, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 구름 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 silver grey · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
@@ -28508,8 +28771,10 @@ HAIR: long twin tail, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 아래로 갈수록 좁아지는 턱끝, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 사방 뻗친 머리 → 구름 머리
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; cat eyes, level outer corners, average spacing; thick low brows; long nose with low tip; medium lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; cat eyes, level outer corners, average spacing; heavy upper lids; thick low brows; long nose with low tip; cat-like mouth.
 ```
 
 ```text
@@ -28523,7 +28788,7 @@ HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), asymmetric bang
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 코끝이 둥근 |
 | 입 | 굴곡 없이 곧은 |
@@ -28539,8 +28804,10 @@ HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), asymmetric bang
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 사방 뻗친 머리 → 해파리컷
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; cat eyes, level outer corners, average spacing; fine soft arches; rounded soft tip nose; straight even lips.
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; cat eyes, level outer corners, average spacing; long thick lashes; fine soft arches; rounded soft tip nose; straight even lips.
 ```
 
 ```text
@@ -28554,7 +28821,7 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 작은 |
@@ -28572,8 +28839,10 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 한쪽만 밀고 나머지는 긴 머리
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, wide width; balanced jawline; hooded eyes, level outer corners, average spacing; thick low brows; rounded soft tip nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, wide width; balanced jawline; sleepy half-lidded eyes, level outer corners, average spacing; thick low brows; rounded soft tip nose; small mouth.
 ```
 
 ```text
@@ -28587,10 +28856,10 @@ HAIR: side-shaved long hair, long side bangs covering one eye.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 파우호크 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 사나움 · 눈 silver · a crisp winged eyeliner |
 | 체형 · 피부 | 정하지 않음(그림 있는 가족 · CARD_BODY) |
@@ -28603,8 +28872,10 @@ HAIR: side-shaved long hair, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 넓고 각진 사각 턱 → 보통, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 정수리에 묶어 올린 번 → 파우호크
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; sharp eyes, level outer corners, close-set; straight medium brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; sharp eyes, level outer corners, close-set; heavy upper lids; straight medium brows; broad low bridge nose; cat-like mouth.
 ```
 
 ```text
@@ -28618,9 +28889,9 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 큰 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 큰 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 짧은 베이비 뱅 |
 | 인상 | 20대 중반 · 냉미녀 · 눈 violet · a thin, cold eyeliner |
@@ -28636,8 +28907,10 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 코 코끝이 둥근 → 곧고 가는 콧대 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 옆머리만 드릴 → 단정하게 말아 올린 시뇽
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): oval face, wide width; wide heavy chin; open rounded eyes, downturned outer corners, average spacing; long arched brows; straight slender bridge nose; wide mouth.
+FACE (her own structure, not the style's default face): oval face, wide width; wide heavy chin; open rounded eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; slim nose with a pointed tip; wide mouth.
 ```
 
 ```text
@@ -28653,7 +28926,7 @@ HAIR: long chignon, short baby bangs.
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
@@ -28669,8 +28942,10 @@ HAIR: long chignon, short baby bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 떠 있는 머리 → 가는 박스 브레이드
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; hooded eyes, small size, level outer corners, close-set; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; hooded eyes, small size, level outer corners, close-set; straight medium brows; slim nose with a pointed tip; thin lips.
 ```
 
 ```text
@@ -28683,7 +28958,7 @@ HAIR: long box braids, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 코끝이 둥근 |
@@ -28702,8 +28977,10 @@ HAIR: long box braids, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 꽃잎 컬
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; peach-blossom eyes, level outer corners, wide-set; fine soft arches; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; peach-blossom eyes, level outer corners, wide-set; fine soft arches; rounded soft tip nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -28716,11 +28993,11 @@ HAIR: short petal curls (soft curls opening like petals around her face), long s
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 작고 여린 코 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 우아함 · 눈 silver · a fine winged eyeliner |
 | 체형 · 피부 | 피부 pale |
@@ -28737,8 +29014,10 @@ HAIR: short petal curls (soft curls opening like petals around her face), long s
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 굵은 곱슬
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 입술 윗입술이 활 모양인 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; peach-blossom eyes, large size, level outer corners, wide-set; fine soft arches; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; receding soft chin; peach-blossom eyes, large size, level outer corners, wide-set; fine soft arches; small delicate nose; M-shaped upper lip.
 ```
 
 ```text
@@ -28751,8 +29030,8 @@ HAIR: short curly, long side bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
@@ -28772,8 +29051,10 @@ HAIR: short curly, long side bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 강하게 치켜올라간 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뒤로 넘긴 스타일 → 정수리에 묶어 올린 번
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, level outer corners, close-set; short rounded brows; prominent defined nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, level outer corners, close-set; short rounded brows; prominent defined nose; thin lips.
 ```
 
 ```text
@@ -28786,11 +29067,11 @@ HAIR: long top knot, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 크고 또렷한 코 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 장난기 · 눈 violet · a small flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
@@ -28805,8 +29086,10 @@ HAIR: long top knot, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 큰 눈 → 강하게 치켜올라간 눈
 
+**외형 문구 늘리기:** 눈매 강하게 치켜올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 보통 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; sharp eyes, level outer corners, average spacing; angled brows; prominent defined nose; medium lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, level outer corners, average spacing; angled brows; prominent defined nose; cat-like mouth.
 ```
 
 ```text
@@ -28823,7 +29106,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
 | 인상 | 20대 초반 · 우수 · 눈 silver · a soft dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
@@ -28838,8 +29121,10 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 강하게 치켜올라간 눈, 눈썹 바깥에서 꺾이는 사선 → 짧고 둥근 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 곧은 생머리
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; sharp eyes, level outer corners, average spacing; short rounded brows; rounded soft tip nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; sharp eyes, level outer corners, average spacing; short rounded brows; rounded soft tip nose; softly downturned lips.
 ```
 
 ```text
@@ -28853,7 +29138,7 @@ HAIR: very long straight, face-framing side locks.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 작은 |
@@ -28871,8 +29156,10 @@ HAIR: very long straight, face-framing side locks.
 
 **조정:** 같은 계열 누니머기와 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리, 입술 얇은 입술 → 입이 작은 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 날개 옆머리 → 히메컷
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹(원작 단서)
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; upturned eyes, upturned outer corners, close-set; short rounded brows; rounded soft tip nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; upturned eyes, upturned outer corners, close-set; long thick lashes; short rounded brows; rounded soft tip nose; small mouth.
 ```
 
 ```text
@@ -28886,7 +29173,7 @@ HAIR: very long hime cut, straight bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
@@ -28904,8 +29191,10 @@ HAIR: very long hime cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; upturned eyes, upturned outer corners, close-set; angled brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; upturned eyes, upturned outer corners, close-set; long thick lashes; angled brows; broad low bridge nose; thin lips.
 ```
 
 ```text
@@ -28918,9 +29207,9 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 곧은 |
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
@@ -28937,8 +29226,10 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 눈썹 가늘고 곧은 → 짧고 곧은, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; upturned eyes, upturned outer corners, average spacing; thin straight brows; prominent defined nose; thin lips.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; short straight brows; prominent defined nose; thin lips.
 ```
 
 ```text
@@ -28951,11 +29242,11 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 코끝이 둥근 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 중간 길이 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 초반 · 영리함 · 눈 amethyst purple · a thin, neat eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -28972,8 +29263,10 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 처진 눈꼬리 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 굵은 곱슬
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 입술 윗입술이 활 모양인 → 윗입술이 M자인
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; phoenix eyes, upturned outer corners, average spacing; long arched brows; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face; receding soft chin; phoenix eyes, upturned outer corners, average spacing; long arched brows; rounded soft tip nose; M-shaped upper lip.
 ```
 
 ```text
@@ -28986,11 +29279,11 @@ HAIR: medium curly, parted bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
-| 입 | 보통 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 초반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
@@ -29005,8 +29298,10 @@ HAIR: medium curly, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 번개 지그재그 머리 → 좌우 길이가 다른 비대칭컷
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 입술 보통 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 볼이 부드럽고 통통한(원작 단서), 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): compact face; balanced jawline; cat eyes, level outer corners, close-set; angled brows; small delicate nose; medium lips.
+FACE (her own structure, not the style's default face): compact face; balanced jawline; soft full cheeks; cat eyes, level outer corners, close-set; long thick lashes; angled brows; slim nose with a pointed tip; cat-like mouth.
 ```
 
 ```text
@@ -29020,10 +29315,10 @@ HAIR: short asymmetric cut, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
-| 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 굴곡 없이 곧은 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 젖은 듯 넘긴 스타일 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 amber gold · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
@@ -29036,8 +29331,10 @@ HAIR: short asymmetric cut, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈 간격 눈 사이가 넓은 → 눈 하나 너비 안팎, 코 작고 여린 코 → 곧고 가는 콧대, 입술 윗입술이 활 모양인 → 굴곡 없이 곧은 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 젖은 듯 넘긴 스타일
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 굴곡 없이 곧은 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): oval face; soft rounded jaw; almond eyes, level outer corners, average spacing; long arched brows; straight slender bridge nose; straight even lips.
+FACE (her own structure, not the style's default face): oval face; soft rounded jaw; almond eyes, level outer corners, average spacing; long thick lashes; thick arched brows; slim nose with a pointed tip; softly downturned lips.
 ```
 
 ```text
@@ -29050,11 +29347,11 @@ HAIR: medium wet-look slick, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 굴곡 없이 곧은 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 쿨함 · 눈 emerald green · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
@@ -29067,8 +29364,10 @@ HAIR: medium wet-look slick, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 아몬드형 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 뒤로 넘긴 스타일
 
+**외형 문구 늘리기:** 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 굴곡 없이 곧은 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; upturned eyes, upturned outer corners, wide-set; angled brows; broad low bridge nose; straight even lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; fox eyes, upturned outer corners, wide-set; angled brows; broad low bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -29082,7 +29381,7 @@ HAIR: long slicked back, no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -29102,8 +29401,10 @@ HAIR: long slicked back, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 날개 옆머리 → 높이 묶은 포니테일
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; phoenix eyes, upturned outer corners, close-set; thick low brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; phoenix eyes, upturned outer corners, close-set; heavy upper lids; thick low brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -29117,7 +29418,7 @@ HAIR: long high ponytail, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
@@ -29135,8 +29436,10 @@ HAIR: long high ponytail, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 바닥까지 긴 머리
 
+**외형 문구 늘리기:** 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; upturned eyes, upturned outer corners, average spacing; fine soft arches; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; fox eyes, upturned outer corners, average spacing; fine soft arches; broad low bridge nose; thin lips.
 ```
 
 ```text
@@ -29185,7 +29488,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), chop
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 도톰한 입술 |
@@ -29203,8 +29506,10 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), chop
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 인어 웨이브
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; drooping eyes, downturned outer corners, wide-set; short rounded brows; broad low bridge nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; short rounded brows; broad low bridge nose; full lips.
 ```
 
 ```text
@@ -29251,9 +29556,9 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), asy
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 초반 · 위엄 · 눈 jade green · a bold, defined eyeliner |
@@ -29269,8 +29574,10 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), asy
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; hooded eyes, small size, level outer corners, average spacing; straight medium brows; straight slender bridge nose; small mouth.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; hooded eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; slim nose with a pointed tip; small mouth.
 ```
 
 ```text
@@ -29283,7 +29590,7 @@ HAIR: long braid, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
@@ -29302,8 +29609,10 @@ HAIR: long braid, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 눈두덩이 살짝 덮인 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 높이 묶은 포니테일 → 한 갈래 땋은 머리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; hooded eyes, small size, level outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; hooded eyes, small size, level outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
 ```
 
 ```text
@@ -29317,10 +29626,10 @@ HAIR: long braid, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 위엄 · 눈 jade green · a bold, defined eyeliner |
 | 체형 · 피부 | 피부 olive |
@@ -29337,8 +29646,10 @@ HAIR: long braid, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 떠 있는 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; hooded eyes, small size, level outer corners, average spacing; straight medium brows; long nose with low tip; medium lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; hooded eyes, small size, level outer corners, average spacing; long thick lashes; straight medium brows; long nose with low tip; softly downturned lips.
 ```
 
 ```text
@@ -29352,7 +29663,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
@@ -29372,8 +29683,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; peach-blossom eyes, level outer corners, average spacing; long arched brows; balanced nose; straight even lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; peach-blossom eyes, level outer corners, average spacing; heavy upper lids; long arched brows; balanced nose; straight even lips.
 ```
 
 ```text
@@ -29386,10 +29699,10 @@ HAIR: very long ringlet curls, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 나른함 · 눈 garnet red · a soft smudged liner |
@@ -29407,8 +29720,10 @@ HAIR: very long ringlet curls, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴 길이 보통 → 긴 얼굴, 코 보통 → 곧고 가는 콧대
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; narrow eyes, level outer corners, wide-set; thick low brows; straight slender bridge nose; wide mouth.
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; high prominent cheekbones; narrow eyes, level outer corners, wide-set; heavy upper lids; thick low brows; slim nose with a pointed tip; wide mouth.
 ```
 
 ```text
@@ -29421,8 +29736,8 @@ HAIR: very long high ponytail, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
@@ -29442,8 +29757,10 @@ HAIR: very long high ponytail, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 한 갈래 땋은 머리 → 어깨로 넘긴 땋은 머리
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, small size, level outer corners, close-set; angled brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, small size, level outer corners, close-set; angled brows; broad low bridge nose; thin lips.
 ```
 
 ```text
@@ -29459,7 +29776,7 @@ HAIR: very long side braid (a single thick braid draped over one shoulder), asym
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 트윈테일 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
 | 인상 | 20대 초반 · 당찬 · 눈 steel blue · a short, crisp flick of eyeliner |
@@ -29477,8 +29794,10 @@ HAIR: very long side braid (a single thick braid draped over one shoulder), asym
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 넓고 각진 사각 턱 → 아래로 갈수록 좁아지는 턱끝, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; peach-blossom eyes, level outer corners, close-set; thick low brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; peach-blossom eyes, level outer corners, close-set; thick low brows; short snub nose; thin lips.
 ```
 
 ```text
@@ -29492,10 +29811,10 @@ HAIR: medium twin tail, no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 도발 · 눈 steel blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
@@ -29512,8 +29831,10 @@ HAIR: medium twin tail, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 강하게 치켜올라간 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; cat eyes, level outer corners, average spacing; thick low brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; cat eyes, level outer corners, average spacing; heavy upper lids; thick low brows; balanced nose; cat-like mouth.
 ```
 
 ```text
@@ -29527,7 +29848,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no b
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
@@ -29547,8 +29868,10 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no b
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 보통, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 어깨로 넘긴 땋은 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; cat eyes, small size, level outer corners, close-set; thick low brows; long nose with low tip; wide mouth.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; cat eyes, small size, level outer corners, close-set; heavy upper lids; thick low brows; long nose with low tip; wide mouth.
 ```
 
 ```text
@@ -29562,7 +29885,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), asymmet
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 끝이 올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 끝이 올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 코끝이 둥근 |
 | 입 | 얇은 입술 |
@@ -29582,8 +29905,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), asymmet
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; upturned eyes, large size, upturned outer corners, average spacing; straight medium brows; rounded soft tip nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; upturned eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; rounded soft tip nose; thin lips.
 ```
 
 ```text
@@ -29596,7 +29921,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
@@ -29615,8 +29940,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뿔 모양 머리 → 옆머리만 드릴
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; phoenix eyes, upturned outer corners, average spacing; angled brows; broad low bridge nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; angled brows; broad low bridge nose; wide mouth.
 ```
 
 ```text
@@ -29663,10 +29990,10 @@ HAIR: long ponytail, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 숱 많고 결이 보이는 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 우수 · 눈 dark violet-grey · a soft dark liner |
 | 체형 · 피부 | 피부 deep |
@@ -29681,8 +30008,10 @@ HAIR: long ponytail, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈썹 숱 많고 결이 보이는 → 굵고 시원하게 휜, 입술 보통 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): v-line face, narrow width; balanced jawline; hooded eyes, level outer corners, wide-set; feathered full brows; long nose with low tip; medium lips.
+FACE (her own structure, not the style's default face): v-line face, narrow width; balanced jawline; sleepy half-lidded eyes, level outer corners, wide-set; long thick lashes; thick arched brows; long nose with low tip; softly downturned lips.
 ```
 
 ```text
@@ -29696,10 +30025,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
-| 눈썹 | 중간 두께의 직선 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 영리함 · 눈 jade green · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
@@ -29716,8 +30045,10 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 쌍꺼풀이 또렷한 눈, 눈썹 중간 두께의 직선 → 짧고 곧은, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; peach-blossom eyes, downturned outer corners, average spacing; straight medium brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; double-lidded eyes, downturned outer corners, average spacing; short straight brows; balanced nose; cat-like mouth.
 ```
 
 ```text
@@ -29730,9 +30061,9 @@ HAIR: very long crown braid, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 곧은 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
@@ -29749,8 +30080,10 @@ HAIR: very long crown braid, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 동물귀 번 → 짝짝이 트윈테일
 
+**외형 문구 늘리기:** 눈썹 가늘고 곧은 → 짧고 곧은, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; cat eyes, level outer corners, average spacing; thin straight brows; balanced nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; high prominent cheekbones; cat eyes, level outer corners, average spacing; long thick lashes; short straight brows; balanced nose; full lips.
 ```
 
 ```text
@@ -29764,10 +30097,10 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 볼록한 매부리코 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 여우 · 눈 chestnut brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 정하지 않음(그림 있는 가족 · CARD_BODY) |
@@ -29780,8 +30113,10 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; upturned eyes, upturned outer corners, average spacing; straight medium brows; aquiline nose with convex bridge; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; upturned eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; aquiline nose with convex bridge; cat-like mouth.
 ```
 
 ```text
@@ -29827,11 +30162,11 @@ HAIR: long ponytail, face-framing side locks.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
-| 입 | 도톰한 입술 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 웨이브 헤어 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 아련함 · 눈 emerald green · a soft liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
@@ -29846,8 +30181,10 @@ HAIR: long ponytail, face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; hooded eyes, level outer corners, wide-set; fine soft arches; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; hooded eyes, level outer corners, wide-set; faint pale brows; slim nose with a pointed tip; M-shaped upper lip.
 ```
 
 ```text
@@ -29860,7 +30197,7 @@ HAIR: very long wavy, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
@@ -29879,8 +30216,10 @@ HAIR: very long wavy, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 날개 옆머리 → 물방울 끝 머리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; cat eyes, upturned outer corners, average spacing; long arched brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; cat eyes, upturned outer corners, average spacing; long arched brows; small delicate nose; thin lips.
 ```
 
 ```text
@@ -29893,7 +30232,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
@@ -29912,8 +30251,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 한쪽만 밀고 나머지는 긴 머리 → 젖은 듯 넘긴 스타일
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; cat eyes, small size, level outer corners, wide-set; angled brows; straight slender bridge nose; full lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; cat eyes, small size, level outer corners, wide-set; angled brows; straight slender bridge nose; full lips.
 ```
 
 ```text
@@ -29926,10 +30267,10 @@ HAIR: long wet-look slick, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 중반 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
@@ -29947,8 +30288,10 @@ HAIR: long wet-look slick, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 동물귀 번
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; phoenix eyes, upturned outer corners, average spacing; long arched brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; soft full cheeks; phoenix eyes, upturned outer corners, average spacing; long arched brows; slim nose with a pointed tip; full lips.
 ```
 
 ```text
@@ -30573,11 +30916,11 @@ HAIR: medium wild flare (wild, untamed hair flaring out in every direction), cho
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 작고 여린 코 |
-| 입 | 보통 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 둥글게 부풀린 아프로 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -30592,8 +30935,10 @@ HAIR: medium wild flare (wild, untamed hair flaring out in every direction), cho
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 둥글게 부풀린 아프로
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 입술 보통 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; drooping eyes, large size, downturned outer corners, close-set; short rounded brows; small delicate nose; medium lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; receding soft chin; drooping eyes, large size, downturned outer corners, close-set; short rounded brows; small delicate nose; cat-like mouth.
 ```
 
 ```text
@@ -30606,10 +30951,10 @@ HAIR: short afro, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 silver · a soft flick of eyeliner |
@@ -30625,8 +30970,10 @@ HAIR: short afro, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 아몬드형 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 포니테일 → 양쪽 동그란 번
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; drooping eyes, large size, downturned outer corners, close-set; fine soft arches; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; soft full cheeks; drooping eyes, large size, downturned outer corners, close-set; fine soft arches; slim nose with a pointed tip; small mouth.
 ```
 
 ```text
@@ -30639,7 +30986,7 @@ HAIR: long space buns, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
@@ -30658,8 +31005,10 @@ HAIR: long space buns, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; peach-blossom eyes, level outer corners, wide-set; thick low brows; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; soft full cheeks; peach-blossom eyes, level outer corners, wide-set; thick low brows; rounded soft tip nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -30705,7 +31054,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), choppy
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
@@ -30724,8 +31073,10 @@ HAIR: short petal curls (soft curls opening like petals around her face), choppy
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 잎사귀 층 머리 → 반묶음
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인)
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; peach-blossom eyes, small size, level outer corners, close-set; short rounded brows; rounded soft tip nose; medium lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face; receding soft chin; peach-blossom eyes, small size, level outer corners, close-set; short rounded brows; rounded soft tip nose; medium lips.
 ```
 
 ```text
@@ -30738,7 +31089,7 @@ HAIR: medium half-up, choppy bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
@@ -30757,8 +31108,10 @@ HAIR: medium half-up, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 잎사귀 층 머리 → 반묶음
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; peach-blossom eyes, small size, level outer corners, average spacing; angled brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, average spacing; angled brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -30771,11 +31124,11 @@ HAIR: medium half-up, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 보통 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 온화 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 olive |
@@ -30788,8 +31141,10 @@ HAIR: medium half-up, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 쌍꺼풀이 또렷한 눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 입술 보통 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; long arched brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; high prominent cheekbones; double-lidded eyes, level outer corners, average spacing; thick arched brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -30803,10 +31158,10 @@ HAIR: long side braid (a single thick braid draped over one shoulder), curtain b
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 밝음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -30821,8 +31176,10 @@ HAIR: long side braid (a single thick braid draped over one shoulder), curtain b
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바람 날개 머리 → 날개 옆머리
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; drooping eyes, downturned outer corners, close-set; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; drooping eyes, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; slim nose with a pointed tip; cat-like mouth.
 ```
 
 ```text
@@ -30837,7 +31194,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
 | 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
-| 눈썹 | 중간 두께의 직선 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 |
@@ -30854,8 +31211,10 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 강하게 치켜올라간 눈 → 끝이 올라간 눈
 
+**외형 문구 늘리기:** 눈썹 중간 두께의 직선 → 짧고 곧은
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; upturned eyes, upturned outer corners, wide-set; straight medium brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; upturned eyes, upturned outer corners, wide-set; short straight brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -30872,7 +31231,7 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
@@ -30887,8 +31246,10 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 가늘고 날카로운 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; drooping eyes, downturned outer corners, wide-set; straight medium brows; broad low bridge nose; medium lips.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; drooping eyes, downturned outer corners, wide-set; straight medium brows; broad low bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -30903,7 +31264,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 중간 두께의 직선 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
 | 입 | 보통 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
@@ -30920,8 +31281,10 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 
 **조정:** 같은 계열 베베솔트와 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 아몬드형 눈, 입술 얇은 입술 → 보통
 
+**외형 문구 늘리기:** 눈썹 중간 두께의 직선 → 짧고 곧은
+
 ```text
-FACE (her own structure, not the style's default face): angular face; square broad jaw; almond eyes, level outer corners, average spacing; straight medium brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): angular face; square broad jaw; almond eyes, level outer corners, average spacing; short straight brows; balanced nose; medium lips.
 ```
 
 ```text
@@ -30934,11 +31297,11 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 입이 작은 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 피부 pale |
@@ -30955,8 +31318,10 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리
 
+**외형 문구 늘리기:** 입술 입이 작은 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; drooping eyes, large size, downturned outer corners, average spacing; straight medium brows; long nose with low tip; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; drooping eyes, large size, downturned outer corners, average spacing; long thick lashes; straight medium brows; long nose with low tip; cat-like mouth.
 ```
 
 ```text
@@ -30970,8 +31335,8 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 곧은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
@@ -30990,8 +31355,10 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 눈썹 가늘고 곧은 → 짧고 곧은, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, level outer corners, average spacing; thin straight brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; fox eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short straight brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -31005,7 +31372,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
@@ -31025,8 +31392,10 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 한쪽만 밀고 나머지는 긴 머리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; hooded eyes, small size, level outer corners, average spacing; angled brows; balanced nose; small mouth.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; hooded eyes, small size, level outer corners, average spacing; long thick lashes; angled brows; balanced nose; small mouth.
 ```
 
 ```text
@@ -31039,10 +31408,10 @@ HAIR: side-shaved long hair, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 끝이 올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 짧고 둥근 |
-| 코 | 짧고 코끝이 들린 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
@@ -31058,8 +31427,10 @@ HAIR: side-shaved long hair, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 양쪽 동그란 번
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 코 짧고 코끝이 들린 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; upturned eyes, small size, upturned outer corners, wide-set; short rounded brows; short nose with upturned tip; wide mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; receding soft chin; fox eyes, small size, upturned outer corners, wide-set; short rounded brows; short snub nose; wide mouth.
 ```
 
 ```text
@@ -31072,10 +31443,10 @@ HAIR: medium space buns, asymmetric bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 보통 · 보통 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 여우 · 눈 jade green · a small upturned flick of eyeliner |
@@ -31087,8 +31458,10 @@ HAIR: medium space buns, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 번개 지그재그 머리 → 꼬리 달린 번
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; upturned eyes, upturned outer corners, average spacing; fine soft arches; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; fox eyes, upturned outer corners, average spacing; long thick lashes; fine soft arches; short snub nose; wide mouth.
 ```
 
 ```text
@@ -31101,10 +31474,10 @@ HAIR: long buns with tails (two round buns with long tails falling from them), a
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 보통 · 보통 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 곧고 가는 콧대 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 장난기 · 눈 charcoal grey · a small flick of eyeliner |
@@ -31120,8 +31493,10 @@ HAIR: long buns with tails (two round buns with long tails falling from them), a
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈
 
+**외형 문구 늘리기:** 얼굴형 짧고 응축된 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한
+
 ```text
-FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; phoenix eyes, upturned outer corners, wide-set; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; phoenix eyes, upturned outer corners, wide-set; straight medium brows; slim nose with a pointed tip; thin lips.
 ```
 
 ```text
@@ -31135,7 +31510,7 @@ HAIR: short feathered, side-swept bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 얇은 입술 |
@@ -31153,8 +31528,10 @@ HAIR: short feathered, side-swept bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; phoenix eyes, upturned outer corners, close-set; angled brows; aquiline nose with convex bridge; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; phoenix eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; aquiline nose with convex bridge; thin lips.
 ```
 
 ```text
@@ -31168,7 +31545,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 입이 넓은 |
@@ -31188,8 +31565,10 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 부드럽고 둥근 턱 → 각지고 또렷한 턱, 눈매 강하게 치켜올라간 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; wide mouth.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, upturned outer corners, wide-set; heavy upper lids; thick low brows; straight slender bridge nose; wide mouth.
 ```
 
 ```text
@@ -31203,9 +31582,9 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), long
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
-| 코 | 코끝이 둥근 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 silver grey · a smudged dark liner |
@@ -31223,8 +31602,10 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), long
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 사방 뻗친 머리 → 층을 살린 레이어드
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 코 코끝이 둥근 → 짧고 뭉툭한 들창코, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): compact face, wide width; wide heavy chin; drooping eyes, downturned outer corners, wide-set; thick low brows; rounded soft tip nose; wide mouth.
+FACE (her own structure, not the style's default face): compact face, wide width; wide heavy chin; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; thick low brows; short snub nose; wide mouth.
 ```
 
 ```text
@@ -31239,7 +31620,7 @@ HAIR: long layered, long side bangs covering one eye.
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 |
@@ -31256,8 +31637,10 @@ HAIR: long layered, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 물방울 끝 머리
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; hooded eyes, large size, level outer corners, wide-set; fine soft arches; balanced nose; small mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; hooded eyes, large size, level outer corners, wide-set; faint pale brows; balanced nose; small mouth.
 ```
 
 ```text
@@ -31270,10 +31653,10 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 숱 많고 결이 보이는 |
-| 코 | 짧고 코끝이 들린 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 섹시 · 눈 steel blue · a smoky winged eyeliner |
@@ -31289,8 +31672,10 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 구름 머리 → 물방울 끝 머리
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 코 짧고 코끝이 들린 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; hooded eyes, large size, level outer corners, average spacing; feathered full brows; short nose with upturned tip; small mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; balanced jawline; hooded eyes, large size, level outer corners, average spacing; feathered full brows; short snub nose; small mouth.
 ```
 
 ```text
@@ -31304,10 +31689,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 초반 · 아련함 · 눈 chestnut brown · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
@@ -31322,8 +31707,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; hooded eyes, small size, level outer corners, wide-set; angled brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; hooded eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; small delicate nose; softly downturned lips.
 ```
 
 ```text
@@ -31336,10 +31723,10 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 짧고 둥근 |
-| 코 | 코끝이 둥근 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 아련함 · 눈 chestnut brown · a soft liner |
@@ -31355,8 +31742,10 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 코 코끝이 둥근 → 짧고 뭉툭한 들창코
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; hooded eyes, small size, level outer corners, wide-set; short rounded brows; rounded soft tip nose; small mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; receding soft chin; sleepy half-lidded eyes, small size, level outer corners, wide-set; short rounded brows; short snub nose; small mouth.
 ```
 
 ```text
@@ -31370,10 +31759,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 흐트러진 번 · 머리 길이 중간 길이 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 초반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
@@ -31386,8 +31775,10 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 흐트러진 번
 
+**외형 문구 늘리기:** 입술 윗입술이 활 모양인 → 윗입술이 M자인, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): compact face; receding soft chin; peach-blossom eyes, small size, level outer corners, close-set; short rounded brows; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): compact face; receding soft chin; peach-blossom eyes, small size, level outer corners, close-set; heavy upper lids; short rounded brows; rounded soft tip nose; M-shaped upper lip.
 ```
 
 ```text
@@ -31401,8 +31792,8 @@ HAIR: medium messy bun, wispy see-through bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
@@ -31419,8 +31810,10 @@ HAIR: medium messy bun, wispy see-through bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 해파리컷 → 흐트러진 번
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 쌍꺼풀이 또렷한 눈, 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; peach-blossom eyes, level outer corners, average spacing; long arched brows; broad low bridge nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; double-lidded eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick arched brows; broad low bridge nose; small mouth.
 ```
 
 ```text
@@ -31434,7 +31827,7 @@ HAIR: long messy bun, curtain bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -31454,8 +31847,10 @@ HAIR: long messy bun, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 각지고 선명한 얼굴형, 눈 간격 눈 하나 너비 안팎 → 눈 사이가 가까운 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 끝을 일자로 자른 컷
 
+**외형 문구 늘리기:** 눈매 가늘고 날카로운 눈 → 길고 가늘게 치켜올라간 여우눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; narrow eyes, level outer corners, close-set; straight medium brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): angular face, wide width; wide heavy chin; fox eyes, level outer corners, close-set; long thick lashes; straight medium brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -31468,11 +31863,11 @@ HAIR: medium blunt cut, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 짧고 코끝이 들린 |
-| 입 | 입이 작은 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
 | 인상 | 20대 초반 · 나른함 · 눈 jade green · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
@@ -31487,8 +31882,10 @@ HAIR: medium blunt cut, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 입술 입이 작은 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; peach-blossom eyes, level outer corners, average spacing; short rounded brows; short nose with upturned tip; small mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; receding soft chin; peach-blossom eyes, level outer corners, average spacing; short rounded brows; short nose with upturned tip; cat-like mouth.
 ```
 
 ```text
@@ -31501,8 +31898,8 @@ HAIR: flared bob (a short bob flaring out wide at the tips), swept-back fringe.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
@@ -31518,8 +31915,10 @@ HAIR: flared bob (a short bob flaring out wide at the tips), swept-back fringe.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 각지고 또렷한 턱, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 불꽃처럼 솟은 머리 → 높은 퐁파두르
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 쌍꺼풀이 또렷한 눈, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, level outer corners, average spacing; straight medium brows; balanced nose; straight even lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; double-lidded eyes, level outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; straight even lips.
 ```
 
 ```text
@@ -31532,8 +31931,8 @@ HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 도톰한 입술 |
@@ -31551,8 +31950,10 @@ HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; upturned eyes, upturned outer corners, average spacing; thick low brows; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; thick low brows; rounded soft tip nose; full lips.
 ```
 
 ```text
@@ -31565,8 +31966,8 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 도톰한 입술 |
@@ -31584,8 +31985,10 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 넓고 각진 사각 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): compact face, wide width; balanced jawline; cat eyes, level outer corners, average spacing; thick low brows; straight slender bridge nose; full lips.
+FACE (her own structure, not the style's default face): compact face, wide width; balanced jawline; soft full cheeks; fox eyes, level outer corners, average spacing; long thick lashes; thick low brows; straight slender bridge nose; full lips.
 ```
 
 ```text
@@ -31600,9 +32003,9 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), par
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
-| 입 | 입이 작은 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 짧고 뭉툭한 들창코 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 초반 · 영리함 · 눈 amber gold · a thin, neat eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -31619,8 +32022,10 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), par
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 입술 입이 작은 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length; narrow tapered chin; cat eyes, large size, level outer corners, close-set; long arched brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): heart-shaped face, short length; narrow tapered chin; cat eyes, large size, level outer corners, close-set; thick arched brows; short snub nose; cat-like mouth.
 ```
 
 ```text
@@ -31633,11 +32038,11 @@ HAIR: pixie cut, parted bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 곧은 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 중반 · 영리함 · 눈 honey-gold · a thin, neat eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -31654,8 +32059,10 @@ HAIR: pixie cut, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 보통, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 날개 옆머리 → 옆머리만 드릴
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 눈썹 가늘고 곧은 → 짧고 곧은, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; cat eyes, small size, level outer corners, wide-set; thin straight brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, level outer corners, wide-set; short straight brows; long nose with low tip; cat-like mouth.
 ```
 
 ```text
@@ -31668,8 +32075,8 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
@@ -31687,8 +32094,10 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; peach-blossom eyes, level outer corners, average spacing; fine soft arches; balanced nose; straight even lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, level outer corners, average spacing; fine soft arches; balanced nose; straight even lips.
 ```
 
 ```text
@@ -31701,11 +32110,11 @@ HAIR: short blunt cut, face-framing side locks.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 섹시 · 눈 soft magenta · a smoky winged eyeliner |
 | 체형 · 피부 | 피부 light |
@@ -31720,8 +32129,10 @@ HAIR: short blunt cut, face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 번개 지그재그 머리 → 끝을 일자로 자른 컷
 
+**외형 문구 늘리기:** 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; peach-blossom eyes, level outer corners, wide-set; fine soft arches; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; peach-blossom eyes, level outer corners, wide-set; fine soft arches; slim nose with a pointed tip; cat-like mouth.
 ```
 
 ```text
@@ -31734,9 +32145,9 @@ HAIR: medium blunt cut, straight bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
@@ -31755,8 +32166,10 @@ HAIR: medium blunt cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; narrow tapered chin; peach-blossom eyes, large size, level outer corners, wide-set; long arched brows; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face; narrow tapered chin; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, wide-set; long thick lashes; thick arched brows; small delicate nose; wide mouth.
 ```
 
 ```text
@@ -31769,7 +32182,7 @@ HAIR: medium asymmetric cut, straight bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 코끝이 둥근 |
@@ -31788,8 +32201,10 @@ HAIR: medium asymmetric cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 입술 얇은 입술 → 도톰한 입술 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 느슨한 해변 웨이브
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; almond eyes, small size, level outer corners, wide-set; straight medium brows; rounded soft tip nose; full lips.
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; almond eyes, small size, level outer corners, wide-set; straight medium brows; rounded soft tip nose; full lips.
 ```
 
 ```text
@@ -31802,11 +32217,11 @@ HAIR: medium beach waves, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 코끝이 둥근 |
-| 입 | 얇은 입술 |
+| 코 | 짧고 뭉툭한 들창코 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 느슨한 해변 웨이브 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
 | 인상 | 20대 중반 · 우아함 · 눈 crimson red · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
@@ -31821,8 +32236,10 @@ HAIR: medium beach waves, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 느슨한 해변 웨이브
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 코 코끝이 둥근 → 짧고 뭉툭한 들창코, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; drooping eyes, small size, downturned outer corners, wide-set; straight medium brows; rounded soft tip nose; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; soft full cheeks; sleepy half-lidded eyes, small size, downturned outer corners, wide-set; straight medium brows; short snub nose; softly downturned lips.
 ```
 
 ```text
@@ -31835,7 +32252,7 @@ HAIR: long beach waves, face-framing side locks.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 곧고 가는 콧대 |
@@ -31854,8 +32271,10 @@ HAIR: long beach waves, face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바람 날개 머리 → 파우호크
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, upturned outer corners, close-set; long arched brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, close-set; long arched brows; straight slender bridge nose; thin lips.
 ```
 
 ```text
@@ -31868,10 +32287,10 @@ HAIR: very short fauxhawk (a sharp fauxhawk with a raised central ridge), side-s
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
-| 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
-| 코 | 짧고 코끝이 들린 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 초반 · 밝음 · 눈 sapphire blue · no eyeliner |
@@ -31887,8 +32306,10 @@ HAIR: very short fauxhawk (a sharp fauxhawk with a raised central ridge), side-s
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈썹 가늘고 완만한 곡선 → 중간 두께의 직선 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 한쪽으로 넘긴 피시테일
 
+**외형 문구 늘리기:** 코 짧고 코끝이 들린 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 볼이 부드럽고 통통한, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): oval face; soft rounded jaw; almond eyes, level outer corners, wide-set; straight medium brows; short nose with upturned tip; full lips.
+FACE (her own structure, not the style's default face): oval face; soft rounded jaw; soft full cheeks; almond eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; short snub nose; full lips.
 ```
 
 ```text
@@ -31901,8 +32322,8 @@ HAIR: long fishtail braid, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 작고 여린 코 |
 | 입 | 아랫입술이 더 도톰한 |
@@ -31920,8 +32341,10 @@ HAIR: long fishtail braid, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 파도 끝 머리 → 한쪽으로 넘긴 피시테일
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; drooping eyes, downturned outer corners, wide-set; fine soft arches; small delicate nose; fuller lower lip.
+FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; high prominent cheekbones; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; fine soft arches; small delicate nose; fuller lower lip.
 ```
 
 ```text
@@ -31935,10 +32358,10 @@ HAIR: very long fishtail braid, curtain bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 굴곡 없이 곧은 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 초반 · 쿨함 · 눈 steel blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
@@ -31953,8 +32376,10 @@ HAIR: very long fishtail braid, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 끝을 일자로 자른 컷
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 입술 굴곡 없이 곧은 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; hooded eyes, level outer corners, close-set; angled brows; straight slender bridge nose; straight even lips.
+FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; sleepy half-lidded eyes, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -31967,11 +32392,11 @@ HAIR: medium blunt cut, straight bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
@@ -31986,8 +32411,10 @@ HAIR: medium blunt cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 물방울 끝 머리
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; hooded eyes, level outer corners, close-set; thick low brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, level outer corners, close-set; thick low brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -32001,10 +32428,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 곧은 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 위엄 · 눈 emerald green · a bold, defined eyeliner |
 | 체형 · 피부 | 피부 olive |
@@ -32021,8 +32448,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 동물귀 번 → 짝짝이 트윈테일
 
+**외형 문구 늘리기:** 눈썹 가늘고 곧은 → 짧고 곧은, 입술 보통 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, upturned outer corners, close-set; thin straight brows; balanced nose; medium lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, upturned outer corners, close-set; long thick lashes; short straight brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -32068,8 +32497,8 @@ HAIR: very long twin braids, straight bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 얇은 입술 |
@@ -32087,8 +32516,10 @@ HAIR: very long twin braids, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face; balanced jawline; peach-blossom eyes, level outer corners, wide-set; straight medium brows; aquiline nose with convex bridge; thin lips.
+FACE (her own structure, not the style's default face): softly rounded face; balanced jawline; high prominent cheekbones; doe eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; aquiline nose with convex bridge; thin lips.
 ```
 
 ```text
@@ -32102,7 +32533,7 @@ HAIR: medium petal curls (soft curls opening like petals around her face), no ba
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
@@ -32122,8 +32553,10 @@ HAIR: medium petal curls (soft curls opening like petals around her face), no ba
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; square broad jaw; peach-blossom eyes, downturned outer corners, wide-set; straight medium brows; balanced nose; small mouth.
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; peach-blossom eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; small mouth.
 ```
 
 ```text
@@ -32136,11 +32569,11 @@ HAIR: long petal curls (soft curls opening like petals around her face), no bang
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 곧은 생머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 초반 · 우수 · 눈 pale ice-blue · a soft dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
@@ -32155,8 +32588,10 @@ HAIR: long petal curls (soft curls opening like petals around her face), no bang
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 작고 부드러운 턱끝으로 모이는 V라인, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 입술 보통 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): v-line face; balanced jawline; hooded eyes, level outer corners, average spacing; thick low brows; straight slender bridge nose; medium lips.
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, level outer corners, average spacing; thick low brows; straight slender bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -32170,7 +32605,7 @@ HAIR: long straight, long side bangs covering one eye.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
@@ -32188,8 +32623,10 @@ HAIR: long straight, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 넓고 묵직한 턱끝 → 보통, 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 사방 뻗친 머리 → 떠 있는 머리
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; hooded eyes, level outer corners, wide-set; straight medium brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; sleepy half-lidded eyes, level outer corners, wide-set; straight medium brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -32202,11 +32639,11 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
-| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
 | 인상 | 20대 중반 · 당당 · 눈 soft magenta · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
@@ -32221,8 +32658,10 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 
 **조정:** [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바람 날개 머리 → 고리 트윈테일
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 올라간 고양이 입, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; almond eyes, small size, upturned outer corners, close-set; short rounded brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, upturned outer corners, close-set; long thick lashes; short rounded brows; straight slender bridge nose; cat-like mouth.
 ```
 
 ```text
@@ -32235,10 +32674,10 @@ HAIR: long looped twin tails (twin tails looped back up into two rings), side-sw
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 · 광대 광대가 높고 도드라진 |
 | 눈 | 끝이 올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 코끝이 둥근 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 중간 길이 · 앞머리 가운데를 가른 앞머리 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
@@ -32256,8 +32695,10 @@ HAIR: long looped twin tails (twin tails looped back up into two rings), side-sw
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 넓고 묵직한 턱끝, 눈매 큰 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 코 코끝이 둥근 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; upturned eyes, large size, upturned outer corners, average spacing; angled brows; rounded soft tip nose; wide mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; high prominent cheekbones; upturned eyes, large size, upturned outer corners, average spacing; angled brows; short snub nose; wide mouth.
 ```
 
 ```text
@@ -32271,7 +32712,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 끝이 올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
@@ -32291,8 +32732,10 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; upturned eyes, small size, upturned outer corners, average spacing; thick low brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; upturned eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -32306,10 +32749,10 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
 | 인상 | 20대 초반 · 몽환 · 눈 silver grey · a soft shimmer liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
@@ -32324,8 +32767,10 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 인어 웨이브
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 얇은 입술 → 입꼬리가 올라간 고양이 입
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, level outer corners, wide-set; angled brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; fox eyes, level outer corners, wide-set; angled brows; straight slender bridge nose; cat-like mouth.
 ```
 
 ```text
@@ -32338,9 +32783,9 @@ HAIR: mermaid waves (loose mermaid waves to the waist), choppy bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아몬드형 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
@@ -32357,8 +32802,10 @@ HAIR: mermaid waves (loose mermaid waves to the waist), choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 넓고 각진 사각 턱, 코 작고 여린 코 → 콧대가 낮고 넓은, 입술 도톰한 입술 → 아랫입술이 더 도톰한 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 파도 끝 머리 → 한쪽으로 넘긴 피시테일
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): oval face; square broad jaw; almond eyes, level outer corners, wide-set; fine soft arches; broad low bridge nose; fuller lower lip.
+FACE (her own structure, not the style's default face): oval face; square broad jaw; soft full cheeks; almond eyes, level outer corners, wide-set; faint pale brows; broad low bridge nose; fuller lower lip.
 ```
 
 ```text
@@ -32371,10 +32818,10 @@ HAIR: long fishtail braid, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
+| 눈썹 | 굵고 시원하게 휜 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 위엄 · 눈 rose pink · a bold, defined eyeliner |
@@ -32392,8 +32839,10 @@ HAIR: long fishtail braid, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; drooping eyes, downturned outer corners, wide-set; long arched brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; drooping eyes, downturned outer corners, wide-set; thick arched brows; short snub nose; full lips.
 ```
 
 ```text
@@ -32438,7 +32887,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction), long 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입이 넓은 |
@@ -32454,8 +32903,10 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction), long 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈 [머리] 같은 계열 종과 머리가 똑같아 파도 끝 머리 → 물방울 끝 머리
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; hooded eyes, small size, level outer corners, average spacing; short rounded brows; broad low bridge nose; wide mouth.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; sleepy half-lidded eyes, small size, level outer corners, average spacing; long thick lashes; short rounded brows; broad low bridge nose; wide mouth.
 ```
 
 ```text
@@ -32469,8 +32920,8 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 가늘고 곧은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 보통 |
 | 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
@@ -32487,8 +32938,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 동물귀 번 → 바닥까지 긴 머리
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 눈썹 가늘고 곧은 → 짧고 곧은, 눈매 디테일 없음 → 길고 짙은 속눈썹(원작 단서)
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; cat eyes, level outer corners, wide-set; thin straight brows; straight slender bridge nose; medium lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; fox eyes, level outer corners, wide-set; long thick lashes; short straight brows; straight slender bridge nose; medium lips.
 ```
 
 ```text
@@ -32501,11 +32954,11 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 코끝이 둥근 |
-| 입 | 보통 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 |
 | 인상 | 20대 중반 · 나른함 · 눈 honey-gold · a soft smudged liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
@@ -32520,8 +32973,10 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈 간격 눈 하나 너비 안팎 → 눈 사이가 가까운, 입술 도톰한 입술 → 보통
 
+**외형 문구 늘리기:** 입술 보통 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; open rounded eyes, level outer corners, close-set; fine soft arches; rounded soft tip nose; medium lips.
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; open rounded eyes, level outer corners, close-set; long thick lashes; fine soft arches; rounded soft tip nose; softly downturned lips.
 ```
 
 ```text
@@ -32535,7 +32990,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
@@ -32555,8 +33010,10 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, small size, level outer corners, average spacing; long arched brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; cat eyes, small size, level outer corners, average spacing; long thick lashes; long arched brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -32569,8 +33026,8 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
@@ -32590,8 +33047,10 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; upturned eyes, upturned outer corners, close-set; thick low brows; long nose with low tip; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, close-set; thick low brows; long nose with low tip; wide mouth.
 ```
 
 ```text
@@ -32605,10 +33064,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 | 옅고 흐린 |
 | 코 | 코끝이 둥근 |
-| 입 | 굴곡 없이 곧은 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 몽환 · 눈 rose pink · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
@@ -32625,8 +33084,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 구름 머리 → 고리 트윈테일
 
+**외형 문구 늘리기:** 눈매 아래 눈꺼풀이 부드럽게 휜 도화눈 → 크고 둥근 사슴눈, 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 입술 굴곡 없이 곧은 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; peach-blossom eyes, large size, level outer corners, close-set; fine soft arches; rounded soft tip nose; straight even lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; doe eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; faint pale brows; rounded soft tip nose; softly downturned lips.
 ```
 
 ```text
@@ -32639,8 +33100,8 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), strai
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
@@ -32660,8 +33121,10 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), strai
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 뾰족 솟은 머리 → 해파리컷
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; peach-blossom eyes, small size, level outer corners, wide-set; angled brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; long nose with low tip; thin lips.
 ```
 
 ```text
@@ -32674,8 +33137,8 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 코끝이 둥근 |
 | 입 | 윗입술이 활 모양인 |
@@ -32695,8 +33158,10 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; hooded eyes, large size, level outer corners, close-set; long arched brows; rounded soft tip nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; high prominent cheekbones; hooded eyes, large size, level outer corners, close-set; long thick lashes; long arched brows; rounded soft tip nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -32745,7 +33210,7 @@ HAIR: very long high ponytail, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 가늘고 곧은 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -32765,8 +33230,10 @@ HAIR: very long high ponytail, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 좌우 길이가 다른 비대칭컷
 
+**외형 문구 늘리기:** 눈매 끝이 올라간 눈 → 길고 가늘게 치켜올라간 여우눈
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; upturned eyes, upturned outer corners, close-set; thin straight brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; fox eyes, upturned outer corners, close-set; thin straight brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -32779,7 +33246,7 @@ HAIR: long asymmetric cut, face-framing side locks.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 끝이 올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 짧고 둥근 |
 | 코 | 보통 |
@@ -32800,8 +33267,10 @@ HAIR: long asymmetric cut, face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; upturned eyes, upturned outer corners, wide-set; short rounded brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; high prominent cheekbones; upturned eyes, upturned outer corners, wide-set; short rounded brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -32815,10 +33284,10 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
-| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
-| 눈썹 | 가늘고 곧은 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 작고 여린 코 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 냉미녀 · 눈 crimson red · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
@@ -32835,8 +33304,10 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈썹 중간 두께의 직선 → 가늘고 곧은
 
+**외형 문구 늘리기:** 눈썹 가늘고 곧은 → 짧고 곧은, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): oval face; soft rounded jaw; open rounded eyes, level outer corners, average spacing; thin straight brows; small delicate nose; thin lips.
+FACE (her own structure, not the style's default face): oval face; soft rounded jaw; open rounded eyes, level outer corners, average spacing; long thick lashes; short straight brows; small delicate nose; softly downturned lips.
 ```
 
 ```text
@@ -32850,7 +33321,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
@@ -32870,8 +33341,10 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 넓고 각진 사각 턱, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 높이 묶은 포니테일 → 높은 퐁파두르
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, upturned outer corners, close-set; straight medium brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, upturned outer corners, close-set; long thick lashes; straight medium brows; long nose with low tip; thin lips.
 ```
 
 ```text
@@ -32885,10 +33358,10 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
 | 인상 | 20대 중반 · 신비 · 눈 sapphire blue · a dark smoky liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 deep |
@@ -32905,8 +33378,10 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 한쪽만 밀고 나머지는 긴 머리
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; cat eyes, small size, level outer corners, wide-set; straight medium brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; fox eyes, small size, level outer corners, wide-set; straight medium brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -32919,8 +33394,8 @@ HAIR: side-shaved long hair, long side bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 코끝이 둥근 |
 | 입 | 얇은 입술 |
@@ -32940,8 +33415,10 @@ HAIR: side-shaved long hair, long side bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 각지고 또렷한 턱, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; hooded eyes, level outer corners, wide-set; straight medium brows; rounded soft tip nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; hooded eyes, level outer corners, wide-set; long thick lashes; straight medium brows; rounded soft tip nose; thin lips.
 ```
 
 ```text
@@ -32955,7 +33432,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 끝이 올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈 | 끝이 올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입이 넓은 |
@@ -32975,8 +33452,10 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 끝이 올라간 눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; wide heavy chin; upturned eyes, small size, upturned outer corners, average spacing; straight medium brows; prominent defined nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, wide width; wide heavy chin; upturned eyes, small size, upturned outer corners, average spacing; long thick lashes; straight medium brows; prominent defined nose; wide mouth.
 ```
 
 ```text
@@ -32989,7 +33468,7 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
@@ -33008,8 +33487,10 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; straight medium brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, average spacing; straight medium brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -33022,7 +33503,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
@@ -33041,8 +33522,10 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 히메컷
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; phoenix eyes, upturned outer corners, close-set; angled brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, close-set; angled brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -33055,11 +33538,11 @@ HAIR: long hime cut, straight bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 가늘고 곧은 |
 | 코 | 콧대가 낮고 넓은 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
 | 인상 | 20대 중반 · 도도 · 눈 silver grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
@@ -33074,8 +33557,10 @@ HAIR: long hime cut, straight bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 뾰족 끝 포니테일 → 옆머리만 드릴
 
+**외형 문구 늘리기:** 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; square broad jaw; phoenix eyes, upturned outer corners, average spacing; thin straight brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, average spacing; thin straight brows; broad low bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -33088,9 +33573,9 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 중간 두께의 직선 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 작고 여린 코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
@@ -33109,8 +33594,10 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 뒤로 물러난, 눈매 큰 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈썹 중간 두께의 직선 → 짧고 곧은, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; hooded eyes, level outer corners, close-set; straight medium brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; high prominent cheekbones; sleepy half-lidded eyes, level outer corners, close-set; short straight brows; small delicate nose; full lips.
 ```
 
 ```text
@@ -33156,8 +33643,8 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
@@ -33175,8 +33662,10 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 길고 세련된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 잎사귀 층 머리 → 한 갈래 땋은 머리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; cat eyes, level outer corners, close-set; angled brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; cat eyes, level outer corners, close-set; heavy upper lids; angled brows; small delicate nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -33190,10 +33679,10 @@ HAIR: very long braid, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 피부 pale |
@@ -33208,8 +33697,10 @@ HAIR: very long braid, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 눈매 강하게 치켜올라간 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 얇은 입술 → 입꼬리가 살짝 내려간
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; cat eyes, level outer corners, wide-set; straight medium brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; fox eyes, level outer corners, wide-set; straight medium brows; balanced nose; softly downturned lips.
 ```
 
 ```text
@@ -33223,8 +33714,8 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
-| 눈썹 | 중간 두께의 직선 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 | 짧고 곧은 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
@@ -33241,8 +33732,10 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형, 턱선 · 턱끝 넓고 각진 사각 턱 → 보통, 눈매 큰 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈, 코 보통 → 콧대가 낮고 넓은 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 한쪽만 밀고 나머지는 긴 머리
 
+**외형 문구 늘리기:** 눈썹 중간 두께의 직선 → 짧고 곧은, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; cat eyes, small size, level outer corners, wide-set; straight medium brows; broad low bridge nose; thin lips.
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; cat eyes, small size, level outer corners, wide-set; heavy upper lids; short straight brows; broad low bridge nose; thin lips.
 ```
 
 ```text
@@ -33255,11 +33748,11 @@ HAIR: side-shaved long hair, asymmetric bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
-| 입 | 도톰한 입술 |
+| 코 | 가늘고 코끝이 뾰족한 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 도발 · 눈 garnet red · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 deep |
@@ -33274,8 +33767,10 @@ HAIR: side-shaved long hair, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 짧고 응축된 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 입술 도톰한 입술 → 윗입술이 M자인, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; cat eyes, level outer corners, wide-set; angled brows; small delicate nose; full lips.
+FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; high prominent cheekbones; fox eyes, level outer corners, wide-set; heavy upper lids; angled brows; slim nose with a pointed tip; M-shaped upper lip.
 ```
 
 ```text
@@ -33289,7 +33784,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 턱끝이 길고 턱선이 또렷한 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
@@ -33309,8 +33804,10 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; phoenix eyes, upturned outer corners, wide-set; angled brows; long nose with low tip; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; phoenix eyes, upturned outer corners, wide-set; heavy upper lids; angled brows; long nose with low tip; wide mouth.
 ```
 
 ```text
@@ -33324,7 +33821,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), swept-back 
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
@@ -33344,8 +33841,10 @@ HAIR: long winged sidelocks (side locks swept out like small wings), swept-back 
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 세로로 말린 드릴 컬
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; peach-blossom eyes, level outer corners, average spacing; angled brows; balanced nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; peach-blossom eyes, level outer corners, average spacing; heavy upper lids; angled brows; balanced nose; bow-shaped upper lip.
 ```
 
 ```text
@@ -33359,7 +33858,7 @@ HAIR: very long ringlet curls, long side bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -33379,8 +33878,10 @@ HAIR: very long ringlet curls, long side bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; wide heavy chin; phoenix eyes, upturned outer corners, close-set; feathered full brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, wide width; wide heavy chin; phoenix eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -33393,8 +33894,8 @@ HAIR: very long high ponytail, side-swept bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
@@ -33414,8 +33915,10 @@ HAIR: very long high ponytail, side-swept bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리, 눈썹 중간 두께의 직선 → 바깥에서 꺾이는 사선 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 한쪽만 밀고 나머지는 긴 머리
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, upturned outer corners, wide-set; angled brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, wide-set; long thick lashes; angled brows; long nose with low tip; thin lips.
 ```
 
 ```text
@@ -33428,8 +33931,8 @@ HAIR: side-shaved long hair, asymmetric bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
@@ -33449,8 +33952,10 @@ HAIR: side-shaved long hair, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 층감이 강한 울프컷 → 뒤로 넘긴 스타일
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; angled brows; long nose with low tip; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; long nose with low tip; wide mouth.
 ```
 
 ```text
@@ -33463,8 +33968,8 @@ HAIR: long slicked back, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 가늘고 곧은 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
@@ -33484,8 +33989,10 @@ HAIR: long slicked back, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 잎사귀 층 머리 → 포니테일
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, small size, level outer corners, wide-set; thin straight brows; balanced nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; thin lips.
 ```
 
 ```text
@@ -33498,10 +34005,10 @@ HAIR: long ponytail, parted bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 길고 턱선이 또렷한 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 길고 턱선이 또렷한 · 광대 광대가 높고 도드라진 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 곧고 가는 콧대 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 초반 · 온화 · 눈 emerald green · no eyeliner |
@@ -33517,8 +34024,10 @@ HAIR: long ponytail, parted bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 턱선과 골격이 날카로운 얼굴형, 턱선 · 턱끝 부드럽고 둥근 턱 → 턱끝이 길고 턱선이 또렷한, 눈매 큰 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 트윈테일 → 머리를 둘러 땋은 왕관형
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 곧고 가는 콧대 → 가늘고 코끝이 뾰족한, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): sharp face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; peach-blossom eyes, small size, level outer corners, close-set; fine soft arches; straight slender bridge nose; small mouth.
+FACE (her own structure, not the style's default face): sharp face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, close-set; faint pale brows; slim nose with a pointed tip; small mouth.
 ```
 
 ```text
@@ -33531,8 +34040,8 @@ HAIR: very long crown braid, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 보통 · 보통 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
@@ -33552,8 +34061,10 @@ HAIR: very long crown braid, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 아몬드형 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 얼굴형 부드럽고 둥근 얼굴형 → 볼살이 통통한 앳된 얼굴(성인), 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; hooded eyes, downturned outer corners, wide-set; long arched brows; small delicate nose; small mouth.
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; sleepy half-lidded eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; long arched brows; small delicate nose; small mouth.
 ```
 
 ```text
@@ -33566,11 +34077,11 @@ HAIR: short curly, long side bangs covering one eye.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 보통 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 몽환 · 눈 emerald green · a soft shimmer liner |
 | 체형 · 피부 | 피부 olive |
@@ -33587,8 +34098,10 @@ HAIR: short curly, long side bangs covering one eye.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 입술 윗입술이 활 모양인 → 윗입술이 M자인, 광대 · 볼 없음 → 볼이 부드럽고 통통한
+
 ```text
-FACE (her own structure, not the style's default face): compact face; balanced jawline; drooping eyes, downturned outer corners, wide-set; long arched brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): compact face; balanced jawline; soft full cheeks; sleepy half-lidded eyes, downturned outer corners, wide-set; long arched brows; small delicate nose; M-shaped upper lip.
 ```
 
 ```text
@@ -33601,8 +34114,8 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), long si
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 넓은 |
@@ -33622,8 +34135,10 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 균형 잡힌 타원형 → 이마가 넓고 턱이 가는 하트형, 턱선 · 턱끝 넓고 묵직한 턱끝 → 보통, 눈매 가늘고 날카로운 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 눈매 눈두덩이 살짝 덮인 눈 → 반쯤 감긴 나른한 눈, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; hooded eyes, level outer corners, close-set; thick low brows; rounded soft tip nose; wide mouth.
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; high prominent cheekbones; sleepy half-lidded eyes, level outer corners, close-set; long thick lashes; thick low brows; rounded soft tip nose; wide mouth.
 ```
 
 ```text
@@ -33636,9 +34151,9 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
-| 눈썹 | 길고 바깥 아치가 선명한 |
+| 눈썹 | 굵고 시원하게 휜 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 가운데를 가른 앞머리 |
@@ -33657,8 +34172,10 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 코 보통 → 크고 또렷한 코 긴 얼굴 겹침을 줄임(2026-11-09) — 얼굴 폭 좁은 얼굴 → 보통, 턱선 · 턱끝 턱끝이 길고 턱선이 또렷한 → 아래로 갈수록 좁아지는 턱끝
 
+**외형 문구 늘리기:** 눈썹 길고 바깥 아치가 선명한 → 굵고 시원하게 휜, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; drooping eyes, downturned outer corners, average spacing; long arched brows; prominent defined nose; thin lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, downturned outer corners, average spacing; thick arched brows; prominent defined nose; thin lips.
 ```
 
 ```text
@@ -33672,10 +34189,10 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 길고 코끝이 내려온 |
-| 입 | 윗입술이 활 모양인 |
+| 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
 | 인상 | 20대 중반 · 섹시 · 눈 charcoal grey · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
@@ -33692,8 +34209,10 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 강하게 치켜올라간 눈 → 눈두덩이 살짝 덮인 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 물방울 끝 머리 → 세로로 말린 드릴 컬
 
+**외형 문구 늘리기:** 입술 윗입술이 활 모양인 → 윗입술이 M자인, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; hooded eyes, upturned outer corners, close-set; long arched brows; long nose with low tip; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; hooded eyes, upturned outer corners, close-set; long thick lashes; long arched brows; long nose with low tip; M-shaped upper lip.
 ```
 
 ```text
@@ -33706,10 +34225,10 @@ HAIR: very long ringlet curls, asymmetric bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
-| 눈썹 | 가늘고 완만한 곡선 |
-| 코 | 작고 여린 코 |
+| 눈썹 | 옅고 흐린 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 반묶음 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 |
 | 인상 | 20대 중반 · 위엄 · 눈 jade green · a bold, defined eyeliner |
@@ -33725,8 +34244,10 @@ HAIR: very long ringlet curls, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 잎사귀 층 머리 → 반묶음
 
+**외형 문구 늘리기:** 눈썹 가늘고 완만한 곡선 → 옅고 흐린, 코 작고 여린 코 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; peach-blossom eyes, large size, level outer corners, close-set; fine soft arches; small delicate nose; wide mouth.
+FACE (her own structure, not the style's default face): heart-shaped face; narrow tapered chin; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, close-set; faint pale brows; short snub nose; wide mouth.
 ```
 
 ```text
@@ -33739,7 +34260,7 @@ HAIR: very long half-up, curtain bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 볼록한 매부리코 |
@@ -33760,8 +34281,10 @@ HAIR: very long half-up, curtain bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 눈꼬리가 길게 올라간 봉황눈, 눈꼬리 각도 수평 → 올라간 눈꼬리 [머리] 같은 계열 종과 머리가 똑같아 번개 지그재그 머리 → 좌우 길이가 다른 비대칭컷
 
+**외형 문구 늘리기:** 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; straight medium brows; aquiline nose with convex bridge; medium lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; straight medium brows; aquiline nose with convex bridge; medium lips.
 ```
 
 ```text
@@ -33775,7 +34298,7 @@ HAIR: long asymmetric cut, asymmetric bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
-| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 도톰한 입술 |
@@ -33795,8 +34318,10 @@ HAIR: long asymmetric cut, asymmetric bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 눈매 아몬드형 눈 → 아래 눈꺼풀이 부드럽게 휜 도화눈 [머리] 진화 계열의 머리 잇기 규칙에 맞추려고 잎사귀 층 머리 → 거대 한 갈래 땋기
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 무거운 윗눈꺼풀
+
 ```text
-FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; peach-blossom eyes, downturned outer corners, close-set; long arched brows; long nose with low tip; full lips.
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; peach-blossom eyes, downturned outer corners, close-set; heavy upper lids; long arched brows; long nose with low tip; full lips.
 ```
 
 ```text
@@ -33810,7 +34335,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
@@ -33830,8 +34355,10 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 눈꼬리가 길게 올라간 봉황눈
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 눈 밑 도톰한 애교살
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; phoenix eyes, upturned outer corners, wide-set; angled brows; balanced nose; wide mouth.
+FACE (her own structure, not the style's default face): sharp face, wide width; angular defined jaw; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; wide mouth.
 ```
 
 ```text
@@ -33844,8 +34371,8 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
@@ -33865,8 +34392,10 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 강하게 치켜올라간 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 올라간 눈꼬리 → 처진 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 사자 갈기 → 층감이 강한 울프컷
 
+**외형 문구 늘리기:** 눈매 살짝 처진 부드러운 눈 → 반쯤 감긴 나른한 눈, 광대 · 볼 없음 → 광대가 높고 도드라진, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; drooping eyes, downturned outer corners, wide-set; thick low brows; long nose with low tip; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; thick low brows; long nose with low tip; thin lips.
 ```
 
 ```text
@@ -33880,7 +34409,7 @@ HAIR: long wolf cut, choppy bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 도톰한 입술 |
@@ -33900,8 +34429,10 @@ HAIR: long wolf cut, choppy bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 좌우 길이가 다른 비대칭컷
 
+**외형 문구 늘리기:** 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): sharp face; angular defined jaw; cat eyes, small size, level outer corners, wide-set; straight medium brows; balanced nose; full lips.
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; cat eyes, small size, level outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; full lips.
 ```
 
 ```text
@@ -33914,11 +34445,11 @@ HAIR: medium asymmetric cut, face-framing side locks.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
-| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 곧고 가는 콧대 |
-| 입 | 얇은 입술 |
+| 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 영리함 · 눈 deep navy-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
@@ -33935,8 +34466,10 @@ HAIR: medium asymmetric cut, face-framing side locks.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 얼굴형 각지고 선명한 얼굴형 → 턱선과 골격이 날카로운 얼굴형, 눈매 가늘고 날카로운 눈 → 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈, 코 보통 → 곧고 가는 콧대 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 칼날 직선 머리 → 옆/뒤를 밀어낸 언더컷
 
+**외형 문구 늘리기:** 눈매 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 → 길고 가늘게 치켜올라간 여우눈, 입술 얇은 입술 → 입꼬리가 살짝 내려간, 광대 · 볼 없음 → 광대 아래가 살짝 패인 갸름한 볼
+
 ```text
-FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; cat eyes, upturned outer corners, wide-set; straight medium brows; straight slender bridge nose; thin lips.
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, wide-set; straight medium brows; straight slender bridge nose; softly downturned lips.
 ```
 
 ```text
@@ -33949,10 +34482,10 @@ HAIR: medium undercut, no bangs.
 
 | 묶음 | 설계 |
 |---|---|
-| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 | 바깥에서 꺾이는 사선 |
-| 코 | 작고 여린 코 |
+| 코 | 짧고 뭉툭한 들창코 |
 | 입 | 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
 | 인상 | 20대 중반 · 위엄 · 눈 sapphire blue · a bold, defined eyeliner |
@@ -33970,8 +34503,10 @@ HAIR: medium undercut, no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 큰 눈 → 살짝 처진 부드러운 눈, 눈꼬리 각도 수평 → 처진 눈꼬리 [머리] 많이 쓴 헤어스타일이라 고르게 나누려고 바위 단층 머리 → 높은 퐁파두르
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 짧고 뭉툭한 들창코, 광대 · 볼 없음 → 광대가 높고 도드라진
+
 ```text
-FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; drooping eyes, large size, downturned outer corners, wide-set; angled brows; small delicate nose; straight even lips.
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; high prominent cheekbones; drooping eyes, large size, downturned outer corners, wide-set; angled brows; short snub nose; straight even lips.
 ```
 
 ```text
@@ -33985,9 +34520,9 @@ HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 묶음 | 설계 |
 |---|---|
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 보통 · 보통 |
-| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 | 길고 바깥 아치가 선명한 |
-| 코 | 작고 여린 코 |
+| 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
 | 인상 | 20대 중반 · 신비 · 눈 amethyst purple · a dark smoky liner |
@@ -34005,8 +34540,10 @@ HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 
 **조정:** 다른 종과 넷 이상 겹쳐 원작 단서의 다음 후보로 옮김 — 턱선 · 턱끝 부드럽고 둥근 턱 → 보통, 눈매 강하게 치켜올라간 눈 → 눈두덩이 살짝 덮인 눈
 
+**외형 문구 늘리기:** 코 작고 여린 코 → 가늘고 코끝이 뾰족한, 눈매 디테일 없음 → 길고 짙은 속눈썹
+
 ```text
-FACE (her own structure, not the style's default face): heart-shaped face, short length; balanced jawline; hooded eyes, upturned outer corners, wide-set; long arched brows; small delicate nose; bow-shaped upper lip.
+FACE (her own structure, not the style's default face): heart-shaped face, short length; balanced jawline; hooded eyes, upturned outer corners, wide-set; long thick lashes; long arched brows; slim nose with a pointed tip; bow-shaped upper lip.
 ```
 
 ```text
