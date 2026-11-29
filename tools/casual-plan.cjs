@@ -242,7 +242,7 @@ function planBatch(o, S, entries, look, cards, attempt) {
     const avoid = o.avoid.map(a => { const m = /^(.+?):(\d+)?:(\w+)=(.+)$/.exec(a); if (!m) throw new Error('--avoid 는 카드:컷:칸=값'); return m; })
       .filter(m => m[1] === card).map(m => ({ cut: m[2] ? Number(m[2]) : null, field: m[3], value: m[4] }));
     /* 버전마다 칸이 다르다 — 없는 칸을 피하라고 하면 아무것도 안 피하고 조용히 지나간다 */
-    const FIELDS = o.v2 ? ['era', 'place', 'ofam', 'item', 'ocolor', 'shade', 'situ', 'group', 'posture', 'body', 'frame', 'use', 'expr', 'cosplay'] : ['era', 'place', 'act', 'ofam', 'item', 'ocolor', 'shade', 'situ', 'group', 'pose', 'orient', 'frame', 'lens', 'expr', 'cosplay'];
+    const FIELDS = o.v2 ? ['era', 'place', 'ofam', 'item', 'ocolor', 'shade', 'situ', 'group', 'posture', 'body', 'frame', 'use', 'expr', 'cosplay', 'event', 'evkind'] : ['era', 'place', 'act', 'ofam', 'item', 'ocolor', 'shade', 'situ', 'group', 'pose', 'orient', 'frame', 'lens', 'expr', 'cosplay'];
     for (const x of avoid) if (!FIELDS.includes(x.field)) throw new Error('--avoid 칸 ' + x.field + ' 는 ' + (o.v2 ? '버전2' : '버전1(--v1)') + ' 에 없다 — ' + FIELDS.join('·'));
     const comparisonEntries = entries.filter(e => !o.cards.includes(e.card));
     /* 뒤에 정할 다시 채우기 캐릭터의 등록된 컷 — 지금 정하는 컷이 그것과 겹치면 안 된다 */
@@ -332,7 +332,10 @@ function show(o, res) {
         continue;
       }
       if (c.kept) { lines.push('  ' + c.cut + '번 등록됨 — ' + pathText(c)); continue; }
-      if (c.treeV === 2) lines.push('  ' + c.cut + '번 ' + (P.isRequired(TREE, c) ? '★ ' : '') + pathText(c) + ' · 표정 ' + (c.expr || '—') + ' [버전2]');
+      /* 사건(2026-11-29 — 계획 컷의 event · 자유 장면의 evkind, 표 data/casual-tree-v2.json events · event_kinds) */
+      const evRow = c.event && (TREE2.events || []).find(r => r.key === c.event), kdRow = c.evkind && (TREE2.event_kinds || []).find(r => r.key === c.evkind);
+      const evText = evRow ? ' · ◆ 사건 ' + evRow.ko : kdRow ? ' · ◆ 사건 종류 ' + kdRow.ko + '(맡은 쪽이 짓는다)' : '';
+      if (c.treeV === 2) lines.push('  ' + c.cut + '번 ' + (P.isRequired(TREE, c) ? '★ ' : '') + pathText(c) + ' · 표정 ' + (c.expr || '—') + evText + ' [버전2]');
       else lines.push('  ' + c.cut + '번 ' + (P.isRequired(TREE, c) ? '★ ' : '') + pathText(c) + ' · 표정 ' + (c.expr || '—') + ' · 자세 ' + (c.pose || '하는 일대로') + ' · 방향 ' + c.orient + ' · 프레이밍 ' + c.frame + ' · 화각 ' + c.lens);
       if (c.cosplay) lines.push(cosplayText(c));
       lines.push('       세부 강도 ' + ['overall_intensity', 'skin_exposure', 'action_level', 'source_influence', 'separates_preference'].map(k => c.axes[k]).join(' / ') +

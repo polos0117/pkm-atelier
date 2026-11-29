@@ -1,0 +1,132 @@
+/* 일상컷 사건(2026-11-29 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인이 무엇일까 … 특별한 상황에 대한 설정이 없는것 같아」 → 「5가지 다 넣어도 좋을 거 같은 아이디어네」).
+   node tests/casual-events.cjs
+   - 표(data/casual-tree-v2.json events · event_kinds): 열쇠가 안 겹치고, 종류 · 표정 · 장소 특징 · 장소 · 묶음 · 날씨 · 시간대 · 프레이밍이 다 있는 값이고, 영어 칸에 한글이 없다. 종류마다 사건이 있고 장소 대부분에 고를 사건이 있다
+   - 계획기(lib/casual-plan.js planV2 4e): 열 장이면 계획 장면 EVENT_N 장까지 사건(넓은 컷 · 상황 노출 · 순간 · 코스튬 · 자유 장면과 안 겹침), 자유 장면(sfree · xfree)엔 사건 종류,
+     한 캐릭터 안에서 종류가 안 겹치고, 환경 컷 WIDE_MIN 장, 여러 캐릭터에 걸쳐 사건이 퍼지고(같은 사건이 연달아 안 나온다), 매번 tools/casual-ledger.py check 통과, 피할 값(event · evkind)
+   - 지시문(tools/prompt-pack.cjs): 사건 컷엔 EVENT · ACTION 줄이 있고 자세 · 손 · 다리 · 시선 줄이 없다, 자유 장면엔 사건 종류 주문, 다른 컷은 그대로 */
+'use strict';
+const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm'), cp = require('node:child_process');
+const assert = require('node:assert/strict');
+const ROOT = path.resolve(__dirname, '..');
+const P = require('../lib/casual-plan.js');
+const C2 = globalThis.AtelierCasualTreeV2 || (require('../lib/casual-tree.js'), require('../lib/casual-tree-v2.js'), globalThis.AtelierCasualTreeV2);
+const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib/prompt-spec.js'), 'utf8'), c);
+const S = c.window.AtelierSpec;
+const tree = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree-v2.json'), 'utf8'));
+const t = C2.make(tree2, tree), subject = { gen: 1 };
+const EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key);
+
+/* 1. 표 */
+{
+  const HAN = /[가-힣]/, places = C2.allPlaces(t).map(p => p.key), groups = new Set(C2.allPlaces(t).map(p => p.group)), feats = Object.keys(tree2.has);
+  const exprs = Object.keys(tree2.expressions), weathers = [''].concat(tree2.weather.map(w => w.key)), times = [''].concat(tree2.times.map(x => x.key)), frames = Object.keys(tree2.frames), eras = tree.eras.map(e => e.key);
+  assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다'); assert.equal(new Set(EV.map(r => r.key)).size, EV.length, '사건 열쇠가 겹친다');
+  for (const k of KD) assert(k.ko && HAN.test(k.ko) && k.en && !HAN.test(k.en), '종류 ' + k.key + ' 이름');
+  for (const r of EV) {
+    const w = '사건 ' + r.key;
+    assert(kinds.includes(r.kind), w + ' 종류 ' + r.kind);
+    assert(r.ko && HAN.test(r.ko) && r.en && !HAN.test(r.en) && !/[.]$/.test(r.en) && (!r.world || (!HAN.test(r.world) && !/[.]$/.test(r.world))), w + ' 글(영어 칸에 한글 · 끝 마침표 없음)');
+    assert(r.exprs && r.exprs.length >= 2 && r.exprs.every(e => exprs.includes(e)), w + ' 표정 ' + r.exprs);
+    for (const k of ['needs', 'needs_any', 'not_has']) for (const f of r[k] || []) assert(feats.includes(f), w + ' 장소 특징 ' + f);
+    for (const p of r.places || []) assert(p[0] === '@' ? groups.has(p.slice(1)) : places.includes(p), w + ' 장소 ' + p);
+    for (const x of r.weather || []) assert(weathers.includes(x), w + ' 날씨 ' + x);
+    for (const x of r.times || []) assert(times.includes(x), w + ' 시간대 ' + x);
+    for (const x of r.frames || []) assert(frames.includes(x), w + ' 프레이밍 ' + x);
+    for (const x of r.eras || []) assert(eras.includes(x), w + ' 시대 ' + x);
+    assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
+  }
+  for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
+  /* 장소마다 고를 사건 — 넓은 컷 기준. 사건이 하나도 없는 장소는 없고, 셋 이상인 곳이 대부분 */
+  const here = C2.allPlaces(t).filter(p => tree2.places[p.key]).map(p => EV.filter(r => P.eventOk(t, { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', weather: '', time: '' }, r)).length);
+  assert(here.every(n => n >= 1), '사건이 하나도 없는 장소가 있다'); assert(here.filter(n => n >= 3).length / here.length > 0.85, '장소 대부분에 사건이 셋은 있어야 한다');
+  assert.deepEqual(P.EVENT_FRAMES, ['environmental', 'full_body', 'three_quarter']);
+}
+
+/* 2. 계획기 */
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-events-'));
+const LEDGER = path.join(tmp, 'casual-ledger.json'), PLAN = path.join(tmp, 'plan.json');
+const check = (entries, plan) => {
+  fs.writeFileSync(LEDGER, JSON.stringify({ entries })); fs.writeFileSync(PLAN, JSON.stringify(plan));
+  try { cp.execFileSync('python3', ['tools/casual-ledger.py', 'check', PLAN, '--ledger', LEDGER, '--repos', tmp], { cwd: ROOT, stdio: 'pipe' }); return ''; } catch (e) { return String(e.stdout); }
+};
+const at = i => new Date(Date.UTC(2026, 10, 1) + i * 36e5).toISOString();
+function planOne(entries, card, opts = {}) {
+  let last = '';
+  for (let k = 0; k < 40; k++) {
+    let p; try { p = P.planV2({ S, tree, tree2, subject, entries, card, batch: [], seed: ['ev', card, k].join('|'), ...opts }); } catch (e) { if (!/^casual-plan/.test(e.message)) throw e; last = e.message; continue; }
+    const pl = { session: 't', characters: [{ card, species: card, cuts: p.cuts, claims: p.claims }] };
+    last = check(entries, pl);
+    if (!last) return { p, pl };
+  }
+  throw new Error('40번 안에 못 맞췄다: ' + card + '\n' + last);
+}
+const kindOf = x => P.eventKind(t, x), row = k => EV.find(r => r.key === k);
+const entries = [], N = 12, seen = [], planned = [];
+let repeats = 0;
+let firstPlan = null;
+for (let i = 0; i < N; i++) {
+  const card = 'E' + i, { p, pl } = planOne(entries, card), cuts = p.cuts, w = card + ' ';
+  if (!firstPlan) firstPlan = pl;
+  assert.equal(cuts.length, 10, w + '열 장');
+  const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
+  assert(ev.length <= P.EVENT_N, w + '사건 컷은 ' + P.EVENT_N + '장까지');
+  for (const x of ev) {
+    const r = row(x.event);
+    assert(r, w + '표에 없는 사건 ' + x.event);
+    assert(P.EVENT_FRAMES.includes(x.frame), w + x.cut + '번 사건 컷은 넓은 프레이밍 — ' + x.frame);
+    assert(!x.situ && !x.moment && !x.sfree && !x.xfree && !x.cosplay && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 코스튬과 안 겹친다');
+    assert(P.eventOk(t, x, r), w + x.cut + '번 그 장소 · 날씨 · 시간대에 되는 사건 — ' + x.event + ' @ ' + x.place + ' ' + (x.weather || '-') + ' ' + (x.time || '-'));
+    assert(!x.expr || r.exprs.includes(x.expr), w + x.cut + '번 표정은 사건의 exprs 에서(없으면 빈 칸) — ' + x.expr);
+    assert.equal(x.axes.action_level, 'mostly active', w + x.cut + '번 사건 컷은 움직이는 컷');
+    assert.equal(C2.repair(t, x, subject).frame, x.frame, w + x.cut + '번 넓힌 프레이밍이 모듈 검사에 맞는다');
+  }
+  for (const x of fk) assert((x.sfree || x.xfree) && kinds.includes(x.evkind) && !x.event, w + x.cut + '번 사건 종류는 자유 장면에만');
+  for (const x of cuts.filter(y => y.sfree || y.xfree)) assert(x.evkind, w + x.cut + '번 자유 장면엔 사건 종류');
+  const ks = ev.concat(fk).map(kindOf);
+  assert.equal(new Set(ks).size, ks.length, w + '한 캐릭터 안에서 사건 종류가 안 겹친다 — ' + ks);
+  assert(cuts.filter(x => x.frame === 'environmental').length >= P.WIDE_MIN, w + '환경 컷 ' + P.WIDE_MIN + '장');
+  assert.deepEqual(p.why.event.map(x => x.cut).sort((a, b) => a - b), ev.concat(fk).map(x => x.cut).sort((a, b) => a - b), w + 'why.event');
+  /* 바로 앞 캐릭터들이 쓴 사건은 다른 후보가 있으면 안 나온다 — 드물게만 겹친다(그 장소에 되는 사건이 그것뿐일 때) */
+  ev.forEach(x => { if (seen.slice(-4).includes(x.event)) repeats++; seen.push(x.event); }); planned.push(ev.length);
+  entries.push({ card, status: 'done', at: at(i), cuts });
+}
+assert(planned.reduce((a, b) => a + b, 0) / N >= 1.5, '사건 컷이 캐릭터마다 평균 1.5장은 돼야 한다 — ' + planned);
+assert(new Set(seen).size >= Math.min(seen.length, 12) && repeats <= 2, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
+/* 피할 값 — 사건 · 종류 */
+{
+  const a = planOne(entries, 'AV').p, e0 = a.cuts.find(x => x.event);
+  assert(e0, '피할 값 검사용 사건 컷');
+  const b = planOne(entries, 'AV', { avoid: [{ cut: null, field: 'event', value: e0.event }] }).p;
+  assert(!b.cuts.some(x => x.event === e0.event), '--avoid event 로 그 사건을 피한다');
+  const k0 = row(e0.event).kind, d = planOne(entries, 'AV', { avoid: [{ cut: null, field: 'evkind', value: k0 }] }).p;
+  assert(!d.cuts.some(x => kindOf(x) === k0), '--avoid evkind 로 그 종류를 피한다');
+}
+
+/* 3. 지시문 — 묶음 도구로 실제 글을 쓴다(실제 카드 이름이 있어야 한다) */
+{
+  const { pl } = planOne(entries, '팬텀'), dir = path.join(tmp, 'pack'), pf = path.join(tmp, 'PLAN-pack.json');
+  pl.characters[0].species = 'gengar';
+  fs.writeFileSync(pf, JSON.stringify({ session: 't', planner: 'test', characters: pl.characters }));
+  const run = a => cp.execFileSync('node', ['tools/prompt-pack.cjs', ...a], { cwd: ROOT, stdio: 'pipe' }).toString();
+  run(['init', '팬텀', '--dir', dir, '--plan', pf, '--repos', tmp]); run(['build', '--dir', dir]);
+  const text = n => fs.readFileSync(path.join(dir, 'casual' + n + '-prompt.txt'), 'utf8'), cuts = pl.characters[0].cuts;
+  const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|GAZE|LOOK-BACK): /m;
+  const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind), plain = cuts.filter(x => !x.event && !x.sfree && !x.xfree);
+  assert(ev.length && fk.length && plain.length, '사건 컷 · 자유 장면 · 보통 컷이 다 있는 계획');
+  for (const x of ev) {
+    const p = text(x.cut), r = row(x.event);
+    assert(p.includes('EVENT — the picture is about this instant, caught mid-way: ' + r.en + '.') && /^ACTION: she is caught in the middle of the event, not posing/m.test(p), x.cut + '번 EVENT · ACTION 줄\n' + p);
+    assert(!BODY.test(p), x.cut + '번 사건 컷엔 자세 · 손 · 다리 · 시선 줄이 없다 — ' + (p.match(BODY) || [''])[0]);
+    assert(/^COMPOSITION: /m.test(p) && /^Place: /m.test(p) && /^Outfit/m.test(p) && /action_level: mostly active/.test(p), x.cut + '번 장소 · 옷 · 구도 줄은 그대로');
+    assert(x.frame !== 'environmental' || /she takes up no more than about a third of the frame/.test(p), x.cut + '번 환경 컷은 인물이 삼분의 일까지');
+    assert(!r.world || p.includes(r.world) || /The Pokémon of this place/.test(p), x.cut + '번 주변의 반응(world)');
+    assert(!x.expr ? !/^EXPRESSION: /m.test(p) : /^EXPRESSION: /m.test(p), x.cut + '번 표정 줄은 사건에 맞는 표정이 있을 때만');
+  }
+  for (const x of fk) {
+    const f = path.join(dir, 'casual' + x.cut + '-prompt.txt'), p = fs.readFileSync(f, 'utf8'), kd = KD.find(k => k.key === x.evkind);
+    assert(p.includes('Event (required — kind: ' + kd.en + ')'), x.cut + '번 자유 장면의 사건 종류 주문\n' + p.slice(0, 1500));
+  }
+  for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p), x.cut + '번 보통 컷은 그대로'); }
+}
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(사건 컷 ' + planned.join('') + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');

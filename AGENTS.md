@@ -147,6 +147,7 @@ ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/concept-mecha-screen.cj
 node tests/prompt-pack-screen.cjs # 지시문 묶음 = 생성기 화면 — 여덟 자리 · 아홉 자리 글자 하나 다르지 않다(브라우저)
 node tests/casual-plan.cjs       # 일상컷 계획기 버전1(--v1) — 열 장(2026-11-11 — 필수 셋 한 장씩 · 코스튬 · 상황 노출(목록을 주면 게임 코스프레 — 2026-11-15) · 옷 자유 · 장면 자유 · 갈래 · 상황 자유 · 자유 둘) 열두 명 차례로 check 통과 · 배치 · 다시 채우기(옛 칸 포함) · 피할 값 · 생성기 주소 · 옛 칸 같은 열쇠
 node tests/casual-plan-v2.cjs    # 일상컷 계획기 버전2(기본) — 예약 칸 · 버전2 컷 위 버전1 계획기 · 섞인 장부 위 열여섯 명 check 통과 · 모듈이 고칠 칸 없음 · 생성기 주소 → 상태 · 피할 값 · 만든 컷 · 장부 비교 열쇠(짓 · 몸+머리) · 게임 코스프레(필수 — 상황 노출 자리 · 고르기 1회차 pick · 2회차 again · 다 찬 게임 빠짐 · 세 공방 기록 · 장부가 거는 것 · 옛 구성 그대로) · 옷 색 구체 색(shade — 묶음 안 열쇠 · 겹침 없음 · 머리 hue · 덜 쓴 것 먼저 · 기록 + 예약 세기)
+node tests/casual-events.cjs    # 일상컷 사건(2026-11-29) — 표(events · event_kinds) · 계획기 4e(사건 두 장까지 · 넓은 컷 · 종류 안 겹침 · 환경 컷 둘 · 자유 장면의 사건 종류) · 장부 check · 지시문(EVENT · ACTION)
 node tests/casual-own.cjs       # 캐릭터만의 컷(90번) — 임시 표로 계획(열 장 그대로 + 90번 · --own · --own-level) → 장부 check · reserve → 묶음 casual90(표의 글 · PROP 줄 · 기록 own) → 생성기 주소(글은 표에서)
 node tests/casual-index.cjs     # 일상컷 색인(허브 「일상컷 목록」) — 꼴 · 한글 칸 · 곁가지 기록 합치기 · 필수 표시 · 코스프레 by · 자유 설계 Outfit 줄 · built 그대로
 (cd rust && cargo test -p casual-look)  # 일상컷 생김새 — 같은 그림·다시 칠한 그림·다른 그림의 거리(rust/README.md)

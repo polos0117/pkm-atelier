@@ -11,6 +11,14 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 일상컷 사건 — 「무슨 일이 일어나고 있나」 층
+- 사용자 「각 공방 일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인이 무엇일까 … 특별한 상황에 대한 설정이 없는것 같아」 → 검토 다섯 가지(사건 칸 · 캐릭터에서 나오는 사건 · 주변의 반응 · 넓은 컷 보장 · 사건 종류로 겹침 보기) → 「5가지 다 넣어도 좋을 거 같은 아이디어네」. 최근 일상컷 1,892장: 장소 252곳 · 옷 · 표정은 고르게 퍼졌는데 소품 동작 없음 65% · 양손 「자연스럽게」 33% · 시선 카메라 39% · 순간 없음 93% — 그림의 뼈대가 늘 「장소 앞에서 포즈 잡은 한 사람」. 포켓몬공방 먼저.
+- data/casual-tree-v2.json — events 46개 · event_kinds 아홉(날씨 돌발 · 실수 사고 · 만남 작별 · 축제 행사 · 승부 도전 · 발견 · 서두름 · 축하 · 뜻밖의 고요) · note_events. 조건은 순간(moments)과 같은 꼴(needs · needs_any · not_has · places · eras · weather · times), world(주변의 반응) · exprs(표정 후보).
+- lib/casual-plan.js — planV2 4e: 계획 장면 두 장까지 사건(event), 자유 장면(sfree · xfree)엔 사건 종류(evkind), 한 캐릭터 안 종류 안 겹침, 덜 쓴 사건부터(바로 앞 세 명이 쓴 사건은 다른 후보가 있으면 건너뜀). 사건은 넓은 컷에서만 — 좁은 컷이면 프레이밍을 넓히거나 자유 장면 컷과 맞바꾼다(모듈 repair 로 다시 맞춤). 환경 컷 두 장 보장(4 — 후보 더하기 · 점수 · 남은 자리). 사건 컷은 순간을 안 겹치고 움직임 축 mostly active, 표정은 exprs 에서(없으면 빈 칸), 날씨 · 시간대가 사건과 안 맞으면 비운다. V2_FIELDS 에 event · evkind, eventOk · eventKind 내보냄.
+- lib/prompt-anthro.js · lib/prompt-spec.js · lib/prompt-state.js — 사건 컷은 자세 · 받침 · 손 · 소품 · 다리 · 시선 · 돌아보기 줄 대신 EVENT · ACTION 두 줄, COMPOSITION 은 프레이밍 · 카메라 · 화면 자리만(환경 컷이면 「인물은 삼분의 일까지」), world 가 있으면 ONE MAIN FIGURE 줄이 figureEvent. 자유 장면 주문에 FREE_SCENE.event(캐릭터에게서 나오는 사건 · 진행 중 · 주변 반응 · 넓은 구도). 계획 칸(PLAN_V2 · SCENE_V2)에 event · evkind. prompt.html ?v=event1
+- tools/casual-ledger.py V2_KEYS 에 event · evkind(다음 계획이 덜 쓴 사건을 고르게). tools/casual-plan.cjs — 컷 줄에 「◆ 사건 …」 · 「◆ 사건 종류 …」, --avoid 칸 event · evkind.
+- tests/casual-events.cjs(새) — 표 · 계획(열두 명 모두 사건 두 장 · 종류 안 겹침 · 환경 컷 둘 · 장부 check · 피할 값) · 지시문. IMAGE_RULES.md 일상컷 절 · AGENTS.md 검사 목록.
+- 못 한 것: 화면 검사(prompt-pack-screen · casual-plan-screen)는 이 환경에서 변경 전에도 시간 초과라 못 돌렸다. 도감 일상컷 상세(tools/casual-detail.cjs)에 사건 표시는 아직 없다. 원소 · 삼국지 · 도시는 다음 — 공용 모듈로 올릴 때 eventOk 를 style-atelier shared 로 옮긴다.
 ## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
 - data/face-design.json — 그림 없는 288종에 우리 2안(alt — 얼굴 열세 칸 · 헤어스타일(다른 묶음) · 앞머리 · 그 종의 색 안의 머리색 · 눈색 · 분위기 · 피부 · 체형이 1안과 다르다), 1안은 그대로. 고른 안은 pick {light: 2}
 - tools/face-design.py — alt(그림 없는 종 · --card 로 그림 있는 종) · pick · picks(그림 저장소 ① 기록 generation.design 으로 고른 안 맞추기 — 등록 워크플로가 돌린다) · 2안 검사(1안 + 2안 얼굴 겹침 · 같은 계열 · 머리 상한 · 가족 체형 · 피부) · 설계표 문서에 2안 칸
