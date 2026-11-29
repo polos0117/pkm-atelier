@@ -154,8 +154,8 @@ assert(!build(input('꼬부기', { params: S.FACE_KEYS.map(k => [k, opts[k][0]])
    - 한 헤어스타일 4% · 보브 3% 를 넘지 않는다(2026-11-12 머리 34가지를 더하며 8% · 4% 에서)(확정 그림이 이미 넘으면 그 수까지 — 새로 고르지 않는다)
    - 진화 한 걸음마다 같은 묶음에서 길이가 줄지 않거나, 이어지는 묶음으로 더 공들인 쪽 · 계열 안 두 종이 똑같지 않다 · 도감 옆 번호의 다른 계열과 헤어스타일이 다르다
    - 경장 ①이 등록된 종은 그림 기록의 값으로 잠근다 */
-assert.deepEqual([...S.HAIR_KEYS], ['hairstyle', 'hair length', 'bangs'], 'HAIR_KEYS');
-const HR = data.rules.hair, HK = S.HAIR_KEYS, LEN = HR.lengths;
+assert.deepEqual([...S.HAIR_KEYS], ['hairstyle', 'hair length', 'bangs', 'parting'], 'HAIR_KEYS');   /* 가르마(2026-11-29)는 있을 때만 있는 칸 */
+const HR = data.rules.hair, HK = S.HAIR_KEYS, HK3 = HK.filter(k => k !== 'parting'), LEN = HR.lengths;
 const hopt = Object.fromEntries(HK.map(k => [k, S.PARAM_DEFS.find(d => d.key === k).options.map(o => o[0]).filter(v => v && v !== '__custom__')]));
 const male = k => Object.entries(S.ONLY[k] || {}).filter(([, s]) => s === 'male').map(([v]) => v);
 for (const v of ['buzz cut', 'crew cut', 'fade', 'man bun', 'mullet']) assert(male('hairstyle').includes(v), '남성 전용 표에 ' + v);
@@ -167,7 +167,7 @@ const edgeOk = (p, c) => {
   if (fam(a) === fam(b)) return longer;
   return (HR.grow[fam(a)] || []).includes(fam(b)) && (HR.elab[b] ?? 1) >= (HR.elab[a] ?? 1) && longer;
 };
-const triple = h => HK.map(k => h[k]).join('|');
+const triple = h => HK3.map(k => h[k]).join('|');
 /* 그림을 보고 읽은 머리(hair_record.kind image, 2026-11-26 사용자 「포켓몬 우리 머리 못 읽는 것도 고쳐줘」) — 값은 생성기 낱말이고 그 그림 파일이 있어야 한다.
    상한 · 계열 잇기 · 같은 계열 · 옆 번호 규칙엔 세지 않는다(표가 고른 머리가 아니다 — 전엔 빈 머리였다, tools/face-design.py 와 같게) */
 let imgRead = 0;
@@ -187,8 +187,8 @@ for (const c of cards) {
   for (const [k, v] of Object.entries(h)) assert(HK.includes(k) && hopt[k].includes(v), c.name + ' 머리 ' + k + '=' + v + ' 는 생성기에 없는 값');
   if (h.hairstyle) { count[h.hairstyle] = (count[h.hairstyle] || 0) + 1; if (f.hair_locked) lockedCount[h.hairstyle] = (lockedCount[h.hairstyle] || 0) + 1; }
   if (f.hair_locked) { locked++; if (h.hairstyle) lockedWith++; continue; }
-  assert.deepEqual(Object.keys(h).sort(), [...HK].sort(), c.name + ' 머리 항목 셋');
-  for (const k of HK) assert(!male(k).includes(h[k]), c.name + ' 남성 전용 머리 ' + h[k]);
+  assert.deepEqual(Object.keys(h).filter(k => k !== 'parting').sort(), [...HK3].sort(), c.name + ' 머리 항목 셋');
+  for (const k of HK3) assert(!male(k).includes(h[k]), c.name + ' 남성 전용 머리 ' + h[k]);
   assert(HR.length[h.hairstyle].includes(h['hair length']), c.name + ' ' + h.hairstyle + ' 에 맞지 않는 길이 ' + h['hair length']);
   if (h.hairstyle === 'pixie cut') assert(['very short', 'short'].includes(h['hair length']), c.name + ' 픽시는 짧게');
   if (h.hairstyle === 'bob') assert.equal(h['hair length'], 'short', c.name + ' 보브는 짧은 머리');
@@ -235,8 +235,8 @@ for (const c of cards) {
 /* 4. HAIR 줄 — 새 인물에만, FACE 바로 뒤. 직접 고른 머리 항목이 이긴다 */
 const hb = t => t.split('\n\n').find(x => x.startsWith('HAIR: '));
 const free = cards.find(c => !F[c.no].hair_locked && F[c.no].hair['hair length'] && !S.HAIR_LENGTH_LIMITS[F[c.no].hair.hairstyle] && F[c.no].hair.bangs !== 'none');
-const fh = F[free.no].hair, ft = build(input(free.name));
-assert.equal(hb(ft), 'HAIR: ' + fh['hair length'] + ' ' + fh.hairstyle + (S.HAIR_BOLD[fh.hairstyle] ? ' (' + S.HAIR_BOLD[fh.hairstyle] + ')' : '') + ', ' + fh.bangs + '.', '새 인물에 HAIR 줄');
+const fh = F[free.no].hair, ft = build(input(free.name)), partOf = h => h.parting ? ', ' + (/^no /.test(h.parting) ? '' : 'a ') + h.parting : '';
+assert.equal(hb(ft), 'HAIR: ' + fh['hair length'] + ' ' + fh.hairstyle + (S.HAIR_BOLD[fh.hairstyle] ? ' (' + S.HAIR_BOLD[fh.hairstyle] + ')' : '') + ', ' + fh.bangs + partOf(fh) + '.', '새 인물에 HAIR 줄');
 assert(ft.indexOf('\n\nHAIR: ') > ft.indexOf('FACE (') && ft.indexOf('\n\nHAIR: ') < ft.indexOf('FORM —'), 'HAIR 는 FACE 뒤, FORM 앞');
 assert(!ft.includes('\nhairstyle: '), '설계 머리는 IDENTITY 로 가지 않는다');
 for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 'heavy' }], ['개방', { form: 'overdrive', baseForm: 'light' }], ['끔', { faceDesignOn: false }], ['자료 없음', { faceDesign: null }],
@@ -244,11 +244,34 @@ for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 
   assert(!build(input(free.name, extra)).includes('\n\nHAIR: '), why + '에 HAIR 줄이 실렸다');
 for (const sc of [CASUAL, CASUAL2]) assert(!L.buildSingle(input(free.name, { ...sc, outputMode: 'casual', identityMode: 'reference' })).includes('HAIR: '), '일상에 HAIR 줄' + (sc.treeV ? '(버전2)' : ''));
 const mineLen = build(input(free.name, { params: [['hair length', 'very short']] }));
-assert.equal(hb(mineLen), 'HAIR: ' + fh.bangs + '.', '길이를 고르면 컷과 길이가 빠지고 앞머리만 남는다');
+assert.equal(hb(mineLen), 'HAIR: ' + fh.bangs + partOf(fh) + '.', '길이를 고르면 컷과 길이가 빠지고 앞머리(와 가르마)만 남는다');
 assert(mineLen.includes('hair length: very short'), '고른 길이는 IDENTITY 로');
 const mineBangs = build(input(free.name, { params: [['bangs', 'none']] }));
 assert.equal(hb(mineBangs), 'HAIR: ' + fh['hair length'] + ' ' + fh.hairstyle + (S.HAIR_BOLD[fh.hairstyle] ? ' (' + S.HAIR_BOLD[fh.hairstyle] + ')' : '') + '.', '앞머리를 고르면 앞머리만 빠진다');
 assert(!build(input(free.name, { params: HK.map(k => [k, hopt[k][0]]) })).includes('\n\nHAIR: '), '머리를 다 고르면 HAIR 줄 없음');
+/* 4-1. 가르마(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」) — 앞머리가 가르마를 드러낼 때만 · 헤어스타일에 맞게 ·
+   그림 없는 종(1안 · 2안)에만(맞는 값이 있으면 꼭) · 그림 있는 종엔 없다 · HAIR 줄 앞머리 뒤 「a … part」 · 가르마나 앞머리를 고르면 빠진다 · 고르게 */
+{
+  const PR = HR.parting, pOpts = h => !h.hairstyle || PR.none.includes(h.hairstyle) || !PR.bangs[h.bangs] ? [] : PR.bangs[h.bangs].filter(p => (PR.style[h.hairstyle] || PR.values).includes(p));
+  assert(PR && PR.values.every(v => hopt.parting.includes(v)) && !PR.values.includes('swept back'), '가르마 값은 생성기 열쇠 넷');
+  for (const b of ['straight bangs', 'short baby bangs', 'choppy bangs', 'wispy see-through bangs', 'curtain bangs', 'parted bangs']) assert(!PR.bangs[b], b + ' 는 가르마를 가리거나 이미 말한다');
+  const pc = {}; let n1 = 0, n2 = 0;
+  for (const c of cards) {
+    const f = F[c.no], hs = [[1, f.hair]].concat(f.alt ? [[2, f.alt.hair]] : []);
+    for (const [v, h] of hs) {
+      if (v === 1 && (img[c.name] || f.hair_locked)) { assert(!h.parting, c.name + ' 그림 있는 종의 1안에 가르마'); continue; }
+      if (h.parting) { assert(pOpts(h).includes(h.parting), c.name + ' ' + v + '안 가르마 ' + h.parting + ' 가 ' + h.hairstyle + ' · ' + h.bangs + ' 와 맞지 않는다'); pc[h.parting] = (pc[h.parting] || 0) + 1; v === 1 ? n1++ : n2++; }
+      else assert(!pOpts(h).length || img[c.name], c.name + ' ' + v + '안 가르마 없음');
+    }
+  }
+  assert(n1 > 100 && n2 > 80 && Object.keys(pc).length === 4, '가르마 ' + n1 + ' · ' + n2 + ' ' + JSON.stringify(pc));
+  const pf = cards.find(c => !img[c.name] && F[c.no].hair.parting && !/^no /.test(F[c.no].hair.parting)), ph = F[pf.no].hair;
+  assert(hb(build(input(pf.name))).endsWith(', a ' + ph.parting + '.'), '가르마는 HAIR 줄 앞머리 뒤 「a … part」');
+  assert(!hb(build(input(pf.name, { params: [['parting', 'swept back']] }))).includes(' part.') && build(input(pf.name, { params: [['parting', 'swept back']] })).includes('parting: swept back'), '가르마를 고르면 설계 가르마가 빠지고 고른 값이 IDENTITY 로');
+  assert(!hb(build(input(pf.name, { params: [['bangs', 'straight bangs']] }))).includes(' part'), '앞머리를 고르면 설계 가르마도 빠진다');
+  const nv = cards.find(c => !img[c.name] && F[c.no].hair.parting === 'no visible part');
+  assert(nv && hb(build(input(nv.name))).endsWith(', no visible part.'), '안 보임은 관사 없이');
+}
 const pixie = cards.find(c => !F[c.no].hair_locked && S.HAIR_LENGTH_LIMITS[F[c.no].hair.hairstyle]);
 assert(hb(build(input(pixie.name))).startsWith('HAIR: ' + F[pixie.no].hair.hairstyle + (S.HAIR_BOLD[F[pixie.no].hair.hairstyle] ? ' (' : ',')), '길이가 고정된 컷은 길이를 안 적는다');
 const empty = cards.find(c => F[c.no].hair_locked && !Object.keys(F[c.no].hair).length);
@@ -311,7 +334,7 @@ const ST = require('../lib/prompt-state.js');
       assert(m.face[k] !== f1[k] || (OPTIONAL.includes(k) && f1[k] === ''), c.name + ' 2안 ' + k + ' 가 1안과 같다');
     }
     const h = a.hair, h1 = f.hair || {};
-    assert(HK.every(k => hopt2[k].includes(h[k])) && HK.every(k => !male(k).includes(h[k])), c.name + ' 2안 머리 값');
+    assert(HK3.every(k => hopt2[k].includes(h[k])) && HK.every(k => !male(k).includes(h[k])) && (!h.parting || hopt2.parting.includes(h.parting)), c.name + ' 2안 머리 값');
     assert(HR.length[h.hairstyle].includes(h['hair length']) && (!HR.bangs[h.hairstyle] || HR.bangs[h.hairstyle].includes(h.bangs)), c.name + ' 2안 머리 길이 · 앞머리');
     assert(h.hairstyle !== h1.hairstyle && (!h1.bangs || h.bangs !== h1.bangs), c.name + ' 2안 헤어스타일 · 앞머리가 1안과 같다');
     const st0 = { sourceAppearance: app[c.no], cardColor: c.color, series: [c.element, c.element2].filter(Boolean).join(' / ') };
@@ -361,9 +384,10 @@ const ST = require('../lib/prompt-state.js');
     'import importlib.util,sys,json', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
     "keys,opts,ko,name=m.spec();cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 'no=' + JSON.stringify(String(one.no)),
     "F[no]['alt']['face']['face shape']=F[no]['face']['face shape'];F[no]['alt']['hair']=dict(F[no]['hair']);F[no]['pick']={'light':3}",
-    'b=m.check_alt(F,cards,img,keys,opts,quiet=True);print(json.dumps(b,ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
+    "pn=next(k for k,f in F.items() if k!=no and f['name'] not in img and f['hair'].get('parting'));F[pn]['hair']['bangs']='straight bangs'",   /* 가르마를 가리는 앞머리에 가르마 */
+    'b=m.check_alt(F,cards,img,keys,opts,quiet=True)+m.check_hair(F,cards,img,m.hair_spec(),quiet=True);print(json.dumps(b,ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
   const pyBad = JSON.parse(py.stdout || '[]');
-  assert(pyBad.some(x => /face shape 가 1안과 같다/.test(x)) && pyBad.some(x => /헤어스타일이 1안과 같다/.test(x)) && pyBad.some(x => /pick/.test(x)), '도구 검사가 2안 위반을 건다: ' + (py.stderr || '').slice(0, 300) + pyBad.join(' / '));
+  assert(pyBad.some(x => /face shape 가 1안과 같다/.test(x)) && pyBad.some(x => /헤어스타일이 1안과 같다/.test(x)) && pyBad.some(x => /pick/.test(x)) && pyBad.some(x => /가르마/.test(x)), '도구 검사가 2안 · 가르마 위반을 건다: ' + (py.stderr || '').slice(0, 300) + pyBad.join(' / '));
   /* 고른 안 맞추기(picks — 등록 워크플로가 돌린다, GPT 세션 길은 기록만 올린다) — 가짜 기록으로: ours2 면 pick 2, 더 늦은 GPT 기록이면 지운다, 2안 없는 종은 건너뛴다 */
   {
     const os = require('node:os'), path = require('node:path'), cpx = require('node:child_process');

@@ -434,6 +434,58 @@ assert set(BOLD_CUE) <= {_c[1] for _c in HAIR_CUES}, '새 머리 단서 이름�
 for _t, _d in BOLD_TYPE.items(): HAIR_TYPE[_t] = {**HAIR_TYPE[_t], HS: {**HAIR_TYPE[_t].get(HS, {}), **_d}}
 for _t, _d in BOLD_SHAPE.items(): HAIR_SHAPE[_t] = {**HAIR_SHAPE[_t], HS: {**HAIR_SHAPE[_t].get(HS, {}), **_d}}
 
+# ── 가르마(2026-11-29) ──────────────────────────────────────────────────────────────
+# 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘」. pkm 은 길이 칸이 이미 있어 가르마만 더한다.
+# 값은 생성기 parting 열쇠 그대로(넷 — 'swept back' 은 앞머리 swept-back fringe 와 같은 말이라 설계는 안 쓴다). 앞머리가 가르마를 드러낼 때만 있다:
+# 앞머리 없음 · 얼굴을 감싸는 옆머리는 아무거나, 뒤로 넘긴 앞머리는 가운데 · 안 보임, 옆 · 긴 옆 · 한쪽 눈 · 비대칭 앞머리는 비낀 · 깊은 옆 가르마.
+# 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리(parted bangs 는 이미 「가운데 가른」 이다)는 가르마를 가리거나 이미 말해 없다.
+# 그림 없는 종(1안 · 2안)에만 — python3 tools/face-design.py parting. 그림 있는 종은 요청할 때 alt --card / parting --card(1안 잠금은 그대로).
+PART = 'parting'
+HAIR_ALL = HAIR_KEYS + [PART]   # 생성기 HAIR_KEYS(lib/prompt-spec.js)와 같다 — 가르마는 있을 때만 있는 칸
+PARTS = ['center part', 'slight off-center part', 'deep side part', 'no visible part']
+_SIDE = ['slight off-center part', 'deep side part']
+PART_BANGS = {'none': PARTS, 'face-framing side locks': PARTS, 'swept-back fringe': ['center part', 'no visible part'],
+              'side-swept bangs': _SIDE, 'long side bangs': _SIDE, 'long side bangs covering one eye': _SIDE, 'asymmetric bangs': _SIDE}
+# 헤어스타일이 가르마를 좁힌다 — 넘긴 머리는 안 보임, 한쪽 민 머리는 깊은 옆, 둘로 묶는 머리는 가운데 쪽
+PART_STYLE = {'slicked back': ['no visible part'], 'wet-look slick': ['no visible part'], 'pompadour': ['no visible part'], 'fauxhawk': ['no visible part'],
+              'side-shaved long hair': ['deep side part'], 'undercut': ['deep side part', 'slight off-center part', 'no visible part']}
+for _s in ('twin tail', 'twin braids', 'space buns', 'afro puffs', 'giant twin tails', 'lopsided twin tails', 'looped twin tails', 'animal-ear buns', 'buns with tails', 'triple ponytails'):
+    PART_STYLE[_s] = ['center part', 'slight off-center part']
+# 숱 · 결이 가르마를 덮는 머리(땋아 붙인 줄 · 아프로 · 구름 · 갈기 · 사방으로 뻗는 머리)는 가르마가 없다
+PART_NONE = {'cornrows', 'afro', 'cloud hair', 'lion mane', 'wild flare', 'spiky hair', 'zigzag spikes', 'flame-tipped hair'}
+
+
+def part_opts(h):
+    """이 머리(헤어스타일 · 앞머리)에 맞는 가르마 — 없으면 [](가르마를 싣지 않는다)"""
+    s, b = h.get(HS), h.get(HB)
+    if not s or s in PART_NONE or b not in PART_BANGS: return []
+    return [p for p in PART_BANGS[b] if p in PART_STYLE.get(s, PARTS)]
+
+
+def part_pick(seed, h, cnt):
+    """가르마 하나 — 종 이름 · 안 해시(seed) + 같은 앞머리에서 지금까지 쓴 수가 적은 쪽(고르게 — 앞머리마다 맞는 값이 달라 앞머리별로 센다).
+    맞는 값이 없으면 ''. 고르면 cnt 에 센다"""
+    ok = part_opts(h)
+    if not ok: return ''
+    p = min(ok, key=lambda p: (cnt.get((h.get(HB), p), 0) + h01(seed + '|' + p) * 2.0, p))
+    part_count(cnt, h, p)
+    return p
+
+
+def part_count(cnt, h, p, d=1):
+    cnt[(h.get(HB), p)] = cnt.get((h.get(HB), p), 0) + d
+
+
+# 길이 글(2026-11-29) — 헤어스타일 낱말이나 괄호 풀이(HAIR_BOLD)가 길이를 말하는 머리는 길이 칸이 그 말과 맞아야 한다(「짧은 ··· 허리까지」 같은 반대말 없게).
+# 우선 차례로 처음 걸린 말 — 매우 긴(무릎 · 바닥 · 허리) > 긴 > 짧은(보브 · 픽시). 걸리지 않는 머리는 「길이 없는 머리」 — 길이 칸이 정한다(HAIR_LEN 안에서)
+LEN_WORDS = [(r'very long|\bknees?\b|\bfloor\b|\bwaist\b', ['very long']), (r'\blong\b', ['long', 'very long']), (r'\bshort\b|\bbob\b|\bpixie\b|\bcrop', ['very short', 'short'])]
+
+
+def len_said(style, bold):
+    """헤어스타일 글(낱말 + 괄호 풀이)이 말하는 길이들 — 말이 없으면 None(길이 없는 머리)"""
+    t = (style + ' ' + (bold or {}).get(style, '')).lower()
+    return next((ok for rx, ok in LEN_WORDS if re.search(rx, t)), None)
+
 
 
 def spec():
@@ -450,17 +502,21 @@ def spec():
 def hair_spec():
     """생성기 머리 항목 셋의 값·한글 이름, 여성 인물에 쓸 수 있는 헤어스타일, 길이가 고정되는 헤어스타일"""
     out = subprocess.run(['node', '-e', "global.window={};require('./lib/prompt-spec.js');const S=window.AtelierSpec;"
-                          f"const K={json.dumps(HAIR_KEYS)};"
+                          f"const K={json.dumps(HAIR_ALL)};"
                           "process.stdout.write(JSON.stringify({defs:S.PARAM_DEFS.filter(d=>K.includes(d.key)),only:S.ONLY,limits:S.HAIR_LENGTH_LIMITS,keys:S.HAIR_KEYS||null,bold:S.HAIR_BOLD||{},style:S.DEFAULT_STYLE}))"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
     j = json.loads(out)
     by = {d['key']: d for d in j['defs']}
-    opts = {k: [o[0] for o in by[k]['options'] if o[0] and o[0] != '__custom__'] for k in HAIR_KEYS}
-    ko = {k: {o[0]: o[1].split('— ', 1)[-1] for o in by[k]['options']} for k in HAIR_KEYS}
-    name = {k: by[k]['ko'] for k in HAIR_KEYS}
-    male = {k: {v for v, s in (j['only'].get(k) or {}).items() if s == 'male'} for k in HAIR_KEYS}
-    female = {k: [v for v in opts[k] if v not in male[k]] for k in HAIR_KEYS}
-    assert j['keys'] is None or j['keys'] == HAIR_KEYS, ('HAIR_KEYS 가 생성기와 다르다', j['keys'])
+    opts = {k: [o[0] for o in by[k]['options'] if o[0] and o[0] != '__custom__'] for k in HAIR_ALL}
+    ko = {k: {o[0]: o[1].split('— ', 1)[-1] for o in by[k]['options']} for k in HAIR_ALL}
+    name = {k: by[k]['ko'] for k in HAIR_ALL}
+    male = {k: {v for v, s in (j['only'].get(k) or {}).items() if s == 'male'} for k in HAIR_ALL}
+    female = {k: [v for v in opts[k] if v not in male[k]] for k in HAIR_ALL}
+    assert j['keys'] is None or j['keys'] == HAIR_ALL, ('HAIR_KEYS 가 생성기와 다르다', j['keys'])
+    assert set(PARTS) <= set(female[PART]) and set(PART_BANGS) <= set(opts[HB]) and set(PART_STYLE) | PART_NONE <= set(female[HS]), '가르마 표가 생성기 값과 다르다'
+    for s in HAIR_LEN:   # 길이를 말하는 헤어스타일 글과 길이 칸이 어긋나지 않게(2026-11-29)
+        said = len_said(s, j['bold'])
+        assert said is None or set(HAIR_LEN[s]) <= set(said), ('헤어스타일 글이 말하는 길이와 HAIR_LEN 이 다르다', s, HAIR_LEN[s], said)
     assert set(female[HS]) == set(HAIR_LEN), ('HAIR_LEN 이 여성 헤어스타일 전부를 덮지 않는다', set(female[HS]) ^ set(HAIR_LEN))
     assert set(sum(FAMILY.values(), [])) == set(HAIR_LEN) and set(ELAB) == set(HAIR_LEN)
     assert all(set(v) <= set(opts[HB]) for v in BANGS_OK.values()) and set(BANGS_BASE) == set(opts[HB])
@@ -679,7 +735,7 @@ def design_hair(cards, app, img, old, roots, H):
                 kind, path, raw, line = pick_for(ev, prev)
                 vals = norm_hair(raw, H)
                 if any(e[3] for e in ev) and prev.get('hair'):   # HAIR 줄로 확정한 값은 잠근 뒤 다시 build 해도 보존한다
-                    vals = {**{k: v for k, v in prev['hair'].items() if k in HAIR_KEYS}, **vals}
+                    vals = {**{k: v for k, v in prev['hair'].items() if k in HAIR_ALL}, **vals}   # 가르마(2026-11-29)도 — 그 HAIR 줄로 그렸다
                 rec = {'path': path, 'kind': kind, 'raw': raw}
                 # 정본 그림을 보고 읽어 둔 값(hair_record.kind image, 2026-11-26)은 기록보다 먼저 지킨다 — 기록에 머리가 없었거나(사용자 「포켓몬 우리 머리 못 읽는 것도 고쳐줘」),
                 # GPT 설계를 골라 기록의 우리 지시문 HAIR 줄이 그림과 다르다(「새로 등록된거는 아마 내가 gpt 설계 이미지를 고른거 같은데」)
@@ -814,12 +870,64 @@ def hair_items(hair, limits, bold=None):
     if s: parts.append((L + ' ' if L and s not in limits else '') + s + (f' ({bold[s]})' if bold and s in bold else ''))
     elif L: parts.append(L + ' hair')
     if b: parts.append('no bangs' if b == 'none' else b)
+    p = hair.get(PART)   # 가르마(2026-11-29) — 앞머리 뒤, 「a … part」(안 보임은 관사 없이)
+    if p: parts.append(p if p.startswith('no ') else 'a ' + p)
     return parts
 
 
 def hair_line(hair, limits, bold=None):
     p = hair_items(hair, limits, bold)
     return 'HAIR: ' + ', '.join(p) + '.' if p else ''
+
+
+def part_bad(name, h, undrawn, H, tag=''):
+    """가르마 · 길이 글 규칙(2026-11-29) — 값은 생성기 열쇠(설계가 쓰는 넷) · 앞머리가 가르마를 드러낼 때만 · 헤어스타일에 맞게,
+    그림 없는 종은 맞는 가르마가 있으면 꼭 있다 · 길이를 말하는 헤어스타일 글과 길이 칸이 맞는다"""
+    bad, p = [], h.get(PART)
+    if p is not None and p not in PARTS: bad.append(f"{name}{tag} 가르마 {p} 는 설계가 쓰는 값이 아니다")
+    elif p and p not in part_opts(h): bad.append(f"{name}{tag} 가르마 {p} 가 {h.get(HS)} · {h.get(HB)} 와 맞지 않는다(앞머리가 가르마를 가리거나 이미 말한다)")
+    elif not p and undrawn and part_opts(h): bad.append(f"{name}{tag} 가르마 없음 — python3 tools/face-design.py parting")
+    said = len_said(h.get(HS) or '', H.get('bold'))
+    if said and h.get(HL) and h[HL] not in said: bad.append(f"{name}{tag} {h[HS]} 글이 말하는 길이({'/'.join(said)})와 길이 {h[HL]} 가 다르다")
+    return bad
+
+
+def parting(names=None, redo=False):
+    """그림 없는 종(data/img.json 에 없는 종)의 1안 머리 · 2안(alt) 머리에 가르마 — 앞머리가 가르마를 드러낼 때만(part_opts), 종 이름 · 안 해시와 쓴 수로 고르게.
+    이미 있는 가르마는 그대로(--redo 면 다시). --card <이름> 이면 그 종만 — 그림 있는 종도 되지만 잠근 1안 머리(hair_locked)는 손대지 않고 2안만"""
+    H = hair_spec()
+    cards, app, img = load_inputs()
+    data = json.load(open(DATA)); faces = data['faces']
+    by = {c['name']: c for c in cards}
+    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in img]
+    cnt = {}
+    def each(f):
+        if not f.get('hair_locked'): yield 1, f.get('hair') or {}
+        if f.get('alt') and f['alt'].get('hair'): yield 2, f['alt']['hair']
+    for f in faces.values():
+        for _, h in each(f):
+            if h.get(PART): part_count(cnt, h, h[PART])
+    made, kept = {1: 0, 2: 0}, 0
+    for c in want:
+        f = faces[str(c['no'])]
+        for v, h in each(f):
+            if not h.get(HS): continue
+            if h.get(PART) and not redo and h[PART] in part_opts(h): kept += 1; continue
+            if h.get(PART): part_count(cnt, h, h.pop(PART), -1)
+            p = part_pick(c['name'] + '|' + ALT_WORLD + '|' + str(v) + '|parting', h, cnt)
+            if p: h[PART] = p; made[v] += 1
+    data['note'] = DATA_NOTE
+    data.setdefault('rules', {}).setdefault('hair', {})['parting'] = part_rules()
+    with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[가르마] 1안 {made[1]} · 2안 {made[2]} · 그대로 {kept} · 쓴 수 ' + ' · '.join(f'{p} {sum(n for (b, q), n in cnt.items() if q == p)}' for p in PARTS))
+
+
+DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick).'
+
+
+def part_rules():
+    return {'values': PARTS, 'bangs': PART_BANGS, 'style': PART_STYLE, 'none': sorted(PART_NONE)}
 
 
 def check_hair(faces, cards, img, H, quiet=False):
@@ -838,16 +946,17 @@ def check_hair(faces, cards, img, H, quiet=False):
         if f.get('hair_locked') and c['name'] not in reg: bad.append(f"{c['name']} 경장 ①이 등록되지 않았는데 hair_locked")
         if not f.get('hair_why'): bad.append(f"{c['name']} hair_why 없음")
         for k, v in h.items():
-            if k not in HAIR_KEYS or v not in H['opts'][k]: bad.append(f"{c['name']} 머리 {k}={v} 는 생성기에 없는 값")
+            if k not in HAIR_ALL or v not in H['opts'][k]: bad.append(f"{c['name']} 머리 {k}={v} 는 생성기에 없는 값")
         img_read = f.get('hair_locked') and (f.get('hair_record') or {}).get('kind') == 'image'   # 그림을 보고 읽은 머리 — 상한 · 계열 잇기에 세지 않는다(2026-11-26)
         if h.get(HS) and not img_read:
             cnt[h[HS]] = cnt.get(h[HS], 0) + 1
             if f.get('hair_locked'): lcnt[h[HS]] = lcnt.get(h[HS], 0) + 1
         if f.get('hair_locked'): continue
-        if set(h) != set(HAIR_KEYS): bad.append(f"{c['name']} 머리 항목 셋이 다 없다"); continue
+        if set(h) - {PART} != set(HAIR_KEYS): bad.append(f"{c['name']} 머리 항목 셋이 다 없다"); continue
         if any(h[k] in H['male'][k] for k in HAIR_KEYS): bad.append(f"{c['name']} 남성 전용 머리 {h}")
         if h[HL] not in HAIR_LEN.get(h[HS], []): bad.append(f"{c['name']} {h[HS]} 에 맞지 않는 길이 {h[HL]}")
         if h[HB] not in BANGS_OK.get(h[HS], H['opts'][HB]): bad.append(f"{c['name']} {h[HS]} 에 맞지 않는 앞머리 {h[HB]}")
+        bad += part_bad(c['name'], h, c['name'] not in img, H)
     for s, k in cnt.items():
         cap = caps['bob' if s == 'bob' else 'all']
         if k > max(cap, lcnt.get(s, 0)): bad.append(f'헤어스타일 {s} {k}종 — 상한 {cap}(확정 그림 {lcnt.get(s, 0)})을 넘는다')
@@ -1270,18 +1379,30 @@ def build(seed_doc=None):
     hair, hres, locked = design_hair(cards, app, img, old, root, H)
     for c in cards:
         f, r = faces[str(c['no'])], hres[c['name']]
-        f['hair'] = {k: hair[c['name']][k] for k in HAIR_KEYS if hair[c['name']].get(k)}
+        f['hair'] = {k: hair[c['name']][k] for k in HAIR_ALL if hair[c['name']].get(k)}
         f['hair_locked'] = c['name'] in locked
+        ph = (old.get(str(c['no'])) or {}).get('hair') or {}   # 가르마(2026-11-29) — 머리(헤어스타일 · 앞머리)가 그대로면 앞선 가르마를 지킨다
+        if not f['hair_locked'] and ph.get(PART) and ph.get(PART) in part_opts(f['hair']): f['hair'][PART] = ph[PART]
+        for k in ('alt', 'pick'):   # 우리 2안 · 고른 안(2026-11-29) — build 가 다시 돌아도 지운다면 안 된다(alt 가 만든다)
+            if (old.get(str(c['no'])) or {}).get(k) is not None: f[k] = old[str(c['no'])][k]
         f['hair_why'] = r['why']
         f['hair_cues'] = r['cues']
         if f['hair_locked']: f['hair_record'] = r['record']
         if r['adjusted']: f['adjusted'] = (f['adjusted'] + ' ' if f['adjusted'] else '') + HAIR_ADJ + r['adjusted']
     for no, m in design_impression(cards, imp_spec()).items(): faces[no]['impression'] = m   # 인상(2026-11-09)
+    pcnt = {}   # 그림 없는 종에 가르마가 빠졌으면(머리가 새로 바뀌었으면) parting 과 같은 해시로 채운다
+    for f in faces.values():
+        if f['hair'].get(PART): part_count(pcnt, f['hair'], f['hair'][PART])
+    for c in cards:
+        f = faces[str(c['no'])]
+        if c['name'] in img or f['hair_locked'] or f['hair'].get(PART): continue
+        p = part_pick(c['name'] + '|' + ALT_WORLD + '|1|parting', f['hair'], pcnt)
+        if p: f['hair'][PART] = p
     out = {'version': 1,
-           'note': 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다.',
+           'note': DATA_NOTE,
            'rules': {'lineMin': LINE_MIN, 'globalMin': GLOBAL_MIN, 'groups': [g for g, _ in GROUPS],
                      'hair': {'keys': HAIR_KEYS, 'cap': HAIR_CAP, 'bobCap': BOB_CAP, 'lengths': LENGTHS, 'length': HAIR_LEN, 'bangs': BANGS_OK,
-                              'family': FAMILY, 'familyLocked': FAM_EXTRA, 'grow': {k: sorted(v) for k, v in GROW.items()}, 'elab': ELAB}},
+                              'family': FAMILY, 'familyLocked': FAM_EXTRA, 'grow': {k: sorted(v) for k, v in GROW.items()}, 'elab': ELAB, 'parting': part_rules()}},
            'sources': ['data/card.json', 'data/source-appearance.json (Bulbapedia contributors, CC BY-NC-SA 2.5)'],
            'faces': faces}
     with open(DATA, 'w', encoding='utf-8') as f:
@@ -1792,7 +1913,7 @@ def alt(names=None, redo=False):
         g = groups(t); taken.add(g)
         for i in range(len(GROUPS)): four[i].add(tuple(x for j, x in enumerate(g) if j != i))
     for _, _, t in all_faces(faces): add_face(t)
-    used = {k: {} for k in ALT_FACE_CAP}; vused = {v: 0 for v in vibes}; hcnt = {}
+    used = {k: {} for k in ALT_FACE_CAP}; vused = {v: 0 for v in vibes}; hcnt = {}; pcnt = {}
     for f in faces.values():
         if f.get('alt'):
             m = merged(f)
@@ -1800,6 +1921,7 @@ def alt(names=None, redo=False):
             vused[m['impression']['vibe']] = vused.get(m['impression']['vibe'], 0) + 1
         for h in [f.get('hair') or {}] + ([f['alt']['hair']] if f.get('alt') else []):
             if h.get(HS): hcnt[h[HS]] = hcnt.get(h[HS], 0) + 1
+            if h.get(PART): part_count(pcnt, h, h[PART])
     capn = {k: max(2, int(n_alt * v)) for k, v in ALT_FACE_CAP.items()}
     vcap = {v: max(2, int(n_alt * IMP_CAP_VIBE.get(v, IMP_CAP)) + 1) for v in vibes}
     hcap = hair_caps(len(cards) + n_alt)
@@ -1924,6 +2046,8 @@ def alt(names=None, redo=False):
             if hair: break
         assert hair, ('2안 머리를 못 찾았다', c['name'])
         hcnt[hair[HS]] = hcnt.get(hair[HS], 0) + 1
+        hp = part_pick(c['name'] + '|' + ALT_WORLD + '|2|parting', hair, pcnt)   # 가르마(2026-11-29) — 앞머리가 드러낼 때만(parting 과 같은 해시)
+        if hp: hair[PART] = hp
         # 머리색 — 그 종의 색에서 1안 메인색(hue)이 아닌 것. 없으면 같은 hue 의 다른 결
         col = COL[no]
         pool = [x for x in col['pool'] if x['hue'] != col['main']]
@@ -2037,9 +2161,10 @@ def check_alt(faces, cards, img, keys, opts, quiet=False):
             elif m['face'][k] == f['face'][k] and not (k in OPTIONAL and f['face'][k] == ''): bad.append(f"{c['name']} 2안 {k} 가 1안과 같다")
         if not compatible(m['face']): bad.append(f"{c['name']} 2안 서로 맞지 않는 조합")
         h, h1 = a.get('hair') or {}, f.get('hair') or {}
-        if set(h) != set(HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 항목 셋이 다 없다")
+        if set(h) - {PART} != set(HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 항목 셋이 다 없다")
         else:
             if any(h[k] not in H['opts'][k] or h[k] in H['male'][k] for k in HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 값 {h}")
+            bad += part_bad(c['name'], h, c['name'] not in img, H, ' 2안')
             if h[HL] not in HAIR_LEN.get(h[HS], []): bad.append(f"{c['name']} 2안 {h[HS]} 에 맞지 않는 길이 {h[HL]}")
             if h[HB] not in BANGS_OK.get(h[HS], H['opts'][HB]): bad.append(f"{c['name']} 2안 {h[HS]} 에 맞지 않는 앞머리 {h[HB]}")
             if h[HS] == h1.get(HS): bad.append(f"{c['name']} 2안 헤어스타일이 1안과 같다")
@@ -2163,7 +2288,7 @@ def render():
         '',
         '생성기가 머리를 스스로 고르면 몇 가지로 몰렸다(그림 기록 84종 중 보브 23·웨이브 13·하이 포니테일 8). 그래서 얼굴처럼 종마다',
         '헤어스타일·길이·앞머리를 원작 단서로 고르고, **생성기가 새 인물(경장 ①)에만 FACE 뒤에 `HAIR:` 줄로 싣는다** — 같은 칸에서 끄고,',
-        '헤어스타일을 직접 고르면 HAIR 줄이 통째로, 길이만 고르면 컷과 길이가, 앞머리만 고르면 앞머리가 빠진다.',
+        '헤어스타일을 직접 고르면 HAIR 줄이 통째로, 길이만 고르면 컷과 길이가, 앞머리만 고르면 앞머리와 가르마가, 가르마만 고르면 가르마가 빠진다.',
         '',
         '- 값은 생성기 머리 항목의 열쇠 그대로다. 인물은 모두 여성이라 남성 전용 값(버즈컷·크루컷·페이드·맨번·멀릿·사이드 파트·스웹트 백·섀기)은 쓰지 않는다.',
         '- 길이는 컷에 맞춘다(`HAIR_LENGTH_LIMITS` 와 같은 뜻 — 픽시는 짧게, 보브는 짧은 머리, 한쪽 민 긴 머리는 길게). 히메컷은 일자 앞머리, 넘긴 머리는 앞머리 없음.',
@@ -2171,6 +2296,8 @@ def render():
         '- 같은 진화 계열은 같은 묶음(' + ' · '.join(f'{FAM_KO[k]}' for k in FAMILY) + ') 안에서 길이가 줄지 않거나, 이어지는 묶음으로 더 공들인 쪽으로 간다. 계열 안 두 종이 똑같지는 않고, 도감 바로 옆 번호의 다른 계열과는 헤어스타일이 다르다.',
         f'- **기본 화풍(`{H["style"]}`) 경장 ①이 등록된 종은 그림 저장소 기록(`records/*-ui.json`·제출 프롬프트)의 값으로 잠근다**(`hair_locked`). 기록에 머리 선택이 없으면(모델 기본) 표가 정하지 않는다. 다른 화풍 그림만 있는 종은 잠그지 않고 다시 고른다(2026-11-12).',
         '- 과장된 2D 머리 34가지(2026-11-12 — 드릴 롤 · 거대 트윈테일 · 구름 머리 · 불꽃처럼 솟은 머리 …, `HAIR_BOLD`)는 원작 단서 · 타입 · 몸 형태에 점수를 받고 가산점(BOLD_BONUS)으로 기본 화풍 그림이 없는 종의 약 60% 를 차지한다. HAIR 줄에는 낱말 뒤에 괄호로 모양 풀이가 붙는다.',
+        '- 가르마(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」 — 길이 칸은 이미 있어 가르마만 더했다): **앞머리가 가르마를 드러낼 때만** 생성기 가르마 값 넷(' + ' · '.join(H['ko'][PART][p] for p in PARTS) + ') 가운데 하나 — 앞머리 없음 · 얼굴을 감싸는 옆머리는 아무거나, 뒤로 넘긴 앞머리는 가운데 · 없음, 옆 · 긴 옆 · 한쪽 눈 · 비대칭 앞머리는 비낀 · 깊은 옆. 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리는 가르마를 가리거나 이미 말해 없다. 넘긴 머리(슬릭 · 퐁파두르 · 포호크)는 없음, 한쪽 민 머리는 깊은 옆, 둘로 묶는 머리는 가운데 쪽, 숱 · 결이 덮는 머리(' + ' · '.join(H['ko'][HS][s] for s in sorted(PART_NONE)) + ')는 가르마 없음. HAIR 줄에는 앞머리 뒤에 「a … part」.',
+        '- 그림 없는 종의 1안 · 2안에만 `python3 tools/face-design.py parting` 이 종 이름 · 안 해시와 쓴 수로 고르게 넣는다(그림 있는 종은 요청할 때 `alt --card` · `parting --card` — 잠근 1안 머리는 그대로). 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 바닥까지 · 무릎까지 …)은 길이 칸이 그 말과 맞는다 — 나머지 「길이 없는 머리」 는 길이 칸이 정한다.',
         '',
         '## 인상',
         '',
@@ -2212,6 +2339,7 @@ def render():
         f'- 2안 {sum(1 for f in faces.values() if f.get("alt"))}종 · 2안을 고른 종 {sum(1 for f in faces.values() if f.get("pick"))}',
         '- 항목별로 쓰인 값의 수: ' + ' · '.join(f"{name[k]} {len({f['face'][k] for f in faces.values()})}/{len(opts[k])}" for k in keys),
         f'- 머리: 확정 그림으로 잠근 종 {sum(1 for f in faces.values() if f.get("hair_locked"))}(기록값 있음 {sum(1 for f in faces.values() if f.get("hair_locked") and f["hair"])}) · 새로 고른 종 {sum(1 for f in faces.values() if not f.get("hair_locked"))}',
+        f'- 가르마: 1안 {sum(1 for f in faces.values() if f["hair"].get(PART))} · 2안 {sum(1 for f in faces.values() if f.get("alt") and f["alt"]["hair"].get(PART))} — ' + ' · '.join(f"{H['ko'][PART][p]} {sum(1 for f in faces.values() for h in [f['hair']] + ([f['alt']['hair']] if f.get('alt') else []) if h.get(PART) == p)}" for p in PARTS),
         '- 헤어스타일 분포(잠금 포함): ' + ' · '.join(f"{H['ko'][HS][s]} {k}" for s, k in sorted(hcount.items(), key=lambda x: (-x[1], x[0]))),
         '',
         '## 고치는 법',
@@ -2235,7 +2363,7 @@ def render():
                     f"| 눈썹 | {ko['eyebrows'][t['eyebrows']]} |",
                     f"| 코 | {ko['nose character'][t['nose character']]} |",
                     f"| 입 | {ko['lips'][t['lips']]} |",
-                    '| 머리 | ' + (' · '.join(f"{H['name'][k]} {H['ko'][k][f['hair'][k]]}" for k in HAIR_KEYS if f['hair'].get(k)) or '정하지 않음') +
+                    '| 머리 | ' + (' · '.join(f"{H['name'][k]} {H['ko'][k][f['hair'][k]]}" for k in HAIR_ALL if f['hair'].get(k)) or '정하지 않음') +
                     (' (확정 그림으로 잠금)' if f.get('hair_locked') else '') + ' |',
                     imp_row(f.get('impression'), J),
                     '| 체형 · 피부 | ' + (' · '.join(x for x in ['체형 ' + f['body'] if f.get('body') else '', '피부 ' + f['skin'] if f.get('skin') else ''] if x) or '정하지 않음(그림 있는 가족 · CARD_BODY)') + ' |', '']
@@ -2256,7 +2384,7 @@ def render():
                         f"| 윤곽 | {ko['face shape'][t2['face shape']]} · 길이 {ko['face length'][t2['face length']]} · 폭 {ko['face width'][t2['face width']]} · {ko['jaw & chin'][t2['jaw & chin']]}" + (f" · 광대 {ko['cheeks'][t2['cheeks']]}" if t2.get('cheeks') else '') + " |",
                         f"| 눈 | {ko['eye shape'][t2['eye shape']]} · 크기 {ko['eye size'][t2['eye size']]} · {ko['eye tilt'][t2['eye tilt']]} · {ko['eye spacing'][t2['eye spacing']]}" + (f" · {ko['eye detail'][t2['eye detail']]}" if t2.get('eye detail') else '') + " |",
                         f"| 눈썹 · 코 · 입 | {ko['eyebrows'][t2['eyebrows']]} · {ko['nose character'][t2['nose character']]} · {ko['lips'][t2['lips']]} |",
-                        '| 머리 | ' + ' · '.join(f"{H['name'][k]} {H['ko'][k][m['hair'][k]]}" for k in HAIR_KEYS if m['hair'].get(k)) + f" · 머리색 {m['hair_color']} |",
+                        '| 머리 | ' + ' · '.join(f"{H['name'][k]} {H['ko'][k][m['hair'][k]]}" for k in HAIR_ALL if m['hair'].get(k)) + f" · 머리색 {m['hair_color']} |",
                         imp_row(m.get('impression'), J),
                         f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |", '',
                         '```text', face_line(m, keys, opts), '```', '', '```text', hair_line(m['hair'], H['limits'], H['bold']), '```', '',
@@ -2268,7 +2396,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting'])
     ap.add_argument('--repos')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('rest', nargs='*')
@@ -2286,6 +2414,7 @@ if __name__ == '__main__':
     elif a.cmd == 'spread': spread()
     elif a.cmd == 'reface': reface()
     elif a.cmd == 'alt': alt(a.card, a.redo)
+    elif a.cmd == 'parting': parting(a.card, a.redo)
     elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)
     elif a.cmd == 'pick':
         if len(a.rest) != 2 or a.rest[1] not in ('1', '2'): sys.exit('python3 tools/face-design.py pick <카드> <1|2>')

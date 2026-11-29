@@ -20,7 +20,7 @@
 
 생성기가 머리를 스스로 고르면 몇 가지로 몰렸다(그림 기록 84종 중 보브 23·웨이브 13·하이 포니테일 8). 그래서 얼굴처럼 종마다
 헤어스타일·길이·앞머리를 원작 단서로 고르고, **생성기가 새 인물(경장 ①)에만 FACE 뒤에 `HAIR:` 줄로 싣는다** — 같은 칸에서 끄고,
-헤어스타일을 직접 고르면 HAIR 줄이 통째로, 길이만 고르면 컷과 길이가, 앞머리만 고르면 앞머리가 빠진다.
+헤어스타일을 직접 고르면 HAIR 줄이 통째로, 길이만 고르면 컷과 길이가, 앞머리만 고르면 앞머리와 가르마가, 가르마만 고르면 가르마가 빠진다.
 
 - 값은 생성기 머리 항목의 열쇠 그대로다. 인물은 모두 여성이라 남성 전용 값(버즈컷·크루컷·페이드·맨번·멀릿·사이드 파트·스웹트 백·섀기)은 쓰지 않는다.
 - 길이는 컷에 맞춘다(`HAIR_LENGTH_LIMITS` 와 같은 뜻 — 픽시는 짧게, 보브는 짧은 머리, 한쪽 민 긴 머리는 길게). 히메컷은 일자 앞머리, 넘긴 머리는 앞머리 없음.
@@ -28,6 +28,8 @@
 - 같은 진화 계열은 같은 묶음(짧은 컷 · 곧은 결 · 층 낸 컷 · 웨이브·곱슬 · 묶은 꼬리 · 땋은 머리 · 올림머리) 안에서 길이가 줄지 않거나, 이어지는 묶음으로 더 공들인 쪽으로 간다. 계열 안 두 종이 똑같지는 않고, 도감 바로 옆 번호의 다른 계열과는 헤어스타일이 다르다.
 - **기본 화풍(`anime_25d_gloss`) 경장 ①이 등록된 종은 그림 저장소 기록(`records/*-ui.json`·제출 프롬프트)의 값으로 잠근다**(`hair_locked`). 기록에 머리 선택이 없으면(모델 기본) 표가 정하지 않는다. 다른 화풍 그림만 있는 종은 잠그지 않고 다시 고른다(2026-11-12).
 - 과장된 2D 머리 34가지(2026-11-12 — 드릴 롤 · 거대 트윈테일 · 구름 머리 · 불꽃처럼 솟은 머리 …, `HAIR_BOLD`)는 원작 단서 · 타입 · 몸 형태에 점수를 받고 가산점(BOLD_BONUS)으로 기본 화풍 그림이 없는 종의 약 60% 를 차지한다. HAIR 줄에는 낱말 뒤에 괄호로 모양 풀이가 붙는다.
+- 가르마(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」 — 길이 칸은 이미 있어 가르마만 더했다): **앞머리가 가르마를 드러낼 때만** 생성기 가르마 값 넷(가운데 가르마 · 살짝 비낀 가르마 · 깊은 옆 가르마 · 가르마 없음) 가운데 하나 — 앞머리 없음 · 얼굴을 감싸는 옆머리는 아무거나, 뒤로 넘긴 앞머리는 가운데 · 없음, 옆 · 긴 옆 · 한쪽 눈 · 비대칭 앞머리는 비낀 · 깊은 옆. 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리는 가르마를 가리거나 이미 말해 없다. 넘긴 머리(슬릭 · 퐁파두르 · 포호크)는 없음, 한쪽 민 머리는 깊은 옆, 둘로 묶는 머리는 가운데 쪽, 숱 · 결이 덮는 머리(둥글게 부풀린 아프로 · 구름 머리 · 두피에 붙여 땋은 콘로 · 불꽃처럼 솟은 머리 · 사자 갈기 · 뾰족 솟은 머리 · 사방 뻗친 머리 · 번개 지그재그 머리)는 가르마 없음. HAIR 줄에는 앞머리 뒤에 「a … part」.
+- 그림 없는 종의 1안 · 2안에만 `python3 tools/face-design.py parting` 이 종 이름 · 안 해시와 쓴 수로 고르게 넣는다(그림 있는 종은 요청할 때 `alt --card` · `parting --card` — 잠근 1안 머리는 그대로). 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 바닥까지 · 무릎까지 …)은 길이 칸이 그 말과 맞는다 — 나머지 「길이 없는 머리」 는 길이 칸이 정한다.
 
 ## 인상
 
@@ -69,6 +71,7 @@
 - 2안 288종 · 2안을 고른 종 0
 - 항목별로 쓰인 값의 수: 얼굴형 10/10 · 얼굴 길이 3/3 · 얼굴 폭 3/3 · 턱선 · 턱끝 8/8 · 광대 · 볼 4/4 · 눈매 14/14 · 눈 크기 3/3 · 눈꼬리 각도 3/3 · 눈 간격 3/3 · 눈매 디테일 4/4 · 눈썹 11/11 · 코 11/11 · 입술 11/11
 - 머리: 확정 그림으로 잠근 종 300(기록값 있음 300) · 새로 고른 종 725
+- 가르마: 1안 128 · 2안 111 — 가운데 가르마 21 · 살짝 비낀 가르마 100 · 깊은 옆 가르마 100 · 가르마 없음 18
 - 헤어스타일 분포(잠금 포함): 웨이브 헤어 77 · 단정한 보브컷 33 · 곧은 생머리 32 · 높이 묶은 포니테일 31 · 뾰족 솟은 머리 29 · 잎사귀 층 머리 27 · 바위 단층 머리 26 · 칼날 직선 머리 24 · 한 갈래 땋은 머리 22 · 불꽃처럼 솟은 머리 21 · 트윈테일 21 · 짧고 가벼운 픽시컷 20 · 바람 날개 머리 20 · 마디 묶음 꼬리 19 · 사방 뻗친 머리 18 · 번개 지그재그 머리 18 · 좌우 길이가 다른 비대칭컷 17 · 끝을 일자로 자른 컷 17 · 굵은 곱슬 17 · 뿔 모양 머리 17 · 뾰족 끝 포니테일 17 · 바람에 날린 듯한 스타일 17 · 날개 옆머리 17 · 구름 머리 15 · 물방울 끝 머리 15 · 끝을 가볍게 친 페더컷 15 · 바닥까지 긴 머리 15 · 층을 살린 레이어드 15 · 포니테일 15 · 파도 끝 머리 15 · 층감이 강한 울프컷 15 · 동물귀 번 14 · 사자 갈기 14 · 꽃잎 컬 13 · 끝이 퍼진 보브 12 · 떠 있는 머리 12 · 인어 웨이브 12 · 두피에 붙여 땋은 콘로 11 · 드릴 롤 11 · 반묶음 11 · 거대 한 갈래 땋기 10 · 세로로 말린 드릴 컬 10 · 양갈래 땋은 머리 10 · 고리 트윈테일 9 · 높은 퐁파두르 9 · 어깨로 넘긴 땋은 머리 9 · 양쪽 동그란 번 9 · 느슨한 해변 웨이브 8 · 머리를 둘러 땋은 왕관형 8 · 옆머리만 드릴 8 · 파우호크 8 · 레트로 웨이브 8 · 짝짝이 트윈테일 8 · 목덜미 낮은 번 8 · 흐트러진 번 8 · 세 갈래 포니테일 8 · 둥글게 부풀린 아프로 7 · 단정하게 말아 올린 시뇽 7 · 거대 트윈테일 7 · 한쪽만 밀고 나머지는 긴 머리 7 · 옆/뒤를 밀어낸 언더컷 7 · 양쪽 아프로 퍼프 6 · 가는 박스 브레이드 6 · 꼬리 달린 번 6 · 히메컷 6 · 덥수룩하게 흐트러진 컷 6 · 정수리에 묶어 올린 번 6 · 사이드 포니테일 5 · 뒤로 넘긴 스타일 5 · 젖은 듯 넘긴 스타일 5 · 한쪽으로 넘긴 피시테일 4 · 해파리컷 4 · 로크스 / 드레드풍 3 · 잔곱슬 / 아프로 3
 
 ## 고치는 법
@@ -21211,7 +21214,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 silver grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 
@@ -21232,7 +21235,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), face-framing side locks.
+HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), face-framing side locks, a deep side part.
 ```
 
 **2안**: 분위기 도도 · 머리 바람 날개 머리(층 낸 컷) · 머리색 icy pale blue · 눈 deep navy-blue · 체형 curvy_athletic · 피부 olive
@@ -21300,7 +21303,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-sw
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 입이 작은 |
-| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 ocean blue |
+| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 ocean blue |
 | 인상 | 20대 중반 · 몽환 · 눈 crimson red · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 
@@ -21309,7 +21312,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 ```
 
 ```text
-HAIR: long feathered, no bangs.
+HAIR: long feathered, no bangs, a deep side part.
 ```
 
 ```text
@@ -21360,7 +21363,7 @@ HAIR: very long straight, parted bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 가늘고 코끝이 뾰족한 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 드릴 롤 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 soft magenta · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 
@@ -21369,7 +21372,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width;
 ```
 
 ```text
-HAIR: very long drill curls (glossy spiral drill curls hanging like springs), side-swept bangs.
+HAIR: very long drill curls (glossy spiral drill curls hanging like springs), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -21418,7 +21421,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 lime green |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 lime green |
 | 인상 | 20대 중반 · 도도 · 눈 steel blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 
@@ -21427,7 +21430,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: medium blunt cut, no bangs.
+HAIR: medium blunt cut, no bangs, a slight off-center part.
 ```
 
 ```text
@@ -22763,7 +22766,7 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 신비 · 눈 deep navy-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -22784,7 +22787,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 사나움 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 magenta pink · 눈 amber gold · 체형 voluptuous · 피부 pale
@@ -22821,7 +22824,7 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 윗입술이 M자인 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 도발 · 눈 deep navy-blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -22842,7 +22845,7 @@ FACE (her own structure, not the style's default face): softly rounded face; rec
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 몽환 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 black · 눈 silver · 체형 voluptuous · 피부 pale
@@ -22879,7 +22882,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 
@@ -22902,7 +22905,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 ```
 
 ```text
-HAIR: short finger waves, no bangs.
+HAIR: short finger waves, no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 당당 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 ocean blue · 눈 pale ice-blue · 체형 pear_curvy · 피부 tan
@@ -22939,7 +22942,7 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 과묵 · 눈 chestnut brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 
@@ -22958,7 +22961,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 ```
 
 ```text
-HAIR: medium undercut, no bangs.
+HAIR: medium undercut, no bangs, a deep side part.
 ```
 
 **2안**: 분위기 우아함 · 머리 바위 단층 머리(층 낸 컷) · 머리색 gray · 눈 sapphire blue · 체형 pear_curvy · 피부 tan
@@ -23026,7 +23029,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 ocean blue |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 ocean blue |
 | 인상 | 20대 초반 · 퇴폐 · 눈 amethyst purple · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 tan |
 
@@ -23035,7 +23038,7 @@ FACE (her own structure, not the style's default face): softly rounded face; rec
 ```
 
 ```text
-HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), side-swept bangs.
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -23082,7 +23085,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 도톰한 입술 |
-| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 light purple |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 light purple |
 | 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 tan |
 
@@ -23091,7 +23094,7 @@ FACE (her own structure, not the style's default face): sharp face; square broad
 ```
 
 ```text
-HAIR: long half-up, side-swept bangs.
+HAIR: long half-up, side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -23579,7 +23582,7 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 크고 또렷한 코 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 우아함 · 눈 rose pink · a fine winged eyeliner |
 | 체형 · 피부 | 정하지 않음(그림 있는 가족 · CARD_BODY) |
 
@@ -23600,7 +23603,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 ```
 
 ```text
-HAIR: long twin braids, side-swept bangs.
+HAIR: long twin braids, side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 온화 · 머리 트윈테일(묶은 꼬리) · 머리색 pale cream · 눈 sapphire blue · 체형 petite_voluptuous · 피부 light
@@ -23610,7 +23613,7 @@ HAIR: long twin braids, side-swept bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 얇은 입술 |
-| 머리 | 헤어스타일 트윈테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pale cream |
+| 머리 | 헤어스타일 트윈테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 pale cream |
 | 인상 | 20대 중반 · 온화 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 
@@ -23619,7 +23622,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 ```
 
 ```text
-HAIR: long twin tail, long side bangs.
+HAIR: long twin tail, long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -23637,7 +23640,7 @@ HAIR COLOR: her hair is pale cream, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 당찬 · 눈 emerald green · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
 
@@ -23660,7 +23663,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs.
+HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 당당 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 red · 눈 tangerine orange · 체형 hourglass · 피부 light
@@ -23670,7 +23673,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 red |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 red |
 | 인상 | 20대 중반 · 당당 · 눈 tangerine orange · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 
@@ -23679,7 +23682,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: medium undercut, no bangs.
+HAIR: medium undercut, no bangs, a deep side part.
 ```
 
 ```text
@@ -23697,7 +23700,7 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -23720,7 +23723,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: long side ponytail, asymmetric bangs.
+HAIR: long side ponytail, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 밝음 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 pastel pink · 눈 charcoal grey · 체형 petite_curvy · 피부 light
@@ -23902,7 +23905,7 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 pale green |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 pale green |
 | 인상 | 20대 초반 · 도도 · 눈 deep navy-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 
@@ -23911,7 +23914,7 @@ FACE (her own structure, not the style's default face): sharp face; square broad
 ```
 
 ```text
-HAIR: medium top knot, no bangs.
+HAIR: medium top knot, no bangs, a slight off-center part.
 ```
 
 ```text
@@ -23929,7 +23932,7 @@ HAIR COLOR: her hair is pale green, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 violet · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -23950,7 +23953,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs.
+HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 도도 · 머리 양쪽 동그란 번(올림머리) · 머리색 pale green · 눈 sapphire blue · 체형 hourglass · 피부 medium
@@ -24047,7 +24050,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 우수 · 눈 warm hazel · a soft dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 
@@ -24068,7 +24071,7 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 ```
 
 ```text
-HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye.
+HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 신비 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 dusky purple · 눈 jade green · 체형 curvy_athletic · 피부 tan
@@ -24078,7 +24081,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 작고 여린 코 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dusky purple |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 dusky purple |
 | 인상 | 20대 초반 · 신비 · 눈 jade green · a dark smoky liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -24087,7 +24090,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs.
+HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs, a deep side part.
 ```
 
 ```text
@@ -24105,7 +24108,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 우수 · 눈 chestnut brown · a soft dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 
@@ -24126,7 +24129,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 ```
 
 ```text
-HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs.
+HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 아련함 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 charcoal grey · 체형 curvy_athletic · 피부 tan
@@ -24223,7 +24226,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 아련함 · 눈 chestnut brown · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 
@@ -24246,7 +24249,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs covering one eye.
+HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 우수 · 머리 흐트러진 번(올림머리) · 머리색 light pink · 눈 violet · 체형 willowy_curvy · 피부 bronze
@@ -24401,7 +24404,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 당당 · 눈 violet · a clean, defined eyeliner |
 | 체형 · 피부 | 피부 light |
 
@@ -24422,7 +24425,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: short tight curls, side-swept bangs.
+HAIR: short tight curls, side-swept bangs, a deep side part.
 ```
 
 **2안**: 분위기 밝음 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 black · 눈 sapphire blue · 체형 willowy_curvy · 피부 olive
@@ -24490,7 +24493,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), choppy 
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 층감이 강한 울프컷 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 white |
+| 머리 | 헤어스타일 층감이 강한 울프컷 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 white |
 | 인상 | 20대 중반 · 장난기 · 눈 deep navy-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 
@@ -24499,7 +24502,7 @@ FACE (her own structure, not the style's default face): compact face; soft round
 ```
 
 ```text
-HAIR: long wolf cut, long side bangs.
+HAIR: long wolf cut, long side bangs, a deep side part.
 ```
 
 ```text
@@ -24610,7 +24613,7 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 white |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 white |
 | 인상 | 20대 중반 · 사나움 · 눈 dark violet-grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 tan |
 
@@ -24619,7 +24622,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), side-swept bangs.
+HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -24637,7 +24640,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 emerald green · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -24660,7 +24663,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long braid, no bangs.
+HAIR: very long braid, no bangs, a deep side part.
 ```
 
 **2안**: 분위기 도도 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 black · 눈 sapphire blue · 체형 willowy_curvy · 피부 medium
@@ -24670,7 +24673,7 @@ HAIR: very long braid, no bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 
@@ -24679,7 +24682,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width 
 ```
 
 ```text
-HAIR: side-shaved long hair, side-swept bangs.
+HAIR: side-shaved long hair, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -24728,7 +24731,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 크고 또렷한 코 · 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 khaki brown |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 khaki brown |
 | 인상 | 20대 중반 · 도도 · 눈 silver grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 
@@ -24737,7 +24740,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 ```
 
 ```text
-HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs, a deep side part.
 ```
 
 ```text
@@ -24755,7 +24758,7 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 amethyst purple · a dark smoky liner |
 | 체형 · 피부 | 피부 pale |
 
@@ -24778,7 +24781,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 ```
 
 ```text
-HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs covering one eye.
+HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 영리함 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 gold · 눈 steel blue · 체형 busty_slender · 피부 light
@@ -24846,7 +24849,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 ocean blue |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 ocean blue |
 | 인상 | 20대 중반 · 위엄 · 눈 amber gold · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 
@@ -24855,7 +24858,7 @@ FACE (her own structure, not the style's default face): oval face, short length;
 ```
 
 ```text
-HAIR: long buns with tails (two round buns with long tails falling from them), side-swept bangs.
+HAIR: long buns with tails (two round buns with long tails falling from them), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -25749,7 +25752,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), short baby bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대가 높고 도드라진 |
 | 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 white |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 white |
 | 인상 | 20대 초반 · 섹시 · 눈 pale ice-blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 
@@ -25758,7 +25761,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 ```
 
 ```text
-HAIR: short finger waves, long side bangs.
+HAIR: short finger waves, long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -25894,7 +25897,7 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 동물귀 번 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 당당 · 눈 chestnut brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 
@@ -25915,7 +25918,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: medium animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs.
+HAIR: medium animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 과묵 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 sandy ochre · 눈 dark violet-grey · 체형 voluptuous · 피부 tan
@@ -25925,7 +25928,7 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 보통 |
-| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 sandy ochre |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 sandy ochre |
 | 인상 | 20대 초반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 
@@ -25934,7 +25937,7 @@ FACE (her own structure, not the style's default face): v-line face, narrow widt
 ```
 
 ```text
-HAIR: medium tight curls, side-swept bangs.
+HAIR: medium tight curls, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -25952,7 +25955,7 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 
@@ -25975,7 +25978,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs.
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 과묵 · 머리 사자 갈기(웨이브·곱슬) · 머리색 black · 눈 garnet red · 체형 voluptuous · 피부 tan
@@ -26159,7 +26162,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 짧고 코끝이 들린 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 반묶음 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 white |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 white |
 | 인상 | 20대 초반 · 밝음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 olive |
 
@@ -26168,7 +26171,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width;
 ```
 
 ```text
-HAIR: medium half-up, side-swept bangs.
+HAIR: medium half-up, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -26298,7 +26301,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 나른함 · 눈 violet · a soft smudged liner |
 | 체형 · 피부 | 피부 olive |
 
@@ -26319,7 +26322,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: long crown braid, face-framing side locks.
+HAIR: long crown braid, face-framing side locks, a slight off-center part.
 ```
 
 **2안**: 분위기 온화 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 pink · 눈 pale ice-blue · 체형 busty_slender · 피부 light
@@ -26387,7 +26390,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 머리색 flame red-orange |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 flame red-orange |
 | 인상 | 20대 초반 · 장난기 · 눈 violet · a small flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 
@@ -26396,7 +26399,7 @@ FACE (her own structure, not the style's default face): v-line face, narrow widt
 ```
 
 ```text
-HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), long side bangs.
+HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), long side bangs, a deep side part.
 ```
 
 ```text
@@ -26445,7 +26448,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
-| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 violet |
 | 인상 | 20대 중반 · 팜파탈 · 눈 garnet red · a long winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 
@@ -26454,7 +26457,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width 
 ```
 
 ```text
-HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), side-swept bangs.
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -26532,7 +26535,7 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 보통 |
-| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 당당 · 눈 soft magenta · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -26553,7 +26556,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 ```
 
 ```text
-HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), no bangs.
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 사나움 · 머리 동물귀 번(올림머리) · 머리색 warm cream · 눈 charcoal grey · 체형 curvy_athletic · 피부 pale
@@ -26563,7 +26566,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 옅고 흐린 · 크고 또렷한 코 · 얇은 입술 |
-| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 warm cream |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 warm cream |
 | 인상 | 20대 중반 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
 
@@ -26572,7 +26575,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), side-swept bangs.
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -26623,7 +26626,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
 | 눈 | 크고 둥근 사슴눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 볼록한 매부리코 · 윗입술이 M자인 |
-| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 yellow |
 | 인상 | 20대 초반 · 온화 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 
@@ -26632,7 +26635,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width;
 ```
 
 ```text
-HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs.
+HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs, a deep side part.
 ```
 
 ```text
@@ -26882,7 +26885,7 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 도발 · 눈 silver · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
 
@@ -26901,7 +26904,7 @@ FACE (her own structure, not the style's default face): angular face; square bro
 ```
 
 ```text
-HAIR: long half-up, long side bangs.
+HAIR: long half-up, long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 사나움 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 orange · 눈 charcoal grey · 체형 tall_curvy · 피부 light
@@ -26911,7 +26914,7 @@ HAIR: long half-up, long side bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 길고 코끝이 내려온 · 입이 넓은 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 orange |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 orange |
 | 인상 | 20대 초반 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -26920,7 +26923,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 ```
 
 ```text
-HAIR: long top knot, no bangs.
+HAIR: long top knot, no bangs, a deep side part.
 ```
 
 ```text
@@ -27058,7 +27061,7 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 우수 · 눈 chestnut brown · a soft dark liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -27081,7 +27084,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs covering one eye.
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 과묵 · 머리 떠 있는 머리(곧은 결) · 머리색 red · 눈 silver · 체형 voluptuous · 피부 bronze
@@ -27091,7 +27094,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 red |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 red |
 | 인상 | 20대 초반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 
@@ -27100,7 +27103,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -27118,7 +27121,7 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 우수 · 눈 chestnut brown · a soft dark liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -27141,7 +27144,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 ```
 
 ```text
-HAIR: very long braid, long side bangs covering one eye.
+HAIR: very long braid, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 과묵 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 sandy ochre · 눈 amethyst purple · 체형 voluptuous · 피부 bronze
@@ -27151,7 +27154,7 @@ HAIR: very long braid, long side bangs covering one eye.
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 sandy ochre |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 sandy ochre |
 | 인상 | 20대 중반 · 과묵 · 눈 amethyst purple · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 
@@ -27160,7 +27163,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs.
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs, a deep side part.
 ```
 
 ```text
@@ -27269,7 +27272,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dark blue |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 dark blue |
 | 인상 | 20대 초반 · 밝음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -27278,7 +27281,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), long side bangs.
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -27296,7 +27299,7 @@ HAIR COLOR: her hair is dark blue, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 steel blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 
@@ -27317,7 +27320,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: long layered, side-swept bangs.
+HAIR: long layered, side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 도도 · 머리 동물귀 번(올림머리) · 머리색 black · 눈 silver · 체형 tall_curvy · 피부 light
@@ -27327,7 +27330,7 @@ HAIR: long layered, side-swept bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 짧고 코끝이 들린 · 보통 |
-| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 black |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -27336,7 +27339,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 ```
 
 ```text
-HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs.
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -27354,7 +27357,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 
@@ -27375,7 +27378,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe, a center part.
 ```
 
 **2안**: 분위기 당당 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 pale ice-blue · 체형 pear_curvy · 피부 bronze
@@ -27588,7 +27591,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 우수 · 눈 honey-gold · a soft dark liner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -27611,7 +27614,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 ```
 
 ```text
-HAIR: very long straight, long side bangs covering one eye.
+HAIR: very long straight, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 아련함 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 black · 눈 soft magenta · 체형 petite_curvy · 피부 pale
@@ -27679,7 +27682,7 @@ HAIR: medium wavy, curtain bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 dark purple |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 dark purple |
 | 인상 | 20대 초반 · 몽환 · 눈 amber gold · a soft shimmer liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 
@@ -27688,7 +27691,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 ```
 
 ```text
-HAIR: short finger waves, long side bangs.
+HAIR: short finger waves, long side bangs, a deep side part.
 ```
 
 ```text
@@ -27764,7 +27767,7 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 우수 · 눈 emerald green · a soft dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 
@@ -27785,7 +27788,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: very long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye.
+HAIR: very long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 아련함 · 머리 흐트러진 번(올림머리) · 머리색 dusky purple · 눈 amber gold · 체형 busty_slender · 피부 pale
@@ -27795,7 +27798,7 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 dusky purple |
 | 인상 | 20대 중반 · 아련함 · 눈 amber gold · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 
@@ -27804,7 +27807,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long messy bun, asymmetric bangs.
+HAIR: long messy bun, asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -27853,7 +27856,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 얇은 입술 |
-| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 indigo blue |
 | 인상 | 20대 초반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -27862,7 +27865,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: medium triple ponytails (three high ponytails fanning out), side-swept bangs.
+HAIR: medium triple ponytails (three high ponytails fanning out), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -27911,7 +27914,7 @@ HAIR: long high ponytail, choppy bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 yellow |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 yellow |
 | 인상 | 20대 초반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -27920,7 +27923,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long top knot, side-swept bangs.
+HAIR: long top knot, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -28145,7 +28148,7 @@ HAIR: very long crown braid, parted bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 뭉툭한 들창코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 pastel pink |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 pastel pink |
 | 인상 | 20대 중반 · 온화 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 
@@ -28154,7 +28157,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs.
+HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs, a slight off-center part.
 ```
 
 ```text
@@ -28263,7 +28266,7 @@ HAIR: pixie cut, parted bangs.
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 yellow |
 | 인상 | 20대 초반 · 신비 · 눈 rose pink · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -28272,7 +28275,7 @@ FACE (her own structure, not the style's default face): compact face, wide width
 ```
 
 ```text
-HAIR: medium space buns, long side bangs.
+HAIR: medium space buns, long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -28323,7 +28326,7 @@ HAIR: bob, parted bangs.
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 black |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 당찬 · 눈 rose pink · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -28332,7 +28335,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 ```
 
 ```text
-HAIR: medium space buns, no bangs.
+HAIR: medium space buns, no bangs, a slight off-center part.
 ```
 
 ```text
@@ -28590,7 +28593,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 보통 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 수줍음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 
@@ -28611,7 +28614,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long crown braid, side-swept bangs.
+HAIR: very long crown braid, side-swept bangs, a deep side part.
 ```
 
 **2안**: 분위기 장난기 · 머리 날개 옆머리(층 낸 컷) · 머리색 yellow · 눈 crimson red · 체형 tall_curvy · 피부 light
@@ -28621,7 +28624,7 @@ HAIR: very long crown braid, side-swept bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 yellow |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 yellow |
 | 인상 | 20대 중반 · 장난기 · 눈 crimson red · a small flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -28630,7 +28633,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width 
 ```
 
 ```text
-HAIR: long winged sidelocks (side locks swept out like small wings), no bangs.
+HAIR: long winged sidelocks (side locks swept out like small wings), no bangs, a deep side part.
 ```
 
 ```text
@@ -28648,7 +28651,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 짧고 코끝이 들린 |
 | 입 | 윗입술이 M자인 |
-| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 deep |
 
@@ -28669,7 +28672,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long side ponytail, asymmetric bangs.
+HAIR: very long side ponytail, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 여우 · 머리 가는 박스 브레이드(땋은 머리) · 머리색 copper · 눈 pale ice-blue · 체형 busty_slender · 피부 bronze
@@ -28766,7 +28769,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 나른함 · 눈 pale ice-blue · a soft smudged liner |
 | 체형 · 피부 | 피부 pale |
 
@@ -28789,7 +28792,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), long side bangs.
+HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 온화 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 silver · 눈 honey-gold · 체형 petite_curvy · 피부 light
@@ -28799,7 +28802,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
 | 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 silver |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 silver |
 | 인상 | 20대 중반 · 온화 · 눈 honey-gold · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 
@@ -28808,7 +28811,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: short asymmetric cut, asymmetric bangs.
+HAIR: short asymmetric cut, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -29004,7 +29007,7 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 당당 · 눈 steel blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -29025,7 +29028,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 ```
 
 ```text
-HAIR: medium top knot, long side bangs covering one eye.
+HAIR: medium top knot, long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 사나움 · 머리 드릴 롤(웨이브·곱슬) · 머리색 yellow · 눈 garnet red · 체형 petite_curvy · 피부 medium
@@ -29035,7 +29038,7 @@ HAIR: medium top knot, long side bangs covering one eye.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입이 작은 |
-| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 yellow |
 | 인상 | 20대 중반 · 사나움 · 눈 garnet red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 
@@ -29044,7 +29047,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs.
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs, a deep side part.
 ```
 
 ```text
@@ -29095,7 +29098,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
 | 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 얇은 입술 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 gray |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 gray |
 | 인상 | 20대 초반 · 신비 · 눈 steel blue · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 
@@ -29104,7 +29107,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -29155,7 +29158,7 @@ HAIR: long wolf cut, choppy bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 도톰한 입술 |
-| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 indigo blue |
 | 인상 | 20대 중반 · 퇴폐 · 눈 steel blue · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 
@@ -29164,7 +29167,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), side-swept bangs.
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -29182,7 +29185,7 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 
@@ -29203,7 +29206,7 @@ FACE (her own structure, not the style's default face): angular face; square bro
 ```
 
 ```text
-HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe, no visible part.
 ```
 
 **2안**: 분위기 신비 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 warm hazel · 체형 tall_curvy · 피부 bronze
@@ -29240,7 +29243,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 열정 · 눈 silver · a short flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 
@@ -29263,7 +29266,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs covering one eye.
+HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 신비 · 머리 불꽃처럼 솟은 머리(층 낸 컷) · 머리색 pink · 눈 amethyst purple · 체형 busty_slender · 피부 light
@@ -29300,7 +29303,7 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 장난기 · 눈 amber gold · a small flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -29323,7 +29326,7 @@ FACE (her own structure, not the style's default face): sharp face; narrow taper
 ```
 
 ```text
-HAIR: very long side ponytail, asymmetric bangs.
+HAIR: very long side ponytail, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 위엄 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 blue · 눈 dark violet-grey · 체형 curvy_athletic · 피부 light
@@ -29393,7 +29396,7 @@ HAIR: pixie cut, straight bangs.
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 머리색 black |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 냉미녀 · 눈 garnet red · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -29402,7 +29405,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: medium looped twin tails (twin tails looped back up into two rings), face-framing side locks.
+HAIR: medium looped twin tails (twin tails looped back up into two rings), face-framing side locks, a slight off-center part.
 ```
 
 ```text
@@ -30185,7 +30188,7 @@ HAIR: long messy bun, curtain bangs.
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 보통 |
-| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 amber |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 amber |
 | 인상 | 20대 중반 · 온화 · 눈 chestnut brown · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 
@@ -30194,7 +30197,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs, no visible part.
 ```
 
 ```text
@@ -30212,7 +30215,7 @@ HAIR COLOR: her hair is amber, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 거대 트윈테일 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 거대 트윈테일 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 피부 pale |
 
@@ -30235,7 +30238,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past the knees), long side bangs.
+HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past the knees), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 새침 · 애교 · 머리 꼬리 달린 번(올림머리) · 머리색 black · 눈 charcoal grey · 체형 curvy · 피부 light
@@ -30245,7 +30248,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 
@@ -30254,7 +30257,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; soft 
 ```
 
 ```text
-HAIR: long buns with tails (two round buns with long tails falling from them), side-swept bangs.
+HAIR: long buns with tails (two round buns with long tails falling from them), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -30272,7 +30275,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 피부 pale |
 
@@ -30295,7 +30298,7 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 ```
 
 ```text
-HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs.
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 위엄 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 gray · 눈 charcoal grey · 체형 curvy · 피부 light
@@ -30305,7 +30308,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 얇은 입술 |
-| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 gray |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 gray |
 | 인상 | 20대 중반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 
@@ -30314,7 +30317,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long horn locks (two stiff locks rising from her head like horns), side-swept bangs.
+HAIR: long horn locks (two stiff locks rising from her head like horns), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -30332,7 +30335,7 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 몽환 · 눈 emerald green · a soft shimmer liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 
@@ -30351,7 +30354,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: short horn locks (two stiff locks rising from her head like horns), no bangs.
+HAIR: short horn locks (two stiff locks rising from her head like horns), no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 밝음 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 orange · 눈 dark violet-grey · 체형 curvy_athletic · 피부 light
@@ -30388,7 +30391,7 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 섹시 · 눈 jade green · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 
@@ -30409,7 +30412,7 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 ```
 
 ```text
-HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs.
+HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs, a deep side part.
 ```
 
 **2안**: 분위기 과묵 · 머리 포니테일(묶은 꼬리) · 머리색 khaki brown · 눈 amber gold · 체형 curvy_athletic · 피부 light
@@ -30446,7 +30449,7 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 밝음 · 눈 amber gold · no eyeliner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -30467,7 +30470,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 ```
 
 ```text
-HAIR: short undercut, no bangs.
+HAIR: short undercut, no bangs, a deep side part.
 ```
 
 **2안**: 분위기 장난기 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 brown · 눈 warm hazel · 체형 curvy_athletic · 피부 light
@@ -30562,7 +30565,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 charcoal grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 
@@ -30583,7 +30586,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: bob, no bangs.
+HAIR: bob, no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 당당 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 orange-red · 눈 warm hazel · 체형 tall_curvy · 피부 bronze
@@ -30620,7 +30623,7 @@ HAIR COLOR: her hair is orange-red, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 
@@ -30641,7 +30644,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs, a deep side part.
 ```
 
 **2안**: 분위기 당찬 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 orange · 눈 crimson red · 체형 tall_curvy · 피부 bronze
@@ -30908,7 +30911,7 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 
@@ -30929,7 +30932,7 @@ FACE (her own structure, not the style's default face): v-line face, narrow widt
 ```
 
 ```text
-HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 과묵 · 머리 목덜미 낮은 번(올림머리) · 머리색 brown · 눈 pale ice-blue · 체형 pear_curvy · 피부 olive
@@ -30939,7 +30942,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 목덜미 낮은 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 brown |
+| 머리 | 헤어스타일 목덜미 낮은 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 brown |
 | 인상 | 20대 초반 · 과묵 · 눈 pale ice-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 olive |
 
@@ -30948,7 +30951,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long low bun, side-swept bangs.
+HAIR: long low bun, side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -30966,7 +30969,7 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 과묵 · 눈 jade green · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 
@@ -30987,7 +30990,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long braid, long side bangs.
+HAIR: very long braid, long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 도도 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 sandy ochre · 눈 warm hazel · 체형 pear_curvy · 피부 olive
@@ -31024,7 +31027,7 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 우아함 · 눈 deep navy-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 
@@ -31045,7 +31048,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs.
+HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 장난기 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 black · 눈 silver · 체형 willowy_curvy · 피부 pale
@@ -31082,7 +31085,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 몽환 · 눈 chestnut brown · a soft shimmer liner |
 | 체형 · 피부 | 피부 tan |
 
@@ -31103,7 +31106,7 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 ```
 
 ```text
-HAIR: mermaid waves (loose mermaid waves to the waist), face-framing side locks.
+HAIR: mermaid waves (loose mermaid waves to the waist), face-framing side locks, a deep side part.
 ```
 
 **2안**: 분위기 쿨함 · 머리 레트로 웨이브(짧은 컷) · 머리색 ocean blue · 눈 silver · 체형 hourglass · 피부 golden beige
@@ -31113,7 +31116,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), face-framing side locks.
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 코끝이 들린 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 ocean blue |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 ocean blue |
 | 인상 | 20대 초반 · 쿨함 · 눈 silver · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 
@@ -31122,7 +31125,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: short finger waves, long side bangs.
+HAIR: short finger waves, long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -31231,7 +31234,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), ch
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 얇은 입술 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 
@@ -31240,7 +31243,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: short undercut, asymmetric bangs.
+HAIR: short undercut, asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -31291,7 +31294,7 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 bright yellow |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 bright yellow |
 | 인상 | 20대 중반 · 팜파탈 · 눈 amber gold · a long winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 
@@ -31300,7 +31303,7 @@ FACE (her own structure, not the style's default face): angular face; square bro
 ```
 
 ```text
-HAIR: long side ponytail, asymmetric bangs.
+HAIR: long side ponytail, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -31438,7 +31441,7 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 도발 · 눈 chestnut brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
 
@@ -31461,7 +31464,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: long box braids, no bangs.
+HAIR: long box braids, no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 영리함 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 deep crimson · 눈 tangerine orange · 체형 willowy_curvy · 피부 light
@@ -31471,7 +31474,7 @@ HAIR: long box braids, no bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 길고 코끝이 내려온 · 입이 작은 |
-| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 머리색 deep crimson |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 깊은 옆 가르마 · 머리색 deep crimson |
 | 인상 | 20대 초반 · 영리함 · 눈 tangerine orange · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 
@@ -31480,7 +31483,7 @@ FACE (her own structure, not the style's default face): angular face; square bro
 ```
 
 ```text
-HAIR: medium locs, face-framing side locks.
+HAIR: medium locs, face-framing side locks, a deep side part.
 ```
 
 ```text
@@ -31558,7 +31561,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 우수 · 눈 amethyst purple · a soft dark liner |
 | 체형 · 피부 | 피부 pale |
 
@@ -31581,7 +31584,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: bob, long side bangs covering one eye.
+HAIR: bob, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 신비 · 머리 떠 있는 머리(곧은 결) · 머리색 green · 눈 honey-gold · 체형 busty_slender · 피부 light
@@ -31591,7 +31594,7 @@ HAIR: bob, long side bangs covering one eye.
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 뭉툭한 들창코 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 green |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 green |
 | 인상 | 20대 초반 · 신비 · 눈 honey-gold · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -31600,7 +31603,7 @@ FACE (her own structure, not the style's default face): compact face; soft round
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -31618,7 +31621,7 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 violet · a dark smoky liner |
 | 체형 · 피부 | 피부 pale |
 
@@ -31641,7 +31644,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: short curly, long side bangs covering one eye.
+HAIR: short curly, long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 light blue · 눈 honey-gold · 체형 busty_slender · 피부 light
@@ -31651,7 +31654,7 @@ HAIR: short curly, long side bangs covering one eye.
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 작고 여린 코 · 입이 넓은 |
-| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 light blue |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 light blue |
 | 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -31660,7 +31663,7 @@ FACE (her own structure, not the style's default face): compact face, narrow wid
 ```
 
 ```text
-HAIR: long looped twin tails (twin tails looped back up into two rings), asymmetric bangs.
+HAIR: long looped twin tails (twin tails looped back up into two rings), asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -31858,7 +31861,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 수줍음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -31879,7 +31882,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 ```
 
 ```text
-HAIR: short twin tail, asymmetric bangs.
+HAIR: short twin tail, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 신비 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 purple · 눈 charcoal grey · 체형 curvy_athletic · 피부 light
@@ -31916,7 +31919,7 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 여우 · 눈 rose pink · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -31937,7 +31940,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: long looped twin tails (twin tails looped back up into two rings), asymmetric bangs.
+HAIR: long looped twin tails (twin tails looped back up into two rings), asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 세로로 말린 드릴 컬(웨이브·곱슬) · 머리색 black · 눈 pale ice-blue · 체형 curvy_athletic · 피부 light
@@ -31947,7 +31950,7 @@ HAIR: long looped twin tails (twin tails looped back up into two rings), asymmet
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 코끝이 들린 · 보통 |
-| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 black |
+| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 퇴폐 · 눈 pale ice-blue · a smudged dark liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 
@@ -31956,7 +31959,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long ringlet curls, long side bangs covering one eye.
+HAIR: long ringlet curls, long side bangs covering one eye, a deep side part.
 ```
 
 ```text
@@ -31974,7 +31977,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 도발 · 눈 violet · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -31997,7 +32000,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, wide 
 ```
 
 ```text
-HAIR: long twin tail, asymmetric bangs.
+HAIR: long twin tail, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 여우 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 red · 눈 rose pink · 체형 curvy_athletic · 피부 light
@@ -32007,7 +32010,7 @@ HAIR: long twin tail, asymmetric bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 보통 |
-| 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 red |
+| 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 red |
 | 인상 | 20대 중반 · 여우 · 눈 rose pink · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 
@@ -32016,7 +32019,7 @@ FACE (her own structure, not the style's default face): oval face, short length;
 ```
 
 ```text
-HAIR: long twin braids, long side bangs covering one eye.
+HAIR: long twin braids, long side bangs covering one eye, a slight off-center part.
 ```
 
 ```text
@@ -32148,7 +32151,7 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 silver · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 
@@ -32169,7 +32172,7 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 ```
 
 ```text
-HAIR: side-shaved long hair, long side bangs covering one eye.
+HAIR: side-shaved long hair, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 violet · 체형 willowy_curvy · 피부 light
@@ -32235,7 +32238,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입이 넓은 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 deep crimson |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 deep crimson |
 | 인상 | 20대 중반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
 
@@ -32244,7 +32247,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long top knot, no bangs.
+HAIR: long top knot, no bangs, a slight off-center part.
 ```
 
 ```text
@@ -32320,7 +32323,7 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 
@@ -32341,7 +32344,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: long box braids, long side bangs covering one eye.
+HAIR: long box braids, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 흐트러진 번(올림머리) · 머리색 dusky purple · 눈 dark violet-grey · 체형 voluptuous · 피부 tan
@@ -32351,7 +32354,7 @@ HAIR: long box braids, long side bangs covering one eye.
 | 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 옅고 흐린 · 콧대가 낮고 넓은 · 입이 작은 |
-| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 dusky purple |
 | 인상 | 20대 중반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 
@@ -32360,7 +32363,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long messy bun, asymmetric bangs.
+HAIR: long messy bun, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -32378,7 +32381,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 코끝이 둥근 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 silver · a soft flick of eyeliner |
 | 체형 · 피부 | 피부 pale |
 
@@ -32399,7 +32402,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: short petal curls (soft curls opening like petals around her face), long side bangs.
+HAIR: short petal curls (soft curls opening like petals around her face), long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 몽환 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 pastel pink · 눈 soft magenta · 체형 petite_curvy · 피부 light
@@ -32436,7 +32439,7 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 M자인 |
-| 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 우아함 · 눈 silver · a fine winged eyeliner |
 | 체형 · 피부 | 피부 pale |
 
@@ -32459,7 +32462,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: short curly, long side bangs.
+HAIR: short curly, long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 섹시 · 머리 양쪽 아프로 퍼프(올림머리) · 머리색 pastel pink · 눈 soft magenta · 체형 petite_curvy · 피부 light
@@ -32496,7 +32499,7 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 
@@ -32519,7 +32522,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: long top knot, no bangs.
+HAIR: long top knot, no bangs, a deep side part.
 ```
 
 **2안**: 분위기 열정 · 머리 해파리컷(곧은 결) · 머리색 black · 눈 crimson red · 체형 willowy_curvy · 피부 bronze
@@ -32587,7 +32590,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입이 작은 |
-| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 yellow |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 yellow |
 | 인상 | 20대 초반 · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 
@@ -32596,7 +32599,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: short tight curls, asymmetric bangs.
+HAIR: short tight curls, asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -32614,7 +32617,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 코끝이 둥근 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 곧은 생머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가르마 없음 |
 | 인상 | 20대 초반 · 우수 · 눈 silver · a soft dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 
@@ -32635,7 +32638,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: very long straight, face-framing side locks.
+HAIR: very long straight, face-framing side locks, no visible part.
 ```
 
 **2안**: 분위기 냉미녀 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 icy pale blue · 눈 dark violet-grey · 체형 busty_slender · 피부 olive
@@ -32703,7 +32706,7 @@ HAIR: very long hime cut, straight bangs.
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 짧고 코끝이 들린 · 얇은 입술 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 lime green |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 lime green |
 | 인상 | 20대 중반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 
@@ -32712,7 +32715,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs.
+HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -32730,7 +32733,7 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 
@@ -32751,7 +32754,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
+HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 당당 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 khaki brown · 눈 pale ice-blue · 체형 voluptuous · 피부 medium
@@ -32788,7 +32791,7 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 | 눈썹 | 짧고 곧은 |
 | 코 | 크고 또렷한 코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가르마 없음 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 deep navy-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 pale |
 
@@ -32809,7 +32812,7 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 ```
 
 ```text
-HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), swept-back fringe.
+HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), swept-back fringe, no visible part.
 ```
 
 **2안**: 분위기 쿨함 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 white · 눈 amber gold · 체형 voluptuous · 피부 light
@@ -32906,7 +32909,7 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -32927,7 +32930,7 @@ FACE (her own structure, not the style's default face): compact face; balanced j
 ```
 
 ```text
-HAIR: short asymmetric cut, asymmetric bangs.
+HAIR: short asymmetric cut, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 장난기 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 black · 눈 rose pink · 체형 lean_toned · 피부 deep
@@ -32964,7 +32967,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 시원하게 휜 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 젖은 듯 넘긴 스타일 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 젖은 듯 넘긴 스타일 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 초반 · 냉미녀 · 눈 amber gold · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 
@@ -32983,7 +32986,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 ```
 
 ```text
-HAIR: medium wet-look slick, no bangs.
+HAIR: medium wet-look slick, no bangs, no visible part.
 ```
 
 **2안**: 분위기 쿨함 · 머리 동물귀 번(올림머리) · 머리색 green · 눈 silver grey · 체형 tall_curvy · 피부 medium
@@ -33020,7 +33023,7 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 쿨함 · 눈 emerald green · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 
@@ -33039,7 +33042,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: long slicked back, no bangs.
+HAIR: long slicked back, no bangs, no visible part.
 ```
 
 **2안**: 분위기 당당 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 white · 눈 steel blue · 체형 tall_curvy · 피부 medium
@@ -33076,7 +33079,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 도발 · 눈 emerald green · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -33099,7 +33102,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long high ponytail, asymmetric bangs.
+HAIR: long high ponytail, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 장난기 · 머리 날개 옆머리(층 낸 컷) · 머리색 indigo blue · 눈 rose pink · 체형 curvy_athletic · 피부 golden beige
@@ -33109,7 +33112,7 @@ HAIR: long high ponytail, asymmetric bangs.
 | 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 보통 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 indigo blue |
 | 인상 | 20대 중반 · 장난기 · 눈 rose pink · a small flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 
@@ -33118,7 +33121,7 @@ FACE (her own structure, not the style's default face): oval face, narrow width 
 ```
 
 ```text
-HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs.
+HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -33136,7 +33139,7 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 도발 · 눈 sapphire blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 
@@ -33157,7 +33160,7 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 ```
 
 ```text
-HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs.
+HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 냉미녀 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 bright yellow · 눈 pale ice-blue · 체형 tall_curvy · 피부 pale
@@ -33366,7 +33369,7 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 위엄 · 눈 jade green · a bold, defined eyeliner |
 | 체형 · 피부 | 피부 olive |
 
@@ -33387,7 +33390,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long braid, long side bangs covering one eye.
+HAIR: long braid, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 신비 · 머리 떠 있는 머리(곧은 결) · 머리색 yellow · 눈 deep navy-blue · 체형 tall_curvy · 피부 medium
@@ -33397,7 +33400,7 @@ HAIR: long braid, long side bangs covering one eye.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 아몬드형 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 yellow |
 | 인상 | 20대 초반 · 신비 · 눈 deep navy-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 
@@ -33406,7 +33409,7 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -33424,7 +33427,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 위엄 · 눈 jade green · a bold, defined eyeliner |
 | 체형 · 피부 | 피부 olive |
 
@@ -33445,7 +33448,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long braid, asymmetric bangs.
+HAIR: long braid, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 우수 · 머리 포니테일(묶은 꼬리) · 머리색 red · 눈 deep navy-blue · 체형 tall_curvy · 피부 medium
@@ -33455,7 +33458,7 @@ HAIR: long braid, asymmetric bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 red |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 red |
 | 인상 | 20대 초반 · 우수 · 눈 deep navy-blue · a soft dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 
@@ -33464,7 +33467,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 ```
 
 ```text
-HAIR: long ponytail, long side bangs covering one eye.
+HAIR: long ponytail, long side bangs covering one eye, a slight off-center part.
 ```
 
 ```text
@@ -33482,7 +33485,7 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 jade green · a bold, defined eyeliner |
 | 체형 · 피부 | 피부 olive |
 
@@ -33505,7 +33508,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs covering one eye.
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 우아함 · 머리 떠 있는 머리(곧은 결) · 머리색 teal · 눈 amethyst purple · 체형 tall_curvy · 피부 medium
@@ -33515,7 +33518,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대가 높고 도드라진 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입이 작은 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 teal |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 teal |
 | 인상 | 20대 중반 · 우아함 · 눈 amethyst purple · a fine winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 
@@ -33524,7 +33527,7 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -33602,7 +33605,7 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 나른함 · 눈 garnet red · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -33625,7 +33628,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: very long high ponytail, no bangs.
+HAIR: very long high ponytail, no bangs, a deep side part.
 ```
 
 **2안**: 분위기 위엄 · 머리 바닥까지 긴 머리(곧은 결) · 머리색 magenta · 눈 deep navy-blue · 체형 strong_curvy · 피부 bronze
@@ -33635,7 +33638,7 @@ HAIR: very long high ponytail, no bangs.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 얇은 입술 |
-| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 magenta |
+| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 magenta |
 | 인상 | 20대 중반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 bronze |
 
@@ -33644,7 +33647,7 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 ```
 
 ```text
-HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), side-swept bangs.
+HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -33662,7 +33665,7 @@ HAIR COLOR: her hair is magenta, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 violet · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 
@@ -33685,7 +33688,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long side braid (a single thick braid draped over one shoulder), asymmetric bangs.
+HAIR: very long side braid (a single thick braid draped over one shoulder), asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 위엄 · 머리 물방울 끝 머리(곧은 결) · 머리색 pink · 눈 pale ice-blue · 체형 busty_slender · 피부 medium
@@ -33695,7 +33698,7 @@ HAIR: very long side braid (a single thick braid draped over one shoulder), asym
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 pink |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 pink |
 | 인상 | 20대 중반 · 위엄 · 눈 pale ice-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 
@@ -33704,7 +33707,7 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 ```
 
 ```text
-HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), no bangs.
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), no bangs, a center part.
 ```
 
 ```text
@@ -33722,7 +33725,7 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 트윈테일 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 트윈테일 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 |
 | 인상 | 20대 초반 · 당찬 · 눈 steel blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 
@@ -33745,7 +33748,7 @@ FACE (her own structure, not the style's default face): v-line face; narrow tape
 ```
 
 ```text
-HAIR: medium twin tail, no bangs.
+HAIR: medium twin tail, no bangs, a center part.
 ```
 
 **2안**: 분위기 당당 · 머리 꼬리 달린 번(올림머리) · 머리색 white · 눈 honey-gold · 체형 curvy_athletic · 피부 tan
@@ -33782,7 +33785,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 보통 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 도발 · 눈 steel blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 
@@ -33805,7 +33808,7 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 ```
 
 ```text
-HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no bangs.
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 당당 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 white · 눈 crimson red · 체형 curvy_athletic · 피부 tan
@@ -33815,7 +33818,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no b
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 입이 작은 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 white |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 white |
 | 인상 | 20대 중반 · 당당 · 눈 crimson red · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -33824,7 +33827,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: side-shaved long hair, long side bangs covering one eye.
+HAIR: side-shaved long hair, long side bangs covering one eye, a deep side part.
 ```
 
 ```text
@@ -33842,7 +33845,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 emerald green · a smudged dark liner |
 | 체형 · 피부 | 피부 olive |
 
@@ -33865,7 +33868,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: giant braid (one enormous, thick braid hanging down to her knees), asymmetric bangs.
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 위엄 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 black · 눈 dark violet-grey · 체형 hourglass · 피부 deep
@@ -34107,7 +34110,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 크고 또렷한 코 · 입이 작은 |
-| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dusky purple |
+| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 dusky purple |
 | 인상 | 20대 중반 · 나른함 · 눈 amethyst purple · a soft smudged liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 
@@ -34116,7 +34119,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long layered, long side bangs.
+HAIR: long layered, long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -34281,7 +34284,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 black |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -34290,7 +34293,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), no bangs.
+HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), no bangs, a center part.
 ```
 
 ```text
@@ -34308,7 +34311,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 bronze |
 
@@ -34327,7 +34330,7 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 ```
 
 ```text
-HAIR: long ponytail, face-framing side locks.
+HAIR: long ponytail, face-framing side locks, no visible part.
 ```
 
 **2안**: 분위기 쿨함 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 pale ice-blue · 체형 voluptuous · 피부 tan
@@ -34364,7 +34367,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 윗입술이 M자인 |
-| 머리 | 헤어스타일 웨이브 헤어 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 웨이브 헤어 · 머리 길이 매우 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 아련함 · 눈 emerald green · a soft liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 
@@ -34385,7 +34388,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long wavy, long side bangs covering one eye.
+HAIR: very long wavy, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 섹시 · 머리 떠 있는 머리(곧은 결) · 머리색 red · 눈 violet · 체형 voluptuous · 피부 olive
@@ -34422,7 +34425,7 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 사나움 · 눈 steel blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 
@@ -34443,7 +34446,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 당당 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 violet · 눈 charcoal grey · 체형 voluptuous · 피부 olive
@@ -34453,7 +34456,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 길고 코끝이 내려온 · 도톰한 입술 |
-| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 violet |
 | 인상 | 20대 중반 · 당당 · 눈 charcoal grey · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 
@@ -34462,7 +34465,7 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 ```
 
 ```text
-HAIR: long feathered, side-swept bangs.
+HAIR: long feathered, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -34480,7 +34483,7 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 젖은 듯 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 젖은 듯 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 신비 · 눈 charcoal grey · a dark smoky liner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -34501,7 +34504,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long wet-look slick, no bangs.
+HAIR: long wet-look slick, no bangs, no visible part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 purple · 눈 honey-gold · 체형 lean_toned · 피부 bronze
@@ -34511,7 +34514,7 @@ HAIR: long wet-look slick, no bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 purple |
+| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 purple |
 | 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 bronze |
 
@@ -34520,7 +34523,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: mermaid waves (loose mermaid waves to the waist), long side bangs.
+HAIR: mermaid waves (loose mermaid waves to the waist), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -35241,7 +35244,7 @@ HAIR: short afro, curtain bangs.
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
 | 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 보통 |
-| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 steel blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 
@@ -35250,7 +35253,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: long space buns, side-swept bangs.
+HAIR: long space buns, side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -35326,7 +35329,7 @@ HAIR COLOR: her hair is light gray, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 honey-gold · a soft flick of eyeliner |
 | 체형 · 피부 | 피부 tan |
 
@@ -35347,7 +35350,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 ```
 
 ```text
-HAIR: short petal curls (soft curls opening like petals around her face), long side bangs.
+HAIR: short petal curls (soft curls opening like petals around her face), long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 장난기 · 머리 파우호크(짧은 컷) · 머리색 pastel pink · 눈 rose pink · 체형 petite_curvy · 피부 bronze
@@ -35529,7 +35532,7 @@ HAIR: medium half-up, curtain bangs.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 보통 |
-| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 머리색 warm cream |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 warm cream |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 
@@ -35538,7 +35541,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs.
+HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs, a deep side part.
 ```
 
 ```text
@@ -35585,7 +35588,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder), curtain b
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 보통 |
-| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 warm cream |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 warm cream |
 | 인상 | 20대 중반 · 몽환 · 눈 violet · a soft shimmer liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 
@@ -35594,7 +35597,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), side-swept bangs.
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -35612,7 +35615,7 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 밝음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 피부 light |
 
@@ -35633,7 +35636,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs.
+HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 새침 · 애교 · 머리 높은 퐁파두르(짧은 컷) · 머리색 tan · 눈 pale ice-blue · 체형 petite_curvy · 피부 olive
@@ -35643,7 +35646,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 곧고 가는 콧대 · 입이 작은 |
-| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 tan |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 tan |
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 
@@ -35652,7 +35655,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs, no visible part.
 ```
 
 ```text
@@ -35701,7 +35704,7 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 orange-yellow |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 orange-yellow |
 | 인상 | 20대 초반 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 
@@ -35710,7 +35713,7 @@ FACE (her own structure, not the style's default face): compact face, wide width
 ```
 
 ```text
-HAIR: short undercut, no bangs.
+HAIR: short undercut, no bangs, a deep side part.
 ```
 
 ```text
@@ -35728,7 +35731,7 @@ HAIR COLOR: her hair is orange-yellow, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 
@@ -35749,7 +35752,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe, a center part.
 ```
 
 **2안**: 분위기 당찬 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 khaki brown · 눈 chestnut brown · 체형 voluptuous · 피부 tan
@@ -35759,7 +35762,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 khaki brown |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 khaki brown |
 | 인상 | 20대 초반 · 당찬 · 눈 chestnut brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 
@@ -35768,7 +35771,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: medium blunt cut, no bangs.
+HAIR: medium blunt cut, no bangs, a center part.
 ```
 
 ```text
@@ -35817,7 +35820,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 deep brown |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 deep brown |
 | 인상 | 20대 중반 · 우아함 · 눈 chestnut brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 
@@ -35826,7 +35829,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: long blunt cut, no bangs.
+HAIR: long blunt cut, no bangs, a deep side part.
 ```
 
 ```text
@@ -35937,7 +35940,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 magenta pink |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 magenta pink |
 | 인상 | 20대 중반 · 영리함 · 눈 amber gold · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -35946,7 +35949,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: long drill curls (glossy spiral drill curls hanging like springs), no bangs.
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), no bangs, a center part.
 ```
 
 ```text
@@ -35964,7 +35967,7 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 열정 · 눈 sapphire blue · a short flick of eyeliner |
 | 체형 · 피부 | 피부 pale |
 
@@ -35987,7 +35990,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: side-shaved long hair, long side bangs covering one eye.
+HAIR: side-shaved long hair, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 도발 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 black · 눈 teal · 체형 curvy_athletic · 피부 tan
@@ -35997,7 +36000,7 @@ HAIR: side-shaved long hair, long side bangs covering one eye.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 도발 · 눈 teal · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 
@@ -36006,7 +36009,7 @@ FACE (her own structure, not the style's default face): angular face; square bro
 ```
 
 ```text
-HAIR: long side ponytail, asymmetric bangs.
+HAIR: long side ponytail, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -36024,7 +36027,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 
@@ -36045,7 +36048,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: medium space buns, asymmetric bangs.
+HAIR: medium space buns, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 장난기 · 머리 구름 머리(웨이브·곱슬) · 머리색 orange · 눈 pale ice-blue · 체형 pear_curvy · 피부 olive
@@ -36082,7 +36085,7 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 여우 · 눈 jade green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 
@@ -36099,7 +36102,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: long buns with tails (two round buns with long tails falling from them), asymmetric bangs.
+HAIR: long buns with tails (two round buns with long tails falling from them), asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 열정 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 orange · 눈 silver · 체형 pear_curvy · 피부 olive
@@ -36136,7 +36139,7 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 장난기 · 눈 charcoal grey · a small flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -36157,7 +36160,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: short feathered, side-swept bangs.
+HAIR: short feathered, side-swept bangs, a deep side part.
 ```
 
 **2안**: 분위기 당찬 · 머리 레트로 웨이브(짧은 컷) · 머리색 white · 눈 honey-gold · 체형 busty_slender · 피부 tan
@@ -36167,7 +36170,7 @@ HAIR: short feathered, side-swept bangs.
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
 | 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 입이 작은 |
-| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 white |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 white |
 | 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 
@@ -36176,7 +36179,7 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 ```
 
 ```text
-HAIR: short finger waves, long side bangs.
+HAIR: short finger waves, long side bangs, a deep side part.
 ```
 
 ```text
@@ -36194,7 +36197,7 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 장난기 · 눈 amber gold · a small flick of eyeliner |
 | 체형 · 피부 | 피부 golden beige |
 
@@ -36215,7 +36218,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), side-swept bangs.
+HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 여우 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 light blue · 눈 charcoal grey · 체형 busty_slender · 피부 tan
@@ -36285,7 +36288,7 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), long
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 
@@ -36294,7 +36297,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: pixie cut, asymmetric bangs.
+HAIR: pixie cut, asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -36312,7 +36315,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 silver grey · a smudged dark liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 
@@ -36335,7 +36338,7 @@ FACE (her own structure, not the style's default face): compact face, wide width
 ```
 
 ```text
-HAIR: long layered, long side bangs covering one eye.
+HAIR: long layered, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 팜파탈 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 black · 눈 dark violet-grey · 체형 pear_curvy · 피부 deep
@@ -36345,7 +36348,7 @@ HAIR: long layered, long side bangs covering one eye.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 팜파탈 · 눈 dark violet-grey · a long winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 
@@ -36354,7 +36357,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long side braid (a single thick braid draped over one shoulder), asymmetric bangs.
+HAIR: long side braid (a single thick braid draped over one shoulder), asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -36372,7 +36375,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 장난기 · 눈 steel blue · a small flick of eyeliner |
 | 체형 · 피부 | 피부 medium |
 
@@ -36393,7 +36396,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 신비 · 머리 파우호크(짧은 컷) · 머리색 violet · 눈 honey-gold · 체형 petite_curvy · 피부 olive
@@ -36430,7 +36433,7 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 섹시 · 눈 steel blue · a smoky winged eyeliner |
 | 체형 · 피부 | 피부 medium |
 
@@ -36451,7 +36454,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 꼬리 달린 번(올림머리) · 머리색 warm cream · 눈 amethyst purple · 체형 petite_curvy · 피부 olive
@@ -36488,7 +36491,7 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 아련함 · 눈 chestnut brown · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 
@@ -36509,7 +36512,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye.
+HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 수줍음 · 머리 반묶음(묶은 꼬리) · 머리색 dusky purple · 눈 honey-gold · 체형 voluptuous · 피부 golden beige
@@ -36546,7 +36549,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 아련함 · 눈 chestnut brown · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 
@@ -36567,7 +36570,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye.
+HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 몽환 · 머리 반묶음(묶은 꼬리) · 머리색 leaf green · 눈 garnet red · 체형 voluptuous · 피부 golden beige
@@ -36577,7 +36580,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 도톰한 입술 |
-| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 leaf green |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 leaf green |
 | 인상 | 20대 중반 · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 
@@ -36586,7 +36589,7 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 ```
 
 ```text
-HAIR: long half-up, asymmetric bangs.
+HAIR: long half-up, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -36718,7 +36721,7 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 crimson red · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -36741,7 +36744,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 ```
 
 ```text
-HAIR: medium blunt cut, no bangs.
+HAIR: medium blunt cut, no bangs, a center part.
 ```
 
 **2안**: 분위기 퇴폐 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 chestnut brown · 체형 voluptuous · 피부 bronze
@@ -36778,7 +36781,7 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 짧고 코끝이 들린 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 초반 · 나른함 · 눈 jade green · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
 
@@ -36799,7 +36802,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: flared bob (a short bob flaring out wide at the tips), swept-back fringe.
+HAIR: flared bob (a short bob flaring out wide at the tips), swept-back fringe, a center part.
 ```
 
 **2안**: 분위기 수줍음 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 black · 눈 silver · 체형 pear_curvy · 피부 medium
@@ -36836,7 +36839,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 섹시 · 눈 emerald green · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
 
@@ -36855,7 +36858,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs, no visible part.
 ```
 
 **2안**: 분위기 열정 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 black · 눈 garnet red · 체형 pear_curvy · 피부 medium
@@ -36865,7 +36868,7 @@ HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 보통 |
-| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 
@@ -36874,7 +36877,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: long side braid (a single thick braid draped over one shoulder), side-swept bangs.
+HAIR: long side braid (a single thick braid draped over one shoulder), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -36923,7 +36926,7 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 black |
+| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 black |
 | 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 
@@ -36932,7 +36935,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: short slicked back, no bangs.
+HAIR: short slicked back, no bangs, no visible part.
 ```
 
 ```text
@@ -37101,7 +37104,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 magenta pink |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 magenta pink |
 | 인상 | 20대 중반 · 우아함 · 눈 chestnut brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 
@@ -37110,7 +37113,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs.
+HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -37128,7 +37131,7 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 | 눈썹 | 가늘고 완만한 곡선 |
 | 코 | 보통 |
 | 입 | 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
 | 체형 · 피부 | 피부 light |
 
@@ -37149,7 +37152,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: short blunt cut, face-framing side locks.
+HAIR: short blunt cut, face-framing side locks, a slight off-center part.
 ```
 
 **2안**: 분위기 새침 · 애교 · 머리 단정한 보브컷(짧은 컷) · 머리색 white · 눈 steel blue · 체형 petite_curvy · 피부 pale
@@ -37362,7 +37365,7 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 느슨한 해변 웨이브 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 느슨한 해변 웨이브 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 우아함 · 눈 crimson red · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 
@@ -37383,7 +37386,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: long beach waves, face-framing side locks.
+HAIR: long beach waves, face-framing side locks, a center part.
 ```
 
 **2안**: 분위기 섹시 · 머리 꼬리 달린 번(올림머리) · 머리색 white · 눈 deep navy-blue · 체형 voluptuous · 피부 golden beige
@@ -37451,7 +37454,7 @@ HAIR: very short fauxhawk (a sharp fauxhawk with a raised central ridge), side-s
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 입이 작은 |
-| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 퇴폐 · 눈 rose pink · a smudged dark liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 deep |
 
@@ -37460,7 +37463,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wings), asymmetric bangs.
+HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wings), asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -37478,7 +37481,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 |
 | 인상 | 20대 초반 · 밝음 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 피부 light |
 
@@ -37499,7 +37502,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 ```
 
 ```text
-HAIR: long fishtail braid, no bangs.
+HAIR: long fishtail braid, no bangs, a center part.
 ```
 
 **2안**: 분위기 쿨함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 white · 눈 soft magenta · 체형 hourglass · 피부 medium
@@ -37567,7 +37570,7 @@ HAIR: very long fishtail braid, curtain bangs.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pink |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 pink |
 | 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 
@@ -37576,7 +37579,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs.
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -37625,7 +37628,7 @@ HAIR: medium blunt cut, straight bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 black |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 black |
 | 인상 | 20대 초반 · 냉미녀 · 눈 violet · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 olive |
 
@@ -37634,7 +37637,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs, a center part.
 ```
 
 ```text
@@ -37683,7 +37686,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 violet |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 violet |
 | 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 olive |
 
@@ -37692,7 +37695,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: side-shaved long hair, asymmetric bangs.
+HAIR: side-shaved long hair, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -37710,7 +37713,7 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 | 눈썹 | 짧고 곧은 |
 | 코 | 보통 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 emerald green · a bold, defined eyeliner |
 | 체형 · 피부 | 피부 olive |
 
@@ -37733,7 +37736,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), long side bangs.
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 새침 · 애교 · 머리 동물귀 번(올림머리) · 머리색 warm cream · 눈 deep navy-blue · 체형 curvy · 피부 medium
@@ -37799,7 +37802,7 @@ HAIR: very long twin braids, straight bangs.
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pale blue |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 pale blue |
 | 인상 | 20대 초반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 
@@ -37808,7 +37811,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 ```
 
 ```text
-HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs.
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -37826,7 +37829,7 @@ HAIR COLOR: her hair is pale blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 과묵 · 눈 deep navy-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 
@@ -37847,7 +37850,7 @@ FACE (her own structure, not the style's default face): softly rounded face; bal
 ```
 
 ```text
-HAIR: medium petal curls (soft curls opening like petals around her face), no bangs.
+HAIR: medium petal curls (soft curls opening like petals around her face), no bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 영리함 · 머리 물방울 끝 머리(곧은 결) · 머리색 black · 눈 amethyst purple · 체형 pear_curvy · 피부 tan
@@ -37884,7 +37887,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 과묵 · 눈 sapphire blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 
@@ -37907,7 +37910,7 @@ FACE (her own structure, not the style's default face): sharp face; square broad
 ```
 
 ```text
-HAIR: long petal curls (soft curls opening like petals around her face), no bangs.
+HAIR: long petal curls (soft curls opening like petals around her face), no bangs, a center part.
 ```
 
 **2안**: 분위기 섹시 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 violet · 눈 amber gold · 체형 pear_curvy · 피부 tan
@@ -37917,7 +37920,7 @@ HAIR: long petal curls (soft curls opening like petals around her face), no bang
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 violet |
 | 인상 | 20대 중반 · 섹시 · 눈 amber gold · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -37926,7 +37929,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: long crown braid, side-swept bangs.
+HAIR: long crown braid, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -37944,7 +37947,7 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 곧은 생머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 곧은 생머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 우수 · 눈 pale ice-blue · a soft dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 
@@ -37965,7 +37968,7 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 ```
 
 ```text
-HAIR: long straight, long side bangs covering one eye.
+HAIR: long straight, long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 여우 · 머리 포니테일(묶은 꼬리) · 머리색 pale gray · 눈 charcoal grey · 체형 lean_toned · 피부 tan
@@ -37975,7 +37978,7 @@ HAIR: long straight, long side bangs covering one eye.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
 | 눈 | 살짝 처진 부드러운 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입이 작은 |
-| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pale gray |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 pale gray |
 | 인상 | 20대 초반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 tan |
 
@@ -37984,7 +37987,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long ponytail, long side bangs.
+HAIR: long ponytail, long side bangs, a deep side part.
 ```
 
 ```text
@@ -38002,7 +38005,7 @@ HAIR COLOR: her hair is pale gray, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 silver · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 
@@ -38023,7 +38026,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 우수 · 머리 사방 뻗친 머리(층 낸 컷) · 머리색 dusky purple · 눈 amethyst purple · 체형 lean_toned · 피부 tan
@@ -38060,7 +38063,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 당당 · 눈 soft magenta · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 
@@ -38081,7 +38084,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 ```
 
 ```text
-HAIR: long looped twin tails (twin tails looped back up into two rings), side-swept bangs.
+HAIR: long looped twin tails (twin tails looped back up into two rings), side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 열정 · 머리 바람 날개 머리(층 낸 컷) · 머리색 deep crimson · 눈 dark violet-grey · 체형 busty_slender · 피부 pale
@@ -38211,7 +38214,7 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 머리색 gray |
+| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 gray |
 | 인상 | 20대 중반 · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 olive |
 
@@ -38220,7 +38223,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 ```
 
 ```text
-HAIR: mermaid waves (loose mermaid waves to the waist), no bangs.
+HAIR: mermaid waves (loose mermaid waves to the waist), no bangs, a center part.
 ```
 
 ```text
@@ -38296,7 +38299,7 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 | 눈썹 | 옅고 흐린 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 온화 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 
@@ -38317,7 +38320,7 @@ FACE (her own structure, not the style's default face): oval face; square broad 
 ```
 
 ```text
-HAIR: long fishtail braid, no bangs.
+HAIR: long fishtail braid, no bangs, a deep side part.
 ```
 
 **2안**: 분위기 아련함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 pale blue · 눈 deep navy-blue · 체형 hourglass · 피부 medium
@@ -38387,7 +38390,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 가늘고 코끝이 뾰족한 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 ocean blue |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 ocean blue |
 | 인상 | 20대 초반 · 도발 · 눈 tangerine orange · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 
@@ -38396,7 +38399,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 ```
 
 ```text
-HAIR: short finger waves, no bangs.
+HAIR: short finger waves, no bangs, a slight off-center part.
 ```
 
 ```text
@@ -38441,7 +38444,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction), long 
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 부드럽고 둥근 턱 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 도톰한 입술 |
-| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 deep crimson |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 deep crimson |
 | 인상 | 20대 중반 · 열정 · 눈 violet · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 tan |
 
@@ -38450,7 +38453,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 ```
 
 ```text
-HAIR: long messy bun, asymmetric bangs.
+HAIR: long messy bun, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -38497,7 +38500,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 도톰한 입술 |
-| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 violet |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 violet |
 | 인상 | 20대 중반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -38506,7 +38509,7 @@ FACE (her own structure, not the style's default face): compact face, narrow wid
 ```
 
 ```text
-HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs.
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs, a deep side part.
 ```
 
 ```text
@@ -38640,7 +38643,7 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 쿨함 · 눈 dark violet-grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 deep |
 
@@ -38663,7 +38666,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), asymmetric bangs.
+HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 팜파탈 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 red · 눈 silver grey · 체형 hourglass · 피부 bronze
@@ -38733,7 +38736,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 deep crimson |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 deep crimson |
 | 인상 | 20대 중반 · 당찬 · 눈 garnet red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -38742,7 +38745,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no bangs.
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no bangs, a center part.
 ```
 
 ```text
@@ -38880,7 +38883,7 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 코끝이 둥근 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 steel blue · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 
@@ -38903,7 +38906,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 ```
 
 ```text
-HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye.
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 우수 · 머리 층감이 강한 울프컷(층 낸 컷) · 머리색 red · 눈 amethyst purple · 체형 lean_toned · 피부 medium
@@ -38971,7 +38974,7 @@ HAIR: very long high ponytail, choppy bangs.
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 golden beige |
 
@@ -38980,7 +38983,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long top knot, side-swept bangs.
+HAIR: long top knot, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -38998,7 +39001,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 가늘고 곧은 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 여우 · 눈 steel blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 
@@ -39021,7 +39024,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: long asymmetric cut, face-framing side locks.
+HAIR: long asymmetric cut, face-framing side locks, a center part.
 ```
 
 **2안**: 분위기 당찬 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 sandy ochre · 눈 amber gold · 체형 lean_toned · 피부 golden beige
@@ -39058,7 +39061,7 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 | 눈썹 | 짧고 둥근 |
 | 코 | 보통 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 
@@ -39081,7 +39084,7 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 ```
 
 ```text
-HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe, no visible part.
 ```
 
 **2안**: 분위기 냉미녀 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 crimson red · 체형 hourglass · 피부 medium
@@ -39151,7 +39154,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 입이 작은 |
-| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 light yellow |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 light yellow |
 | 인상 | 20대 중반 · 우수 · 눈 sapphire blue · a soft dark liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 
@@ -39160,7 +39163,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: medium chignon, no bangs.
+HAIR: medium chignon, no bangs, a center part.
 ```
 
 ```text
@@ -39178,7 +39181,7 @@ HAIR COLOR: her hair is light yellow, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 당당 · 눈 steel blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 tan |
 
@@ -39201,7 +39204,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs, no visible part.
 ```
 
 **2안**: 분위기 당찬 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 black · 눈 pale ice-blue · 체형 pear_curvy · 피부 bronze
@@ -39211,7 +39214,7 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 입이 넓은 |
-| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 
@@ -39220,7 +39223,7 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 ```
 
 ```text
-HAIR: long top knot, asymmetric bangs.
+HAIR: long top knot, asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -39238,7 +39241,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 sapphire blue · a dark smoky liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 deep |
 
@@ -39261,7 +39264,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: side-shaved long hair, long side bangs.
+HAIR: side-shaved long hair, long side bangs, a deep side part.
 ```
 
 **2안**: 분위기 팜파탈 · 머리 칼날 직선 머리(곧은 결) · 머리색 black · 눈 silver · 체형 pear_curvy · 피부 pale
@@ -39298,7 +39301,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 코끝이 둥근 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 섹시 · 눈 honey-gold · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 
@@ -39321,7 +39324,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: medium winged sidelocks (side locks swept out like small wings), no bangs.
+HAIR: medium winged sidelocks (side locks swept out like small wings), no bangs, a center part.
 ```
 
 **2안**: 분위기 열정 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 amethyst purple · 체형 lean_toned · 피부 tan
@@ -39331,7 +39334,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), no bangs.
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 도톰한 입술 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 열정 · 눈 amethyst purple · a short flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 tan |
 
@@ -39340,7 +39343,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: medium undercut, side-swept bangs.
+HAIR: medium undercut, side-swept bangs, a slight off-center part.
 ```
 
 ```text
@@ -39592,7 +39595,7 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 | 눈썹 | 짧고 곧은 |
 | 코 | 작고 여린 코 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 초반 · 신비 · 눈 warm hazel · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -39615,7 +39618,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: short twin tail, long side bangs covering one eye.
+HAIR: short twin tail, long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 우수 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 gold · 눈 violet · 체형 hourglass · 피부 golden beige
@@ -39625,7 +39628,7 @@ HAIR: short twin tail, long side bangs covering one eye.
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 넓고 묵직한 턱끝 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 뭉툭한 들창코 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 gold |
+| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 gold |
 | 인상 | 20대 초반 · 우수 · 눈 violet · a soft dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 
@@ -39634,7 +39637,7 @@ FACE (her own structure, not the style's default face): compact face; wide heavy
 ```
 
 ```text
-HAIR: flared bob (a short bob flaring out wide at the tips), long side bangs.
+HAIR: flared bob (a short bob flaring out wide at the tips), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -39652,7 +39655,7 @@ HAIR COLOR: her hair is gold, one of the creature's own colours.
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 보통 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -39671,7 +39674,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 ```
 
 ```text
-HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), long side bangs covering one eye.
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 냉미녀 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 steel blue · 체형 hourglass · 피부 golden beige
@@ -39681,7 +39684,7 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
 | 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 옅고 흐린 · 작고 여린 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 dusky purple |
 | 인상 | 20대 중반 · 냉미녀 · 눈 steel blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 
@@ -39690,7 +39693,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs, a slight off-center part.
 ```
 
 ```text
@@ -39708,7 +39711,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 chestnut brown · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 
@@ -39729,7 +39732,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long braid, asymmetric bangs.
+HAIR: very long braid, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 팜파탈 · 머리 드릴 롤(웨이브·곱슬) · 머리색 yellow · 눈 jade green · 체형 curvy · 피부 tan
@@ -39739,7 +39742,7 @@ HAIR: very long braid, asymmetric bangs.
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 보통 |
-| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 yellow |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 yellow |
 | 인상 | 20대 중반 · 팜파탈 · 눈 jade green · a long winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 tan |
 
@@ -39748,7 +39751,7 @@ FACE (her own structure, not the style's default face): v-line face, narrow widt
 ```
 
 ```text
-HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye.
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye, a deep side part.
 ```
 
 ```text
@@ -39766,7 +39769,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 피부 pale |
 
@@ -39787,7 +39790,7 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 ```
 
 ```text
-HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), asymmetric bangs.
+HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 여우 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 black · 눈 sapphire blue · 체형 hourglass · 피부 deep
@@ -39797,7 +39800,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 black |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 여우 · 눈 sapphire blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -39806,7 +39809,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: side-shaved long hair, long side bangs.
+HAIR: side-shaved long hair, long side bangs, a deep side part.
 ```
 
 ```text
@@ -39824,7 +39827,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 짧고 곧은 |
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 warm hazel · a smudged dark liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 
@@ -39845,7 +39848,7 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 ```
 
 ```text
-HAIR: side-shaved long hair, asymmetric bangs.
+HAIR: side-shaved long hair, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 여우 · 머리 거대 한 갈래 땋기(땋은 머리) · 머리색 sandy ochre · 눈 garnet red · 체형 pear_curvy · 피부 tan
@@ -39855,7 +39858,7 @@ HAIR: side-shaved long hair, asymmetric bangs.
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입꼬리가 올라간 고양이 입 |
-| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 sandy ochre |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 sandy ochre |
 | 인상 | 20대 중반 · 여우 · 눈 garnet red · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 
@@ -39864,7 +39867,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -39913,7 +39916,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 아랫입술이 더 도톰한 |
-| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
 | 인상 | 20대 중반 · 퇴폐 · 눈 silver · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 tan |
 
@@ -39922,7 +39925,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: very long fishtail braid, side-swept bangs.
+HAIR: very long fishtail braid, side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -39940,7 +39943,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 도발 · 눈 jade green · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -39963,7 +39966,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long winged sidelocks (side locks swept out like small wings), swept-back fringe.
+HAIR: long winged sidelocks (side locks swept out like small wings), swept-back fringe, a center part.
 ```
 
 **2안**: 분위기 열정 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 blue · 눈 amber gold · 체형 hourglass · 피부 medium
@@ -40000,7 +40003,7 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 보통 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 섹시 · 눈 silver · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
 
@@ -40023,7 +40026,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: very long ringlet curls, long side bangs.
+HAIR: very long ringlet curls, long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 열정 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 magenta · 눈 crimson red · 체형 petite_voluptuous · 피부 tan
@@ -40060,7 +40063,7 @@ HAIR COLOR: her hair is magenta, one of the creature's own colours.
 | 눈썹 | 숱 많고 결이 보이는 |
 | 코 | 보통 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 |
+| 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 당당 · 눈 garnet red · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 tan |
 
@@ -40083,7 +40086,7 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 ```
 
 ```text
-HAIR: very long high ponytail, side-swept bangs.
+HAIR: very long high ponytail, side-swept bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 열정 · 머리 높은 퐁파두르(짧은 컷) · 머리색 indigo blue · 눈 tangerine orange · 체형 strong_curvy · 피부 medium
@@ -40093,7 +40096,7 @@ HAIR: very long high ponytail, side-swept bangs.
 | 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 보통 |
-| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 indigo blue |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 indigo blue |
 | 인상 | 20대 중반 · 열정 · 눈 tangerine orange · a short flick of eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 medium |
 
@@ -40102,7 +40105,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs, no visible part.
 ```
 
 ```text
@@ -40120,7 +40123,7 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 얇은 입술 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -40143,7 +40146,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: side-shaved long hair, asymmetric bangs.
+HAIR: side-shaved long hair, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 여우 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 silver · 눈 charcoal grey · 체형 lean_toned · 피부 golden beige
@@ -40153,7 +40156,7 @@ HAIR: side-shaved long hair, asymmetric bangs.
 | 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 silver |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 silver |
 | 인상 | 20대 중반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 
@@ -40162,7 +40165,7 @@ FACE (her own structure, not the style's default face): v-line face; narrow tape
 ```
 
 ```text
-HAIR: long blunt cut, no bangs.
+HAIR: long blunt cut, no bangs, no visible part.
 ```
 
 ```text
@@ -40180,7 +40183,7 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 몽환 · 눈 deep navy-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 
@@ -40203,7 +40206,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: long slicked back, no bangs.
+HAIR: long slicked back, no bangs, no visible part.
 ```
 
 **2안**: 분위기 아련함 · 머리 층감이 강한 울프컷(층 낸 컷) · 머리색 white · 눈 violet · 체형 hourglass · 피부 medium
@@ -40358,7 +40361,7 @@ HAIR COLOR: her hair is yellow-green, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 입이 작은 |
-| 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 초반 · 몽환 · 눈 emerald green · a soft shimmer liner |
 | 체형 · 피부 | 피부 olive |
 
@@ -40381,7 +40384,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: short curly, long side bangs covering one eye.
+HAIR: short curly, long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 아련함 · 머리 양쪽 동그란 번(올림머리) · 머리색 dusky purple · 눈 silver · 체형 petite_curvy · 피부 pale
@@ -40391,7 +40394,7 @@ HAIR: short curly, long side bangs covering one eye.
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dusky purple |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 dusky purple |
 | 인상 | 20대 초반 · 아련함 · 눈 silver · a soft liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 
@@ -40400,7 +40403,7 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 ```
 
 ```text
-HAIR: long space buns, long side bangs.
+HAIR: long space buns, long side bangs, a slight off-center part.
 ```
 
 ```text
@@ -40418,7 +40421,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 작고 여린 코 |
 | 입 | 윗입술이 M자인 |
-| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 몽환 · 눈 emerald green · a soft shimmer liner |
 | 체형 · 피부 | 피부 olive |
 
@@ -40441,7 +40444,7 @@ FACE (her own structure, not the style's default face): compact face; balanced j
 ```
 
 ```text
-HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye.
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye, a deep side part.
 ```
 
 **2안**: 분위기 아련함 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 amethyst purple · 체형 petite_curvy · 피부 pale
@@ -40451,7 +40454,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), long si
 | 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 dusky purple |
 | 인상 | 20대 중반 · 아련함 · 눈 amethyst purple · a soft liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 
@@ -40460,7 +40463,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs, a deep side part.
 ```
 
 ```text
@@ -40478,7 +40481,7 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 | 눈썹 | 굵고 눈 가까이 낮은 |
 | 코 | 코끝이 둥근 |
 | 입 | 입이 넓은 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -40501,7 +40504,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), no bangs.
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), no bangs, a center part.
 ```
 
 **2안**: 분위기 팜파탈 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 violet · 눈 soft magenta · 체형 petite_voluptuous · 피부 bronze
@@ -40598,7 +40601,7 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 윗입술이 M자인 |
-| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 섹시 · 눈 charcoal grey · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 
@@ -40621,7 +40624,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 ```
 
 ```text
-HAIR: very long ringlet curls, asymmetric bangs.
+HAIR: very long ringlet curls, asymmetric bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 팜파탈 · 머리 물방울 끝 머리(곧은 결) · 머리색 pastel pink · 눈 amethyst purple · 체형 lean_toned · 피부 bronze
@@ -40689,7 +40692,7 @@ HAIR: very long half-up, curtain bangs.
 | 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 윗입술이 M자인 |
-| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 pale green |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 pale green |
 | 인상 | 20대 중반 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 
@@ -40698,7 +40701,7 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 ```
 
 ```text
-HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), side-swept bangs.
+HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -40716,7 +40719,7 @@ HAIR COLOR: her hair is pale green, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 콧대가 볼록한 매부리코 |
 | 입 | 보통 |
-| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
 | 인상 | 20대 중반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 
@@ -40739,7 +40742,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: long asymmetric cut, asymmetric bangs.
+HAIR: long asymmetric cut, asymmetric bangs, a deep side part.
 ```
 
 **2안**: 분위기 냉미녀 · 머리 해파리컷(곧은 결) · 머리색 yellow · 눈 steel blue · 체형 busty_slender · 피부 medium
@@ -40776,7 +40779,7 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 길고 코끝이 내려온 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 도도 · 눈 emerald green · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 
@@ -40799,7 +40802,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 ```
 
 ```text
-HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs, a slight off-center part.
 ```
 
 **2안**: 분위기 영리함 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 honey-gold · 체형 willowy_curvy · 피부 medium
@@ -40956,7 +40959,7 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 보통 |
 | 입 | 도톰한 입술 |
-| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가운데 가르마 |
 | 인상 | 20대 중반 · 과묵 · 눈 silver grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 
@@ -40979,7 +40982,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: medium asymmetric cut, face-framing side locks.
+HAIR: medium asymmetric cut, face-framing side locks, a center part.
 ```
 
 **2안**: 분위기 영리함 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 copper · 체형 lean_toned · 피부 bronze
@@ -41016,7 +41019,7 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 | 눈썹 | 중간 두께의 직선 |
 | 코 | 곧고 가는 콧대 |
 | 입 | 입꼬리가 살짝 내려간 |
-| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 영리함 · 눈 deep navy-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 
@@ -41039,7 +41042,7 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 ```
 
 ```text
-HAIR: medium undercut, no bangs.
+HAIR: medium undercut, no bangs, no visible part.
 ```
 
 **2안**: 분위기 냉미녀 · 머리 칼날 직선 머리(곧은 결) · 머리색 magenta pink · 눈 honey-gold · 체형 hourglass · 피부 medium
@@ -41076,7 +41079,7 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 | 눈썹 | 바깥에서 꺾이는 사선 |
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 굴곡 없이 곧은 |
-| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 |
 | 인상 | 20대 중반 · 위엄 · 눈 sapphire blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 
@@ -41099,7 +41102,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 ```
 
 ```text
-HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs, no visible part.
 ```
 
 **2안**: 분위기 새침 · 애교 · 머리 바위 단층 머리(층 낸 컷) · 머리색 cyan · 눈 silver · 체형 curvy · 피부 medium
@@ -41109,7 +41112,7 @@ HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 보통 |
-| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 cyan |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 cyan |
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 silver · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 
@@ -41118,7 +41121,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 ```
 
 ```text
-HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), side-swept bangs.
+HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), side-swept bangs, a deep side part.
 ```
 
 ```text
@@ -41136,7 +41139,7 @@ HAIR COLOR: her hair is cyan, one of the creature's own colours.
 | 눈썹 | 길고 바깥 아치가 선명한 |
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 윗입술이 활 모양인 |
-| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
 | 인상 | 20대 중반 · 신비 · 눈 amethyst purple · a dark smoky liner |
 | 체형 · 피부 | 피부 pale |
 
@@ -41159,7 +41162,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 ```
 
 ```text
-HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), long side bangs covering one eye.
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), long side bangs covering one eye, a slight off-center part.
 ```
 
 **2안**: 분위기 섹시 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 white · 눈 charcoal grey · 체형 petite_curvy · 피부 olive
@@ -41169,7 +41172,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
 | 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 도톰한 입술 |
-| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 white |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 white |
 | 인상 | 20대 중반 · 섹시 · 눈 charcoal grey · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 
@@ -41178,7 +41181,7 @@ FACE (her own structure, not the style's default face): compact face, narrow wid
 ```
 
 ```text
-HAIR: side-shaved long hair, asymmetric bangs.
+HAIR: side-shaved long hair, asymmetric bangs, a deep side part.
 ```
 
 ```text

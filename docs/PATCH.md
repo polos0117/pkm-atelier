@@ -11,6 +11,17 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 가르마 · 머리 길이 설계
+- tools/face-design.py — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」. pkm 은 길이 칸이 이미 있어 가르마(parting)만 더했다: 앞머리가 가르마를 드러낼 때만(없음 · 옆머리 아무거나, 뒤로 넘긴 앞머리 가운데 · 없음, 옆 · 긴 옆 · 한쪽 눈 · 비대칭은 비낀 · 깊은 옆, 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리는 없음), 헤어스타일이 좁힌다(넘긴 머리 없음 · 한쪽 민 머리 깊은 옆 · 둘로 묶는 머리 가운데 쪽 · 숱이 덮는 머리 없음). 새 명령 `parting`(그림 없는 종의 1안 · 2안, 종 이름 · 안 해시 + 앞머리별로 쓴 수가 적은 쪽, `--card` · `--redo`), `alt` 가 새 2안에 같이 넣고, `build` 는 머리가 그대로면 가르마를 지키고 빠진 것은 채운다(그리고 2안 alt · 고른 안 pick 을 지우던 것도 이어받게 고쳤다). check: 값은 생성기 열쇠 넷 · 앞머리 · 헤어스타일에 맞게 · 그림 없는 종은 맞으면 꼭 · 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 무릎 · 바닥 · 허리 …)과 길이 칸이 맞는다(지금 위반 0 — 고칠 것 없음). 문서 머리 칸 · 규칙 · 분포
+- data/face-design.json — 그림 없는 288종에 가르마: 1안 128 · 2안 111(가운데 21 · 살짝 비낀 100 · 깊은 옆 100 · 안 보임 18). rules.hair.parting · note. 그림 있는 737종의 머리는 그대로
+- lib/prompt-spec.js — HAIR_KEYS 에 parting. GPT 칸 채우기 fill.hair 에 「그 글에 길이와, 앞머리가 가르마를 드러내면 가르마도」 한 마디(칸은 그대로 자유 글)
+- lib/prompt-anthro.js — hairItems: 설계 가르마를 앞머리 뒤 「a … part」(안 보임은 관사 없이), 가르마나 앞머리를 직접 고르면 빠진다. 그림 있는 종 지시문은 글자 하나 그대로(737종 견줌)
+- lib/prompt-ui.js — 설계 머리 목록: 앞머리를 고르면 가르마도 「직접 고른 값」 표시
+- prompt.html — prompt-spec · prompt-anthro · prompt-ui ?v=hair10
+- tests/face-design.cjs — HAIR_KEYS 넷 · 머리 항목 셋 + 가르마 · 가르마 규칙(앞머리 · 헤어스타일 · 그림 없는 종 · 넷 다 쓰임) · HAIR 줄 자리 · 고르면 빠짐 · 도구 검사가 가르마 위반을 건다
+- docs/CHARACTER_FACE_DESIGNS.md — 다시 그림(문서 = 엔진)
+- AGENTS.md · IMAGE_RULES.md — HAIR 줄에 가르마
+
 ## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
 - lib/casual-tree-v2.js(공용 모듈 sync) — 사건 풀이 · 조건 · 후보(eventRowOf · eventOk · eventCands · propFits)가 공용 모듈로 갔다(사용자 「다른 공방에도 적용해줘」). lib/casual-plan.js 는 같은 이름으로 공용 모듈을 부른다. lib/prompt-anthro.js · tools/casual-detail.cjs(네 공방 같은 글)도 공용 모듈 eventRowOf 로 푼다.
 

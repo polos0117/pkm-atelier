@@ -1,6 +1,6 @@
 {
 "version":1,
-"note":"tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다.",
+"note":"tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick).",
 "rules":{
 "lineMin":3,
 "globalMin":2,
@@ -632,6 +632,120 @@
 "side braid":2,
 "animal-ear buns":2,
 "buns with tails":3
+},
+"parting":{
+"values":[
+"center part",
+"slight off-center part",
+"deep side part",
+"no visible part"
+],
+"bangs":{
+"none":[
+"center part",
+"slight off-center part",
+"deep side part",
+"no visible part"
+],
+"face-framing side locks":[
+"center part",
+"slight off-center part",
+"deep side part",
+"no visible part"
+],
+"swept-back fringe":[
+"center part",
+"no visible part"
+],
+"side-swept bangs":[
+"slight off-center part",
+"deep side part"
+],
+"long side bangs":[
+"slight off-center part",
+"deep side part"
+],
+"long side bangs covering one eye":[
+"slight off-center part",
+"deep side part"
+],
+"asymmetric bangs":[
+"slight off-center part",
+"deep side part"
+]
+},
+"style":{
+"slicked back":[
+"no visible part"
+],
+"wet-look slick":[
+"no visible part"
+],
+"pompadour":[
+"no visible part"
+],
+"fauxhawk":[
+"no visible part"
+],
+"side-shaved long hair":[
+"deep side part"
+],
+"undercut":[
+"deep side part",
+"slight off-center part",
+"no visible part"
+],
+"twin tail":[
+"center part",
+"slight off-center part"
+],
+"twin braids":[
+"center part",
+"slight off-center part"
+],
+"space buns":[
+"center part",
+"slight off-center part"
+],
+"afro puffs":[
+"center part",
+"slight off-center part"
+],
+"giant twin tails":[
+"center part",
+"slight off-center part"
+],
+"lopsided twin tails":[
+"center part",
+"slight off-center part"
+],
+"looped twin tails":[
+"center part",
+"slight off-center part"
+],
+"animal-ear buns":[
+"center part",
+"slight off-center part"
+],
+"buns with tails":[
+"center part",
+"slight off-center part"
+],
+"triple ponytails":[
+"center part",
+"slight off-center part"
+]
+},
+"none":[
+"afro",
+"cloud hair",
+"cornrows",
+"flame-tipped hair",
+"lion mane",
+"spiky hair",
+"wild flare",
+"zigzag spikes"
+]
 }
 }
 },
@@ -36639,7 +36753,8 @@
 "hair":{
 "hairstyle":"spiky ponytail",
 "hair length":"very long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘two spikes’·드래곤 타입에서 뾰족 끝 포니테일(묶은 꼬리) · 매우 긴 머리 · 끝을 불규칙하게 친 앞머리",
@@ -36774,7 +36889,8 @@
 "hair":{
 "hairstyle":"feathered",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"ocean blue",
 "impression":{
@@ -36860,7 +36976,8 @@
 "hair":{
 "hairstyle":"drill curls",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -36946,7 +37063,8 @@
 "hair":{
 "hairstyle":"blunt cut",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_color":"lime green",
 "impression":{
@@ -39124,7 +39242,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘two transparent tentacles’·몸 형태 tentacles에서 떠 있는 머리(곧은 결) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -39212,7 +39331,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘long tentacle’·에스퍼 타입에서 떠 있는 머리(곧은 결) · 긴 머리 · 긴 사이드뱅 — 오케이징에서 이어 같은 묶음",
@@ -39297,7 +39417,8 @@
 "hair":{
 "hairstyle":"finger waves",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"키 0.5m에서 레트로 웨이브(짧은 컷) · 짧은 머리 · 앞머리 없음",
@@ -39381,7 +39502,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘two gray rocks’에서 옆/뒤를 밀어낸 언더컷(짧은 컷) · 중간 길이 · 앞머리 없음 — 거북손손에서 이어 같은 묶음",
@@ -39517,7 +39639,8 @@
 "hair":{
 "hairstyle":"wave-crest hair",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"ocean blue",
 "impression":{
@@ -39608,7 +39731,8 @@
 "hair":{
 "hairstyle":"half-up",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"light purple",
 "impression":{
@@ -40358,7 +40482,8 @@
 "hair":{
 "hairstyle":"twin braids",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘ribbon-like feelers with pink-blue tips’·‘long blue-lined ears’에서 양갈래 땋은 머리 · 긴 머리 · 옆으로 넘긴 앞머리",
@@ -40395,7 +40520,8 @@
 "hair":{
 "hairstyle":"twin tail",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"pale cream",
 "impression":{
@@ -40439,7 +40565,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘feathery tail’·‘three rectangular, tassel-like feathers’·비행 타입에서 날개 옆머리(층 낸 컷) · 중간 길이 · 옆으로 넘긴 앞머리",
@@ -40482,7 +40609,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"red",
 "impression":{
@@ -40526,7 +40654,8 @@
 "hair":{
 "hairstyle":"side ponytail",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘long, thin black tail’·‘circular, dark orange electric sac’·전기 타입에서 사이드 포니테일(묶은 꼬리) · 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -40838,7 +40967,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_color":"pale green",
 "impression":{
@@ -40884,7 +41014,8 @@
 "hair":{
 "hairstyle":"horn locks",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘antenna-like horns’·드래곤 타입에서 뿔 모양 머리(층 낸 컷) · 긴 머리 · 앞머리 없음 — 미끄네일에서 이어 같은 묶음",
@@ -41056,7 +41187,8 @@
 "hair":{
 "hairstyle":"leaf-layered hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘two small, green leaves’·풀 타입에서 잎사귀 층 머리(층 낸 컷) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -41100,7 +41232,8 @@
 "hair":{
 "hairstyle":"side braid",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -41143,7 +41276,8 @@
 "hair":{
 "hairstyle":"leaf-layered hair",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘green leaves’·풀 타입에서 잎사귀 층 머리(층 낸 컷) · 긴 머리 · 긴 사이드뱅 — 나목령에서 이어 같은 묶음",
@@ -41318,7 +41452,8 @@
 "hair":{
 "hairstyle":"side braid",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘arm-like tendrils’·‘long, light pink hair’(원작의 머리칼)·고스트 타입에서 어깨로 넘긴 땋은 머리 · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 호바귀에서 이어 더 공들인 묶음",
@@ -41585,7 +41720,8 @@
 "hair":{
 "hairstyle":"tight curls",
 "hair length":"short",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘fluffy black fur’·키 0.5m에서 잔곱슬 / 아프로(웨이브·곱슬) · 짧은 머리 · 옆으로 넘긴 앞머리",
@@ -41717,7 +41853,8 @@
 "hair":{
 "hairstyle":"wolf cut",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"white",
 "impression":{
@@ -41899,7 +42036,8 @@
 "hair":{
 "hairstyle":"spiky ponytail",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"white",
 "impression":{
@@ -41944,7 +42082,8 @@
 "hair":{
 "hairstyle":"braid",
 "hair length":"very long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"몸 형태 squiggle에서 한 갈래 땋은 머리 · 매우 긴 머리 · 앞머리 없음",
@@ -41989,7 +42128,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -42075,7 +42215,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"khaki brown",
 "impression":{
@@ -42119,7 +42260,8 @@
 "hair":{
 "hairstyle":"floor-length hair",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"에스퍼 타입에서 바닥까지 긴 머리(곧은 결) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -42246,7 +42388,8 @@
 "hair":{
 "hairstyle":"buns with tails",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"ocean blue",
 "impression":{
@@ -43708,7 +43851,8 @@
 "hair":{
 "hairstyle":"finger waves",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"white",
 "impression":{
@@ -43924,7 +44068,8 @@
 "hair":{
 "hairstyle":"animal-ear buns",
 "hair length":"medium",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘long, pointed ears’·몸 형태 quadruped에서 동물귀 번(올림머리) · 중간 길이 · 긴 사이드뱅",
@@ -43967,7 +44112,8 @@
 "hair":{
 "hairstyle":"tight curls",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"sandy ochre",
 "impression":{
@@ -44012,7 +44158,8 @@
 "hair":{
 "hairstyle":"animal-ear buns",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘long, pointed black ears’·몸 형태 quadruped에서 동물귀 번(올림머리) · 긴 머리 · 긴 사이드뱅 — 머드나기에서 이어 같은 묶음",
@@ -44314,7 +44461,8 @@
 "hair":{
 "hairstyle":"half-up",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"white",
 "impression":{
@@ -44525,7 +44673,8 @@
 "hair":{
 "hairstyle":"crown braid",
 "hair length":"long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘large mushroom’·‘large purple mushroom cap’에서 머리를 둘러 땋은 왕관형(땋은 머리) · 긴 머리 · 일자 앞머리 — 자마슈에서 이어 같은 묶음",
@@ -44653,7 +44802,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"medium",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"flame red-orange",
 "impression":{
@@ -44738,7 +44888,8 @@
 "hair":{
 "hairstyle":"wave-crest hair",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"violet",
 "impression":{
@@ -44864,7 +45015,8 @@
 "hair":{
 "hairstyle":"segmented tail",
 "hair length":"very long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘white band’·‘dark pink rings’에서 마디 묶음 꼬리(묶은 꼬리) · 매우 긴 머리 · 앞머리 없음 — 포곰곰에서 이어 더 공들인 묶음",
@@ -44906,7 +45058,8 @@
 "hair":{
 "hairstyle":"animal-ear buns",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"warm cream",
 "impression":{
@@ -44990,7 +45143,8 @@
 "hair":{
 "hairstyle":"side braid",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -45361,7 +45515,8 @@
 "hair":{
 "hairstyle":"half-up",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘two leaves’·키 2m에서 반묶음(묶은 꼬리) · 긴 머리 · 긴 사이드뱅",
@@ -45405,7 +45560,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"orange",
 "impression":{
@@ -45620,7 +45776,8 @@
 "hair":{
 "hairstyle":"giant braid",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"몸 형태 squiggle에서 거대 한 갈래 땋기(땋은 머리) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -45664,7 +45821,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"red",
 "impression":{
@@ -45706,7 +45864,8 @@
 "hair":{
 "hairstyle":"braid",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘similar ring’·몸 형태 squiggle에서 한 갈래 땋은 머리 · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 모래꿍에서 이어 같은 묶음",
@@ -45751,7 +45910,8 @@
 "hair":{
 "hairstyle":"segmented tail",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"sandy ochre",
 "impression":{
@@ -45931,7 +46091,8 @@
 "hair":{
 "hairstyle":"spiky ponytail",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"dark blue",
 "impression":{
@@ -45975,7 +46136,8 @@
 "hair":{
 "hairstyle":"layered",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘feather crest’·키 2.3m에서 층을 살린 레이어드(층 낸 컷) · 긴 머리 · 옆으로 넘긴 앞머리 — 타입:널에서 이어 같은 묶음",
@@ -46020,7 +46182,8 @@
 "hair":{
 "hairstyle":"animal-ear buns",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -46066,7 +46229,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"short",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘rocky sphere divided into four plates’·‘five white spikes’·바위 타입에서 바위 단층 머리(층 낸 컷) · 짧은 머리 · 끝을 불규칙하게 친 앞머리",
@@ -46415,7 +46579,8 @@
 "hair":{
 "hairstyle":"straight",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"몸 형태 squiggle에서 곧은 생머리(곧은 결) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -46542,7 +46707,8 @@
 "hair":{
 "hairstyle":"finger waves",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"dark purple",
 "impression":{
@@ -46677,7 +46843,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"고스트 타입에서 떠 있는 머리(곧은 결) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -46721,7 +46888,8 @@
 "hair":{
 "hairstyle":"messy bun",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -46811,7 +46979,8 @@
 "hair":{
 "hairstyle":"triple ponytails",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"indigo blue",
 "impression":{
@@ -46900,7 +47069,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -47255,7 +47425,8 @@
 "hair":{
 "hairstyle":"horn locks",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_color":"pastel pink",
 "impression":{
@@ -47435,7 +47606,8 @@
 "hair":{
 "hairstyle":"space buns",
 "hair length":"medium",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -47524,7 +47696,8 @@
 "hair":{
 "hairstyle":"space buns",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -47920,7 +48093,8 @@
 "hair":{
 "hairstyle":"crown braid",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘yellow, crown-like structure’에서 머리를 둘러 땋은 왕관형(땋은 머리) · 매우 긴 머리 · 옆으로 넘긴 앞머리",
@@ -47963,7 +48137,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -48005,7 +48180,8 @@
 "hair":{
 "hairstyle":"side ponytail",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"전기 타입에서 사이드 포니테일(묶은 꼬리) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -48186,7 +48362,8 @@
 "hair":{
 "hairstyle":"razor-cut points",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘well-honed blade’·‘thin and razor-sharp body’·강철 타입에서 칼날 직선 머리(곧은 결) · 매우 긴 머리 · 긴 사이드뱅",
@@ -48226,7 +48403,8 @@
 "hair":{
 "hairstyle":"asymmetric cut",
 "hair length":"short",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"silver",
 "impression":{
@@ -48537,7 +48715,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"medium",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘two curled horns’·격투 타입에서 정수리에 묶어 올린 번(올림머리) · 중간 길이 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -48582,7 +48761,8 @@
 "hair":{
 "hairstyle":"drill curls",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -48666,7 +48846,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"medium",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"gray",
 "impression":{
@@ -48755,7 +48936,8 @@
 "hair":{
 "hairstyle":"spiky ponytail",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"indigo blue",
 "impression":{
@@ -48799,7 +48981,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"long",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘darker stones’·바위 타입에서 바위 단층 머리(층 낸 컷) · 긴 머리 · 일자 앞머리",
@@ -48887,7 +49070,8 @@
 "hair":{
 "hairstyle":"floor-length hair",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"고스트 타입에서 바닥까지 긴 머리(곧은 결) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -48972,7 +49156,8 @@
 "hair":{
 "hairstyle":"side ponytail",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘large ears’·‘zigzagging black stripe’·전기 타입에서 사이드 포니테일(묶은 꼬리) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -49102,7 +49287,8 @@
 "hair":{
 "hairstyle":"looped twin tails",
 "hair length":"medium",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -50383,7 +50569,8 @@
 "hair":{
 "hairstyle":"pompadour",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_color":"amber",
 "impression":{
@@ -50424,7 +50611,8 @@
 "hair":{
 "hairstyle":"giant twin tails",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘two large ears’에서 거대 트윈테일(묶은 꼬리) · 매우 긴 머리 · 긴 사이드뱅",
@@ -50464,7 +50652,8 @@
 "hair":{
 "hairstyle":"buns with tails",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -50509,7 +50698,8 @@
 "hair":{
 "hairstyle":"segmented tail",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘gray woolly ring’에서 마디 묶음 꼬리(묶은 꼬리) · 매우 긴 머리 · 긴 사이드뱅 — 우르에서 이어 같은 묶음",
@@ -50550,7 +50740,8 @@
 "hair":{
 "hairstyle":"horn locks",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"gray",
 "impression":{
@@ -50596,7 +50787,8 @@
 "hair":{
 "hairstyle":"horn locks",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘short rock-hard orange horn’·키 0.3m에서 뿔 모양 머리(층 낸 컷) · 짧은 머리 · 앞머리 없음",
@@ -50684,7 +50876,8 @@
 "hair":{
 "hairstyle":"horn locks",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘yellow horn’·‘long tail’에서 뿔 모양 머리(층 낸 컷) · 긴 머리 · 앞머리 없음 — 깨물부기에서 이어 같은 묶음",
@@ -50771,7 +50964,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘yellow bolt-shaped tail’·키 0.3m에서 옆/뒤를 밀어낸 언더컷(짧은 컷) · 짧은 머리 · 앞머리 없음",
@@ -50943,7 +51137,8 @@
 "hair":{
 "hairstyle":"bob",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"키 0.3m에서 단정한 보브컷(짧은 컷) · 짧은 머리 · 앞머리 없음",
@@ -51033,7 +51228,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘black rocky minecart body’·바위 타입에서 바위 단층 머리(층 낸 컷) · 중간 길이 · 앞머리 없음 — 탄동에서 이어 더 공들인 묶음",
@@ -51468,7 +51664,8 @@
 "hair":{
 "hairstyle":"giant braid",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"몸 형태 squiggle에서 거대 한 갈래 땋기(땋은 머리) · 매우 긴 머리 · 긴 사이드뱅",
@@ -51514,7 +51711,8 @@
 "hair":{
 "hairstyle":"low bun",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"brown",
 "impression":{
@@ -51556,7 +51754,8 @@
 "hair":{
 "hairstyle":"braid",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘dark greenish brown ring’·몸 형태 squiggle에서 한 갈래 땋은 머리 · 매우 긴 머리 · 긴 사이드뱅 — 모래뱀에서 이어 같은 묶음",
@@ -51645,7 +51844,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘light gray feathers’·몸 형태 wings에서 날개 옆머리(층 낸 컷) · 중간 길이 · 옆으로 넘긴 앞머리",
@@ -51729,7 +51929,8 @@
 "hair":{
 "hairstyle":"mermaid waves",
 "hair length":"very long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘five fins’·몸 형태 fish에서 인어 웨이브(웨이브·곱슬) · 매우 긴 머리 · 커튼뱅",
@@ -51770,7 +51971,8 @@
 "hair":{
 "hairstyle":"finger waves",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"ocean blue",
 "impression":{
@@ -51942,7 +52144,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"short",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -52032,7 +52235,8 @@
 "hair":{
 "hairstyle":"side ponytail",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"bright yellow",
 "impression":{
@@ -52249,7 +52453,8 @@
 "hair":{
 "hairstyle":"box braids",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘six small tentacles’·몸 형태 tentacles에서 가는 박스 브레이드(땋은 머리) · 긴 머리 · 앞머리 없음",
@@ -52293,7 +52498,8 @@
 "hair":{
 "hairstyle":"locs",
 "hair length":"medium",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"deep side part"
 },
 "hair_color":"deep crimson",
 "impression":{
@@ -52424,7 +52630,8 @@
 "hair":{
 "hairstyle":"bob",
 "hair length":"short",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"키 0.1m에서 단정한 보브컷(짧은 컷) · 짧은 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -52467,7 +52674,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"green",
 "impression":{
@@ -52511,7 +52719,8 @@
 "hair":{
 "hairstyle":"curly",
 "hair length":"short",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘light blue swirly patterns’·몸 형태 ball에서 굵은 곱슬(웨이브·곱슬) · 짧은 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 데인차에서 이어 더 공들인 묶음",
@@ -52553,7 +52762,8 @@
 "hair":{
 "hairstyle":"looped twin tails",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"light blue",
 "impression":{
@@ -52852,7 +53062,8 @@
 "hair":{
 "hairstyle":"twin tail",
 "hair length":"short",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘prominent pointed ears’·페어리 타입에서 트윈테일(묶은 꼬리) · 짧은 머리 · 좌우 길이가 다른 앞머리",
@@ -52941,7 +53152,8 @@
 "hair":{
 "hairstyle":"looped twin tails",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘long, black hair’(원작의 머리칼)·페어리 타입에서 고리 트윈테일(묶은 꼬리) · 긴 머리 · 좌우 길이가 다른 앞머리 — 메롱꿍에서 이어 같은 묶음",
@@ -52987,7 +53199,8 @@
 "hair":{
 "hairstyle":"ringlet curls",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -53030,7 +53243,8 @@
 "hair":{
 "hairstyle":"twin tail",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘tall, large crescent-shaped ears’·‘long, dark purple hair’(원작의 머리칼)·페어리 타입에서 트윈테일(묶은 꼬리) · 긴 머리 · 좌우 길이가 다른 앞머리 — 쏘겨모에서 이어 같은 묶음",
@@ -53075,7 +53289,8 @@
 "hair":{
 "hairstyle":"twin braids",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_color":"red",
 "impression":{
@@ -53290,7 +53505,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"고스트 타입에서 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 코산호에서 이어 같은 묶음",
@@ -53411,7 +53627,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_color":"deep crimson",
 "impression":{
@@ -53532,7 +53749,8 @@
 "hair":{
 "hairstyle":"box braids",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘single purple eye’·키 1.6m에서 가는 박스 브레이드(땋은 머리) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 데스마스에서 이어 같은 묶음",
@@ -53576,7 +53794,8 @@
 "hair":{
 "hairstyle":"messy bun",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -53622,7 +53841,8 @@
 "hair":{
 "hairstyle":"petal curls",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"페어리 타입에서 꽃잎 컬(웨이브·곱슬) · 짧은 머리 · 긴 사이드뱅",
@@ -53710,7 +53930,8 @@
 "hair":{
 "hairstyle":"curly",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"몸 형태 blob에서 굵은 곱슬(웨이브·곱슬) · 짧은 머리 · 긴 사이드뱅 — 마빌크에서 이어 같은 묶음",
@@ -53797,7 +54018,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘red horn and crest’·격투 타입에서 정수리에 묶어 올린 번(올림머리) · 긴 머리 · 앞머리 없음",
@@ -53928,7 +54150,8 @@
 "hair":{
 "hairstyle":"tight curls",
 "hair length":"short",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -53974,7 +54197,8 @@
 "hair":{
 "hairstyle":"straight",
 "hair length":"very long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘icy spikes’·몸 형태 squiggle에서 곧은 생머리(곧은 결) · 매우 긴 머리 · 일자 앞머리",
@@ -54106,7 +54330,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"lime green",
 "impression":{
@@ -54152,7 +54377,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘gray, rectangular body’·‘smaller rectangular stones’·바위 타입에서 바위 단층 머리(층 낸 컷) · 긴 머리 · 앞머리 없음",
@@ -54236,7 +54462,8 @@
 "hair":{
 "hairstyle":"razor-cut points",
 "hair length":"very long",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘large ice cube’·‘long, antennae-like hair’(원작의 머리칼)·얼음 타입에서 칼날 직선 머리(곧은 결) · 매우 긴 머리 · 일자 앞머리",
@@ -54411,7 +54638,8 @@
 "hair":{
 "hairstyle":"asymmetric cut",
 "hair length":"short",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"전기 타입에서 좌우 길이가 다른 비대칭컷(층 낸 컷) · 짧은 머리 · 좌우 길이가 다른 앞머리",
@@ -54495,7 +54723,8 @@
 "hair":{
 "hairstyle":"wet-look slick",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"원작 단서가 적어 분포가 빈 쪽에서 젖은 듯 넘긴 스타일(곧은 결) · 중간 길이 · 앞머리 없음",
@@ -54581,7 +54810,8 @@
 "hair":{
 "hairstyle":"slicked back",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"원작 단서가 적어 분포가 빈 쪽에서 뒤로 넘긴 스타일(곧은 결) · 긴 머리 · 앞머리 없음 — 끼리동에서 이어 같은 묶음",
@@ -54664,7 +54894,8 @@
 "hair":{
 "hairstyle":"high ponytail",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"드래곤 타입에서 높이 묶은 포니테일(묶은 꼬리) · 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -54708,7 +54939,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"indigo blue",
 "impression":{
@@ -54750,7 +54982,8 @@
 "hair":{
 "hairstyle":"floor-length hair",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"전설·환상에서 바닥까지 긴 머리(곧은 결) · 매우 긴 머리 · 긴 사이드뱅",
@@ -55103,7 +55336,8 @@
 "hair":{
 "hairstyle":"braid",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘darker green stripe’·몸 형태 squiggle에서 한 갈래 땋은 머리 · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -55145,7 +55379,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -55191,7 +55426,8 @@
 "hair":{
 "hairstyle":"braid",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘two pinkish-red triangle-shaped stripes’·‘long tail’·드래곤 타입에서 한 갈래 땋은 머리 · 긴 머리 · 좌우 길이가 다른 앞머리 — 드라꼰에서 이어 같은 묶음",
@@ -55234,7 +55470,8 @@
 "hair":{
 "hairstyle":"ponytail",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_color":"red",
 "impression":{
@@ -55277,7 +55514,8 @@
 "hair":{
 "hairstyle":"giant braid",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"드래곤 타입에서 거대 한 갈래 땋기(땋은 머리) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 드래런치에서 이어 같은 묶음",
@@ -55320,7 +55558,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"teal",
 "impression":{
@@ -55452,7 +55691,8 @@
 "hair":{
 "hairstyle":"high ponytail",
 "hair length":"very long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"격투 타입에서 높이 묶은 포니테일(묶은 꼬리) · 매우 긴 머리 · 앞머리 없음",
@@ -55498,7 +55738,8 @@
 "hair":{
 "hairstyle":"floor-length hair",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"magenta",
 "impression":{
@@ -55544,7 +55785,8 @@
 "hair":{
 "hairstyle":"side braid",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘thin tendrils’·키 20m에서 어깨로 넘긴 땋은 머리 · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -55590,7 +55832,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"pink",
 "impression":{
@@ -55633,7 +55876,8 @@
 "hair":{
 "hairstyle":"twin tail",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘two white ribbons’에서 트윈테일(묶은 꼬리) · 중간 길이 · 앞머리 없음",
@@ -55718,7 +55962,8 @@
 "hair":{
 "hairstyle":"spiky ponytail",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"격투 타입에서 뾰족 끝 포니테일(묶은 꼬리) · 긴 머리 · 앞머리 없음 — 치고마에서 이어 같은 묶음",
@@ -55763,7 +56008,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_color":"white",
 "impression":{
@@ -55804,7 +56050,8 @@
 "hair":{
 "hairstyle":"giant braid",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘prehensile vines’·악 타입에서 거대 한 갈래 땋기(땋은 머리) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -56205,7 +56452,8 @@
 "hair":{
 "hairstyle":"layered",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -56456,7 +56704,8 @@
 "hair":{
 "hairstyle":"razor-cut points",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"black",
 "impression":{
@@ -56502,7 +56751,8 @@
 "hair":{
 "hairstyle":"ponytail",
 "hair length":"long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘nine rectangular brown spikes’·노말 타입에서 포니테일(묶은 꼬리) · 긴 머리 · 끝을 불규칙하게 친 앞머리 — 링곰에서 이어 같은 묶음",
@@ -56590,7 +56840,8 @@
 "hair":{
 "hairstyle":"wavy",
 "hair length":"very long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘white pectoral fins’·‘smoke-like facial barbels’·몸 형태 fish에서 웨이브 헤어(웨이브·곱슬) · 매우 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 배쓰나이에서 이어 같은 묶음",
@@ -56681,7 +56932,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"독 타입에서 물방울 끝 머리(곧은 결) · 긴 머리 · 좌우 길이가 다른 앞머리 — 포푸니에서 이어 같은 묶음",
@@ -56724,7 +56976,8 @@
 "hair":{
 "hairstyle":"feathered",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"violet",
 "impression":{
@@ -56770,7 +57023,8 @@
 "hair":{
 "hairstyle":"wet-look slick",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘wave pattern’·몸 형태 fish에서 젖은 듯 넘긴 스타일(곧은 결) · 긴 머리 · 앞머리 없음 — 침바루에서 이어 같은 묶음",
@@ -56813,7 +57067,8 @@
 "hair":{
 "hairstyle":"mermaid waves",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"purple",
 "impression":{
@@ -57984,7 +58239,8 @@
 "hair":{
 "hairstyle":"space buns",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -58116,7 +58372,8 @@
 "hair":{
 "hairstyle":"petal curls",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"페어리 타입에서 꽃잎 컬(웨이브·곱슬) · 짧은 머리 · 긴 사이드뱅",
@@ -58416,7 +58673,8 @@
 "hair":{
 "hairstyle":"leaf-layered hair",
 "hair length":"medium",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"warm cream",
 "impression":{
@@ -58497,7 +58755,8 @@
 "hair":{
 "hairstyle":"lopsided twin tails",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"warm cream",
 "impression":{
@@ -58542,7 +58801,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘white feathers’·몸 형태 wings에서 날개 옆머리(층 낸 컷) · 중간 길이 · 옆으로 넘긴 앞머리",
@@ -58583,7 +58843,8 @@
 "hair":{
 "hairstyle":"pompadour",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_color":"tan",
 "impression":{
@@ -58670,7 +58931,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"orange-yellow",
 "impression":{
@@ -58711,7 +58973,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"medium",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘rugged, dark brown rock’·‘brown cuboid stone’·바위 타입에서 바위 단층 머리(층 낸 컷) · 중간 길이 · 일자 앞머리 — 베베솔트에서 이어 같은 묶음",
@@ -58754,7 +59017,8 @@
 "hair":{
 "hairstyle":"blunt cut",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"khaki brown",
 "impression":{
@@ -58839,7 +59103,8 @@
 "hair":{
 "hairstyle":"blunt cut",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_color":"deep brown",
 "impression":{
@@ -59002,7 +59267,8 @@
 "hair":{
 "hairstyle":"drill curls",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"magenta pink",
 "impression":{
@@ -59046,7 +59312,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘purple-cyan blades’·키 1.6m에서 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 카르본에서 이어 같은 묶음",
@@ -59088,7 +59355,8 @@
 "hair":{
 "hairstyle":"side ponytail",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -59134,7 +59402,8 @@
 "hair":{
 "hairstyle":"space buns",
 "hair length":"medium",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘spherical yellow head’·몸 형태 ball에서 양쪽 동그란 번(올림머리) · 중간 길이 · 좌우 길이가 다른 앞머리",
@@ -59215,7 +59484,8 @@
 "hair":{
 "hairstyle":"buns with tails",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"원작 단서가 적어 분포가 빈 쪽에서 꼬리 달린 번(올림머리) · 긴 머리 · 좌우 길이가 다른 앞머리 — 빈나두에서 이어 같은 묶음",
@@ -59300,7 +59570,8 @@
 "hair":{
 "hairstyle":"feathered",
 "hair length":"short",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘grayish light-blue feathers’·‘able wings’·몸 형태 wings에서 끝을 가볍게 친 페더컷(층 낸 컷) · 짧은 머리 · 옆으로 넘긴 앞머리",
@@ -59341,7 +59612,8 @@
 "hair":{
 "hairstyle":"finger waves",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"white",
 "impression":{
@@ -59386,7 +59658,8 @@
 "hair":{
 "hairstyle":"wind-wing hair",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘black feathers’·몸 형태 wings에서 바람 날개 머리(층 낸 컷) · 긴 머리 · 옆으로 넘긴 앞머리 — 찌리비에서 이어 같은 묶음",
@@ -59515,7 +59788,8 @@
 "hair":{
 "hairstyle":"pixie cut",
 "hair length":"short",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -59556,7 +59830,8 @@
 "hair":{
 "hairstyle":"layered",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘slicked back hair’(원작의 머리칼)·악 타입에서 층을 살린 레이어드(층 낸 컷) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 오라티프에서 이어 같은 묶음",
@@ -59600,7 +59875,8 @@
 "hair":{
 "hairstyle":"side braid",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -59642,7 +59918,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"medium",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"독 타입에서 물방울 끝 머리(곧은 결) · 중간 길이 · 좌우 길이가 다른 앞머리",
@@ -59725,7 +60002,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘large ears’·독 타입에서 물방울 끝 머리(곧은 결) · 긴 머리 · 좌우 길이가 다른 앞머리 — 땃쭈르에서 이어 같은 묶음",
@@ -59811,7 +60089,8 @@
 "hair":{
 "hairstyle":"leaf-layered hair",
 "hair length":"medium",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘small, rhombic, black, leaf-like eyes’·풀 타입에서 잎사귀 층 머리(층 낸 컷) · 중간 길이 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -59901,7 +60180,8 @@
 "hair":{
 "hairstyle":"leaf-layered hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘small, diamond-shaped, leaf-like eyes’·풀 타입에서 잎사귀 층 머리(층 낸 컷) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 그푸리에서 이어 같은 묶음",
@@ -59944,7 +60224,8 @@
 "hair":{
 "hairstyle":"half-up",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"leaf green",
 "impression":{
@@ -60156,7 +60437,8 @@
 "hair":{
 "hairstyle":"blunt cut",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘rectangular teeth’·몸 형태 armor에서 끝을 일자로 자른 컷(곧은 결) · 중간 길이 · 앞머리 없음",
@@ -60245,7 +60527,8 @@
 "hair":{
 "hairstyle":"flared bob",
 "hair length":"short",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘white, round cap’·키 0.3m에서 끝이 퍼진 보브(짧은 컷) · 짧은 머리 · 일자 앞머리",
@@ -60334,7 +60617,8 @@
 "hair":{
 "hairstyle":"pompadour",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"원작 단서가 적어 분포가 빈 쪽에서 높은 퐁파두르(짧은 컷) · 중간 길이 · 앞머리 없음 — 캡싸이에서 이어 같은 묶음",
@@ -60375,7 +60659,8 @@
 "hair":{
 "hairstyle":"side braid",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -60465,7 +60750,8 @@
 "hair":{
 "hairstyle":"slicked back",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_color":"black",
 "impression":{
@@ -60720,7 +61006,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"magenta pink",
 "impression":{
@@ -60765,7 +61052,8 @@
 "hair":{
 "hairstyle":"blunt cut",
 "hair length":"short",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘light pink cap’·‘pyramidal diamond-shaped steel plate’·강철 타입에서 끝을 일자로 자른 컷(곧은 결) · 짧은 머리 · 일자 앞머리",
@@ -61111,7 +61399,8 @@
 "hair":{
 "hairstyle":"beach waves",
 "hair length":"long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"물 타입에서 느슨한 해변 웨이브(웨이브·곱슬) · 긴 머리 · 커튼뱅 — 바다그다에서 이어 같은 묶음",
@@ -61243,7 +61532,8 @@
 "hair":{
 "hairstyle":"wind-wing hair",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -61286,7 +61576,8 @@
 "hair":{
 "hairstyle":"fishtail braid",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘dorsal fin’·‘pale bluish white wave patterns’·몸 형태 fish에서 한쪽으로 넘긴 피시테일(땋은 머리) · 긴 머리 · 앞머리 없음",
@@ -61411,7 +61702,8 @@
 "hair":{
 "hairstyle":"wave-crest hair",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"pink",
 "impression":{
@@ -61499,7 +61791,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"black",
 "impression":{
@@ -61589,7 +61882,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"violet",
 "impression":{
@@ -61634,7 +61928,8 @@
 "hair":{
 "hairstyle":"lopsided twin tails",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"노말 타입에서 짝짝이 트윈테일(묶은 꼬리) · 긴 머리 · 긴 사이드뱅",
@@ -61764,7 +62059,8 @@
 "hair":{
 "hairstyle":"segmented tail",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"pale blue",
 "impression":{
@@ -61807,7 +62103,8 @@
 "hair":{
 "hairstyle":"petal curls",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘bulbous bud’에서 꽃잎 컬(웨이브·곱슬) · 중간 길이 · 앞머리 없음",
@@ -61893,7 +62190,8 @@
 "hair":{
 "hairstyle":"petal curls",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘six dark blue petals’에서 꽃잎 컬(웨이브·곱슬) · 긴 머리 · 앞머리 없음 — 초롱순에서 이어 같은 묶음",
@@ -61936,7 +62234,8 @@
 "hair":{
 "hairstyle":"crown braid",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"violet",
 "impression":{
@@ -61977,7 +62276,8 @@
 "hair":{
 "hairstyle":"straight",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘long, shaggy pale grey hair’(원작의 머리칼)·‘thin wispy tail’·고스트 타입에서 곧은 생머리(곧은 결) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -62022,7 +62322,8 @@
 "hair":{
 "hairstyle":"ponytail",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"pale gray",
 "impression":{
@@ -62064,7 +62365,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"고스트 타입에서 떠 있는 머리(곧은 결) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 망망이에서 이어 같은 묶음",
@@ -62155,7 +62457,8 @@
 "hair":{
 "hairstyle":"looped twin tails",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘rounded body’·키 1.6m에서 고리 트윈테일(묶은 꼬리) · 긴 머리 · 옆으로 넘긴 앞머리",
@@ -62376,7 +62679,8 @@
 "hair":{
 "hairstyle":"mermaid waves",
 "hair length":"very long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"gray",
 "impression":{
@@ -62510,7 +62814,8 @@
 "hair":{
 "hairstyle":"fishtail braid",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘pectoral fins’·‘three gills’·몸 형태 fish에서 한쪽으로 넘긴 피시테일(땋은 머리) · 긴 머리 · 앞머리 없음",
@@ -62637,7 +62942,8 @@
 "hair":{
 "hairstyle":"finger waves",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"slight off-center part"
 },
 "hair_color":"ocean blue",
 "impression":{
@@ -62718,7 +63024,8 @@
 "hair":{
 "hairstyle":"messy bun",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"deep crimson",
 "impression":{
@@ -62801,7 +63108,8 @@
 "hair":{
 "hairstyle":"wave-crest hair",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"violet",
 "impression":{
@@ -63018,7 +63326,8 @@
 "hair":{
 "hairstyle":"razor-cut points",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘two black, red-lined blades’·‘long, curved, metallic black hair’(원작의 머리칼)·악 타입에서 칼날 직선 머리(곧은 결) · 매우 긴 머리 · 좌우 길이가 다른 앞머리 — 절각참에서 이어 더 공들인 묶음",
@@ -63151,7 +63460,8 @@
 "hair":{
 "hairstyle":"spiky ponytail",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"deep crimson",
 "impression":{
@@ -63371,7 +63681,8 @@
 "hair":{
 "hairstyle":"drill curls",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘several round red gems’·고스트 타입에서 드릴 롤(웨이브·곱슬) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -63505,7 +63816,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -63548,7 +63860,8 @@
 "hair":{
 "hairstyle":"asymmetric cut",
 "hair length":"long",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘elongated magnet legs’·‘spiky iron filings’·전기 타입에서 좌우 길이가 다른 비대칭컷(층 낸 컷) · 긴 머리 · 끝을 불규칙하게 친 앞머리",
@@ -63639,7 +63952,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"medium",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘spherical gray metallic body’·‘metal plate’·땅 타입에서 바위 단층 머리(층 낸 컷) · 중간 길이 · 일자 앞머리",
@@ -63768,7 +64082,8 @@
 "hair":{
 "hairstyle":"chignon",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_color":"light yellow",
 "impression":{
@@ -63810,7 +64125,8 @@
 "hair":{
 "hairstyle":"pompadour",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘head crest’·격투 타입에서 높은 퐁파두르(짧은 컷) · 긴 머리 · 앞머리 없음",
@@ -63853,7 +64169,8 @@
 "hair":{
 "hairstyle":"top knot",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -63897,7 +64214,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘black plate’·‘inner armor’·악 타입에서 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 매우 긴 머리 · 긴 사이드뱅",
@@ -63982,7 +64300,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘six diamond-shaped wings’·몸 형태 bug-wings에서 날개 옆머리(층 낸 컷) · 중간 길이 · 앞머리 없음",
@@ -64025,7 +64344,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"black",
 "impression":{
@@ -64417,7 +64737,8 @@
 "hair":{
 "hairstyle":"twin tail",
 "hair length":"short",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘thin black antennae’·키 0.3m에서 트윈테일(묶은 꼬리) · 짧은 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -64462,7 +64783,8 @@
 "hair":{
 "hairstyle":"flared bob",
 "hair length":"short",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"gold",
 "impression":{
@@ -64505,7 +64827,8 @@
 "hair":{
 "hairstyle":"lopsided twin tails",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"고스트 타입에서 짝짝이 트윈테일(묶은 꼬리) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 모으령에서 이어 같은 묶음",
@@ -64547,7 +64870,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -64591,7 +64915,8 @@
 "hair":{
 "hairstyle":"braid",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘curling vines’·몸 형태 squiggle에서 한 갈래 땋은 머리 · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -64637,7 +64962,8 @@
 "hair":{
 "hairstyle":"drill curls",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_color":"yellow",
 "impression":{
@@ -64681,7 +65007,8 @@
 "hair":{
 "hairstyle":"razor-cut points",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘broken, ornately patterned sword’·‘ice crystals’·악 타입에서 칼날 직선 머리(곧은 결) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -64724,7 +65051,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -64769,7 +65097,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘layered rock’·악 타입에서 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -64815,7 +65144,8 @@
 "hair":{
 "hairstyle":"giant braid",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"sandy ochre",
 "impression":{
@@ -64906,7 +65236,8 @@
 "hair":{
 "hairstyle":"fishtail braid",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"black",
 "impression":{
@@ -64951,7 +65282,8 @@
 "hair":{
 "hairstyle":"winged sidelocks",
 "hair length":"long",
-"bangs":"swept-back fringe"
+"bangs":"swept-back fringe",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘very large red wings’·‘blue-tipped feather-like protrusions’·키 2m에서 날개 옆머리(층 낸 컷) · 긴 머리 · 끝을 불규칙하게 친 앞머리",
@@ -65038,7 +65370,8 @@
 "hair":{
 "hairstyle":"ringlet curls",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"페어리 타입에서 세로로 말린 드릴 컬(웨이브·곱슬) · 매우 긴 머리 · 긴 사이드뱅",
@@ -65124,7 +65457,8 @@
 "hair":{
 "hairstyle":"high ponytail",
 "hair length":"very long",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"‘long, twisted, brow-plume-like tendrils’·격투 타입에서 높이 묶은 포니테일(묶은 꼬리) · 매우 긴 머리 · 옆으로 넘긴 앞머리",
@@ -65169,7 +65503,8 @@
 "hair":{
 "hairstyle":"pompadour",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_color":"indigo blue",
 "impression":{
@@ -65215,7 +65550,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘primarily metallic, violet body’·‘two connected silver plates’·키 3.5m에서 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -65260,7 +65596,8 @@
 "hair":{
 "hairstyle":"blunt cut",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_color":"silver",
 "impression":{
@@ -65306,7 +65643,8 @@
 "hair":{
 "hairstyle":"slicked back",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘large, hexagonal, cerulean blue crest’에서 뒤로 넘긴 스타일(곧은 결) · 긴 머리 · 앞머리 없음",
@@ -65567,7 +65905,8 @@
 "hair":{
 "hairstyle":"curly",
 "hair length":"short",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘yellow swirl pattern’·몸 형태 ball에서 굵은 곱슬(웨이브·곱슬) · 짧은 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -65610,7 +65949,8 @@
 "hair":{
 "hairstyle":"space buns",
 "hair length":"long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -65653,7 +65993,8 @@
 "hair":{
 "hairstyle":"drill curls",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘mouth and swirly eyes’·고스트 타입에서 드릴 롤(웨이브·곱슬) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅 — 차데스에서 이어 같은 묶음",
@@ -65695,7 +66036,8 @@
 "hair":{
 "hairstyle":"floating hair",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"dusky purple",
 "impression":{
@@ -65736,7 +66078,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"long",
-"bangs":"none"
+"bangs":"none",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"독 타입에서 물방울 끝 머리(곧은 결) · 긴 머리 · 앞머리 없음",
@@ -65915,7 +66258,8 @@
 "hair":{
 "hairstyle":"ringlet curls",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"페어리 타입에서 세로로 말린 드릴 컬(웨이브·곱슬) · 매우 긴 머리 · 좌우 길이가 다른 앞머리",
@@ -66040,7 +66384,8 @@
 "hair":{
 "hairstyle":"leaf-layered hair",
 "hair length":"medium",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"pale green",
 "impression":{
@@ -66081,7 +66426,8 @@
 "hair":{
 "hairstyle":"asymmetric cut",
 "hair length":"long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_locked":false,
 "hair_why":"‘zigzag patterns’·강철 타입에서 좌우 길이가 다른 비대칭컷(층 낸 컷) · 긴 머리 · 좌우 길이가 다른 앞머리 — 두랄루돈에서 이어 같은 묶음",
@@ -66172,7 +66518,8 @@
 "hair":{
 "hairstyle":"giant braid",
 "hair length":"very long",
-"bangs":"long side bangs"
+"bangs":"long side bangs",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"드래곤 타입에서 거대 한 갈래 땋기(땋은 머리) · 매우 긴 머리 · 긴 사이드뱅 — 과미르에서 이어 같은 묶음",
@@ -66437,7 +66784,8 @@
 "hair":{
 "hairstyle":"asymmetric cut",
 "hair length":"medium",
-"bangs":"face-framing side locks"
+"bangs":"face-framing side locks",
+"parting":"center part"
 },
 "hair_locked":false,
 "hair_why":"‘two brown, rotatable, axe-like horns’·‘several short spikes’에서 좌우 길이가 다른 비대칭컷(층 낸 컷) · 중간 길이 · 끝을 불규칙하게 친 앞머리",
@@ -66527,7 +66875,8 @@
 "hair":{
 "hairstyle":"undercut",
 "hair length":"medium",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘two yellow metal horns’·‘shoulder blades’에서 옆/뒤를 밀어낸 언더컷(짧은 컷) · 중간 길이 · 앞머리 없음",
@@ -66613,7 +66962,8 @@
 "hair":{
 "hairstyle":"pompadour",
 "hair length":"short",
-"bangs":"none"
+"bangs":"none",
+"parting":"no visible part"
 },
 "hair_locked":false,
 "hair_why":"‘tapered segmented diamond ponytail’·키 0.2m에서 높은 퐁파두르(짧은 컷) · 짧은 머리 · 앞머리 없음",
@@ -66657,7 +67007,8 @@
 "hair":{
 "hairstyle":"blocky layers",
 "hair length":"short",
-"bangs":"side-swept bangs"
+"bangs":"side-swept bangs",
+"parting":"deep side part"
 },
 "hair_color":"cyan",
 "impression":{
@@ -66700,7 +67051,8 @@
 "hair":{
 "hairstyle":"drip-tip hair",
 "hair length":"long",
-"bangs":"long side bangs covering one eye"
+"bangs":"long side bangs covering one eye",
+"parting":"slight off-center part"
 },
 "hair_locked":false,
 "hair_why":"독 타입에서 물방울 끝 머리(곧은 결) · 긴 머리 · 한쪽 눈을 덮는 긴 사이드뱅",
@@ -66743,7 +67095,8 @@
 "hair":{
 "hairstyle":"side-shaved long hair",
 "hair length":"very long",
-"bangs":"asymmetric bangs"
+"bangs":"asymmetric bangs",
+"parting":"deep side part"
 },
 "hair_color":"white",
 "impression":{
