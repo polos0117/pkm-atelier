@@ -74,6 +74,7 @@
 머리는 한 가지가 4%(보브 3%)를 넘지 않고 계열 안에서 이어진다. 과장된 2D 머리 34가지(`HAIR_BOLD` — 드릴 롤 · 거대 트윈테일 · 구름 머리 …)는 HAIR 줄에 괄호 풀이가 붙는다(2026-11-12).
 기본 화풍(`anime_25d_gloss`) 경장 ①이 등록된 종의 머리는 그림 기록값으로 잠근다 — 다른 화풍 그림만 있는 종은 잠그지 않는다.
 이미 확정한 경장 ①이 있으면 표보다 그 이미지가 우선이고 후속 생성에 외형 문장을 다시 싣지 않는다.
+**우리 2안**(2026-11-29 — 세계컷(①) 여섯 장: 1 · 2 = 1안, 3 · 4 = 2안, 5 = GPT 1, 6 = GPT 2): 그림 없는 종마다 설계표 `alt` 칸에 둘째 설계(얼굴 · 머리 · 그 종의 색 안의 머리색 · 눈색 · 분위기 · 피부 · 체형이 1안과 다르다 — `tools/face-design.py alt`, 그림 있는 종은 `--card` 로 요청할 때만), 고른 안은 `pick` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`tools/face-design.py picks --repos …` — GPT 세션은 설계표를 손대지 않는다, Claude 세션은 `pick <이름> 2` 로 먼저 적어도 된다). 생성기 · 지시문 묶음 · 일상컷 · 설계 주문 · 비슷한 등록작 찾기는 고른 안을 쓴다(공용 손 `lib/prompt-state.js` designOf · pickOf). 지시문 묶음은 `light-prompt.txt`(1안) · `light-prompt2.txt`(2안) · `light-free.txt`(GPT — 우리 둘 다와 다르게). 규칙은 IMAGE_RULES 「① 경장」.
 
 앞선 저장소는 그림을 같이 두었다가 `.git` 이 323 MB 가 되었다. 그중 250 MB 가
 그림이고, 이력을 지워도 46 MB 밖에 안 줄어든다 — 옮기려면 이력 재작성이 필요하고
@@ -140,7 +141,7 @@ python3 tools/casual-tree-v2.py check  # 일상컷 트리 버전2 표(docs/CASUA
 python3 tests/casual-tree-v2.py  # 버전2 검사기가 pkm 몫을 거는지
 node tests/casual-tree-v2.cjs    # 버전2 거르기 모듈 × pkm 표 — 검사기와 같은 길, 랜덤(카드 세대) · 포켓몬 세계 장소 · 칸 바꾸기 뒤 걸리는 칸 없음
 node tests/prompt-casual-v2.cjs  # 버전2 일상컷 지시문 — 추천 × 장소 · 랜덤마다 버전1 줄 없음 · 역할 · 동료 · 첫 등장의 해 · 1400 낱말(2026-11-11) · 자유 장면(갈래 · 상황 자유 · 장면 자유) · 버전1 기록은 버전1 지시문 · 게임 코스프레(이름 · 1회차 「…」 · 2회차 · 코스프레 OUTPUT · WARDROBE) · 옷 색 줄은 구체 색 하나(shade — 옛 장면은 결정적)
-node tests/prompt-pack.cjs       # 지시문 묶음 — init·build 열한 자리(① + 일상 열 — 2026-11-11, version 3 열 · version 2 여덟 자리 그대로, ① 메카 자동)와 아홉 자리(--legacy) · 저장값 = 생성기 상태 · 일상 계획 값·사유 · 장부가 읽음 · 틀린 칸 · 게임 코스프레 1회차 칸 + <자리>-again-prompt.txt
+node tests/prompt-pack.cjs       # 지시문 묶음 — ① 세계컷 여섯 장(1안 light-prompt · 2안 light-prompt2 · GPT 주문은 둘 다와 다르게 — 2026-11-29) · init·build 열한 자리(① + 일상 열 — 2026-11-11, version 3 열 · version 2 여덟 자리 그대로, ① 메카 자동)와 아홉 자리(--legacy) · 저장값 = 생성기 상태 · 일상 계획 값·사유 · 장부가 읽음 · 틀린 칸 · 게임 코스프레 1회차 칸 + <자리>-again-prompt.txt
 node tests/concept-mecha.cjs     # 메카 옵션 표 — 부품 표 열쇠 · 실루엣 owns · 자동 · 직접 고르기 · 겹치는 칸 · 배치 실루엣 안 겹침 · 옵션 줄 자리(docs/CONCEPT_MECHA.md, 명령줄 도구는 2026-11-08 지웠다)
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/concept-mecha-screen.cjs  # 새 인물 만들기의 메카 옵션(기본 없음 = 그대로 · 실루엣 칸 막힘 · MECHA SILHOUETTE / TYPE EFFECTS 줄 · 두 타입 · 새로고침 · 이어가기 · 일상컷 · 폰)
 node tests/prompt-pack-screen.cjs # 지시문 묶음 = 생성기 화면 — 여덟 자리 · 아홉 자리 글자 하나 다르지 않다(브라우저)
@@ -222,7 +223,7 @@ ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/header-layout.cjs   # �
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/region-header.cjs   # 머리의 지역 그림 · 나무 표지판 · 반투명 제목판 — 아홉 지역 대비 · 그림 못 받음 · 접힘
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/region-map.cjs      # 여행 지도 — 표지판 → 엽서 아홉, 지금 지역 도장, 고르면 표지판 · 진열 현황, Esc · 바깥 · 뒤로 닫기, ⚙ · 진열도 한 길 · 세 크기
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/patch-screen.cjs    # 패치 기록 단추 — 열고 읽고 닫기
-node tests/face-design.cjs              # 종별 얼굴·머리 설계 — 1025종 겹침 규칙·머리 분포와 계열 잇기·새 인물에만 FACE/HAIR 줄·문서=엔진
+node tests/face-design.cjs              # 종별 얼굴·머리 설계 — 1025종 겹침 규칙·머리 분포와 계열 잇기·새 인물에만 FACE/HAIR 줄·문서=엔진 · 우리 2안(그림 없는 종 · 1안과 모든 칸 다름 · 1안 + 2안 겹침 · 그 종의 색 머리색 · 고른 안)
 python3 tools/face-design.py --check  # 같은 규칙을 도구 쪽에서
 NODE_PATH=<jsdom·preact 가 든 node_modules> node tests/prompt-appearance-dom.cjs   # 생성기 화면(jsdom) — 외형·입는 법·머리 특징·개방·저장
 NODE_PATH=<같은 경로> node tests/source-appearance-dom.cjs                        # 자료 자동 채움·수동 보정·자료 실패

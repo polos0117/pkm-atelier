@@ -11,6 +11,23 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
+- data/face-design.json — 그림 없는 288종에 우리 2안(alt — 얼굴 열세 칸 · 헤어스타일(다른 묶음) · 앞머리 · 그 종의 색 안의 머리색 · 눈색 · 분위기 · 피부 · 체형이 1안과 다르다), 1안은 그대로. 고른 안은 pick {light: 2}
+- tools/face-design.py — alt(그림 없는 종 · --card 로 그림 있는 종) · pick · picks(그림 저장소 ① 기록 generation.design 으로 고른 안 맞추기 — 등록 워크플로가 돌린다) · 2안 검사(1안 + 2안 얼굴 겹침 · 같은 계열 · 머리 상한 · 가족 체형 · 피부) · 설계표 문서에 2안 칸
+- docs/CHARACTER_FACE_DESIGNS.md — 다시 그림: 「우리 2안」 절 · 종마다 2안 칸과 FACE · HAIR · HAIR COLOR 줄(문서 = 엔진)
+- lib/prompt-state.js — 공용 손 designOf · pickOf(고른 안 · st.design 으로 다른 안), 생성기 입력이 고른 안의 설계를 쓴다
+- lib/prompt-anthro.js — 2안 머리색 줄(HAIR COLOR: her hair is …) · 그 종의 색(creatureColours · mainHue · hairColourChoices) · 일상컷 체형 · 옷 색 머리 hue 는 고른 안 · GPT 칸 채우기 B6~B9(우리 1안 · 2안 둘 다 뺀 목록, [HAIR COLOUR] 칸, 얼굴 칸 아홉 — 광대 · 눈매 디테일, 체형 반드시 다르게, 눈색은 우리 것도, 머리 갈래는 2안 갈래도 뺀다)
+- lib/prompt-spec.js — hairColor 줄 · FREE_DESIGN.fill 글(both · hcol · body · face · two) · 검사 말 hcol_*
+- tools/prompt-pack.cjs — ① light-prompt2.txt · light-ui2.json(2안 — settings light.mecha_alt 실루엣 · 2안 체형), 설계 주문은 둘 다와 다르게, INDEX 여섯 장(1 · 2 1안 · 3 · 4 2안 · 5 GPT 1 · 6 GPT 2), 고른 종도 light-prompt.txt 는 1안, submitted --slot light2
+- tools/world-fill-check.cjs — 묶음의 2안 · 그 종의 색까지 읽어 GPT 칸 검사
+- tools/api-fill.cjs — world(여섯 장 차례 ours1 · ours2 · alt1 · alt2 · gpt1 · gpt2) · sheet 여섯 장 이름표
+- tools/design-near.cjs · tools/casual-plan.cjs — 고른 안의 설계 · 머리색(subject.hair), 기록 gpt1 · gpt2 도 GPT 설계로
+- lib/prompt-ui.js · lib/words.js — 생성기 「설계 안」 1안 · 2안 고르기(2안이 있는 종)
+- .github/workflows/register-images.yml — 「고른 안」 단계(picks → 설계표 검사 · 문서 다시 그리기, 깨지면 설계표만 되돌림) · 되커밋에 설계표 · 문서
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · AGENTS.md — ① 여섯 장 · 번호 · 기록 generation.design(ours1 · ours2 · gpt1 · gpt2) · GPT 세션 길은 워크플로가 고른 안을 적는다
+- tests/face-design.cjs · prompt-pack.cjs · prompt-engine.cjs · prompt-sections.cjs · prompt-screen.cjs · casual-plan-v2.cjs — 2안 규칙 · 여섯 장 묶음 · GPT 칸 · 머리색 줄 · 칸 꼴 · 화면 고르기 · 고른 안(가짜 기록) (prompt-screen 의 얼굴 항목 수 · 피카츄 머리 줄은 옛 기대값이라 고침)
+- prompt.html · index.html · dex.html · battle.html · gwent.html · lane.html · run.html · survey.html — ?v=alt2
+
 ## 2026-11-29 · claude · 외형 문구 늘리기 — core v9 의 pkm 판(새 얼굴 값 · 광대 · 눈매 디테일, 보조개 없음) · 그림 없는 288종 다듬기
 - lib/prompt-spec.js — 얼굴 항목에 새 값: 눈매 fox · doe · sleepy half-lidded · double-lidded, 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 youthful baby-cheeked(한글 이름 · 풀이 · 눈매 윤곽), 새 칸 cheeks(광대 · 볼) · eye detail(눈매 디테일)을 FACE_KEYS 에(사용자 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」 — 영어는 core v9 글). 화장 표식(sun_kissed · mole_cheek)은 pkm 에 표식 칸이 없어 뺐다. core v9 블록
 - lib/prompt-anthro.js — FACE 줄: 광대는 턱 바로 뒤, 눈매 디테일은 눈 묶음 바로 뒤, 빈 값이면 없다

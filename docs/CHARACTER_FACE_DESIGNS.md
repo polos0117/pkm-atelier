@@ -51,11 +51,22 @@
 - 얼굴형 둘(V라인 · 역삼각형) · 눈매 넷(봉황눈 · 덮인 눈 · 고양이 눈 · 도화눈)을 더하고, 그림 없는 종에서 한 얼굴형은 20% · 턱은 22% · 눈매는 17% 까지(`FACE_CAP` — 계란형 40% · 둥근 턱 39% · 가는 눈 32% 였다). 그림 있는 종의 얼굴은 움직이지 않는다.
 - 외형 문구 늘리기(2026-11-29 — core v9 의 pkm 판, 보조개는 뺐다): 눈매 넷(여우눈 · 사슴눈 · 나른한 눈 · 쌍꺼풀 눈) · 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 하나(아기 볼)를 더하고, 새 칸 광대(윤곽 묶음) · 눈매 디테일(눈 묶음)은 빈 값이면 FACE 줄에 없다. `reface` 가 **그림이 하나도 없는 종만** 비슷한 옛 값을 종 이름 해시 몫으로 새 값으로 다듬고(인상 분위기 · 원작 단서가 고르는 쪽을 정한다) 광대 · 눈매 디테일을 더했다. 그림 있는 종의 FACE 줄은 그대로다.
 
+## 우리 2안
+
+세계컷(① 경장)은 여섯 장이다(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」) — 1 · 2 = 1안(이 표의 위 칸), 3 · 4 = 2안(아래 「2안」 칸), 5 = GPT 1, 6 = GPT 2.
+2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그림이 하나도 없는 종**마다 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).
+
+- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt`). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.
+- 머리색 · 눈색은 **그 종의 색 안에서**(원소 공방과 같은 A2) — 원작 특징 글의 색 · 타입색 · 도감 색의 옅은 · 짙은 결(`lib/prompt-anthro.js` creatureColours) 가운데 1안 메인색(도감 색) hue 가 아닌 것. 2안 지시문엔 `HAIR COLOR: her hair is …` 줄이 실린다(1안은 지금처럼 종의 메인색).
+- 1안 규칙을 그대로 지킨다 — 어울리지 않는 조합 · 긴 얼굴 · 광대(얼굴형 · 분위기) · 눈매 디테일(분위기) · 분위기에 안 맞는 눈 · 입 · 머리 길이와 앞머리 · 남성 전용 머리 · 상한. 2안 얼굴도 「다른 얼굴」 로 센다 — 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열(1안 · 2안)끼리는 셋 이상 다르다. 같은 진화 가족의 2안은 같은 체형 · 피부.
+- 그림이 있는 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`. 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).
+
 ## 지금 상태
 
 - 서로 다른 얼굴 1025 / 1025 · 넷 이상 같은 쌍 0 · 규칙 위반 0
 - 직접 쓴 설계 651종, 원작 단서 규칙으로 고른 것 372종 · 겹침을 풀며 옮긴 종 903 · 머리를 옮긴 종 444
 - 그림이 이미 있는 종(①이 정본) 737
+- 2안 288종 · 2안을 고른 종 0
 - 항목별로 쓰인 값의 수: 얼굴형 10/10 · 얼굴 길이 3/3 · 얼굴 폭 3/3 · 턱선 · 턱끝 8/8 · 광대 · 볼 4/4 · 눈매 14/14 · 눈 크기 3/3 · 눈꼬리 각도 3/3 · 눈 간격 3/3 · 눈매 디테일 4/4 · 눈썹 11/11 · 코 11/11 · 입술 11/11
 - 머리: 확정 그림으로 잠근 종 300(기록값 있음 300) · 새로 고른 종 725
 - 헤어스타일 분포(잠금 포함): 웨이브 헤어 77 · 단정한 보브컷 33 · 곧은 생머리 32 · 높이 묶은 포니테일 31 · 뾰족 솟은 머리 29 · 잎사귀 층 머리 27 · 바위 단층 머리 26 · 칼날 직선 머리 24 · 한 갈래 땋은 머리 22 · 불꽃처럼 솟은 머리 21 · 트윈테일 21 · 짧고 가벼운 픽시컷 20 · 바람 날개 머리 20 · 마디 묶음 꼬리 19 · 사방 뻗친 머리 18 · 번개 지그재그 머리 18 · 좌우 길이가 다른 비대칭컷 17 · 끝을 일자로 자른 컷 17 · 굵은 곱슬 17 · 뿔 모양 머리 17 · 뾰족 끝 포니테일 17 · 바람에 날린 듯한 스타일 17 · 날개 옆머리 17 · 구름 머리 15 · 물방울 끝 머리 15 · 끝을 가볍게 친 페더컷 15 · 바닥까지 긴 머리 15 · 층을 살린 레이어드 15 · 포니테일 15 · 파도 끝 머리 15 · 층감이 강한 울프컷 15 · 동물귀 번 14 · 사자 갈기 14 · 꽃잎 컬 13 · 끝이 퍼진 보브 12 · 떠 있는 머리 12 · 인어 웨이브 12 · 두피에 붙여 땋은 콘로 11 · 드릴 롤 11 · 반묶음 11 · 거대 한 갈래 땋기 10 · 세로로 말린 드릴 컬 10 · 양갈래 땋은 머리 10 · 고리 트윈테일 9 · 높은 퐁파두르 9 · 어깨로 넘긴 땋은 머리 9 · 양쪽 동그란 번 9 · 느슨한 해변 웨이브 8 · 머리를 둘러 땋은 왕관형 8 · 옆머리만 드릴 8 · 파우호크 8 · 레트로 웨이브 8 · 짝짝이 트윈테일 8 · 목덜미 낮은 번 8 · 흐트러진 번 8 · 세 갈래 포니테일 8 · 둥글게 부풀린 아프로 7 · 단정하게 말아 올린 시뇽 7 · 거대 트윈테일 7 · 한쪽만 밀고 나머지는 긴 머리 7 · 옆/뒤를 밀어낸 언더컷 7 · 양쪽 아프로 퍼프 6 · 가는 박스 브레이드 6 · 꼬리 달린 번 6 · 히메컷 6 · 덥수룩하게 흐트러진 컷 6 · 정수리에 묶어 올린 번 6 · 사이드 포니테일 5 · 뒤로 넘긴 스타일 5 · 젖은 듯 넘긴 스타일 5 · 한쪽으로 넘긴 피시테일 4 · 해파리컷 4 · 로크스 / 드레드풍 3 · 잔곱슬 / 아프로 3
@@ -21166,6 +21177,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), short baby bangs.
 ```
 
+**2안**: 분위기 사나움 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 white · 눈 rose pink · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 사나움 · 눈 rose pink · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; angled brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 646 · 큐레무 (Kyurem)
 
 계열 기준: 큐레무 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -21201,6 +21235,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), face-framing side locks.
 ```
 
+**2안**: 분위기 도도 · 머리 바람 날개 머리(층 낸 컷) · 머리색 icy pale blue · 눈 deep navy-blue · 체형 curvy_athletic · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 icy pale blue |
+| 인상 | 20대 중반 · 도도 · 눈 deep navy-blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, upturned outer corners, close-set; heavy upper lids; thin straight brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wings), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
+```
+
 ### 647 · 케르디오 (Keldeo)
 
 계열 기준: 케르디오 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -21234,6 +21291,29 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 
 ```text
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-swept bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 ocean blue · 눈 crimson red · 체형 hourglass · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 입이 작은 |
+| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 ocean blue |
+| 인상 | 20대 중반 · 몽환 · 눈 crimson red · a soft shimmer liner |
+| 체형 · 피부 | 체형 hourglass · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length; receding soft chin; soft full cheeks; sleepy half-lidded eyes, small size, downturned outer corners, average spacing; feathered full brows; balanced nose; small mouth.
+```
+
+```text
+HAIR: long feathered, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 ```
 
 ### 648 · 메로엣타 (Meloetta)
@@ -21273,6 +21353,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: very long straight, parted bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 드릴 롤(웨이브·곱슬) · 머리색 black · 눈 soft magenta · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 가늘고 코끝이 뾰족한 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 soft magenta · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width; receding soft chin; soft full cheeks; almond eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; slim nose with a pointed tip; cat-like mouth.
+```
+
+```text
+HAIR: very long drill curls (glossy spiral drill curls hanging like springs), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 649 · 게노세크트 (Genesect)
 
 계열 기준: 게노세크트 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -21306,6 +21409,29 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 
 ```text
 HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
+```
+
+**2안**: 분위기 도도 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 lime green · 눈 steel blue · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 lime green |
+| 인상 | 20대 중반 · 도도 · 눈 steel blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; narrow eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: medium blunt cut, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is lime green, one of the creature's own colours.
 ```
 
 ## 6세대 · 72종
@@ -22429,6 +22555,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: medium afro puffs, straight bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 구름 머리(웨이브·곱슬) · 머리색 pale blue-gray · 눈 crimson red · 체형 voluptuous · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 pale blue-gray |
+| 인상 | 20대 초반 · 밝음 · 눈 crimson red · no eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): compact face; soft rounded jaw; peach-blossom eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale blue-gray, one of the creature's own colours.
+```
+
 ### 683 · 프레프티르 (Aromatisse)
 
 계열 기준: 슈쁘 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22462,6 +22611,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: long afro puffs, straight bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 구름 머리(웨이브·곱슬) · 머리색 yellow · 눈 dark violet-grey · 체형 voluptuous · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 크고 또렷한 코 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 yellow |
+| 인상 | 20대 중반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; prominent defined nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 684 · 나룸퍼프 (Swirlix)
@@ -22499,6 +22671,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), straight bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 pastel pink · 눈 soft magenta · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 가운데를 가른 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 초반 · 밝음 · 눈 soft magenta · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; doe eyes, large size, downturned outer corners, average spacing; short rounded brows; rounded soft tip nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: medium looped twin tails (twin tails looped back up into two rings), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 685 · 나루림 (Slurpuff)
 
 계열 기준: 나룸퍼프 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22532,6 +22727,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), swept-back fringe.
+```
+
+**2안**: 분위기 밝음 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 red · 눈 soft magenta · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 도톰한 입술 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 red |
+| 인상 | 20대 중반 · 밝음 · 눈 soft magenta · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face; soft rounded jaw; open rounded eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; full lips.
+```
+
+```text
+HAIR: long looped twin tails (twin tails looped back up into two rings), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
 ```
 
 ### 686 · 오케이징 (Inkay)
@@ -22569,6 +22787,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 사나움 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 magenta pink · 눈 amber gold · 체형 voluptuous · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 코끝이 둥근 · 도톰한 입술 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 magenta pink |
+| 인상 | 20대 초반 · 사나움 · 눈 amber gold · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thin straight brows; rounded soft tip nose; full lips.
+```
+
+```text
+HAIR: medium locs, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
+```
+
 ### 687 · 칼라마네로 (Malamar)
 
 계열 기준: 오케이징 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22602,6 +22843,29 @@ FACE (her own structure, not the style's default face): softly rounded face; rec
 
 ```text
 HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 black · 눈 silver · 체형 voluptuous · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 black |
+| 인상 | 20대 중반 · 몽환 · 눈 silver · a soft shimmer liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; soft rounded jaw; cat eyes, small size, upturned outer corners, close-set; angled brows; straight slender bridge nose; fuller lower lip.
+```
+
+```text
+HAIR: long locs, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 688 · 거북손손 (Binacle)
@@ -22641,6 +22905,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: short finger waves, no bangs.
 ```
 
+**2안**: 분위기 당당 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 ocean blue · 눈 pale ice-blue · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 콧대가 낮고 넓은 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 당당 · 눈 pale ice-blue · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; high prominent cheekbones; double-lidded eyes, upturned outer corners, average spacing; heavy upper lids; thin straight brows; broad low bridge nose; fuller lower lip.
+```
+
+```text
+HAIR: medium triple ponytails (three high ponytails fanning out), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
+```
+
 ### 689 · 거북손데스 (Barbaracle)
 
 계열 기준: 거북손손 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22672,6 +22959,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 
 ```text
 HAIR: medium undercut, no bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 바위 단층 머리(층 낸 컷) · 머리색 gray · 눈 sapphire blue · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 콧대가 낮고 넓은 · 입이 넓은 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 gray |
+| 인상 | 20대 중반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; hooded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; broad low bridge nose; wide mouth.
+```
+
+```text
+HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is gray, one of the creature's own colours.
 ```
 
 ### 690 · 수레기 (Skrelp)
@@ -22709,6 +23019,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 ocean blue · 눈 amethyst purple · 체형 hourglass · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 퇴폐 · 눈 amethyst purple · a smudged dark liner |
+| 체형 · 피부 | 체형 hourglass · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; high prominent cheekbones; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; thick low brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
+```
+
 ### 691 · 드래캄 (Dragalge)
 
 계열 기준: 수레기 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22740,6 +23073,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 
 ```text
 HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), choppy bangs.
+```
+
+**2안**: 분위기 도도 · 머리 반묶음(묶은 꼬리) · 머리색 light purple · 눈 sapphire blue · 체형 hourglass · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 도톰한 입술 |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 light purple |
+| 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; long thick lashes; thick low brows; prominent defined nose; full lips.
+```
+
+```text
+HAIR: long half-up, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is light purple, one of the creature's own colours.
 ```
 
 ### 692 · 완철포 (Clauncher)
@@ -22777,6 +23133,29 @@ FACE (her own structure, not the style's default face): angular face; square bro
 HAIR: short blunt cut, choppy bangs.
 ```
 
+**2안**: 분위기 우아함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 black · 눈 silver grey · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 · 머리색 black |
+| 인상 | 20대 초반 · 우아함 · 눈 silver grey · a fine winged eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, wide-set; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: very long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 693 · 블로스터 (Clawitzer)
 
 계열 기준: 완철포 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22810,6 +23189,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 
 ```text
 HAIR: long straight, choppy bangs.
+```
+
+**2안**: 분위기 온화 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 yellow · 눈 charcoal grey · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 온화 · 눈 charcoal grey · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width; balanced jawline; high prominent cheekbones; narrow eyes, small size, upturned outer corners, wide-set; thick low brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 694 · 목도리키텔 (Helioptile)
@@ -22849,6 +23251,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), asymmetric bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 black · 눈 pale ice-blue · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 밝음 · 눈 pale ice-blue · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; doe eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: short tight curls, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 695 · 일레도리자드 (Heliolisk)
 
 계열 기준: 목도리키텔 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -22886,6 +23311,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), short baby bangs.
 ```
 
+**2안**: 분위기 여우 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 orange · 눈 charcoal grey · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 orange |
+| 인상 | 20대 중반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, average spacing; thick low brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: long triple ponytails (three high ponytails fanning out), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
+```
+
 ### 696 · 티고라스 (Tyrunt)
 
 계열 기준: 티고라스 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -22919,6 +23367,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: medium wolf cut, choppy bangs.
+```
+
+**2안**: 분위기 사나움 · 머리 사자 갈기(웨이브·곱슬) · 머리색 orange · 눈 deep navy-blue · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 사자 갈기 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 orange |
+| 인상 | 20대 초반 · 사나움 · 눈 deep navy-blue · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; long thick lashes; angled brows; broad low bridge nose; straight even lips.
+```
+
+```text
+HAIR: medium lion mane (a huge mane of voluminous curls framing her face), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
 ```
 
 ### 697 · 견고라스 (Tyrantrum)
@@ -22958,6 +23429,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: long wolf cut, wispy see-through bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 사자 갈기(웨이브·곱슬) · 머리색 white · 눈 sapphire blue · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 과묵 · 눈 sapphire blue · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 698 · 아마루스 (Amaura)
 
 계열 기준: 아마루스 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -22991,6 +23485,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points), wispy see-through bangs.
+```
+
+**2안**: 분위기 과묵 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 khaki brown · 눈 silver · 체형 tall_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 초반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, large size, downturned outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: medium chignon, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 ```
 
 ### 699 · 아마루르가 (Aurorus)
@@ -23028,6 +23545,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long straight, short baby bangs.
 ```
 
+**2안**: 분위기 냉미녀 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 khaki brown · 눈 chestnut brown · 체형 tall_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 콧대가 낮고 넓은 · 얇은 입술 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 중반 · 냉미녀 · 눈 chestnut brown · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; broad low bridge nose; thin lips.
+```
+
+```text
+HAIR: long chignon, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 700 · 님피아 (Sylveon)
 
 계열 기준: 이브이 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -23061,6 +23601,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 
 ```text
 HAIR: long twin braids, side-swept bangs.
+```
+
+**2안**: 분위기 온화 · 머리 트윈테일(묶은 꼬리) · 머리색 pale cream · 눈 sapphire blue · 체형 petite_voluptuous · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 얇은 입술 |
+| 머리 | 헤어스타일 트윈테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pale cream |
+| 인상 | 20대 중반 · 온화 · 눈 sapphire blue · no eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width; soft rounded jaw; soft full cheeks; peach-blossom eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; thin lips.
+```
+
+```text
+HAIR: long twin tail, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale cream, one of the creature's own colours.
 ```
 
 ### 701 · 루차불 (Hawlucha)
@@ -23100,6 +23663,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs.
 ```
 
+**2안**: 분위기 당당 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 red · 눈 tangerine orange · 체형 hourglass · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 red |
+| 인상 | 20대 중반 · 당당 · 눈 tangerine orange · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: medium undercut, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
+```
+
 ### 702 · 데덴네 (Dedenne)
 
 계열 기준: 데덴네 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -23137,6 +23723,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 HAIR: long side ponytail, asymmetric bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 pastel pink · 눈 charcoal grey · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 pastel pink |
+| 인상 | 20대 초반 · 밝음 · 눈 charcoal grey · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; high prominent cheekbones; doe eyes, upturned outer corners, close-set; straight medium brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 703 · 멜리시 (Carbink)
 
 계열 기준: 멜리시 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -23170,6 +23779,29 @@ FACE (her own structure, not the style's default face): compact face, short leng
 
 ```text
 HAIR: short petal curls (soft curls opening like petals around her face), straight bangs.
+```
+
+**2안**: 분위기 과묵 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 light blue · 눈 silver · 체형 voluptuous · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 낮고 넓은 · 보통 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 light blue |
+| 인상 | 20대 중반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, wide width; soft rounded jaw; high prominent cheekbones; double-lidded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; broad low bridge nose; medium lips.
+```
+
+```text
+HAIR: medium looped twin tails (twin tails looped back up into two rings), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is light blue, one of the creature's own colours.
 ```
 
 ### 704 · 미끄메라 (Goomy)
@@ -23207,6 +23839,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: short horn locks (two stiff locks rising from her head like horns), parted bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 양쪽 동그란 번(올림머리) · 머리색 indigo blue · 눈 emerald green · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 indigo blue |
+| 인상 | 20대 초반 · 위엄 · 눈 emerald green · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, wide-set; long thick lashes; thick low brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: long space buns, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 705 · 미끄네일 (Sliggoo)
 
 계열 기준: 미끄메라 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -23238,6 +23893,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 
 ```text
 HAIR: long horn locks (two stiff locks rising from her head like horns), parted bangs.
+```
+
+**2안**: 분위기 도도 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 pale green · 눈 deep navy-blue · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 pale green |
+| 인상 | 20대 초반 · 도도 · 눈 deep navy-blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: medium top knot, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale green, one of the creature's own colours.
 ```
 
 ### 706 · 미끄래곤 (Goodra)
@@ -23273,6 +23951,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 
 ```text
 HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs.
+```
+
+**2안**: 분위기 도도 · 머리 양쪽 동그란 번(올림머리) · 머리색 pale green · 눈 sapphire blue · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 pale green |
+| 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, close-set; long arched brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: long space buns, parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale green, one of the creature's own colours.
 ```
 
 ### 707 · 클레피 (Klefki)
@@ -23312,6 +24013,29 @@ FACE (her own structure, not the style's default face): softly rounded face; rec
 HAIR: medium afro puffs, straight bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 구름 머리(웨이브·곱슬) · 머리색 white · 눈 rose pink · 체형 voluptuous · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 보통 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 white |
+| 인상 | 20대 초반 · 과묵 · 눈 rose pink · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; high prominent cheekbones; peach-blossom eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; medium lips.
+```
+
+```text
+HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 708 · 나목령 (Phantump)
 
 계열 기준: 나목령 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -23347,6 +24071,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 신비 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 dusky purple · 눈 jade green · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 작고 여린 코 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dusky purple |
+| 인상 | 20대 초반 · 신비 · 눈 jade green · a dark smoky liner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, large size, upturned outer corners, average spacing; fine soft arches; small delicate nose; softly downturned lips.
+```
+
+```text
+HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
+```
+
 ### 709 · 대로트 (Trevenant)
 
 계열 기준: 나목령 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -23380,6 +24127,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs.
+```
+
+**2안**: 분위기 아련함 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 charcoal grey · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 아련함 · 눈 charcoal grey · a soft liner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; soft rounded jaw; soft full cheeks; drooping eyes, large size, downturned outer corners, wide-set; fine soft arches; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 ```
 
 ### 710 · 호바귀 (Pumpkaboo)
@@ -23419,6 +24189,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short wild flare (wild, untamed hair flaring out in every direction), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 몽환 · 머리 구름 머리(웨이브·곱슬) · 머리색 dusky purple · 눈 jade green · 체형 willowy_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 윗입술이 M자인 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 초반 · 몽환 · 눈 jade green · a soft shimmer liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; soft full cheeks; hooded eyes, upturned outer corners, average spacing; feathered full brows; balanced nose; M-shaped upper lip.
+```
+
+```text
+HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
+```
+
 ### 711 · 펌킨인 (Gourgeist)
 
 계열 기준: 호바귀 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -23454,6 +24247,29 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 
 ```text
 HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs covering one eye.
+```
+
+**2안**: 분위기 우수 · 머리 흐트러진 번(올림머리) · 머리색 light pink · 눈 violet · 체형 willowy_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 가늘고 코끝이 뾰족한 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 light pink |
+| 인상 | 20대 중반 · 우수 · 눈 violet · a soft dark liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, average spacing; angled brows; slim nose with a pointed tip; softly downturned lips.
+```
+
+```text
+HAIR: long messy bun, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is light pink, one of the creature's own colours.
 ```
 
 ### 712 · 꽁어름 (Bergmite)
@@ -23493,6 +24309,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: medium afro, choppy bangs.
 ```
 
+**2안**: 분위기 쿨함 · 머리 양쪽 아프로 퍼프(올림머리) · 머리색 white · 눈 violet · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
+| 인상 | 20대 초반 · 쿨함 · 눈 violet · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: long afro puffs, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 713 · 크레베이스 (Avalugg)
 
 계열 기준: 꽁어름 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -23526,6 +24365,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), wispy see-through bangs.
+```
+
+**2안**: 분위기 쿨함 · 머리 꼬리 달린 번(올림머리) · 머리색 yellow · 눈 honey-gold · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, upturned outer corners, average spacing; heavy upper lids; thin straight brows; broad low bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 714 · 음뱃 (Noibat)
@@ -23563,6 +24425,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short tight curls, side-swept bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 black · 눈 sapphire blue · 체형 willowy_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 밝음 · 눈 sapphire blue · no eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; cat-like mouth.
+```
+
+```text
+HAIR: short feathered, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 715 · 음번 (Noivern)
 
 계열 기준: 음뱃 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -23596,6 +24481,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), choppy bangs.
+```
+
+**2안**: 분위기 장난기 · 머리 층감이 강한 울프컷(층 낸 컷) · 머리색 white · 눈 deep navy-blue · 체형 willowy_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 층감이 강한 울프컷 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 white |
+| 인상 | 20대 중반 · 장난기 · 눈 deep navy-blue · a small flick of eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): compact face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long wolf cut, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 716 · 제르네아스 (Xerneas)
@@ -23635,6 +24543,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: very long ringlet curls, parted bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 pastel pink · 눈 rose pink · 체형 tall_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 얇은 입술 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 중반 · 밝음 · 눈 rose pink · no eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; thin lips.
+```
+
+```text
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 717 · 이벨타르 (Yveltal)
 
 계열 기준: 이벨타르 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -23670,6 +24601,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 
 ```text
 HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wings), choppy bangs.
+```
+
+**2안**: 분위기 사나움 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 white · 눈 dark violet-grey · 체형 lean_toned · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 사나움 · 눈 dark violet-grey · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 718 · 지가르데 (Zygarde)
@@ -23709,6 +24663,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long braid, no bangs.
 ```
 
+**2안**: 분위기 도도 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 black · 눈 sapphire blue · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: side-shaved long hair, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 719 · 디안시 (Diancie)
 
 계열 기준: 디안시 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -23742,6 +24719,29 @@ FACE (her own structure, not the style's default face): angular face; balanced j
 
 ```text
 HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
+```
+
+**2안**: 분위기 도도 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 silver grey · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 크고 또렷한 코 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 khaki brown |
+| 인상 | 20대 중반 · 도도 · 눈 silver grey · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, wide-set; long thick lashes; long arched brows; prominent defined nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 ```
 
 ### 720 · 후파 (Hoopa)
@@ -23781,6 +24781,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 영리함 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 gold · 눈 steel blue · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 gold |
+| 인상 | 20대 중반 · 영리함 · 눈 steel blue · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; narrow eyes, small size, level outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is gold, one of the creature's own colours.
+```
+
 ### 721 · 볼케니온 (Volcanion)
 
 계열 기준: 볼케니온 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -23814,6 +24837,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
+```
+
+**2안**: 분위기 위엄 · 머리 꼬리 달린 번(올림머리) · 머리색 ocean blue · 눈 amber gold · 체형 curvy_athletic · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 중반 · 위엄 · 눈 amber gold · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; feathered full brows; balanced nose; fuller lower lip.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 ```
 
 ## 7세대 · 88종
@@ -24638,6 +25684,29 @@ FACE (her own structure, not the style's default face): angular face; square bro
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), no bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 포니테일(묶은 꼬리) · 머리색 white · 눈 pale ice-blue · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 윗입술이 M자인 |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 과묵 · 눈 pale ice-blue · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; M-shaped upper lip.
+```
+
+```text
+HAIR: long ponytail, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 746 · 약어리 (Wishiwashi)
 
 계열 기준: 약어리 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -24671,6 +25740,29 @@ FACE (her own structure, not the style's default face): compact face; balanced j
 
 ```text
 HAIR: mermaid waves (loose mermaid waves to the waist), short baby bangs.
+```
+
+**2안**: 분위기 섹시 · 머리 레트로 웨이브(짧은 컷) · 머리색 white · 눈 pale ice-blue · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 white |
+| 인상 | 20대 초반 · 섹시 · 눈 pale ice-blue · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; open rounded eyes, upturned outer corners, average spacing; feathered full brows; balanced nose; fuller lower lip.
+```
+
+```text
+HAIR: short finger waves, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 747 · 시마사리 (Mareanie)
@@ -24710,6 +25802,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), choppy bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 purple · 눈 honey-gold · 체형 voluptuous · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 길고 코끝이 내려온 · 도톰한 입술 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 purple |
+| 인상 | 20대 초반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; long nose with low tip; full lips.
+```
+
+```text
+HAIR: long locs, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is purple, one of the creature's own colours.
+```
+
 ### 748 · 더시마사리 (Toxapex)
 
 계열 기준: 시마사리 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -24745,6 +25860,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 HAIR: very long floating hair (long hair drifting weightlessly around her as if underwater), wispy see-through bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 orange · 눈 rose pink · 체형 voluptuous · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 크고 또렷한 코 · 입이 작은 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 orange |
+| 인상 | 20대 중반 · 섹시 · 눈 rose pink · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; wide heavy chin; narrow eyes, small size, upturned outer corners, wide-set; long thick lashes; fine soft arches; prominent defined nose; small mouth.
+```
+
+```text
+HAIR: long locs, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
+```
+
 ### 749 · 머드나기 (Mudbray)
 
 계열 기준: 머드나기 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -24778,6 +25916,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: medium animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs.
+```
+
+**2안**: 분위기 과묵 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 sandy ochre · 눈 dark violet-grey · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 보통 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 sandy ochre |
+| 인상 | 20대 초반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; open rounded eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: medium tight curls, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 ```
 
 ### 750 · 만마드 (Mudsdale)
@@ -24817,6 +25978,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 사자 갈기(웨이브·곱슬) · 머리색 black · 눈 garnet red · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 과묵 · 눈 garnet red · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, wide width; balanced jawline; high prominent cheekbones; almond eyes, small size, upturned outer corners, average spacing; long arched brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 751 · 물거미 (Dewpider)
 
 계열 기준: 물거미 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -24854,6 +26038,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: pixie cut, straight bangs.
 ```
 
+**2안**: 분위기 쿨함 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 blue · 눈 steel blue · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 큰 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 옅고 흐린 · 보통 · 보통 |
+| 머리 | 헤어스타일 덥수룩하게 흐트러진 컷 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 blue |
+| 인상 | 20대 초반 · 쿨함 · 눈 steel blue · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, downturned outer corners, average spacing; faint pale brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: short shaggy, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 752 · 깨비물거미 (Araquanid)
 
 계열 기준: 물거미 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -24885,6 +26092,29 @@ FACE (her own structure, not the style's default face): angular face; narrow tap
 
 ```text
 HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), straight bangs.
+```
+
+**2안**: 분위기 온화 · 머리 한쪽으로 넘긴 피시테일(땋은 머리) · 머리색 light brown · 눈 sapphire blue · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 light brown |
+| 인상 | 20대 중반 · 온화 · 눈 sapphire blue · no eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; soft full cheeks; doe eyes, upturned outer corners, wide-set; straight medium brows; balanced nose; fuller lower lip.
+```
+
+```text
+HAIR: long fishtail braid, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is light brown, one of the creature's own colours.
 ```
 
 ### 753 · 짜랑랑 (Fomantis)
@@ -24922,6 +26152,29 @@ FACE (her own structure, not the style's default face): compact face, short leng
 HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), curtain bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 반묶음(묶은 꼬리) · 머리색 white · 눈 emerald green · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 짧고 코끝이 들린 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 white |
+| 인상 | 20대 초반 · 밝음 · 눈 emerald green · no eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width; receding soft chin; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; short nose with upturned tip; cat-like mouth.
+```
+
+```text
+HAIR: medium half-up, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 754 · 라란티스 (Lurantis)
 
 계열 기준: 짜랑랑 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -24951,6 +26204,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 
 ```text
 HAIR: medium wild flare (wild, untamed hair flaring out in every direction), curtain bangs.
+```
+
+**2안**: 분위기 온화 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 green · 눈 crimson red · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 낮고 넓은 · 도톰한 입술 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 green |
+| 인상 | 20대 중반 · 온화 · 눈 crimson red · no eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; soft full cheeks; doe eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; broad low bridge nose; full lips.
+```
+
+```text
+HAIR: long side braid (a single thick braid draped over one shoulder), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is green, one of the creature's own colours.
 ```
 
 ### 755 · 자마슈 (Morelull)
@@ -24988,6 +26264,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long twin braids, wispy see-through bangs.
 ```
 
+**2안**: 분위기 온화 · 머리 해파리컷(곧은 결) · 머리색 black · 눈 pale ice-blue · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 길고 코끝이 내려온 · 도톰한 입술 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 온화 · 눈 pale ice-blue · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; peach-blossom eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; long nose with low tip; full lips.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 756 · 마셰이드 (Shiinotic)
 
 계열 기준: 자마슈 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25021,6 +26320,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 
 ```text
 HAIR: long crown braid, face-framing side locks.
+```
+
+**2안**: 분위기 온화 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 pink · 눈 pale ice-blue · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 도톰한 입술 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 pink |
+| 인상 | 20대 중반 · 온화 · 눈 pale ice-blue · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face; receding soft chin; peach-blossom eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; full lips.
+```
+
+```text
+HAIR: long petal curls (soft curls opening like petals around her face), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is pink, one of the creature's own colours.
 ```
 
 ### 757 · 야도뇽 (Salandit)
@@ -25058,6 +26380,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 물방울 끝 머리(곧은 결) · 머리색 flame red-orange · 눈 violet · 체형 curvy_athletic · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 머리색 flame red-orange |
+| 인상 | 20대 초반 · 장난기 · 눈 violet · a small flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, upturned outer corners, average spacing; straight medium brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
+```
+
 ### 758 · 염뉴트 (Salazzle)
 
 계열 기준: 야도뇽 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25091,6 +26436,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: long flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), long side bangs.
+```
+
+**2안**: 분위기 팜파탈 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 violet · 눈 garnet red · 체형 curvy_athletic · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 인상 | 20대 중반 · 팜파탈 · 눈 garnet red · a long winged eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, upturned outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
 ```
 
 ### 759 · 포곰곰 (Stufful)
@@ -25130,6 +26498,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), no bangs.
 ```
 
+**2안**: 분위기 사나움 · 머리 파우호크(짧은 컷) · 머리색 warm cream · 눈 crimson red · 체형 curvy_athletic · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 보통 |
+| 머리 | 헤어스타일 파우호크 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 warm cream |
+| 인상 | 20대 초반 · 사나움 · 눈 crimson red · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; sharp eyes, small size, level outer corners, average spacing; heavy upper lids; thick low brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is warm cream, one of the creature's own colours.
+```
+
 ### 760 · 이븐곰 (Bewear)
 
 계열 기준: 포곰곰 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25163,6 +26554,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), no bangs.
+```
+
+**2안**: 분위기 사나움 · 머리 동물귀 번(올림머리) · 머리색 warm cream · 눈 charcoal grey · 체형 curvy_athletic · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 옅고 흐린 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 warm cream |
+| 인상 | 20대 중반 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, small size, upturned outer corners, wide-set; long thick lashes; faint pale brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 ```
 
 ### 761 · 달콤아 (Bounsweet)
@@ -25202,6 +26616,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), curtain bangs.
 ```
 
+**2안**: 분위기 온화 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 yellow · 눈 emerald green · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 볼록한 매부리코 · 윗입술이 M자인 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 인상 | 20대 초반 · 온화 · 눈 emerald green · no eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width; angular defined jaw; doe eyes, downturned outer corners, average spacing; thick arched brows; aquiline nose with convex bridge; M-shaped upper lip.
+```
+
+```text
+HAIR: long side braid (a single thick braid draped over one shoulder), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 762 · 달무리나 (Steenee)
 
 계열 기준: 달콤아 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25233,6 +26670,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 
 ```text
 HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), curtain bangs.
+```
+
+**2안**: 분위기 나른함 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 light green · 눈 jade green · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 얇은 입술 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 light green |
+| 인상 | 20대 초반 · 나른함 · 눈 jade green · a soft smudged liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; cat eyes, large size, upturned outer corners, average spacing; fine soft arches; balanced nose; thin lips.
+```
+
+```text
+HAIR: long side braid (a single thick braid draped over one shoulder), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is light green, one of the creature's own colours.
 ```
 
 ### 763 · 달코퀸 (Tsareena)
@@ -25270,6 +26730,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: long crown braid, curtain bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 yellow · 눈 emerald green · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 크고 또렷한 코 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 섹시 · 눈 emerald green · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, wide width; balanced jawline; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, wide-set; fine soft arches; prominent defined nose; fuller lower lip.
+```
+
+```text
+HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), wispy see-through bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 764 · 큐아링 (Comfey)
 
 계열 기준: 큐아링 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25303,6 +26786,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: long afro puffs, straight bangs.
+```
+
+**2안**: 분위기 온화 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 orange · 눈 soft magenta · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 orange |
+| 인상 | 20대 초반 · 온화 · 눈 soft magenta · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; open rounded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: medium petal curls (soft curls opening like petals around her face), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
 ```
 
 ### 765 · 하랑우탄 (Oranguru)
@@ -25342,6 +26848,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), parted bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 magenta pink · 눈 amber gold · 체형 curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 보통 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 magenta pink |
+| 인상 | 20대 초반 · 밝음 · 눈 amber gold · no eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; soft rounded jaw; almond eyes, small size, level outer corners, close-set; thick low brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: long chignon, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
+```
+
 ### 766 · 내던숭이 (Passimian)
 
 계열 기준: 내던숭이 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25373,6 +26902,29 @@ FACE (her own structure, not the style's default face): angular face; square bro
 
 ```text
 HAIR: long half-up, long side bangs.
+```
+
+**2안**: 분위기 사나움 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 orange · 눈 charcoal grey · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 길고 코끝이 내려온 · 입이 넓은 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 orange |
+| 인상 | 20대 초반 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; long nose with low tip; wide mouth.
+```
+
+```text
+HAIR: long top knot, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
 ```
 
 ### 767 · 꼬시레 (Wimpod)
@@ -25412,6 +26964,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: short asymmetric cut, choppy bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 해파리컷(곧은 결) · 머리색 ocean blue · 눈 emerald green · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 장난기 · 눈 emerald green · a small flick of eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; narrow eyes, upturned outer corners, close-set; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
+```
+
 ### 768 · 갑주무사 (Golisopod)
 
 계열 기준: 꼬시레 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -25447,6 +27022,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 
 ```text
 HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
+```
+
+**2안**: 분위기 새침 · 애교 · 머리 동물귀 번(올림머리) · 머리색 ocean blue · 눈 jade green · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 jade green · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 ```
 
 ### 769 · 모래꿍 (Sandygast)
@@ -25486,6 +27084,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 과묵 · 머리 떠 있는 머리(곧은 결) · 머리색 red · 눈 silver · 체형 voluptuous · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 red |
+| 인상 | 20대 초반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, upturned outer corners, wide-set; straight medium brows; broad low bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
+```
+
 ### 770 · 모래성이당 (Palossand)
 
 계열 기준: 모래꿍 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -25521,6 +27142,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: very long braid, long side bangs covering one eye.
+```
+
+**2안**: 분위기 과묵 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 sandy ochre · 눈 amethyst purple · 체형 voluptuous · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 sandy ochre |
+| 인상 | 20대 중반 · 과묵 · 눈 amethyst purple · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 voluptuous · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; hooded eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick arched brows; broad low bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 ```
 
 ### 771 · 해무기 (Pyukumuku)
@@ -25560,6 +27204,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: short afro, choppy bangs.
 ```
 
+**2안**: 분위기 온화 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 ocean blue · 눈 soft magenta · 체형 petite_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 코끝이 둥근 · 도톰한 입술 |
+| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 온화 · 눈 soft magenta · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; open rounded eyes, upturned outer corners, wide-set; angled brows; rounded soft tip nose; full lips.
+```
+
+```text
+HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
+```
+
 ### 772 · 타입:널 (Type: Null)
 
 계열 기준: 타입:널 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25593,6 +27260,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 
 ```text
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
+```
+
+**2안**: 분위기 밝음 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 dark blue · 눈 emerald green · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dark blue |
+| 인상 | 20대 초반 · 밝음 · 눈 emerald green · no eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, upturned outer corners, average spacing; straight medium brows; prominent defined nose; cat-like mouth.
+```
+
+```text
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is dark blue, one of the creature's own colours.
 ```
 
 ### 773 · 실버디 (Silvally)
@@ -25630,6 +27320,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: long layered, side-swept bangs.
 ```
 
+**2안**: 분위기 도도 · 머리 동물귀 번(올림머리) · 머리색 black · 눈 silver · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 짧고 코끝이 들린 · 보통 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 black |
+| 인상 | 20대 중반 · 도도 · 눈 silver · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; long arched brows; short nose with upturned tip; medium lips.
+```
+
+```text
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 774 · 메테노 (Minior)
 
 계열 기준: 메테노 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25663,6 +27376,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 
 ```text
 HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+```
+
+**2안**: 분위기 당당 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 pale ice-blue · 체형 pear_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 당당 · 눈 pale ice-blue · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, level outer corners, average spacing; long thick lashes; thick low brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: short blunt cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 775 · 자말라 (Komala)
@@ -25700,6 +27436,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), long side bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 white · 눈 dark violet-grey · 체형 petite_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 코끝이 들린 · 보통 |
+| 머리 | 헤어스타일 덥수룩하게 흐트러진 컷 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 white |
+| 인상 | 20대 초반 · 밝음 · 눈 dark violet-grey · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; short nose with upturned tip; medium lips.
+```
+
+```text
+HAIR: short shaggy, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 776 · 폭거북스 (Turtonator)
 
 계열 기준: 폭거북스 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25733,6 +27492,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), choppy bangs.
+```
+
+**2안**: 분위기 사나움 · 머리 뾰족 솟은 머리(층 낸 컷) · 머리색 indigo blue · 눈 dark violet-grey · 체형 tall_curvy · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 초반 · 사나움 · 눈 dark violet-grey · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; narrow eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 ```
 
 ### 777 · 토게데마루 (Togedemaru)
@@ -25772,6 +27554,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 black · 눈 amber gold · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 장난기 · 눈 amber gold · a small flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; narrow eyes, upturned outer corners, close-set; thick low brows; short nose with upturned tip; straight even lips.
+```
+
+```text
+HAIR: long side ponytail, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 778 · 따라큐 (Mimikyu)
 
 계열 기준: 따라큐 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -25809,6 +27614,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: very long straight, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 아련함 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 black · 눈 soft magenta · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 아련함 · 눈 soft magenta · a soft liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; peach-blossom eyes, large size, level outer corners, close-set; straight medium brows; straight slender bridge nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: short petal curls (soft curls opening like petals around her face), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 779 · 치갈기 (Bruxish)
 
 계열 기준: 치갈기 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25842,6 +27670,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: medium wavy, curtain bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 레트로 웨이브(짧은 컷) · 머리색 dark purple · 눈 amber gold · 체형 voluptuous · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 dark purple |
+| 인상 | 20대 초반 · 몽환 · 눈 amber gold · a soft shimmer liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; doe eyes, large size, upturned outer corners, average spacing; straight medium brows; broad low bridge nose; fuller lower lip.
+```
+
+```text
+HAIR: short finger waves, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is dark purple, one of the creature's own colours.
 ```
 
 ### 780 · 할비롱 (Drampa)
@@ -25879,6 +27730,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: long low bun, curtain bangs.
 ```
 
+**2안**: 분위기 사나움 · 머리 한 갈래 땋은 머리(땋은 머리) · 머리색 indigo blue · 눈 amber gold · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 얇은 입술 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 초반 · 사나움 · 눈 amber gold · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; thin lips.
+```
+
+```text
+HAIR: long braid, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 781 · 타타륜 (Dhelmise)
 
 계열 기준: 타타륜 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25912,6 +27786,29 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 
 ```text
 HAIR: very long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye.
+```
+
+**2안**: 분위기 아련함 · 머리 흐트러진 번(올림머리) · 머리색 dusky purple · 눈 amber gold · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 아련함 · 눈 amber gold · a soft liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; drooping eyes, downturned outer corners, wide-set; fine soft arches; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long messy bun, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 ```
 
 ### 782 · 짜랑꼬 (Jangmo-o)
@@ -25949,6 +27846,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 당당 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 amber gold · 체형 tall_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 초반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; narrow eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: medium triple ponytails (three high ponytails fanning out), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 783 · 짜랑고우 (Hakamo-o)
 
 계열 기준: 짜랑꼬 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -25982,6 +27902,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 
 ```text
 HAIR: long high ponytail, choppy bangs.
+```
+
+**2안**: 분위기 도도 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 yellow · 눈 pale ice-blue · 체형 tall_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 yellow |
+| 인상 | 20대 초반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, wide-set; thick low brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: long top knot, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 784 · 짜랑고우거 (Kommo-o)
@@ -26019,6 +27962,29 @@ FACE (her own structure, not the style's default face): angular face; square bro
 HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), short baby bangs.
 ```
 
+**2안**: 분위기 사나움 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 indigo blue · 눈 honey-gold · 체형 tall_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 사나움 · 눈 honey-gold · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long asymmetric cut, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 785 · 카푸꼬꼬꼭 (Tapu Koko)
 
 계열 기준: 카푸꼬꼬꼭 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26054,6 +28020,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: long afro puffs, straight bangs.
 ```
 
+**2안**: 분위기 밝음 · 머리 드릴 롤(웨이브·곱슬) · 머리색 white · 눈 rose pink · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 밝음 · 눈 rose pink · no eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: very long drill curls (glossy spiral drill curls hanging like springs), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 786 · 카푸나비나 (Tapu Lele)
 
 계열 기준: 카푸나비나 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26087,6 +28076,29 @@ FACE (her own structure, not the style's default face): sharp face; balanced jaw
 
 ```text
 HAIR: very long ringlet curls, wispy see-through bangs.
+```
+
+**2안**: 분위기 신비 · 머리 히메컷(곧은 결) · 머리색 black · 눈 pale ice-blue · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 히메컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 신비 · 눈 pale ice-blue · a dark smoky liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; receding soft chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, downturned outer corners, wide-set; thin straight brows; straight slender bridge nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: long hime cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 787 · 카푸브루루 (Tapu Bulu)
@@ -26126,6 +28138,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: very long crown braid, parted bangs.
 ```
 
+**2안**: 분위기 온화 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 pastel pink · 눈 charcoal grey · 체형 willowy_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 뭉툭한 들창코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 pastel pink |
+| 인상 | 20대 중반 · 온화 · 눈 charcoal grey · no eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, large size, upturned outer corners, close-set; angled brows; short snub nose; straight even lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 788 · 카푸느지느 (Tapu Fini)
 
 계열 기준: 카푸느지느 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26159,6 +28194,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 
 ```text
 HAIR: very long wavy, short baby bangs.
+```
+
+**2안**: 분위기 온화 · 머리 한쪽으로 넘긴 피시테일(땋은 머리) · 머리색 black · 눈 pale ice-blue · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 · 머리색 black |
+| 인상 | 20대 중반 · 온화 · 눈 pale ice-blue · no eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; doe eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: very long fishtail braid, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 789 · 코스모그 (Cosmog)
@@ -26198,6 +28256,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: pixie cut, parted bangs.
 ```
 
+**2안**: 분위기 신비 · 머리 양쪽 동그란 번(올림머리) · 머리색 yellow · 눈 rose pink · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 인상 | 20대 초반 · 신비 · 눈 rose pink · a dark smoky liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, downturned outer corners, average spacing; thin straight brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: medium space buns, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 790 · 코스모움 (Cosmoem)
 
 계열 기준: 코스모그 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26233,6 +28314,29 @@ FACE (her own structure, not the style's default face): softly rounded face; bal
 
 ```text
 HAIR: bob, parted bangs.
+```
+
+**2안**: 분위기 당찬 · 머리 양쪽 동그란 번(올림머리) · 머리색 black · 눈 rose pink · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 black |
+| 인상 | 20대 초반 · 당찬 · 눈 rose pink · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; soft full cheeks; almond eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: medium space buns, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 791 · 솔가레오 (Solgaleo)
@@ -26272,6 +28376,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), parted bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 silver · 눈 rose pink · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 silver |
+| 인상 | 20대 중반 · 위엄 · 눈 rose pink · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is silver, one of the creature's own colours.
+```
+
 ### 792 · 루나아라 (Lunala)
 
 계열 기준: 코스모그 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26307,6 +28434,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 
 ```text
 HAIR: very long floating hair (long hair drifting weightlessly around her as if underwater), parted bangs.
+```
+
+**2안**: 분위기 위엄 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 pale yellow · 눈 soft magenta · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 코끝이 들린 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 pale yellow |
+| 인상 | 20대 중반 · 위엄 · 눈 soft magenta · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; short nose with upturned tip; straight even lips.
+```
+
+```text
+HAIR: long looped twin tails (twin tails looped back up into two rings), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale yellow, one of the creature's own colours.
 ```
 
 ### 793 · 텅비드 (Nihilego)
@@ -26346,6 +28496,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long locs, wispy see-through bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 해파리컷(곧은 결) · 머리색 khaki brown · 눈 violet · 체형 pear_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 도톰한 입술 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 중반 · 섹시 · 눈 violet · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; soft full cheeks; fox eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; broad low bridge nose; full lips.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 794 · 매시붕 (Buzzwole)
 
 계열 기준: 매시붕 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26383,6 +28556,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), choppy bangs.
 ```
 
+**2안**: 분위기 사나움 · 머리 날개 옆머리(층 낸 컷) · 머리색 black · 눈 tangerine orange · 체형 tall_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 입이 작은 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 사나움 · 눈 tangerine orange · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; small mouth.
+```
+
+```text
+HAIR: long winged sidelocks (side locks swept out like small wings), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 795 · 페로코체 (Pheromosa)
 
 계열 기준: 페로코체 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26418,6 +28614,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long crown braid, side-swept bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 날개 옆머리(층 낸 컷) · 머리색 yellow · 눈 crimson red · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 yellow |
+| 인상 | 20대 중반 · 장난기 · 눈 crimson red · a small flick of eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; almond eyes, large size, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long winged sidelocks (side locks swept out like small wings), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 796 · 전수목 (Xurkitree)
 
 계열 기준: 전수목 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26451,6 +28670,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very long side ponytail, asymmetric bangs.
+```
+
+**2안**: 분위기 여우 · 머리 가는 박스 브레이드(땋은 머리) · 머리색 copper · 눈 pale ice-blue · 체형 busty_slender · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 copper |
+| 인상 | 20대 중반 · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; almond eyes, small size, upturned outer corners, close-set; long thick lashes; straight medium brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: very long box braids, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is copper, one of the creature's own colours.
 ```
 
 ### 797 · 철화구야 (Celesteela)
@@ -26490,6 +28732,29 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), choppy bangs.
 ```
 
+**2안**: 분위기 영리함 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 black · 눈 pale ice-blue · 체형 willowy_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 영리함 · 눈 pale ice-blue · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 798 · 종이신도 (Kartana)
 
 계열 기준: 종이신도 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26527,6 +28792,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), long side bangs.
 ```
 
+**2안**: 분위기 온화 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 silver · 눈 honey-gold · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 silver |
+| 인상 | 20대 중반 · 온화 · 눈 honey-gold · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; almond eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: short asymmetric cut, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is silver, one of the creature's own colours.
+```
+
 ### 799 · 악식킹 (Guzzlord)
 
 계열 기준: 악식킹 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26560,6 +28848,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), wispy see-through bangs.
+```
+
+**2안**: 분위기 팜파탈 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 indigo blue · 눈 amber gold · 체형 hourglass · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 팜파탈 · 눈 amber gold · a long winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, level outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 ```
 
 ### 800 · 네크로즈마 (Necrozma)
@@ -26599,6 +28910,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: long chignon, choppy bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 히메컷(곧은 결) · 머리색 magenta pink · 눈 soft magenta · 체형 willowy_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 히메컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 magenta pink |
+| 인상 | 20대 중반 · 위엄 · 눈 soft magenta · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long hime cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
+```
+
 ### 801 · 마기아나 (Magearna)
 
 계열 기준: 마기아나 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26636,6 +28970,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 HAIR: very long ringlet curls, wispy see-through bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 가는 박스 브레이드(땋은 머리) · 머리색 pastel pink · 눈 deep navy-blue · 체형 pear_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 중반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, downturned outer corners, close-set; long thick lashes; fine soft arches; balanced nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: long box braids, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 802 · 마샤도 (Marshadow)
 
 계열 기준: 마샤도 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26669,6 +29026,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 
 ```text
 HAIR: medium top knot, long side bangs covering one eye.
+```
+
+**2안**: 분위기 사나움 · 머리 드릴 롤(웨이브·곱슬) · 머리색 yellow · 눈 garnet red · 체형 petite_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 인상 | 20대 중반 · 사나움 · 눈 garnet red · a crisp winged eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 803 · 베베놈 (Poipole)
@@ -26708,6 +29088,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 신비 · 머리 물방울 끝 머리(곧은 결) · 머리색 gray · 눈 steel blue · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 gray |
+| 인상 | 20대 초반 · 신비 · 눈 steel blue · a dark smoky liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; open rounded eyes, small size, level outer corners, wide-set; straight medium brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is gray, one of the creature's own colours.
+```
+
 ### 804 · 아고용 (Naganadel)
 
 계열 기준: 베베놈 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26745,6 +29148,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long wolf cut, choppy bangs.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 steel blue · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 도톰한 입술 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 퇴폐 · 눈 steel blue · a smudged dark liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, small size, level outer corners, average spacing; long arched brows; straight slender bridge nose; full lips.
+```
+
+```text
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 805 · 차곡차곡 (Stakataka)
 
 계열 기준: 차곡차곡 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -26778,6 +29204,29 @@ FACE (her own structure, not the style's default face): angular face; square bro
 
 ```text
 HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+```
+
+**2안**: 분위기 신비 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 warm hazel · 체형 tall_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 신비 · 눈 warm hazel · a dark smoky liner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; soft full cheeks; almond eyes, large size, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long blunt cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 806 · 두파팡 (Blacephalon)
@@ -26817,6 +29266,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 신비 · 머리 불꽃처럼 솟은 머리(층 낸 컷) · 머리색 pink · 눈 amethyst purple · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 pink |
+| 인상 | 20대 중반 · 신비 · 눈 amethyst purple · a dark smoky liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, upturned outer corners, close-set; thin straight brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is pink, one of the creature's own colours.
+```
+
 ### 807 · 제라오라 (Zeraora)
 
 계열 기준: 제라오라 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26852,6 +29324,29 @@ FACE (her own structure, not the style's default face): sharp face; narrow taper
 
 ```text
 HAIR: very long side ponytail, asymmetric bangs.
+```
+
+**2안**: 분위기 위엄 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 blue · 눈 dark violet-grey · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 코끝이 들린 · 보통 |
+| 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 blue |
+| 인상 | 20대 중반 · 위엄 · 눈 dark violet-grey · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; peach-blossom eyes, large size, downturned outer corners, close-set; long thick lashes; straight medium brows; short nose with upturned tip; medium lips.
+```
+
+```text
+HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
 ```
 
 ### 808 · 멜탄 (Meltan)
@@ -26891,6 +29386,29 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: pixie cut, straight bangs.
 ```
 
+**2안**: 분위기 냉미녀 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 black · 눈 garnet red · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 머리색 black |
+| 인상 | 20대 초반 · 냉미녀 · 눈 garnet red · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; thin straight brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: medium looped twin tails (twin tails looped back up into two rings), face-framing side locks.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 809 · 멜메탈 (Melmetal)
 
 계열 기준: 멜탄 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -26926,6 +29444,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 
 ```text
 HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past the knees), wispy see-through bangs.
+```
+
+**2안**: 분위기 도도 · 머리 꼬리 달린 번(올림머리) · 머리색 red · 눈 garnet red · 체형 tall_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 red |
+| 인상 | 20대 중반 · 도도 · 눈 garnet red · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; fox eyes, small size, upturned outer corners, close-set; long thick lashes; long arched brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
 ```
 
 ## 8세대 · 96종
@@ -27637,6 +30178,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: long messy bun, curtain bangs.
 ```
 
+**2안**: 분위기 온화 · 머리 높은 퐁파두르(짧은 컷) · 머리색 amber · 눈 chestnut brown · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 보통 |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 amber |
+| 인상 | 20대 중반 · 온화 · 눈 chestnut brown · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is amber, one of the creature's own colours.
+```
+
 ### 831 · 우르 (Wooloo)
 
 계열 기준: 우르 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -27672,6 +30236,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 
 ```text
 HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past the knees), long side bangs.
+```
+
+**2안**: 분위기 새침 · 애교 · 머리 꼬리 달린 번(올림머리) · 머리색 black · 눈 charcoal grey · 체형 curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face; soft rounded jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 832 · 배우르 (Dubwool)
@@ -27711,6 +30298,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 gray · 눈 charcoal grey · 체형 curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 얇은 입술 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 gray |
+| 인상 | 20대 중반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, large size, upturned outer corners, average spacing; angled brows; balanced nose; thin lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is gray, one of the creature's own colours.
+```
+
 ### 833 · 깨물부기 (Chewtle)
 
 계열 기준: 깨물부기 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -27742,6 +30352,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 
 ```text
 HAIR: short horn locks (two stiff locks rising from her head like horns), no bangs.
+```
+
+**2안**: 분위기 밝음 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 orange · 눈 dark violet-grey · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 가운데를 가른 앞머리 · 머리색 orange |
+| 인상 | 20대 초반 · 밝음 · 눈 dark violet-grey · no eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: medium top knot, parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
 ```
 
 ### 834 · 갈가부기 (Drednaw)
@@ -27779,6 +30412,29 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 HAIR: long horn locks (two stiff locks rising from her head like horns), no bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 포니테일(묶은 꼬리) · 머리색 khaki brown · 눈 amber gold · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 중반 · 과묵 · 눈 amber gold · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; thick low brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long ponytail, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 835 · 멍파치 (Yamper)
 
 계열 기준: 멍파치 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -27812,6 +30468,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: short undercut, no bangs.
+```
+
+**2안**: 분위기 장난기 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 brown · 눈 warm hazel · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 brown |
+| 인상 | 20대 초반 · 장난기 · 눈 warm hazel · a small flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; doe eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is brown, one of the creature's own colours.
 ```
 
 ### 836 · 펄스멍 (Boltund)
@@ -27849,6 +30528,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), swept-back fringe.
 ```
 
+**2안**: 분위기 당찬 · 머리 가는 박스 브레이드(땋은 머리) · 머리색 white · 눈 silver · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 보통 |
+| 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 당찬 · 눈 silver · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, small size, level outer corners, wide-set; heavy upper lids; thick low brows; prominent defined nose; medium lips.
+```
+
+```text
+HAIR: long box braids, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 837 · 탄동 (Rolycoly)
 
 계열 기준: 탄동 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -27882,6 +30584,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: bob, no bangs.
+```
+
+**2안**: 분위기 당당 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 orange-red · 눈 warm hazel · 체형 tall_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 곧은 · 보통 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 덥수룩하게 흐트러진 컷 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 orange-red |
+| 인상 | 20대 초반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): compact face; soft rounded jaw; almond eyes, large size, upturned outer corners, average spacing; short straight brows; balanced nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: short shaggy, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange-red, one of the creature's own colours.
 ```
 
 ### 838 · 탄차곤 (Carkol)
@@ -27919,6 +30644,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
 ```
 
+**2안**: 분위기 당찬 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 orange · 눈 crimson red · 체형 tall_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 orange |
+| 인상 | 20대 초반 · 당찬 · 눈 crimson red · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long blunt cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
+```
+
 ### 839 · 석탄산 (Coalossal)
 
 계열 기준: 탄동 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -27952,6 +30700,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: long windswept, short baby bangs.
+```
+
+**2안**: 분위기 도도 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 white · 눈 crimson red · 체형 tall_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, close-set; heavy upper lids; straight medium brows; broad low bridge nose; straight even lips.
+```
+
+```text
+HAIR: very long triple ponytails (three high ponytails fanning out), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 840 · 과사삭벌레 (Applin)
@@ -27989,6 +30760,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: very long braid, curtain bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 indigo blue · 눈 deep navy-blue · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 짧고 코끝이 들린 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 초반 · 과묵 · 눈 deep navy-blue · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; phoenix eyes, small size, upturned outer corners, close-set; fine soft arches; short nose with upturned tip; softly downturned lips.
+```
+
+```text
+HAIR: short tight curls, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 841 · 애프룡 (Flapple)
 
 계열 기준: 과사삭벌레 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28024,6 +30818,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), curtain bangs.
 ```
 
+**2안**: 분위기 도도 · 머리 옆머리만 드릴(곧은 결) · 머리색 indigo blue · 눈 honey-gold · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 도도 · 눈 honey-gold · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, average spacing; short rounded brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 842 · 단지래플 (Appletun)
 
 계열 기준: 과사삭벌레 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28055,6 +30872,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: very long side braid (a single thick braid draped over one shoulder), curtain bangs.
+```
+
+**2안**: 분위기 위엄 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 red · 눈 copper · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 보통 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 red |
+| 인상 | 20대 중반 · 위엄 · 눈 copper · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; double-lidded eyes, large size, downturned outer corners, average spacing; long thick lashes; fine soft arches; balanced nose; medium lips.
+```
+
+```text
+HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
 ```
 
 ### 843 · 모래뱀 (Silicobra)
@@ -28092,6 +30932,29 @@ FACE (her own structure, not the style's default face): v-line face, narrow widt
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
 ```
 
+**2안**: 분위기 과묵 · 머리 목덜미 낮은 번(올림머리) · 머리색 brown · 눈 pale ice-blue · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 목덜미 낮은 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 brown |
+| 인상 | 20대 초반 · 과묵 · 눈 pale ice-blue · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; almond eyes, small size, downturned outer corners, wide-set; heavy upper lids; fine soft arches; broad low bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long low bun, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is brown, one of the creature's own colours.
+```
+
 ### 844 · 사다이사 (Sandaconda)
 
 계열 기준: 모래뱀 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28125,6 +30988,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very long braid, long side bangs.
+```
+
+**2안**: 분위기 도도 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 sandy ochre · 눈 warm hazel · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 보통 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 sandy ochre |
+| 인상 | 20대 중반 · 도도 · 눈 warm hazel · a fine, sharp eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, wide-set; heavy upper lids; thin straight brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 ```
 
 ### 845 · 윽우지 (Cramorant)
@@ -28162,6 +31048,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 black · 눈 silver · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 곧은 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 black |
+| 인상 | 20대 초반 · 장난기 · 눈 silver · a small flick of eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; open rounded eyes, upturned outer corners, average spacing; short straight brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: medium lopsided twin tails (twin tails tied unevenly, one high and one low), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 846 · 찌로꼬치 (Arrokuda)
 
 계열 기준: 찌로꼬치 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28197,6 +31106,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 HAIR: mermaid waves (loose mermaid waves to the waist), face-framing side locks.
 ```
 
+**2안**: 분위기 쿨함 · 머리 레트로 웨이브(짧은 컷) · 머리색 ocean blue · 눈 silver · 체형 hourglass · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 코끝이 들린 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 쿨함 · 눈 silver · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; high prominent cheekbones; open rounded eyes, upturned outer corners, average spacing; long thick lashes; straight medium brows; short nose with upturned tip; fuller lower lip.
+```
+
+```text
+HAIR: short finger waves, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
+```
+
 ### 847 · 꼬치조 (Barraskewda)
 
 계열 기준: 찌로꼬치 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28230,6 +31162,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), curtain bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 한쪽으로 넘긴 피시테일(땋은 머리) · 머리색 ocean blue · 눈 pale ice-blue · 체형 hourglass · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입이 넓은 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; wide mouth.
+```
+
+```text
+HAIR: long fishtail braid, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 ```
 
 ### 848 · 일레즌 (Toxel)
@@ -28269,6 +31224,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), choppy bangs.
 ```
 
+**2안**: 분위기 당찬 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 honey-gold · 체형 willowy_curvy · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; narrow eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: short undercut, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 849 · 스트린더 (Toxtricity)
 
 계열 기준: 일레즌 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -28304,6 +31282,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), choppy bangs.
+```
+
+**2안**: 분위기 팜파탈 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 bright yellow · 눈 amber gold · 체형 willowy_curvy · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 bright yellow |
+| 인상 | 20대 중반 · 팜파탈 · 눈 amber gold · a long winged eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): angular face; square broad jaw; narrow eyes, small size, level outer corners, close-set; thick low brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long side ponytail, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 ```
 
 ### 850 · 태우지네 (Sizzlipede)
@@ -28343,6 +31344,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
+**2안**: 분위기 도발 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 lime green · 눈 amber gold · 체형 curvy_athletic · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 lime green |
+| 인상 | 20대 초반 · 도발 · 눈 amber gold · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; phoenix eyes, upturned outer corners, average spacing; heavy upper lids; long arched brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: medium locs, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is lime green, one of the creature's own colours.
+```
+
 ### 851 · 다태우지네 (Centiskorch)
 
 계열 기준: 태우지네 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -28378,6 +31402,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: long flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
+```
+
+**2안**: 분위기 열정 · 머리 해파리컷(곧은 결) · 머리색 bright yellow · 눈 tangerine orange · 체형 curvy_athletic · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 보통 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 코끝이 둥근 · 입이 작은 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 bright yellow |
+| 인상 | 20대 중반 · 열정 · 눈 tangerine orange · a short flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; soft full cheeks; almond eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; rounded soft tip nose; small mouth.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 ```
 
 ### 852 · 때때무노 (Clobbopus)
@@ -28417,6 +31464,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 HAIR: long box braids, no bangs.
 ```
 
+**2안**: 분위기 영리함 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 deep crimson · 눈 tangerine orange · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 길고 코끝이 내려온 · 입이 작은 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 머리색 deep crimson |
+| 인상 | 20대 초반 · 영리함 · 눈 tangerine orange · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): angular face; square broad jaw; fox eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; long nose with low tip; small mouth.
+```
+
+```text
+HAIR: medium locs, face-framing side locks.
+```
+
+```text
+HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
+```
+
 ### 853 · 케오퍼스 (Grapploct)
 
 계열 기준: 때때무노 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -28452,6 +31522,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, wide 
 
 ```text
 HAIR: long box braids, choppy bangs.
+```
+
+**2안**: 분위기 당당 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 yellow · 눈 garnet red · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 곧은 · 콧대가 낮고 넓은 · 입이 작은 |
+| 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 당당 · 눈 garnet red · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; drooping eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short straight brows; broad low bridge nose; small mouth.
+```
+
+```text
+HAIR: long locs, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 854 · 데인차 (Sinistea)
@@ -28491,6 +31584,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: bob, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 신비 · 머리 떠 있는 머리(곧은 결) · 머리색 green · 눈 honey-gold · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 뭉툭한 들창코 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 green |
+| 인상 | 20대 초반 · 신비 · 눈 honey-gold · a dark smoky liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face; soft rounded jaw; high prominent cheekbones; hooded eyes, large size, level outer corners, average spacing; straight medium brows; short snub nose; softly downturned lips.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is green, one of the creature's own colours.
+```
+
 ### 855 · 포트데스 (Polteageist)
 
 계열 기준: 데인차 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -28526,6 +31642,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: short curly, long side bangs covering one eye.
+```
+
+**2안**: 분위기 퇴폐 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 light blue · 눈 honey-gold · 체형 busty_slender · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 작고 여린 코 · 입이 넓은 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 light blue |
+| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; double-lidded eyes, large size, level outer corners, close-set; straight medium brows; small delicate nose; wide mouth.
+```
+
+```text
+HAIR: long looped twin tails (twin tails looped back up into two rings), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is light blue, one of the creature's own colours.
 ```
 
 ### 856 · 몸지브림 (Hatenna)
@@ -28565,6 +31704,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 ```
 
+**2안**: 분위기 신비 · 머리 둥글게 부풀린 아프로(웨이브·곱슬) · 머리색 white · 눈 pale ice-blue · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 도톰한 입술 |
+| 머리 | 헤어스타일 둥글게 부풀린 아프로 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 white |
+| 인상 | 20대 초반 · 신비 · 눈 pale ice-blue · a dark smoky liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; almond eyes, large size, level outer corners, average spacing; short rounded brows; rounded soft tip nose; full lips.
+```
+
+```text
+HAIR: short afro, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 857 · 손지브림 (Hattrem)
 
 계열 기준: 몸지브림 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -28600,6 +31762,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: very long hime cut, straight bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 white · 눈 pale ice-blue · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 가운데를 가른 앞머리 · 머리색 white |
+| 인상 | 20대 초반 · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; soft full cheeks; doe eyes, large size, downturned outer corners, average spacing; thin straight brows; balanced nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: medium triple ponytails (three high ponytails fanning out), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 858 · 브리무음 (Hatterene)
@@ -28639,6 +31824,29 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 HAIR: very long straight, straight bangs.
 ```
 
+**2안**: 분위기 몽환 · 머리 세로로 말린 드릴 컬(웨이브·곱슬) · 머리색 white · 눈 silver · 체형 willowy_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 도톰한 입술 |
+| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 몽환 · 눈 silver · a soft shimmer liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, level outer corners, wide-set; thin straight brows; straight slender bridge nose; full lips.
+```
+
+```text
+HAIR: long ringlet curls, parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 859 · 메롱꿍 (Impidimp)
 
 계열 기준: 메롱꿍 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28674,6 +31882,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 HAIR: short twin tail, asymmetric bangs.
 ```
 
+**2안**: 분위기 신비 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 purple · 눈 charcoal grey · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 짧고 코끝이 들린 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 purple |
+| 인상 | 20대 초반 · 신비 · 눈 charcoal grey · a dark smoky liner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, close-set; long arched brows; short nose with upturned tip; softly downturned lips.
+```
+
+```text
+HAIR: short petal curls (soft curls opening like petals around her face), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is purple, one of the creature's own colours.
+```
+
 ### 860 · 쏘겨모 (Morgrem)
 
 계열 기준: 메롱꿍 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28707,6 +31938,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: long looped twin tails (twin tails looped back up into two rings), asymmetric bangs.
+```
+
+**2안**: 분위기 퇴폐 · 머리 세로로 말린 드릴 컬(웨이브·곱슬) · 머리색 black · 눈 pale ice-blue · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 코끝이 들린 · 보통 |
+| 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 black |
+| 인상 | 20대 초반 · 퇴폐 · 눈 pale ice-blue · a smudged dark liner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; angled brows; short nose with upturned tip; medium lips.
+```
+
+```text
+HAIR: long ringlet curls, long side bangs covering one eye.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 861 · 오롱털 (Grimmsnarl)
@@ -28746,6 +32000,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, wide 
 HAIR: long twin tail, asymmetric bangs.
 ```
 
+**2안**: 분위기 여우 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 red · 눈 rose pink · 체형 curvy_athletic · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 보통 |
+| 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 red |
+| 인상 | 20대 중반 · 여우 · 눈 rose pink · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; peach-blossom eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; medium lips.
+```
+
+```text
+HAIR: long twin braids, long side bangs covering one eye.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
+```
+
 ### 862 · 가로막구리 (Obstagoon)
 
 계열 기준: 지그제구리 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28781,6 +32058,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), asymmetric bangs.
 ```
 
+**2안**: 분위기 여우 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 black-white · 눈 pale ice-blue · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대가 높고 도드라진 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black-white |
+| 인상 | 20대 중반 · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; almond eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; feathered full brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is black-white, one of the creature's own colours.
+```
+
 ### 863 · 나이킹 (Perrserker)
 
 계열 기준: 나옹 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28812,6 +32112,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 
 ```text
 HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+**2안**: 분위기 과묵 · 머리 사방 뻗친 머리(층 낸 컷) · 머리색 silver · 눈 steel blue · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 중간 길이 · 앞머리 가운데를 가른 앞머리 · 머리색 silver |
+| 인상 | 20대 중반 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: medium wild flare (wild, untamed hair flaring out in every direction), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is silver, one of the creature's own colours.
 ```
 
 ### 864 · 산호르곤 (Cursola)
@@ -28849,6 +32172,29 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 HAIR: side-shaved long hair, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 violet · 체형 willowy_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 코끝이 들린 · 윗입술이 M자인 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 퇴폐 · 눈 violet · a smudged dark liner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; high prominent cheekbones; hooded eyes, small size, downturned outer corners, wide-set; short rounded brows; short nose with upturned tip; M-shaped upper lip.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
+```
+
 ### 865 · 창파나이트 (Sirfetch’d)
 
 계열 기준: 파오리 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28880,6 +32226,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept bangs.
+```
+
+**2안**: 분위기 당당 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 deep crimson · 눈 amber gold · 체형 curvy_athletic · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입이 넓은 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 deep crimson |
+| 인상 | 20대 중반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; wide mouth.
+```
+
+```text
+HAIR: long top knot, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 ```
 
 ### 866 · 마임꽁꽁 (Mr. Rime)
@@ -28917,6 +32286,29 @@ FACE (her own structure, not the style's default face): oval face, wide width; w
 HAIR: long chignon, short baby bangs.
 ```
 
+**2안**: 분위기 우아함 · 머리 옆머리만 드릴(곧은 결) · 머리색 blue · 눈 dark violet-grey · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 blue |
+| 인상 | 20대 중반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, level outer corners, close-set; thin straight brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 867 · 데스판 (Runerigus)
 
 계열 기준: 데스마스 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28952,6 +32344,29 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 HAIR: long box braids, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 흐트러진 번(올림머리) · 머리색 dusky purple · 눈 dark violet-grey · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 옅고 흐린 · 콧대가 낮고 넓은 · 입이 작은 |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; faint pale brows; broad low bridge nose; small mouth.
+```
+
+```text
+HAIR: long messy bun, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
+```
+
 ### 868 · 마빌크 (Milcery)
 
 계열 기준: 마빌크 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -28985,6 +32400,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: short petal curls (soft curls opening like petals around her face), long side bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 pastel pink · 눈 soft magenta · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 초반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): compact face; soft rounded jaw; almond eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: medium looped twin tails (twin tails looped back up into two rings), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 ```
 
 ### 869 · 마휘핑 (Alcremie)
@@ -29024,6 +32462,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short curly, long side bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 양쪽 아프로 퍼프(올림머리) · 머리색 pastel pink · 눈 soft magenta · 체형 petite_curvy · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 도톰한 입술 |
+| 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 pastel pink |
+| 인상 | 20대 중반 · 섹시 · 눈 soft magenta · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; almond eyes, downturned outer corners, average spacing; angled brows; balanced nose; full lips.
+```
+
+```text
+HAIR: long afro puffs, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 870 · 대여르 (Falinks)
 
 계열 기준: 대여르 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -29061,6 +32522,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: long top knot, no bangs.
 ```
 
+**2안**: 분위기 열정 · 머리 해파리컷(곧은 결) · 머리색 black · 눈 crimson red · 체형 willowy_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 코끝이 둥근 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 열정 · 눈 crimson red · a short flick of eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; angled brows; rounded soft tip nose; straight even lips.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 871 · 찌르성게 (Pincurchin)
 
 계열 기준: 찌르성게 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29094,6 +32578,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 
 ```text
 HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
+```
+
+**2안**: 분위기 도발 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 yellow · 눈 charcoal grey · 체형 lean_toned · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 yellow |
+| 인상 | 20대 초반 · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: short tight curls, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 872 · 누니머기 (Snom)
@@ -29131,6 +32638,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: very long straight, face-framing side locks.
 ```
 
+**2안**: 분위기 냉미녀 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 icy pale blue · 눈 dark violet-grey · 체형 busty_slender · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 icy pale blue |
+| 인상 | 20대 초반 · 냉미녀 · 눈 dark violet-grey · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; open rounded eyes, large size, upturned outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
+```
+
 ### 873 · 모스노우 (Frosmoth)
 
 계열 기준: 누니머기 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29164,6 +32694,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 
 ```text
 HAIR: very long hime cut, straight bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 날개 옆머리(층 낸 컷) · 머리색 lime green · 눈 sapphire blue · 체형 busty_slender · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 짧고 코끝이 들린 · 얇은 입술 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 lime green |
+| 인상 | 20대 중반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; short nose with upturned tip; thin lips.
+```
+
+```text
+HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is lime green, one of the creature's own colours.
 ```
 
 ### 874 · 돌헨진 (Stonjourner)
@@ -29201,6 +32754,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
 ```
 
+**2안**: 분위기 당당 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 khaki brown · 눈 pale ice-blue · 체형 voluptuous · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 초반 · 당당 · 눈 pale ice-blue · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long blunt cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 875 · 빙큐보 (Eiscue)
 
 계열 기준: 빙큐보 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29234,6 +32810,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 
 ```text
 HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), swept-back fringe.
+```
+
+**2안**: 분위기 쿨함 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 white · 눈 amber gold · 체형 voluptuous · 피부 light
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
+| 인상 | 20대 초반 · 쿨함 · 눈 amber gold · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 light |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: long chignon, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 876 · 에써르 (Indeedee)
@@ -29273,6 +32872,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: medium curly, parted bangs.
 ```
 
+**2안**: 분위기 몽환 · 머리 양쪽 아프로 퍼프(올림머리) · 머리색 blue · 눈 soft magenta · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 양쪽 아프로 퍼프 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 blue |
+| 인상 | 20대 초반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; open rounded eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: medium afro puffs, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 877 · 모르페코 (Morpeko)
 
 계열 기준: 모르페코 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29308,6 +32930,29 @@ FACE (her own structure, not the style's default face): compact face; balanced j
 HAIR: short asymmetric cut, asymmetric bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 black · 눈 rose pink · 체형 lean_toned · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 작고 여린 코 · 입이 작은 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 장난기 · 눈 rose pink · a small flick of eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, narrow width; angular defined jaw; almond eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; small delicate nose; small mouth.
+```
+
+```text
+HAIR: short tight curls, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 878 · 끼리동 (Cufant)
 
 계열 기준: 끼리동 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29341,6 +32986,29 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium wet-look slick, no bangs.
 ```
 
+**2안**: 분위기 쿨함 · 머리 동물귀 번(올림머리) · 머리색 green · 눈 silver grey · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 green |
+| 인상 | 20대 초반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; doe eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; straight even lips.
+```
+
+```text
+HAIR: medium animal-ear buns (two buns on top of her head shaped like small animal ears), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is green, one of the creature's own colours.
+```
+
 ### 879 · 대왕끼리동 (Copperajah)
 
 계열 기준: 끼리동 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29372,6 +33040,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 
 ```text
 HAIR: long slicked back, no bangs.
+```
+
+**2안**: 분위기 당당 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 white · 눈 steel blue · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 당당 · 눈 steel blue · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, average spacing; feathered full brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long horn locks (two stiff locks rising from her head like horns), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 880 · 파치래곤 (Dracozolt)
@@ -29411,6 +33102,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long high ponytail, asymmetric bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 날개 옆머리(층 낸 컷) · 머리색 indigo blue · 눈 rose pink · 체형 curvy_athletic · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 장난기 · 눈 rose pink · a small flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 881 · 파치르돈 (Arctozolt)
 
 계열 기준: 파치르돈 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29444,6 +33158,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 
 ```text
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), long side bangs.
+```
+
+**2안**: 분위기 냉미녀 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 bright yellow · 눈 pale ice-blue · 체형 tall_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 길고 코끝이 내려온 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 bright yellow |
+| 인상 | 20대 중반 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, level outer corners, wide-set; long thick lashes; angled brows; long nose with low tip; softly downturned lips.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 ```
 
 ### 882 · 어래곤 (Dracovish)
@@ -29481,6 +33218,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), choppy bangs.
 ```
 
+**2안**: 분위기 당당 · 머리 양쪽 동그란 번(올림머리) · 머리색 indigo blue · 눈 crimson red · 체형 voluptuous · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 당당 · 눈 crimson red · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, wide-set; long thick lashes; short rounded brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long space buns, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 883 · 어치르돈 (Arctovish)
 
 계열 기준: 어치르돈 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29516,6 +33276,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 ```
 
+**2안**: 분위기 몽환 · 머리 한쪽으로 넘긴 피시테일(땋은 머리) · 머리색 white · 눈 charcoal grey · 체형 voluptuous · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 코끝이 둥근 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 몽환 · 눈 charcoal grey · a soft shimmer liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): oval face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, level outer corners, average spacing; thin straight brows; rounded soft tip nose; fuller lower lip.
+```
+
+```text
+HAIR: long fishtail braid, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 884 · 두랄루돈 (Duraludon)
 
 계열 기준: 두랄루돈 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29547,6 +33330,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), asymmetric bangs.
+```
+
+**2안**: 분위기 영리함 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 silver · 눈 deep navy-blue · 체형 busty_slender · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 silver |
+| 인상 | 20대 초반 · 영리함 · 눈 deep navy-blue · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; almond eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is silver, one of the creature's own colours.
 ```
 
 ### 885 · 드라꼰 (Dreepy)
@@ -29584,6 +33390,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long braid, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 신비 · 머리 떠 있는 머리(곧은 결) · 머리색 yellow · 눈 deep navy-blue · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 yellow |
+| 인상 | 20대 초반 · 신비 · 눈 deep navy-blue · a dark smoky liner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, downturned outer corners, close-set; long arched brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 886 · 드래런치 (Drakloak)
 
 계열 기준: 드라꼰 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29617,6 +33446,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: long braid, asymmetric bangs.
+```
+
+**2안**: 분위기 우수 · 머리 포니테일(묶은 꼬리) · 머리색 red · 눈 deep navy-blue · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 red |
+| 인상 | 20대 초반 · 우수 · 눈 deep navy-blue · a soft dark liner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; balanced jawline; sharp eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long ponytail, long side bangs covering one eye.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
 ```
 
 ### 887 · 드래펄트 (Dragapult)
@@ -29656,6 +33508,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 우아함 · 머리 떠 있는 머리(곧은 결) · 머리색 teal · 눈 amethyst purple · 체형 tall_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대가 높고 도드라진 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입이 작은 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 teal |
+| 인상 | 20대 중반 · 우아함 · 눈 amethyst purple · a fine winged eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; phoenix eyes, upturned outer corners, close-set; angled brows; balanced nose; small mouth.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is teal, one of the creature's own colours.
+```
+
 ### 888 · 자시안 (Zacian)
 
 계열 기준: 자시안 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -29691,6 +33566,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very long ringlet curls, curtain bangs.
+```
+
+**2안**: 분위기 위엄 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 pastel pink · 눈 honey-gold · 체형 tall_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 볼록한 매부리코 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 중반 · 위엄 · 눈 honey-gold · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 tall_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, downturned outer corners, wide-set; long thick lashes; fine soft arches; aquiline nose with convex bridge; bow-shaped upper lip.
+```
+
+```text
+HAIR: very long crown braid, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 ```
 
 ### 889 · 자마젠타 (Zamazenta)
@@ -29730,6 +33628,29 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: very long high ponytail, no bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 바닥까지 긴 머리(곧은 결) · 머리색 magenta · 눈 deep navy-blue · 체형 strong_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 magenta |
+| 인상 | 20대 중반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 strong_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta, one of the creature's own colours.
+```
+
 ### 890 · 무한다이노 (Eternatus)
 
 계열 기준: 무한다이노 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -29765,6 +33686,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very long side braid (a single thick braid draped over one shoulder), asymmetric bangs.
+```
+
+**2안**: 분위기 위엄 · 머리 물방울 끝 머리(곧은 결) · 머리색 pink · 눈 pale ice-blue · 체형 busty_slender · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 pink |
+| 인상 | 20대 중반 · 위엄 · 눈 pale ice-blue · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; narrow eyes, upturned outer corners, average spacing; heavy upper lids; long arched brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is pink, one of the creature's own colours.
 ```
 
 ### 891 · 치고마 (Kubfu)
@@ -29804,6 +33748,29 @@ FACE (her own structure, not the style's default face): v-line face; narrow tape
 HAIR: medium twin tail, no bangs.
 ```
 
+**2안**: 분위기 당당 · 머리 꼬리 달린 번(올림머리) · 머리색 white · 눈 honey-gold · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 초반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; cat eyes, large size, upturned outer corners, average spacing; straight medium brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 892 · 우라오스 (Urshifu)
 
 계열 기준: 치고마 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -29839,6 +33806,29 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 
 ```text
 HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no bangs.
+```
+
+**2안**: 분위기 당당 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 white · 눈 crimson red · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 white |
+| 인상 | 20대 중반 · 당당 · 눈 crimson red · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: side-shaved long hair, long side bangs covering one eye.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ### 893 · 자루도 (Zarude)
@@ -29878,6 +33868,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), asymmetric bangs.
 ```
 
+**2안**: 분위기 위엄 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 black · 눈 dark violet-grey · 체형 hourglass · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 가늘고 코끝이 뾰족한 · 보통 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 black |
+| 인상 | 20대 중반 · 위엄 · 눈 dark violet-grey · a bold, defined eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, upturned outer corners, average spacing; angled brows; slim nose with a pointed tip; medium lips.
+```
+
+```text
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 894 · 레지에레키 (Regieleki)
 
 계열 기준: 레지에레키 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -29915,6 +33928,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 여우 · 머리 둥글게 부풀린 아프로(웨이브·곱슬) · 머리색 blue · 눈 rose pink · 체형 curvy_athletic · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 둥글게 부풀린 아프로 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 blue |
+| 인상 | 20대 중반 · 여우 · 눈 rose pink · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, close-set; heavy upper lids; short rounded brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: medium afro, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 895 · 레지드래고 (Regidrago)
 
 계열 기준: 레지드래고 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29950,6 +33986,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), parted bangs.
 ```
 
+**2안**: 분위기 신비 · 머리 드릴 롤(웨이브·곱슬) · 머리색 indigo blue · 눈 garnet red · 체형 voluptuous · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 짧고 곧은 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 신비 · 눈 garnet red · a dark smoky liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; almond eyes, small size, level outer corners, wide-set; heavy upper lids; short straight brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 896 · 블리자포스 (Glastrier)
 
 계열 기준: 블리자포스 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -29981,6 +34040,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: long ponytail, choppy bangs.
+```
+
+**2안**: 분위기 쿨함 · 머리 칼날 직선 머리(곧은 결) · 머리색 icy pale blue · 눈 sapphire blue · 체형 voluptuous · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 icy pale blue |
+| 인상 | 20대 중반 · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, average spacing; long thick lashes; thin straight brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 ```
 
 ### 897 · 레이스포스 (Spectrier)
@@ -30016,6 +34098,29 @@ FACE (her own structure, not the style's default face): v-line face, narrow widt
 
 ```text
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), long side bangs covering one eye.
+```
+
+**2안**: 분위기 나른함 · 머리 층을 살린 레이어드(층 낸 컷) · 머리색 dusky purple · 눈 amethyst purple · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 크고 또렷한 코 · 입이 작은 |
+| 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 나른함 · 눈 amethyst purple · a soft smudged liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, large size, upturned outer corners, average spacing; feathered full brows; prominent defined nose; small mouth.
+```
+
+```text
+HAIR: long layered, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 ```
 
 ### 898 · 버드렉스 (Calyrex)
@@ -30055,6 +34160,29 @@ FACE (her own structure, not the style's default face): v-line face; narrow tape
 HAIR: very long crown braid, curtain bangs.
 ```
 
+**2안**: 분위기 몽환 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 magenta pink · 눈 soft magenta · 체형 curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 볼록한 매부리코 · 보통 |
+| 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 magenta pink |
+| 인상 | 20대 중반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
+| 체형 · 피부 | 체형 curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; peach-blossom eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; aquiline nose with convex bridge; medium lips.
+```
+
+```text
+HAIR: long petal curls (soft curls opening like petals around her face), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
+```
+
 ### 899 · 신비록 (Wyrdeer)
 
 계열 기준: 노라키 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -30090,6 +34218,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), curtain bangs.
 ```
 
+**2안**: 분위기 영리함 · 머리 히메컷(곧은 결) · 머리색 white · 눈 chestnut brown · 체형 curvy_athletic · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 넓고 묵직한 턱끝 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 가늘고 코끝이 뾰족한 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 히메컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 영리함 · 눈 chestnut brown · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; wide heavy chin; almond eyes, small size, upturned outer corners, wide-set; heavy upper lids; thin straight brows; slim nose with a pointed tip; cat-like mouth.
+```
+
+```text
+HAIR: long hime cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 900 · 사마자르 (Kleavor)
 
 계열 기준: 스라크 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -30123,6 +34274,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
 ```
 
+**2안**: 분위기 수줍음 · 머리 칼날 직선 머리(곧은 결) · 머리색 black · 눈 jade green · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 black |
+| 인상 | 20대 중반 · 수줍음 · 눈 jade green · no eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, wide-set; angled brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 901 · 다투곰 (Ursaluna)
 
 계열 기준: 깜지곰 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -30154,6 +34328,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 
 ```text
 HAIR: long ponytail, face-framing side locks.
+```
+
+**2안**: 분위기 쿨함 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 pale ice-blue · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; straight even lips.
+```
+
+```text
+HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 902 · 대쓰여너 (Basculegion)
@@ -30191,6 +34388,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long wavy, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 섹시 · 머리 떠 있는 머리(곧은 결) · 머리색 red · 눈 violet · 체형 voluptuous · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 red |
+| 인상 | 20대 중반 · 섹시 · 눈 violet · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; fuller lower lip.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
+```
+
 ### 903 · 포푸니크 (Sneasler)
 
 계열 기준: 포푸니 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -30224,6 +34444,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+```
+
+**2안**: 분위기 당당 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 violet · 눈 charcoal grey · 체형 voluptuous · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 길고 코끝이 내려온 · 도톰한 입술 |
+| 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 인상 | 20대 중반 · 당당 · 눈 charcoal grey · a clean, defined eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, small size, level outer corners, close-set; heavy upper lids; thick low brows; long nose with low tip; full lips.
+```
+
+```text
+HAIR: long feathered, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
 ```
 
 ### 904 · 장침바루 (Overqwil)
@@ -30261,6 +34504,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long wet-look slick, no bangs.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 purple · 눈 honey-gold · 체형 lean_toned · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 purple |
+| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 체형 · 피부 | 체형 lean_toned · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; thin straight brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: mermaid waves (loose mermaid waves to the waist), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is purple, one of the creature's own colours.
+```
+
 ### 905 · 러브로스 (Enamorus)
 
 계열 기준: 러브로스 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -30296,6 +34562,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), parted bangs.
+```
+
+**2안**: 분위기 새침 · 애교 · 머리 구름 머리(웨이브·곱슬) · 머리색 white · 눈 pale ice-blue · 체형 petite_voluptuous · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```
 
 ## 9세대 · 120종
@@ -30945,6 +35234,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short afro, curtain bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 양쪽 동그란 번(올림머리) · 머리색 black · 눈 steel blue · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 보통 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 steel blue · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; open rounded eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; medium lips.
+```
+
+```text
+HAIR: long space buns, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 925 · 파밀리쥐 (Maushold)
 
 계열 기준: 두리쥐 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -30978,6 +35290,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: long space buns, curtain bangs.
+```
+
+**2안**: 분위기 장난기 · 머리 구름 머리(웨이브·곱슬) · 머리색 light gray · 눈 dark violet-grey · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 작고 여린 코 · 보통 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 light gray |
+| 인상 | 20대 중반 · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; open rounded eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; small delicate nose; medium lips.
+```
+
+```text
+HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is light gray, one of the creature's own colours.
 ```
 
 ### 926 · 쫀도기 (Fidough)
@@ -31015,6 +35350,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 HAIR: short petal curls (soft curls opening like petals around her face), long side bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 파우호크(짧은 컷) · 머리색 pastel pink · 눈 rose pink · 체형 petite_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 파우호크 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 초반 · 장난기 · 눈 rose pink · a small flick of eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; hooded eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 927 · 바우첼 (Dachsbun)
 
 계열 기준: 쫀도기 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31046,6 +35404,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: short petal curls (soft curls opening like petals around her face), choppy bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 사방 뻗친 머리(층 낸 컷) · 머리색 yellow · 눈 rose pink · 체형 petite_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 몽환 · 눈 rose pink · a soft shimmer liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; doe eyes, large size, downturned outer corners, average spacing; fine soft arches; balanced nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: short wild flare (wild, untamed hair flaring out in every direction), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
 ```
 
 ### 928 · 미니브 (Smoliv)
@@ -31083,6 +35464,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: medium half-up, choppy bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 구름 머리(웨이브·곱슬) · 머리색 white · 눈 dark violet-grey · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 짧고 코끝이 들린 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 white |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 dark violet-grey · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; narrow eyes, upturned outer corners, wide-set; fine soft arches; short nose with upturned tip; cat-like mouth.
+```
+
+```text
+HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 929 · 올리뇨 (Dolliv)
 
 계열 기준: 미니브 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31118,6 +35522,29 @@ FACE (her own structure, not the style's default face): v-line face; narrow tape
 HAIR: medium half-up, curtain bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 warm cream · 눈 charcoal grey · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 보통 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 머리색 warm cream |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, downturned outer corners, close-set; straight medium brows; broad low bridge nose; medium lips.
+```
+
+```text
+HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is warm cream, one of the creature's own colours.
+```
+
 ### 930 · 올리르바 (Arboliva)
 
 계열 기준: 미니브 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31149,6 +35576,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 
 ```text
 HAIR: long side braid (a single thick braid draped over one shoulder), curtain bangs.
+```
+
+**2안**: 분위기 몽환 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 warm cream · 눈 violet · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 warm cream |
+| 인상 | 20대 중반 · 몽환 · 눈 violet · a soft shimmer liner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, small size, downturned outer corners, wide-set; straight medium brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 ```
 
 ### 931 · 시비꼬 (Squawkabilly)
@@ -31186,6 +35636,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: medium winged sidelocks (side locks swept out like small wings), side-swept bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 높은 퐁파두르(짧은 컷) · 머리색 tan · 눈 pale ice-blue · 체형 petite_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 tan |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thick arched brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is tan, one of the creature's own colours.
+```
+
 ### 932 · 베베솔트 (Nacli)
 
 계열 기준: 베베솔트 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31219,6 +35692,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
+```
+
+**2안**: 분위기 냉미녀 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 orange-yellow · 눈 pale ice-blue · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 orange-yellow |
+| 인상 | 20대 초반 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; cat eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: short undercut, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange-yellow, one of the creature's own colours.
 ```
 
 ### 933 · 스태솔트 (Naclstack)
@@ -31256,6 +35752,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
 ```
 
+**2안**: 분위기 당찬 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 khaki brown · 눈 chestnut brown · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 khaki brown |
+| 인상 | 20대 초반 · 당찬 · 눈 chestnut brown · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; fox eyes, small size, level outer corners, average spacing; long thick lashes; feathered full brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: medium blunt cut, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 934 · 콜로솔트 (Garganacl)
 
 계열 기준: 베베솔트 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31289,6 +35808,29 @@ FACE (her own structure, not the style's default face): angular face; square bro
 
 ```text
 HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 deep brown · 눈 chestnut brown · 체형 voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 deep brown |
+| 인상 | 20대 중반 · 우아함 · 눈 chestnut brown · a fine winged eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; straight medium brows; broad low bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long blunt cut, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is deep brown, one of the creature's own colours.
 ```
 
 ### 935 · 카르본 (Charcadet)
@@ -31328,6 +35870,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), swept-back fringe.
 ```
 
+**2안**: 분위기 도발 · 머리 옆머리만 드릴(곧은 결) · 머리색 orange · 눈 charcoal grey · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 옆머리만 드릴 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 orange |
+| 인상 | 20대 초반 · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
+```
+
 ### 936 · 카디나르마 (Armarouge)
 
 계열 기준: 카르본 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -31363,6 +35928,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), straight bangs.
+```
+
+**2안**: 분위기 영리함 · 머리 드릴 롤(웨이브·곱슬) · 머리색 magenta pink · 눈 amber gold · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 magenta pink |
+| 인상 | 20대 중반 · 영리함 · 눈 amber gold · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thin straight brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 ```
 
 ### 937 · 파라블레이즈 (Ceruledge)
@@ -31402,6 +35990,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: side-shaved long hair, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 도발 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 black · 눈 teal · 체형 curvy_athletic · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 도발 · 눈 teal · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, upturned outer corners, close-set; heavy upper lids; straight medium brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long side ponytail, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 938 · 빈나두 (Tadbulb)
 
 계열 기준: 빈나두 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31437,6 +36048,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: medium space buns, asymmetric bangs.
 ```
 
+**2안**: 분위기 장난기 · 머리 구름 머리(웨이브·곱슬) · 머리색 orange · 눈 pale ice-blue · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 orange |
+| 인상 | 20대 초반 · 장난기 · 눈 pale ice-blue · a small flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, level outer corners, average spacing; fine soft arches; rounded soft tip nose; cat-like mouth.
+```
+
+```text
+HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
+```
+
 ### 939 · 찌리배리 (Bellibolt)
 
 계열 기준: 빈나두 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31466,6 +36100,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 
 ```text
 HAIR: long buns with tails (two round buns with long tails falling from them), asymmetric bangs.
+```
+
+**2안**: 분위기 열정 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 orange · 눈 silver · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 윗입술이 M자인 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 orange |
+| 인상 | 20대 중반 · 열정 · 눈 silver · a short flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, wide width; receding soft chin; high prominent cheekbones; cat eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; short nose with upturned tip; M-shaped upper lip.
+```
+
+```text
+HAIR: long side ponytail, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is orange, one of the creature's own colours.
 ```
 
 ### 940 · 찌리비 (Wattrel)
@@ -31503,6 +36160,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short feathered, side-swept bangs.
 ```
 
+**2안**: 분위기 당찬 · 머리 레트로 웨이브(짧은 컷) · 머리색 white · 눈 honey-gold · 체형 busty_slender · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 입이 작은 |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 white |
+| 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; double-lidded eyes, large size, level outer corners, close-set; long thick lashes; angled brows; prominent defined nose; small mouth.
+```
+
+```text
+HAIR: short finger waves, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 941 · 찌리비크 (Kilowattrel)
 
 계열 기준: 찌리비 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31536,6 +36216,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), side-swept bangs.
+```
+
+**2안**: 분위기 여우 · 머리 사이드 포니테일(묶은 꼬리) · 머리색 light blue · 눈 charcoal grey · 체형 busty_slender · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 사이드 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 light blue |
+| 인상 | 20대 중반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, level outer corners, average spacing; thick arched brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long side ponytail, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is light blue, one of the creature's own colours.
 ```
 
 ### 942 · 오라티프 (Maschiff)
@@ -31575,6 +36278,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: short wild flare (wild, untamed hair flaring out in every direction), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 쿨함 · 머리 짧고 가벼운 픽시컷(짧은 컷) · 머리색 black · 눈 honey-gold · 체형 pear_curvy · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; sharp eyes, large size, level outer corners, average spacing; long thick lashes; angled brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: pixie cut, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 943 · 마피티프 (Mabosstiff)
 
 계열 기준: 오라티프 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -31612,6 +36338,29 @@ FACE (her own structure, not the style's default face): compact face, wide width
 HAIR: long layered, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 팜파탈 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 black · 눈 dark violet-grey · 체형 pear_curvy · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 팜파탈 · 눈 dark violet-grey · a long winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, level outer corners, average spacing; heavy upper lids; long arched brows; balanced nose; fuller lower lip.
+```
+
+```text
+HAIR: long side braid (a single thick braid draped over one shoulder), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 944 · 땃쭈르 (Shroodle)
 
 계열 기준: 땃쭈르 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31645,6 +36394,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
+```
+
+**2안**: 분위기 신비 · 머리 파우호크(짧은 컷) · 머리색 violet · 눈 honey-gold · 체형 petite_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 가늘고 코끝이 뾰족한 · 도톰한 입술 |
+| 머리 | 헤어스타일 파우호크 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 인상 | 20대 초반 · 신비 · 눈 honey-gold · a dark smoky liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, downturned outer corners, average spacing; heavy upper lids; fine soft arches; slim nose with a pointed tip; full lips.
+```
+
+```text
+HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
 ```
 
 ### 945 · 태깅구르 (Grafaiai)
@@ -31682,6 +36454,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), asymmetric bangs.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 꼬리 달린 번(올림머리) · 머리색 warm cream · 눈 amethyst purple · 체형 petite_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 코끝이 들린 · 보통 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 warm cream |
+| 인상 | 20대 중반 · 퇴폐 · 눈 amethyst purple · a smudged dark liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; short nose with upturned tip; medium lips.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is warm cream, one of the creature's own colours.
+```
+
 ### 946 · 그푸리 (Bramblin)
 
 계열 기준: 그푸리 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31715,6 +36510,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye.
+```
+
+**2안**: 분위기 수줍음 · 머리 반묶음(묶은 꼬리) · 머리색 dusky purple · 눈 honey-gold · 체형 voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 초반 · 수줍음 · 눈 honey-gold · no eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; narrow eyes, upturned outer corners, average spacing; fine soft arches; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: medium half-up, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 ```
 
 ### 947 · 공푸리 (Brambleghast)
@@ -31752,6 +36570,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 몽환 · 머리 반묶음(묶은 꼬리) · 머리색 leaf green · 눈 garnet red · 체형 voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 도톰한 입술 |
+| 머리 | 헤어스타일 반묶음 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 leaf green |
+| 인상 | 20대 중반 · 몽환 · 눈 garnet red · a soft shimmer liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, wide width; soft rounded jaw; soft full cheeks; narrow eyes, upturned outer corners, average spacing; fine soft arches; rounded soft tip nose; full lips.
+```
+
+```text
+HAIR: long half-up, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is leaf green, one of the creature's own colours.
+```
+
 ### 948 · 들눈해 (Toedscool)
 
 계열 기준: 들눈해 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31783,6 +36624,29 @@ FACE (her own structure, not the style's default face): compact face; receding s
 
 ```text
 HAIR: medium messy bun, wispy see-through bangs.
+```
+
+**2안**: 분위기 아련함 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 pink · 눈 pale ice-blue · 체형 busty_slender · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 낮고 넓은 · 도톰한 입술 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 pink |
+| 인상 | 20대 초반 · 아련함 · 눈 pale ice-blue · a soft liner |
+| 체형 · 피부 | 체형 busty_slender · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; open rounded eyes, large size, downturned outer corners, average spacing; fine soft arches; broad low bridge nose; full lips.
+```
+
+```text
+HAIR: short tight curls, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is pink, one of the creature's own colours.
 ```
 
 ### 949 · 육파리 (Toedscruel)
@@ -31818,6 +36682,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: long messy bun, curtain bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 해파리컷(곧은 결) · 머리색 leaf green · 눈 honey-gold · 체형 busty_slender · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 leaf green |
+| 인상 | 20대 중반 · 우아함 · 눈 honey-gold · a fine winged eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, small size, downturned outer corners, close-set; long thick lashes; fine soft arches; balanced nose; straight even lips.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 ```
 
 ### 950 · 절벼게 (Klawf)
@@ -31857,6 +36744,29 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: medium blunt cut, no bangs.
 ```
 
+**2안**: 분위기 퇴폐 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 chestnut brown · 체형 voluptuous · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 보통 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 초반 · 퇴폐 · 눈 chestnut brown · a smudged dark liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; thick low brows; broad low bridge nose; medium lips.
+```
+
+```text
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 951 · 캡싸이 (Capsakid)
 
 계열 기준: 캡싸이 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31892,6 +36802,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: flared bob (a short bob flaring out wide at the tips), swept-back fringe.
 ```
 
+**2안**: 분위기 수줍음 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 black · 눈 silver · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 입이 작은 |
+| 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 수줍음 · 눈 silver · no eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; small mouth.
+```
+
+```text
+HAIR: short tight curls, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 952 · 스코빌런 (Scovillain)
 
 계열 기준: 캡싸이 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31923,6 +36856,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+```
+
+**2안**: 분위기 열정 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 black · 눈 garnet red · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 열정 · 눈 garnet red · a short flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long side braid (a single thick braid draped over one shoulder), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 953 · 구르데 (Rellor)
@@ -31960,6 +36916,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: short horn locks (two stiff locks rising from her head like horns), parted bangs.
 ```
 
+**2안**: 분위기 여우 · 머리 뒤로 넘긴 스타일(곧은 결) · 머리색 black · 눈 amber gold · 체형 petite_voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 black |
+| 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: short slicked back, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 954 · 베라카스 (Rabsca)
 
 계열 기준: 구르데 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -31993,6 +36972,29 @@ FACE (her own structure, not the style's default face): compact face, wide width
 
 ```text
 HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), parted bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 red · 눈 silver · 체형 petite_voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 코끝이 둥근 · 보통 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 red |
+| 인상 | 20대 중반 · 우아함 · 눈 silver · a fine winged eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thin straight brows; rounded soft tip nose; medium lips.
+```
+
+```text
+HAIR: long chignon, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
 ```
 
 ### 955 · 하느라기 (Flittle)
@@ -32032,6 +37034,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 HAIR: pixie cut, parted bangs.
 ```
 
+**2안**: 분위기 신비 · 머리 히메컷(곧은 결) · 머리색 blue · 눈 pale ice-blue · 체형 hourglass · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 히메컷 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 blue |
+| 인상 | 20대 초반 · 신비 · 눈 pale ice-blue · a dark smoky liner |
+| 체형 · 피부 | 체형 hourglass · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; soft full cheeks; open rounded eyes, upturned outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: very long hime cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 956 · 클레스퍼트라 (Espathra)
 
 계열 기준: 하느라기 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -32069,6 +37094,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), parted bangs.
 ```
 
+**2안**: 분위기 우아함 · 머리 날개 옆머리(층 낸 컷) · 머리색 magenta pink · 눈 chestnut brown · 체형 hourglass · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 magenta pink |
+| 인상 | 20대 중반 · 우아함 · 눈 chestnut brown · a fine winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width; narrow tapered chin; cat eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long winged sidelocks (side locks swept out like small wings), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
+```
+
 ### 957 · 어리짱 (Tinkatink)
 
 계열 기준: 어리짱 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32104,6 +37152,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: short blunt cut, face-framing side locks.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 단정한 보브컷(짧은 컷) · 머리색 white · 눈 steel blue · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 단정한 보브컷 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 white |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 steel blue · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: bob, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 958 · 벼리짱 (Tinkatuff)
 
 계열 기준: 어리짱 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32137,6 +37208,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 
 ```text
 HAIR: medium blunt cut, straight bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 silver · 눈 silver grey · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 silver |
+| 인상 | 20대 초반 · 우아함 · 눈 silver grey · a fine winged eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; straight even lips.
+```
+
+```text
+HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is silver, one of the creature's own colours.
 ```
 
 ### 959 · 두드리짱 (Tinkaton)
@@ -32176,6 +37270,29 @@ FACE (her own structure, not the style's default face): sharp face; narrow taper
 HAIR: medium asymmetric cut, straight bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 칼날 직선 머리(곧은 결) · 머리색 white · 눈 silver grey · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 섹시 · 눈 silver grey · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 960 · 바다그다 (Wiglett)
 
 계열 기준: 바다그다 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32209,6 +37326,29 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 
 ```text
 HAIR: medium beach waves, curtain bangs.
+```
+
+**2안**: 분위기 아련함 · 머리 흐트러진 번(올림머리) · 머리색 ocean blue · 눈 rose pink · 체형 voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 아련함 · 눈 rose pink · a soft liner |
+| 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; doe eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; fuller lower lip.
+```
+
+```text
+HAIR: medium messy bun, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 ```
 
 ### 961 · 바닥트리오 (Wugtrio)
@@ -32246,6 +37386,29 @@ FACE (her own structure, not the style's default face): softly rounded face, nar
 HAIR: long beach waves, face-framing side locks.
 ```
 
+**2안**: 분위기 섹시 · 머리 꼬리 달린 번(올림머리) · 머리색 white · 눈 deep navy-blue · 체형 voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 짧고 곧은 · 보통 · 도톰한 입술 |
+| 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 white |
+| 인상 | 20대 중반 · 섹시 · 눈 deep navy-blue · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; fox eyes, level outer corners, average spacing; heavy upper lids; short straight brows; balanced nose; full lips.
+```
+
+```text
+HAIR: long buns with tails (two round buns with long tails falling from them), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 962 · 떨구새 (Bombirdier)
 
 계열 기준: 떨구새 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32279,6 +37442,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept bangs.
+```
+
+**2안**: 분위기 퇴폐 · 머리 바람 날개 머리(층 낸 컷) · 머리색 black · 눈 rose pink · 체형 curvy_athletic · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 입이 작은 |
+| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 인상 | 20대 초반 · 퇴폐 · 눈 rose pink · a smudged dark liner |
+| 체형 · 피부 | 체형 curvy_athletic · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; cat eyes, small size, level outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; small mouth.
+```
+
+```text
+HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wings), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 963 · 맨돌핀 (Finizen)
@@ -32316,6 +37502,29 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: long fishtail braid, no bangs.
 ```
 
+**2안**: 분위기 쿨함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 white · 눈 soft magenta · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 보통 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 짧고 코끝이 들린 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 · 머리색 white |
+| 인상 | 20대 초반 · 쿨함 · 눈 soft magenta · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; fine soft arches; short nose with upturned tip; fuller lower lip.
+```
+
+```text
+HAIR: very long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 964 · 돌핀맨 (Palafin)
 
 계열 기준: 맨돌핀 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32349,6 +37558,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; balan
 
 ```text
 HAIR: very long fishtail braid, curtain bangs.
+```
+
+**2안**: 분위기 우아함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 pink · 눈 pale ice-blue · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 윗입술이 활 모양인 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pink |
+| 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; bow-shaped upper lip.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is pink, one of the creature's own colours.
 ```
 
 ### 965 · 부르롱 (Varoom)
@@ -32386,6 +37618,29 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 HAIR: medium blunt cut, straight bangs.
 ```
 
+**2안**: 분위기 냉미녀 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 violet · 체형 hourglass · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 보통 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 black |
+| 인상 | 20대 초반 · 냉미녀 · 눈 violet · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 966 · 부르르룸 (Revavroom)
 
 계열 기준: 부르롱 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32419,6 +37674,29 @@ FACE (her own structure, not the style's default face): sharp face, narrow width
 
 ```text
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), straight bangs.
+```
+
+**2안**: 분위기 퇴폐 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 violet · 눈 honey-gold · 체형 hourglass · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 violet |
+| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 체형 · 피부 | 체형 hourglass · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: side-shaved long hair, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
 ```
 
 ### 967 · 모토마 (Cyclizar)
@@ -32458,6 +37736,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), long side bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 동물귀 번(올림머리) · 머리색 warm cream · 눈 deep navy-blue · 체형 curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 warm cream |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 deep navy-blue · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; doe eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long animal-ear buns (two buns on top of her head shaped like small animal ears), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is warm cream, one of the creature's own colours.
+```
+
 ### 968 · 꿈트렁 (Orthworm)
 
 계열 기준: 꿈트렁 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32489,6 +37790,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: very long twin braids, straight bangs.
+```
+
+**2안**: 분위기 쿨함 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 pale blue · 눈 silver grey · 체형 hourglass · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pale blue |
+| 인상 | 20대 초반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; narrow eyes, downturned outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale blue, one of the creature's own colours.
 ```
 
 ### 969 · 초롱순 (Glimmet)
@@ -32524,6 +37848,29 @@ FACE (her own structure, not the style's default face): softly rounded face; bal
 
 ```text
 HAIR: medium petal curls (soft curls opening like petals around her face), no bangs.
+```
+
+**2안**: 분위기 영리함 · 머리 물방울 끝 머리(곧은 결) · 머리색 black · 눈 amethyst purple · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 콧대가 낮고 넓은 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 black |
+| 인상 | 20대 초반 · 영리함 · 눈 amethyst purple · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; thin straight brows; broad low bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 970 · 킬라플로르 (Glimmora)
@@ -32563,6 +37910,29 @@ FACE (her own structure, not the style's default face): sharp face; square broad
 HAIR: long petal curls (soft curls opening like petals around her face), no bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 violet · 눈 amber gold · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 violet |
+| 인상 | 20대 중반 · 섹시 · 눈 amber gold · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; fox eyes, small size, level outer corners, average spacing; heavy upper lids; thick arched brows; broad low bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: long crown braid, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
+```
+
 ### 971 · 망망이 (Greavard)
 
 계열 기준: 망망이 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32596,6 +37966,29 @@ FACE (her own structure, not the style's default face): v-line face; balanced ja
 
 ```text
 HAIR: long straight, long side bangs covering one eye.
+```
+
+**2안**: 분위기 여우 · 머리 포니테일(묶은 꼬리) · 머리색 pale gray · 눈 charcoal grey · 체형 lean_toned · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 살짝 처진 부드러운 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입이 작은 |
+| 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 pale gray |
+| 인상 | 20대 초반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; drooping eyes, small size, downturned outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; small mouth.
+```
+
+```text
+HAIR: long ponytail, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale gray, one of the creature's own colours.
 ```
 
 ### 972 · 묘두기 (Houndstone)
@@ -32633,6 +38026,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 우수 · 머리 사방 뻗친 머리(층 낸 컷) · 머리색 dusky purple · 눈 amethyst purple · 체형 lean_toned · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 가늘고 코끝이 뾰족한 · 입이 작은 |
+| 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 우수 · 눈 amethyst purple · a soft dark liner |
+| 체형 · 피부 | 체형 lean_toned · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; slim nose with a pointed tip; small mouth.
+```
+
+```text
+HAIR: long wild flare (wild, untamed hair flaring out in every direction), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
+```
+
 ### 973 · 꼬이밍고 (Flamigo)
 
 계열 기준: 꼬이밍고 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32666,6 +38082,29 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 
 ```text
 HAIR: long looped twin tails (twin tails looped back up into two rings), side-swept bangs.
+```
+
+**2안**: 분위기 열정 · 머리 바람 날개 머리(층 낸 컷) · 머리색 deep crimson · 눈 dark violet-grey · 체형 busty_slender · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 코끝이 둥근 · 입이 작은 |
+| 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 deep crimson |
+| 인상 | 20대 중반 · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; high prominent cheekbones; open rounded eyes, downturned outer corners, average spacing; long arched brows; rounded soft tip nose; small mouth.
+```
+
+```text
+HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 ```
 
 ### 974 · 터벅고래 (Cetoddle)
@@ -32705,6 +38144,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: medium horn locks (two stiff locks rising from her head like horns), parted bangs.
 ```
 
+**2안**: 분위기 쿨함 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 icy pale blue · 눈 deep navy-blue · 체형 curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 큰 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 icy pale blue |
+| 인상 | 20대 초반 · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face; angular defined jaw; open rounded eyes, level outer corners, wide-set; feathered full brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: medium top knot, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
+```
+
 ### 975 · 우락고래 (Cetitan)
 
 계열 기준: 터벅고래 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -32742,6 +38204,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: long horn locks (two stiff locks rising from her head like horns), parted bangs.
 ```
 
+**2안**: 분위기 쿨함 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 gray · 눈 sapphire blue · 체형 curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 머리색 gray |
+| 인상 | 20대 중반 · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, level outer corners, wide-set; heavy upper lids; angled brows; straight slender bridge nose; softly downturned lips.
+```
+
+```text
+HAIR: mermaid waves (loose mermaid waves to the waist), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is gray, one of the creature's own colours.
+```
+
 ### 976 · 가비루사 (Veluza)
 
 계열 기준: 가비루사 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32777,6 +38262,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: mermaid waves (loose mermaid waves to the waist), choppy bangs.
 ```
 
+**2안**: 분위기 섹시 · 머리 한쪽으로 넘긴 피시테일(땋은 머리) · 머리색 blue · 눈 crimson red · 체형 hourglass · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 blue |
+| 인상 | 20대 초반 · 섹시 · 눈 crimson red · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; prominent defined nose; fuller lower lip.
+```
+
+```text
+HAIR: long fishtail braid, curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 977 · 어써러셔 (Dondozo)
 
 계열 기준: 어써러셔 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32810,6 +38318,29 @@ FACE (her own structure, not the style's default face): oval face; square broad 
 
 ```text
 HAIR: long fishtail braid, no bangs.
+```
+
+**2안**: 분위기 아련함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 pale blue · 눈 deep navy-blue · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 · 머리색 pale blue |
+| 인상 | 20대 중반 · 아련함 · 눈 deep navy-blue · a soft liner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; double-lidded eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: very long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale blue, one of the creature's own colours.
 ```
 
 ### 978 · 싸리용 (Tatsugiri)
@@ -32849,6 +38380,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), curtain bangs.
 ```
 
+**2안**: 분위기 도발 · 머리 레트로 웨이브(짧은 컷) · 머리색 ocean blue · 눈 tangerine orange · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 가늘고 코끝이 뾰족한 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 ocean blue |
+| 인상 | 20대 초반 · 도발 · 눈 tangerine orange · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): angular face, narrow width; narrow tapered chin; cat eyes, large size, level outer corners, average spacing; long thick lashes; angled brows; slim nose with a pointed tip; fuller lower lip.
+```
+
+```text
+HAIR: short finger waves, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
+```
+
 ### 979 · 저승갓숭 (Annihilape)
 
 계열 기준: 망키 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32878,6 +38432,29 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 
 ```text
 HAIR: long wild flare (wild, untamed hair flaring out in every direction), long side bangs covering one eye.
+```
+
+**2안**: 분위기 열정 · 머리 흐트러진 번(올림머리) · 머리색 deep crimson · 눈 violet · 체형 curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 부드럽고 둥근 턱 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 도톰한 입술 |
+| 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 deep crimson |
+| 인상 | 20대 중반 · 열정 · 눈 violet · a short flick of eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length; soft rounded jaw; open rounded eyes, large size, upturned outer corners, wide-set; thick low brows; short nose with upturned tip; full lips.
+```
+
+```text
+HAIR: long messy bun, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 ```
 
 ### 980 · 토오 (Clodsire)
@@ -32911,6 +38488,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 
 ```text
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), curtain bangs.
+```
+
+**2안**: 분위기 퇴폐 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 violet · 눈 dark violet-grey · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 부드럽고 둥근 턱 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 코끝이 둥근 · 도톰한 입술 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 violet |
+| 인상 | 20대 중반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; narrow eyes, upturned outer corners, wide-set; fine soft arches; rounded soft tip nose; full lips.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
 ```
 
 ### 981 · 키키링 (Farigiraf)
@@ -32948,6 +38548,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), choppy bangs.
 ```
 
+**2안**: 분위기 영리함 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 magenta pink · 눈 silver · 체형 curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 얇은 입술 |
+| 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 magenta pink |
+| 인상 | 20대 중반 · 영리함 · 눈 silver · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; thin lips.
+```
+
+```text
+HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
+```
+
 ### 982 · 노고고치 (Dudunsparce)
 
 계열 기준: 노고치 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -32981,6 +38604,29 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 
 ```text
 HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), wispy see-through bangs.
+```
+
+**2안**: 분위기 새침 · 애교 · 머리 한 갈래 땋은 머리(땋은 머리) · 머리색 blue · 눈 pale ice-blue · 체형 curvy · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 부드럽고 둥근 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 blue |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; straight medium brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: long braid, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
 ```
 
 ### 983 · 대도각참 (Kingambit)
@@ -33020,6 +38666,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), asymmetric bangs.
 ```
 
+**2안**: 분위기 팜파탈 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 red · 눈 silver grey · 체형 hourglass · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 부드럽고 둥근 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 red |
+| 인상 | 20대 중반 · 팜파탈 · 눈 silver grey · a long winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; sharp eyes, upturned outer corners, close-set; heavy upper lids; angled brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long asymmetric cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
+```
+
 ### 984 · 위대한엄니 (Great Tusk)
 
 계열 기준: 위대한엄니 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33055,6 +38724,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 
 ```text
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
+```
+
+**2안**: 분위기 당찬 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 deep crimson · 눈 garnet red · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 deep crimson |
+| 인상 | 20대 중반 · 당찬 · 눈 garnet red · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
+```
+
+```text
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 ```
 
 ### 985 · 우렁찬꼬리 (Scream Tail)
@@ -33094,6 +38786,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: medium looped twin tails (twin tails looped back up into two rings), straight bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 구름 머리(웨이브·곱슬) · 머리색 yellow · 눈 honey-gold · 체형 petite_voluptuous · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 코끝이 들린 · 도톰한 입술 |
+| 머리 | 헤어스타일 구름 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 honey-gold · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, downturned outer corners, average spacing; short rounded brows; short nose with upturned tip; full lips.
+```
+
+```text
+HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 986 · 사나운버섯 (Brute Bonnet)
 
 계열 기준: 사나운버섯 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33129,6 +38844,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+**2안**: 분위기 수줍음 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 leaf green · 눈 warm hazel · 체형 pear_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 입이 작은 |
+| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 leaf green |
+| 인상 | 20대 중반 · 수줍음 · 눈 warm hazel · no eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; sharp eyes, upturned outer corners, average spacing; short rounded brows; rounded soft tip nose; small mouth.
+```
+
+```text
+HAIR: flared bob (a short bob flaring out wide at the tips), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 ```
 
 ### 987 · 날개치는머리 (Flutter Mane)
@@ -33168,6 +38906,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye.
 ```
 
+**2안**: 분위기 우수 · 머리 층감이 강한 울프컷(층 낸 컷) · 머리색 red · 눈 amethyst purple · 체형 lean_toned · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 큰 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 층감이 강한 울프컷 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 red |
+| 인상 | 20대 중반 · 우수 · 눈 amethyst purple · a soft dark liner |
+| 체형 · 피부 | 체형 lean_toned · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long wolf cut, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is red, one of the creature's own colours.
+```
+
 ### 988 · 땅을기는날개 (Slither Wing)
 
 계열 기준: 땅을기는날개 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33201,6 +38962,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 
 ```text
 HAIR: very long high ponytail, choppy bangs.
+```
+
+**2안**: 분위기 수줍음 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 black · 눈 jade green · 체형 petite_curvy · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 수줍음 · 눈 jade green · no eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; doe eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long top knot, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 989 · 모래털가죽 (Sandy Shocks)
@@ -33240,6 +39024,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: long asymmetric cut, face-framing side locks.
 ```
 
+**2안**: 분위기 당찬 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 sandy ochre · 눈 amber gold · 체형 lean_toned · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 sandy ochre |
+| 인상 | 20대 중반 · 당찬 · 눈 amber gold · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; high prominent cheekbones; narrow eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: medium undercut, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
+```
+
 ### 990 · 무쇠바퀴 (Iron Treads)
 
 계열 기준: 무쇠바퀴 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33275,6 +39082,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 
 ```text
 HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), swept-back fringe.
+```
+
+**2안**: 분위기 냉미녀 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 crimson red · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 냉미녀 · 눈 crimson red · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; narrow eyes, small size, level outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long blunt cut, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 991 · 무쇠보따리 (Iron Bundle)
@@ -33314,6 +39144,29 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
 ```
 
+**2안**: 분위기 우수 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 light yellow · 눈 sapphire blue · 체형 lean_toned · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 입이 작은 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 머리색 light yellow |
+| 인상 | 20대 중반 · 우수 · 눈 sapphire blue · a soft dark liner |
+| 체형 · 피부 | 체형 lean_toned · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; high prominent cheekbones; sleepy half-lidded eyes, small size, downturned outer corners, wide-set; thin straight brows; prominent defined nose; small mouth.
+```
+
+```text
+HAIR: medium chignon, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is light yellow, one of the creature's own colours.
+```
+
 ### 992 · 무쇠손 (Iron Hands)
 
 계열 기준: 무쇠손 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33349,6 +39202,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+```
+
+**2안**: 분위기 당찬 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 black · 눈 pale ice-blue · 체형 pear_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 입이 넓은 |
+| 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; fox eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; short nose with upturned tip; wide mouth.
+```
+
+```text
+HAIR: long top knot, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 993 · 무쇠머리 (Iron Jugulis)
@@ -33388,6 +39264,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: side-shaved long hair, long side bangs.
 ```
 
+**2안**: 분위기 팜파탈 · 머리 칼날 직선 머리(곧은 결) · 머리색 black · 눈 silver · 체형 pear_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 팜파탈 · 눈 silver · a long winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; cat eyes, upturned outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 994 · 무쇠독나방 (Iron Moth)
 
 계열 기준: 무쇠독나방 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33423,6 +39322,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 
 ```text
 HAIR: medium winged sidelocks (side locks swept out like small wings), no bangs.
+```
+
+**2안**: 분위기 열정 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 amethyst purple · 체형 lean_toned · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 도톰한 입술 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 열정 · 눈 amethyst purple · a short flick of eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; double-lidded eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; full lips.
+```
+
+```text
+HAIR: medium undercut, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 995 · 무쇠가시 (Iron Thorns)
@@ -33462,6 +39384,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), choppy bangs.
 ```
 
+**2안**: 분위기 열정 · 머리 목덜미 낮은 번(올림머리) · 머리색 khaki brown · 눈 honey-gold · 체형 pear_curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 목덜미 낮은 번 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 khaki brown |
+| 인상 | 20대 중반 · 열정 · 눈 honey-gold · a short flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; narrow eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
+```
+
+```text
+HAIR: long low bun, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
+```
+
 ### 996 · 드니차 (Frigibax)
 
 계열 기준: 드니차 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -33495,6 +39440,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points), wispy see-through bangs.
+```
+
+**2안**: 분위기 냉미녀 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 icy pale blue · 눈 dark violet-grey · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 보통 |
+| 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 icy pale blue |
+| 인상 | 20대 초반 · 냉미녀 · 눈 dark violet-grey · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; double-lidded eyes, large size, level outer corners, wide-set; angled brows; straight slender bridge nose; medium lips.
+```
+
+```text
+HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 ```
 
 ### 997 · 드니꽁 (Arctibax)
@@ -33532,6 +39500,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: long hime cut, straight bangs.
 ```
 
+**2안**: 분위기 냉미녀 · 머리 뾰족 솟은 머리(층 낸 컷) · 머리색 indigo blue · 눈 silver · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 각지고 선명한 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 넓고 각진 사각 턱 |
+| 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 초반 · 냉미녀 · 눈 silver · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, average spacing; long thick lashes; straight medium brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 998 · 드닐레이브 (Baxcalibur)
 
 계열 기준: 드니차 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -33565,6 +39556,29 @@ FACE (her own structure, not the style's default face): sharp face; square broad
 
 ```text
 HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framing the face), straight bangs.
+```
+
+**2안**: 분위기 도발 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 pale ice-blue · 체형 pear_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 도발 · 눈 pale ice-blue · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; cat eyes, small size, level outer corners, close-set; heavy upper lids; angled brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 ```
 
 ### 999 · 모으령 (Gimmighoul)
@@ -33604,6 +39618,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short twin tail, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 우수 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 gold · 눈 violet · 체형 hourglass · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 보통 · 넓고 묵직한 턱끝 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 뭉툭한 들창코 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 머리색 gold |
+| 인상 | 20대 초반 · 우수 · 눈 violet · a soft dark liner |
+| 체형 · 피부 | 체형 hourglass · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): compact face; wide heavy chin; soft full cheeks; open rounded eyes, large size, upturned outer corners, wide-set; long thick lashes; short rounded brows; short snub nose; softly downturned lips.
+```
+
+```text
+HAIR: flared bob (a short bob flaring out wide at the tips), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is gold, one of the creature's own colours.
+```
+
 ### 1000 · 타부자고 (Gholdengo)
 
 계열 기준: 모으령 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -33635,6 +39672,29 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 
 ```text
 HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low), long side bangs covering one eye.
+```
+
+**2안**: 분위기 냉미녀 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 steel blue · 체형 hourglass · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 옅고 흐린 · 작고 여린 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 냉미녀 · 눈 steel blue · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; open rounded eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; faint pale brows; small delicate nose; straight even lips.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 ```
 
 ### 1001 · 총지엔 (Wo-Chien)
@@ -33672,6 +39732,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long braid, asymmetric bangs.
 ```
 
+**2안**: 분위기 팜파탈 · 머리 드릴 롤(웨이브·곱슬) · 머리색 yellow · 눈 jade green · 체형 curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 보통 |
+| 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 머리색 yellow |
+| 인상 | 20대 중반 · 팜파탈 · 눈 jade green · a long winged eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; long thick lashes; fine soft arches; balanced nose; medium lips.
+```
+
+```text
+HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 1002 · 파오젠 (Chien-Pao)
 
 계열 기준: 파오젠 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -33705,6 +39788,29 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 
 ```text
 HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), asymmetric bangs.
+```
+
+**2안**: 분위기 여우 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 black · 눈 sapphire blue · 체형 hourglass · 피부 deep
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 보통 · 보통 · 광대 광대가 높고 도드라진 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 black |
+| 인상 | 20대 중반 · 여우 · 눈 sapphire blue · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 deep |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, short length; balanced jawline; high prominent cheekbones; cat eyes, small size, upturned outer corners, average spacing; heavy upper lids; thin straight brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: side-shaved long hair, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 1003 · 딩루 (Ting-Lu)
@@ -33742,6 +39848,29 @@ FACE (her own structure, not the style's default face): inverted triangle face, 
 HAIR: side-shaved long hair, asymmetric bangs.
 ```
 
+**2안**: 분위기 여우 · 머리 거대 한 갈래 땋기(땋은 머리) · 머리색 sandy ochre · 눈 garnet red · 체형 pear_curvy · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 sandy ochre |
+| 인상 | 20대 중반 · 여우 · 눈 garnet red · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 pear_curvy · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; cat-like mouth.
+```
+
+```text
+HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
+```
+
 ### 1004 · 위유이 (Chi-Yu)
 
 계열 기준: 위유이 · 설계: 원작 단서 규칙 · 새 경장에 적용
@@ -33775,6 +39904,29 @@ FACE (her own structure, not the style's default face): compact face, short leng
 
 ```text
 HAIR: short flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), asymmetric bangs.
+```
+
+**2안**: 분위기 퇴폐 · 머리 한쪽으로 넘긴 피시테일(땋은 머리) · 머리색 black · 눈 silver · 체형 hourglass · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 아랫입술이 더 도톰한 |
+| 머리 | 헤어스타일 한쪽으로 넘긴 피시테일 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 퇴폐 · 눈 silver · a smudged dark liner |
+| 체형 · 피부 | 체형 hourglass · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; soft full cheeks; phoenix eyes, small size, upturned outer corners, close-set; straight medium brows; straight slender bridge nose; fuller lower lip.
+```
+
+```text
+HAIR: very long fishtail braid, side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
 ```
 
 ### 1005 · 고동치는달 (Roaring Moon)
@@ -33814,6 +39966,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long winged sidelocks (side locks swept out like small wings), swept-back fringe.
 ```
 
+**2안**: 분위기 열정 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 blue · 눈 amber gold · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 각지고 또렷한 턱 |
+| 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 blue |
+| 인상 | 20대 중반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; cat eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; broad low bridge nose; straight even lips.
+```
+
+```text
+HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is blue, one of the creature's own colours.
+```
+
 ### 1006 · 무쇠무인 (Iron Valiant)
 
 계열 기준: 무쇠무인 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33849,6 +40024,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: very long ringlet curls, long side bangs.
+```
+
+**2안**: 분위기 열정 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 magenta · 눈 crimson red · 체형 petite_voluptuous · 피부 tan
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 이마가 넓고 턱이 가는 하트형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 가까운 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 길고 코끝이 내려온 · 보통 |
+| 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 magenta |
+| 인상 | 20대 중반 · 열정 · 눈 crimson red · a short flick of eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
+
+```text
+FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; hooded eyes, large size, downturned outer corners, close-set; thick low brows; long nose with low tip; medium lips.
+```
+
+```text
+HAIR: long crown braid, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta, one of the creature's own colours.
 ```
 
 ### 1007 · 코라이돈 (Koraidon)
@@ -33888,6 +40086,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: very long high ponytail, side-swept bangs.
 ```
 
+**2안**: 분위기 열정 · 머리 높은 퐁파두르(짧은 컷) · 머리색 indigo blue · 눈 tangerine orange · 체형 strong_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대가 높고 도드라진 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 보통 |
+| 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 열정 · 눈 tangerine orange · a short flick of eyeliner |
+| 체형 · 피부 | 체형 strong_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; narrow eyes, small size, level outer corners, average spacing; thick low brows; broad low bridge nose; medium lips.
+```
+
+```text
+HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
+```
+
 ### 1008 · 미라이돈 (Miraidon)
 
 계열 기준: 미라이돈 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33923,6 +40144,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: side-shaved long hair, asymmetric bangs.
+```
+
+**2안**: 분위기 여우 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 silver · 눈 charcoal grey · 체형 lean_toned · 피부 golden beige
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 머리색 silver |
+| 인상 | 20대 중반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, average spacing; thick low brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long blunt cut, no bangs.
+```
+
+```text
+HAIR COLOR: her hair is silver, one of the creature's own colours.
 ```
 
 ### 1009 · 굽이치는물결 (Walking Wake)
@@ -33962,6 +40206,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long slicked back, no bangs.
 ```
 
+**2안**: 분위기 아련함 · 머리 층감이 강한 울프컷(층 낸 컷) · 머리색 white · 눈 violet · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 층감이 강한 울프컷 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 아련함 · 눈 violet · a soft liner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; narrow eyes, small size, level outer corners, wide-set; thick low brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: long wolf cut, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 1010 · 무쇠잎새 (Iron Leaves)
 
 계열 기준: 무쇠잎새 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -33999,6 +40266,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 HAIR: long ponytail, parted bangs.
 ```
 
+**2안**: 분위기 수줍음 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 white · 눈 rose pink · 체형 curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 짧은 얼굴 · 폭 보통 · 턱끝이 뒤로 물러난 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 수줍음 · 눈 rose pink · no eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): compact face, short length; receding soft chin; phoenix eyes, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
+```
+
+```text
+HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
+```
+
 ### 1011 · 과미르 (Dipplin)
 
 계열 기준: 과사삭벌레 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34032,6 +40322,29 @@ FACE (her own structure, not the style's default face): sharp face — only gent
 
 ```text
 HAIR: very long crown braid, curtain bangs.
+```
+
+**2안**: 분위기 수줍음 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 yellow-green · 눈 sapphire blue · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 균형 잡힌 타원형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 아래로 갈수록 좁아지는 턱끝 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 yellow-green |
+| 인상 | 20대 초반 · 수줍음 · 눈 sapphire blue · no eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; soft full cheeks; almond eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long triple ponytails (three high ponytails fanning out), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow-green, one of the creature's own colours.
 ```
 
 ### 1012 · 차데스 (Poltchageist)
@@ -34071,6 +40384,29 @@ FACE (her own structure, not the style's default face): youthful baby-cheeked fa
 HAIR: short curly, long side bangs covering one eye.
 ```
 
+**2안**: 분위기 아련함 · 머리 양쪽 동그란 번(올림머리) · 머리색 dusky purple · 눈 silver · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 양쪽 동그란 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 dusky purple |
+| 인상 | 20대 초반 · 아련함 · 눈 silver · a soft liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; soft full cheeks; hooded eyes, large size, level outer corners, average spacing; fine soft arches; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: long space buns, long side bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
+```
+
 ### 1013 · 그우린차 (Sinistcha)
 
 계열 기준: 차데스 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34106,6 +40442,29 @@ FACE (her own structure, not the style's default face): compact face; balanced j
 
 ```text
 HAIR: long drill curls (glossy spiral drill curls hanging like springs), long side bangs covering one eye.
+```
+
+**2안**: 분위기 아련함 · 머리 떠 있는 머리(곧은 결) · 머리색 dusky purple · 눈 amethyst purple · 체형 petite_curvy · 피부 pale
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 |
+| 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 살짝 내려간 |
+| 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 dusky purple |
+| 인상 | 20대 중반 · 아련함 · 눈 amethyst purple · a soft liner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 pale |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; hooded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
+```
+
+```text
+HAIR: long floating hair (long hair drifting weightlessly around her as if underwater), asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 ```
 
 ### 1014 · 조타구 (Okidogi)
@@ -34145,6 +40504,29 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), no bangs.
 ```
 
+**2안**: 분위기 팜파탈 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 violet · 눈 soft magenta · 체형 petite_voluptuous · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 작고 부드러운 턱끝으로 모이는 V라인 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 violet |
+| 인상 | 20대 중반 · 팜파탈 · 눈 soft magenta · a long winged eyeliner |
+| 체형 · 피부 | 체형 petite_voluptuous · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; broad low bridge nose; straight even lips.
+```
+
+```text
+HAIR: long chignon, parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
+```
+
 ### 1015 · 이야후 (Munkidori)
 
 계열 기준: 이야후 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34180,6 +40562,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), parted bangs.
+```
+
+**2안**: 분위기 팜파탈 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 violet · 눈 rose pink · 체형 hourglass · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 도톰한 입술 |
+| 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 violet |
+| 인상 | 20대 중반 · 팜파탈 · 눈 rose pink · a long winged eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, level outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; full lips.
+```
+
+```text
+HAIR: long chignon, straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is violet, one of the creature's own colours.
 ```
 
 ### 1016 · 기로치 (Fezandipiti)
@@ -34219,6 +40624,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: very long ringlet curls, asymmetric bangs.
 ```
 
+**2안**: 분위기 팜파탈 · 머리 물방울 끝 머리(곧은 결) · 머리색 pastel pink · 눈 amethyst purple · 체형 lean_toned · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 긴 얼굴 · 폭 좁은 얼굴 · 보통 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입이 작은 |
+| 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 pastel pink |
+| 인상 | 20대 중반 · 팜파탈 · 눈 amethyst purple · a long winged eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, level outer corners, average spacing; heavy upper lids; thin straight brows; straight slender bridge nose; small mouth.
+```
+
+```text
+HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
+```
+
 ### 1017 · 오거폰 (Ogerpon)
 
 계열 기준: 오거폰 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34252,6 +40680,29 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 
 ```text
 HAIR: very long half-up, curtain bangs.
+```
+
+**2안**: 분위기 수줍음 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 pale green · 눈 emerald green · 체형 curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 볼살이 통통한 앳된 얼굴(성인) · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 윗입술이 M자인 |
+| 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 머리색 pale green |
+| 인상 | 20대 중반 · 수줍음 · 눈 emerald green · no eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; balanced jawline; narrow eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; M-shaped upper lip.
+```
+
+```text
+HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is pale green, one of the creature's own colours.
 ```
 
 ### 1018 · 브리두라스 (Archaludon)
@@ -34291,6 +40742,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: long asymmetric cut, asymmetric bangs.
 ```
 
+**2안**: 분위기 냉미녀 · 머리 해파리컷(곧은 결) · 머리색 yellow · 눈 steel blue · 체형 busty_slender · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 넓고 묵직한 턱끝 · 광대 광대가 높고 도드라진 |
+| 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 yellow |
+| 인상 | 20대 중반 · 냉미녀 · 눈 steel blue · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 busty_slender · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; high prominent cheekbones; open rounded eyes, small size, level outer corners, close-set; long thick lashes; angled brows; balanced nose; straight even lips.
+```
+
+```text
+HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is yellow, one of the creature's own colours.
+```
+
 ### 1019 · 과미드라 (Hydrapple)
 
 계열 기준: 과사삭벌레 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34326,6 +40800,29 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 
 ```text
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
+```
+
+**2안**: 분위기 영리함 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 honey-gold · 체형 willowy_curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 길고 턱선이 또렷한 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
+| 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
+| 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 indigo blue |
+| 인상 | 20대 중반 · 영리함 · 눈 honey-gold · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, level outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; cat-like mouth.
+```
+
+```text
+HAIR: long triple ponytails (three high ponytails fanning out), curtain bangs.
+```
+
+```text
+HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 ```
 
 ### 1020 · 꿰뚫는화염 (Gouging Fire)
@@ -34365,6 +40862,29 @@ FACE (her own structure, not the style's default face): sharp face, wide width; 
 HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp points), choppy bangs.
 ```
 
+**2안**: 분위기 도발 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 gray · 눈 emerald green · 체형 curvy · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 길고 세련된 얼굴형 · 길이 긴 얼굴 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
+| 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 gray |
+| 인상 | 20대 중반 · 도발 · 눈 emerald green · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; narrow eyes, small size, level outer corners, average spacing; heavy upper lids; thick low brows; prominent defined nose; thin lips.
+```
+
+```text
+HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), parted bangs.
+```
+
+```text
+HAIR COLOR: her hair is gray, one of the creature's own colours.
+```
+
 ### 1021 · 날뛰는우레 (Raging Bolt)
 
 계열 기준: 날뛰는우레 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34400,6 +40920,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: long wolf cut, choppy bangs.
+```
+
+**2안**: 분위기 도발 · 머리 사자 갈기(웨이브·곱슬) · 머리색 light blue · 눈 pale ice-blue · 체형 lean_toned · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 보통 · 아래로 갈수록 좁아지는 턱끝 |
+| 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 light blue |
+| 인상 | 20대 중반 · 도발 · 눈 pale ice-blue · a sharp winged eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; fox eyes, small size, upturned outer corners, average spacing; angled brows; balanced nose; straight even lips.
+```
+
+```text
+HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is light blue, one of the creature's own colours.
 ```
 
 ### 1022 · 무쇠암석 (Iron Boulder)
@@ -34439,6 +40982,29 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: medium asymmetric cut, face-framing side locks.
 ```
 
+**2안**: 분위기 영리함 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 copper · 체형 lean_toned · 피부 bronze
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 부드럽고 둥근 얼굴형 · 길이 짧은 얼굴 · 폭 넓은 얼굴 · 보통 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 얇은 입술 |
+| 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
+| 인상 | 20대 중반 · 영리함 · 눈 copper · a thin, neat eyeliner |
+| 체형 · 피부 | 체형 lean_toned · 피부 bronze |
+
+```text
+FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; narrow eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; thin lips.
+```
+
+```text
+HAIR: short undercut, choppy bangs.
+```
+
+```text
+HAIR COLOR: her hair is black, one of the creature's own colours.
+```
+
 ### 1023 · 무쇠감투 (Iron Crown)
 
 계열 기준: 무쇠감투 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34474,6 +41040,29 @@ FACE (her own structure, not the style's default face): sharp face, slightly lon
 
 ```text
 HAIR: medium undercut, no bangs.
+```
+
+**2안**: 분위기 냉미녀 · 머리 칼날 직선 머리(곧은 결) · 머리색 magenta pink · 눈 honey-gold · 체형 hourglass · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 광대가 넓고 턱끝으로 곧게 좁아지는 역삼각형 · 길이 보통 · 폭 넓은 얼굴 · 보통 |
+| 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
+| 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
+| 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 magenta pink |
+| 인상 | 20대 중반 · 냉미녀 · 눈 honey-gold · a thin, cold eyeliner |
+| 체형 · 피부 | 체형 hourglass · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; narrow eyes, small size, level outer corners, average spacing; heavy upper lids; angled brows; prominent defined nose; straight even lips.
+```
+
+```text
+HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
+```
+
+```text
+HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 ```
 
 ### 1024 · 테라파고스 (Terapagos)
@@ -34513,6 +41102,29 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 ```
 
+**2안**: 분위기 새침 · 애교 · 머리 바위 단층 머리(층 낸 컷) · 머리색 cyan · 눈 silver · 체형 curvy · 피부 medium
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 턱선과 골격이 날카로운 얼굴형 · 길이 보통 · 폭 보통 · 각지고 또렷한 턱 · 광대 광대 아래가 살짝 패인 갸름한 볼 |
+| 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 보통 |
+| 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 cyan |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 silver · a soft flick of eyeliner |
+| 체형 · 피부 | 체형 curvy · 피부 medium |
+
+```text
+FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; thick low brows; balanced nose; medium lips.
+```
+
+```text
+HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), side-swept bangs.
+```
+
+```text
+HAIR COLOR: her hair is cyan, one of the creature's own colours.
+```
+
 ### 1025 · 복숭악동 (Pecharunt)
 
 계열 기준: 복숭악동 · 설계: 직접 쓴 설계 · 새 경장에 적용
@@ -34548,4 +41160,27 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 
 ```text
 HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — real hair, not liquid), long side bangs covering one eye.
+```
+
+**2안**: 분위기 섹시 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 white · 눈 charcoal grey · 체형 petite_curvy · 피부 olive
+
+| 2안 | 설계 |
+|---|---|
+| 윤곽 | 짧고 응축된 얼굴형 · 길이 보통 · 폭 좁은 얼굴 · 턱끝이 뒤로 물러난 · 광대 볼이 부드럽고 통통한 |
+| 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
+| 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 도톰한 입술 |
+| 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 white |
+| 인상 | 20대 중반 · 섹시 · 눈 charcoal grey · a smoky winged eyeliner |
+| 체형 · 피부 | 체형 petite_curvy · 피부 olive |
+
+```text
+FACE (her own structure, not the style's default face): compact face, narrow width; receding soft chin; soft full cheeks; double-lidded eyes, large size, level outer corners, average spacing; straight medium brows; balanced nose; full lips.
+```
+
+```text
+HAIR: side-shaved long hair, asymmetric bangs.
+```
+
+```text
+HAIR COLOR: her hair is white, one of the creature's own colours.
 ```

@@ -58,6 +58,15 @@ const GENERATOR = 'https://polos0117.github.io/pkm-atelier/prompt.html';
 const HUB = 'https://polos0117.github.io/prompt.html?a=pkm';
 const TREE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'casual-tree.json'), 'utf8'));
 const TREE2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'casual-tree-v2.json'), 'utf8'));
+/* 고른 안의 머리색(2026-11-29 우리 2안 — 설계표 pick 이 2 면 alt.hair_color 글, lib/prompt-state.js designOf). 1안은 없음 — 머리 hue 는 도감 색(lib/casual-plan.js hairHue) */
+let FACES = null;
+function hairOf(cardRow, faces) {   /* faces — 설계표 faces(검사가 고른 안을 넣어 볼 때), 없으면 data/face-design.json */
+  try { FACES = FACES || JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'face-design.json'), 'utf8')).faces || {}; } catch (e) { FACES = {}; }
+  const ST = require(path.join(ROOT, 'lib', 'prompt-state.js')), f = (faces || FACES)[String(cardRow.no)];
+  const d = f && ST.designOf(f, ST.pickOf(f, 'light'));
+  return (d && d.hair_color) || undefined;
+}
+const subjectOf = (cardRow, faces) => Object.assign({ gen: cardRow.gen, color: cardRow.color }, hairOf(cardRow, faces) ? { hair: hairOf(cardRow, faces) } : {});
 
 function args(argv) {
   const o = { v2: true, cards: [], avoid: [], refill: [], keep: {}, repos: ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'].map(n => path.join(ROOT, '..', n)) };   // [1] 이 장부·예약 자리
@@ -123,7 +132,7 @@ function ownStep(o, card, cardRow) {
   const same = line ? Object.entries(OWN.cards).filter(([k, c]) => k !== card && c.line === line && ((c.worlds || {}).all || {}).preset === mine.preset).map(([k]) => k) : [];
   if (same.length && !(!o.ownLevel && ownDone(o, card))) return { note: n + ' ✗ 캐릭터만의 컷 — 같은 계열 ' + same.join(' · ') + ' 와 같은 구도(' + mine.preset + ') · data/casual-own.json 을 고친다 · 건너뜀', bad: true };
   if (!o.ownLevel && ownDone(o, card)) return { note: n + ' ◇ 캐릭터만의 컷 — 이미 있다(등록부 · 기록) · 건너뜀 (다시 지으려면 --own-level)', done: true };
-  try { return { cut: P.ownCutV2({ tree: TREE, tree2: TREE2, subject: { gen: cardRow.gen, color: cardRow.color }, own: OWN, card, level: o.ownLevel, seed: [o.seed || o.session || 'plan', card].join('|') }) }; }
+  try { return { cut: P.ownCutV2({ tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), own: OWN, card, level: o.ownLevel, seed: [o.seed || o.session || 'plan', card].join('|') }) }; }
   catch (e) { if (!/^casual-plan own/.test(e.message)) throw e; return { note: n + ' ✗ 캐릭터만의 컷을 못 지었다 — ' + e.message.replace(/^casual-plan own: /, ''), bad: true }; }
 }
 /* ══ 게임 코스프레(2026-11-15) — 목록 data/game-cosplay.json · 세 공방이 쓴 것(한 번 읽어 o 에 둔다).
@@ -245,7 +254,7 @@ function planBatch(o, S, entries, look, cards, attempt) {
     /* 게임 코스프레 — 쓴 기록 + 예약 + 이 배치에서 앞 카드가 고른 것 */
     const gc = cosplayOf(o, entries);
     if (gc) for (const b of batch) batchCosplay(gc, b.card, b.cuts);
-    const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: { gen, color: cardRow.color }, entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
+    const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
     batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), refill: refill || undefined, cuts: p.cuts, why: p.why, claims: p.claims });
   }
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
@@ -431,4 +440,4 @@ if (require.main === module) {
     process.stdout.write((o.json ? JSON.stringify(res.plan, null, 1) : show(o, res) + (o.reserve ? '\n예약 ' + (o.push ? '— push 했다. 이제 생성한다' : '— 그림 저장소에 그 파일만 commit·push 한 뒤 생성한다') : o.ownOnly ? '\n(캐릭터만의 컷은 예약이 없다 — 90번은 장부에 안 센다)' : '\n(예약 안 함 — --reserve --push 로 적는다)')) + '\n');
   } catch (e) { process.stderr.write('✗ ' + e.message + '\n'); process.exit(1); }
 }
-module.exports = { args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList };
+module.exports = { args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };

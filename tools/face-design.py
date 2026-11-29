@@ -7,6 +7,9 @@
     python3 tools/face-design.py relong                             # 긴 얼굴 특징을 셋 이상 겹친 종만 얼굴 값을 다시 고른다(2026-11-09)
     python3 tools/face-design.py spread                             # 체형 · 피부(그림 없는 진화 가족) · 앞머리 나누기(2026-11-16)
     python3 tools/face-design.py reface                             # 외형 문구 늘리기(2026-11-29, core v9 의 pkm 판) — 그림 없는 종만 비슷한 옛 값을 새 값으로 · 광대 · 눈매 디테일
+    python3 tools/face-design.py alt [--card <이름> …] [--redo]       # 우리 2안(2026-11-29) — 그림 없는 종에 2안을 alt 칸에(그림 있는 종은 --card 로 다시 그릴 때만)
+    python3 tools/face-design.py pick <이름> <1|2>                   # 세계컷 여섯 장에서 고른 안 — 2 면 pick {light: 2}(생성기 · 지시문 묶음 · 일상컷이 2안을 쓴다)
+    python3 tools/face-design.py picks [--repos img-repo,img-repo-2,…] [--dry]   # 그림 저장소 ① 기록(generation.design ours2 · 저장값 design 2)으로 pick 맞추기 — 등록 워크플로가 돌린다(GPT 세션 길)
     python3 tools/face-design.py --check                            # 쓰지 않고 규칙만 본다(검사가 부른다)
 
 값은 생성기의 얼굴 항목(lib/prompt-spec.js 의 PARAM_DEFS, group face)의 열쇠 그대로다 — 생성기가 그대로 싣는다.
@@ -17,10 +20,10 @@
   - 1,025종 어느 둘도 다섯 묶음 가운데 넷 이상이 같으면 안 된다(둘 이상 다르다).
 겹치면 점수를 가장 적게 잃는 다음 후보로 옮기고, 무엇을 왜 옮겼는지 adjusted 에 적는다.
 """
-import argparse, datetime, heapq, json, os, re, subprocess, sys
+import argparse, datetime, heapq, itertools, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DATA = os.path.join(ROOT, 'data', 'face-design.json')
+DATA = os.environ.get('PKM_FACE_DESIGN') or os.path.join(ROOT, 'data', 'face-design.json')   # PKM_FACE_DESIGN — 검사가 설계표 사본으로 돌릴 때(저장소 자료를 고치지 않게)
 DOC = os.path.join(ROOT, 'docs', 'CHARACTER_FACE_DESIGNS.md')
 
 GROUPS = [('윤곽', ['face shape', 'face length', 'face width', 'jaw & chin', 'cheeks']),
@@ -1096,6 +1099,8 @@ def reface():
     for (k, v), x in sorted(cnt.items(), key=lambda kv: (kv[0][0], -kv[1])): print(f'  {name[k]} {ko[k][v]} {x}')
 
 
+
+
 def groups(t):
     return tuple(tuple(t[k] for k in ks) for _, ks in GROUPS)
 
@@ -1323,6 +1328,7 @@ def check(data=None, quiet=False):
     bad += check_hair(faces, cards, img, hair_spec(), quiet)
     bad += check_impression(faces, quiet)
     bad += check_look(faces, cards, img, quiet)
+    bad += check_alt(faces, cards, img, keys, opts, quiet)
     if not quiet:
         print(f'[검사] {len(faces)}종 · 서로 다른 얼굴 {len(set(G.values()))} · 넷 이상 같은 쌍 {near} · 문제 {len(bad)}')
         for b in bad[:30]: print('  ' + b)
@@ -1415,30 +1421,40 @@ def design_impression(cards, J, prev=None):
     used = {v: 0 for v in vibes}
     out, pre = {}, []
     for c in sorted(cards, key=lambda x: x['no']):
-        sc = {v: 0.0 for v in vibes}; cues = []
-        for i, t in enumerate([c.get('element'), c.get('element2')]):
-            for v, w in IMP_TYPE.get(t or '', {}).items(): sc[v] += w * (1 if i == 0 else .5)
-        if c.get('element'): cues.append('타입 ' + c['element'] + ('/' + c['element2'] if c.get('element2') else ''))
-        st = c.get('stats') or []
-        if len(st) == 6:
-            k = max(range(6), key=lambda i: st[i])
-            for v, w in IMP_STAT[k].items(): sc[v] += w
-            cues.append('능력치 ' + ['HP', '공격', '방어', '특공', '특방', '스피드'][k])
-        stage = stage_of(c, by)
-        if stage in ('final',): sc['regal'] += .6; sc['elegant'] += .6; sc['cool'] += .2; sc['haughty'] += .5; sc['seductive'] += .3; sc['femme_fatale'] += .2
-        if stage == 'basic': sc['cheerful'] += .4; sc['shy'] += .3; sc['playful'] += .3; sc['coquettish'] += .3
-        if stage == 'basic':   # 처음 단계(아기 · 애벌레 · 고치)에는 무르익은 분위기를 덜 준다(2026-11-23)
-            for v in ('femme_fatale', 'seductive', 'decadent', 'haughty'): sc[v] -= .7
-        if stage == 'middle': sc['sassy'] += .3; sc['provocative'] += .2
-        if c.get('rare'): sc['regal'] += 1.5; sc['haughty'] += 1; sc['mysterious'] += .4; cues.append('희귀')
-        for rx, name, w in IMP_TEXT:
-            if re.search(rx, c.get('text') or ''):
-                for v, x in w.items(): sc[v] += x
-                cues.append('도감 글 ' + name)
-        for v in vibes: sc[v] += h01(c['name'] + '|' + v) * .3   # 같은 점수를 고르게 가른다
+        sc, cues, stage = imp_score(c, by, vibes)
         if (prev or {}).get(str(c['no'])) in sc: sc[prev[str(c['no'])]] += IMP_KEEP   # 있던 분위기를 조금 더 — 새 분위기가 뚜렷이 앞설 때만 바꾼다(2026-11-23)
         order = sorted(vibes, key=lambda v: -sc[v])
         pre.append((c, sc, order, cues, stage))
+    return assign_impression(cards, pre, vibes, caps, used, out)
+
+
+def imp_score(c, by, vibes):
+    """한 종의 분위기 점수(design_impression 과 2안 alt 가 같이 쓴다) — 타입(둘째 타입은 반) · 가장 높은 능력치 · 진화 단계 · 희귀 · 도감 글 · 이름 해시"""
+    sc = {v: 0.0 for v in vibes}; cues = []
+    for i, t in enumerate([c.get('element'), c.get('element2')]):
+        for v, w in IMP_TYPE.get(t or '', {}).items(): sc[v] += w * (1 if i == 0 else .5)
+    if c.get('element'): cues.append('타입 ' + c['element'] + ('/' + c['element2'] if c.get('element2') else ''))
+    st = c.get('stats') or []
+    if len(st) == 6:
+        k = max(range(6), key=lambda i: st[i])
+        for v, w in IMP_STAT[k].items(): sc[v] += w
+        cues.append('능력치 ' + ['HP', '공격', '방어', '특공', '특방', '스피드'][k])
+    stage = stage_of(c, by)
+    if stage in ('final',): sc['regal'] += .6; sc['elegant'] += .6; sc['cool'] += .2; sc['haughty'] += .5; sc['seductive'] += .3; sc['femme_fatale'] += .2
+    if stage == 'basic': sc['cheerful'] += .4; sc['shy'] += .3; sc['playful'] += .3; sc['coquettish'] += .3
+    if stage == 'basic':   # 처음 단계(아기 · 애벌레 · 고치)에는 무르익은 분위기를 덜 준다(2026-11-23)
+        for v in ('femme_fatale', 'seductive', 'decadent', 'haughty'): sc[v] -= .7
+    if stage == 'middle': sc['sassy'] += .3; sc['provocative'] += .2
+    if c.get('rare'): sc['regal'] += 1.5; sc['haughty'] += 1; sc['mysterious'] += .4; cues.append('희귀')
+    for rx, name, w in IMP_TEXT:
+        if re.search(rx, c.get('text') or ''):
+            for v, x in w.items(): sc[v] += x
+            cues.append('도감 글 ' + name)
+    for v in vibes: sc[v] += h01(c['name'] + '|' + v) * .3   # 같은 점수를 고르게 가른다
+    return sc, cues, stage
+
+
+def assign_impression(cards, pre, vibes, caps, used, out):
     # 상한이 있는 분위기는 그 분위기가 가장 뚜렷한 종(첫째 · 둘째 점수 차가 큰 종)부터 자리를 준다 — 도감 번호 차례면 앞 세대가 자리를 다 썼다
     pick = {}
     for c, sc, order, cues, stage in sorted(pre, key=lambda x: -(x[1][x[2][0]] - x[1][x[2][1]])):
@@ -1696,6 +1712,396 @@ def check_look(faces, cards, img, quiet=False):
         print(f'[체형 · 피부] 체형 {nb}종 · 피부 {ns}종 · 문제 {len(bad)}')
     return bad
 
+
+# ── 우리 2안(2026-11-29) ───────────────────────────────────────────────────────────
+# 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」 · 「A1 추천대로 · A2 … 원소랑 포켓몬은 팔렛트 안에서 · A3 추천대로 · A4 추천대로 · A5 1안도 남기는식으로」.
+# 같은 종의 둘째 설계 — 1안(faces[번호] 의 face · hair · impression · skin · body)은 그대로 두고 옆 칸 alt 에 1안과 다른 값만 적는다:
+#   얼굴 열세 칸 모두(빈 칸인 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(다른 묶음) · 앞머리 · 머리색(그 종의 색 가운데 1안 메인색이 아닌 것 — lib/prompt-anthro.js creatureColours)
+#   · 분위기 · 눈색(그 종의 색에서) · 피부 · 체형(같은 진화 가족은 같게). 나이 · 화풍 · 원작 특징 · 노출 · 구도는 같다. 실루엣은 지시문 묶음이 정한다(settings light.mecha_alt).
+# 정하는 것은 규칙이다(종 이름 해시 + 원작 단서 점수) — 손으로 쓰지 않는다. 1안의 규칙(어울리지 않는 조합 · 긴 얼굴 · 광대 · 눈매 디테일 · 분위기 · 머리 길이와 앞머리 · 남성 전용 머리 ·
+# 상한)을 그대로 지키고, 2안 얼굴도 「다른 얼굴」 로 센다 — 1,025종 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열은 셋 이상 다르다.
+# 그림 없는 종(data/img.json 에 없는 종)만 받는다. 그림 있는 종은 사용자가 다시 그리자고 할 때 alt --card <이름> 으로.
+# 고른 안은 pick {light: 2}(python3 tools/face-design.py pick <이름> 2) — 생성기 · 지시문 묶음 · 일상컷이 그 안을 쓴다(lib/prompt-state.js designOf).
+ALT_DATE = '2026-11-29'
+ALT_WORLD = 'light'
+ALT_EYES = dict(IMP_EYES, orange=['tangerine orange', 'copper'], teal=['teal', 'aqua blue'])
+HUE_EYES = {'pink': 'pink', 'red': 'red', 'orange': 'orange', 'yellow': 'yellow', 'green': 'green', 'teal': 'teal', 'blue': 'blue', 'purple': 'purple',
+            'brown': 'brown', 'black': 'black', 'white': 'white', 'grey': 'gray'}
+ALT_FACE_CAP = {'face shape': .2, 'jaw & chin': .22, 'eye shape': .17}
+
+
+def colour_spec(cards, app):
+    """종마다 그 종의 색(lib/prompt-anthro.js creatureColours — 2안 · GPT 머리색 범위)과 1안 머리 hue(mainHue)"""
+    rows = [{'no': c['no'], 'color': c.get('color') or '', 'series': ' / '.join(t for t in [c.get('element'), c.get('element2')] if t)} for c in cards]
+    js = ("global.window=global;require('./lib/prompt-spec.js');require('./lib/prompt-anthro.js');const P=window.AtelierPrompt;"
+          "const R=JSON.parse(require('fs').readFileSync(0,'utf8'));const out={};"
+          "for(const r of R.rows){const st={sourceAppearance:R.app[r.no],cardColor:r.color,series:r.series};out[r.no]={pool:P.creatureColours(st),main:P.mainHue(st)};}"
+          "process.stdout.write(JSON.stringify(out))")
+    got = subprocess.run(['node', '-e', js], cwd=ROOT, input=json.dumps({'rows': rows, 'app': {str(c['no']): app.get(str(c['no'])) for c in cards}}),
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(got)
+
+
+def alt_body1(c, f, L):
+    """1안 체형 열쇠 — 손으로 정한 CARD_BODY → 설계표 body → 없으면 CARD_FIGURE(모래시계 쪽 글이라 hourglass 로 센다)"""
+    return L['card'].get(c['name']) or f.get('body') or 'hourglass'
+
+
+def merged(f):
+    """1안 위에 alt 를 덮은 2안(lib/prompt-state.js designOf 와 같은 일)"""
+    a = f.get('alt') or {}
+    out = dict(f)
+    out['face'] = {**f['face'], **(a.get('face') or {})}
+    if a.get('hair'): out['hair'] = dict(a['hair'])
+    out['impression'] = {**(f.get('impression') or {}), **(a.get('impression') or {})}
+    for k in ('skin', 'body', 'hair_color'):
+        if a.get(k): out[k] = a[k]
+    return out
+
+
+def all_faces(faces):
+    """1안 + 2안 얼굴 — (번호, 안, 얼굴)"""
+    out = []
+    for no, f in faces.items():
+        out.append((no, 1, f['face']))
+        if f.get('alt'): out.append((no, 2, merged(f)['face']))
+    return out
+
+
+def alt(names=None, redo=False):
+    keys, opts, ko, name = spec()
+    cards, app, img = load_inputs()
+    H, J, L = hair_spec(), imp_spec(), look_spec()
+    data = json.load(open(DATA)); faces = data['faces']
+    by = {c['name']: c for c in cards}
+    root = lines_of(cards)
+    line = {}
+    for c in cards: line.setdefault(root[c['name']], []).append(str(c['no']))
+    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in img]
+    for c in want:
+        if redo: faces[str(c['no'])].pop('alt', None)
+    want = [c for c in want if not faces[str(c['no'])].get('alt')]
+    if not want:
+        print('[2안] 새로 만들 종이 없다'); return
+    COL = colour_spec(cards, app)
+    vibes = list(J['vibes'])
+    n_alt = sum(1 for f in faces.values() if f.get('alt')) + len(want)
+    # ── 얼굴 겹침 — 1안 전부 + 이미 있는 2안을 「다른 얼굴」 로 센다
+    taken, four = set(), [set() for _ in GROUPS]
+    def add_face(t):
+        g = groups(t); taken.add(g)
+        for i in range(len(GROUPS)): four[i].add(tuple(x for j, x in enumerate(g) if j != i))
+    for _, _, t in all_faces(faces): add_face(t)
+    used = {k: {} for k in ALT_FACE_CAP}; vused = {v: 0 for v in vibes}; hcnt = {}
+    for f in faces.values():
+        if f.get('alt'):
+            m = merged(f)
+            for k in ALT_FACE_CAP: used[k][m['face'][k]] = used[k].get(m['face'][k], 0) + 1
+            vused[m['impression']['vibe']] = vused.get(m['impression']['vibe'], 0) + 1
+        for h in [f.get('hair') or {}] + ([f['alt']['hair']] if f.get('alt') else []):
+            if h.get(HS): hcnt[h[HS]] = hcnt.get(h[HS], 0) + 1
+    capn = {k: max(2, int(n_alt * v)) for k, v in ALT_FACE_CAP.items()}
+    vcap = {v: max(2, int(n_alt * IMP_CAP_VIBE.get(v, IMP_CAP)) + 1) for v in vibes}
+    hcap = hair_caps(len(cards) + n_alt)
+    # ── 체형 · 피부는 진화 가족마다 하나(1안 규칙과 같이)
+    fam_look = {}
+    for f in faces.values():
+        if f.get('alt') and (f['alt'].get('body') or f['alt'].get('skin')): fam_look.setdefault(root[f['name']], (f['alt'].get('body'), f['alt'].get('skin')))
+    bused, sused = {}, {}
+    def fam_pick(c):
+        r = root[c['name']]
+        if r in fam_look: return fam_look[r]
+        ms = [c2 for c2 in cards if root[c2['name']] == r]
+        rep = rep_of(ms); f = faces[str(c['no'])]
+        b1 = alt_body1(c, f, L)
+        sc, _ = body_score(rep)
+        bod = [b for b in sorted(sc, key=lambda b: -sc[b]) if b != b1 and not (b1 == 'hourglass' and b == 'hourglass') and (b != 'strong_curvy' or strong_ok(ms))]
+        bcap = max(3, int(n_alt * BODY_CAP) + 1)
+        k = sum(1 for m in ms if m in want)   # 상한은 종 수로 센다(1안 spread 와 같이)
+        body = next((b for b in bod if bused.get(b, 0) + k <= bcap), bod[0])
+        s1 = f.get('skin')
+        ssc, _ = skin_score(rep, L['skin'])
+        sk = [v for v in sorted(ssc, key=lambda v: -ssc[v]) if v != s1]
+        scap = max(3, int(n_alt * SKIN_CAP) + 1)
+        skin = next((v for v in sk if sused.get(v, 0) + k <= scap), sk[0])
+        bused[body] = bused.get(body, 0) + k; sused[skin] = sused.get(skin, 0) + k
+        fam_look[r] = (body, skin)
+        return fam_look[r]
+    made = 0
+    for c in want:
+        no = str(c['no']); f = faces[no]; f1 = f['face']; imp1 = f.get('impression') or {}
+        seed = c['name'] + '|alt'
+        # 분위기 — 1안과 다르게, 2안끼리 상한
+        sc, _, _ = imp_score(c, by, vibes)
+        for v in vibes: sc[v] += h01(seed + '|' + v) * .6
+        vorder = [v for v in sorted(vibes, key=lambda v: -sc[v]) if v != imp1.get('vibe')]
+        vibe = next((v for v in vorder if vused.get(v, 0) < vcap[v]), vorder[0])
+        # 얼굴 — 열세 칸 모두 1안과 다르게(빈 칸은 비어도 된다). 원작 단서 점수 + 이름 해시, 분위기에 안 맞는 값은 뺀다
+        fsc, why = score(c, app.get(no), keys, opts)
+        for k in keys:
+            for o in opts[k]:
+                fsc[k][o] += h01(seed + '|' + k + '|' + o) * .8
+                if o and k in OPTIONAL: fsc[k][o] += .7
+                if vibe in VIBE_LIKE.get(o, ()): fsc[k][o] += .6
+        def allowed(k, o):
+            if o == f1[k] and not (k in OPTIONAL and o == ''): return False
+            if vibe in VIBE_NOT.get(o, ()): return False
+            return True
+        ranked = {k: [o for o in sorted(opts[k], key=lambda o: -fsc[k][o]) if allowed(k, o)] for k in keys}
+        mates = [x for x in line[root[c['name']]] if x != no]
+        mate_faces = [t for m in mates for _, _, t in all_faces({m: faces[m]})]
+        def cheek_ok(t, gk):   # 광대는 윤곽 묶음, 눈매 디테일은 눈 묶음에서만 본다(reface 와 같은 규칙 — 분위기 · 얼굴형)
+            ck, dt = (t['cheeks'] if 'cheeks' in gk else ''), (t['eye detail'] if 'eye detail' in gk else '')
+            if ck:
+                pool = CHEEK_OF.get(t['face shape'], [])
+                if vibe in SOFT_V and 'soft full cheeks' in pool: pool = ['soft full cheeks']
+                elif vibe in SHARP_V: pool = [x for x in pool if x != 'soft full cheeks']
+                if ck not in pool: return False
+            if dt and vibe in SOFT_V and dt != 'soft plump aegyo-sal fold under the eyes': return False
+            if dt and vibe in LIDS_V and dt not in ('heavy upper lids', 'long thick lashes'): return False
+            return True
+        # 어울림 규칙(compatible)은 묶음 안에서만 걸린다(윤곽 · 눈) — 묶음마다 맞는 조합을 점수 차례로 늘어놓고, 다섯 묶음의 차례 번호로 찾는다
+        glist = []
+        for _, gk in GROUPS:
+            rows = []
+            for combo in itertools.product(*[ranked[k] for k in gk]):
+                t = dict(f1, **dict(zip(gk, combo)))
+                if compatible(t) and cheek_ok(t, gk): rows.append((sum(fsc[k][v] for k, v in zip(gk, combo)), dict(zip(gk, combo))))
+            rows.sort(key=lambda r: (-r[0], tuple(r[1].values())))
+            glist.append(rows)
+        assert all(glist), ('2안 묶음에 맞는 조합이 없다', c['name'])
+        def ok(t, capped):
+            g = groups(t)
+            if g in taken: return False
+            if any(tuple(x for j, x in enumerate(g) if j != i) in four[i] for i in range(len(GROUPS))): return False
+            if capped and any(used[k].get(t[k], 0) >= capn[k] for k in ALT_FACE_CAP): return False
+            return all(diff(g, groups(m)) >= LINE_MIN for m in mate_faces)
+        chosen = None
+        G = len(glist)
+        for capped in (True, False):
+            heap, seen = [(0.0, (0,) * G)], set()
+            while heap and len(seen) < 200000:
+                cost, idx = heapq.heappop(heap)
+                if idx in seen: continue
+                seen.add(idx)
+                t = {}
+                for gi, i in enumerate(idx): t.update(glist[gi][i][1])
+                t = {k: t[k] for k in keys}
+                if ok(t, capped): chosen = t; break
+                for a in range(G):
+                    if idx[a] + 1 < len(glist[a]):
+                        n = list(idx); n[a] += 1; n = tuple(n)
+                        if n not in seen: heapq.heappush(heap, (sum(glist[b][0][0] - glist[b][n[b]][0] for b in range(G)), n))
+            if chosen: break
+        assert chosen, ('2안 얼굴을 못 찾았다', c['name'])
+        add_face(chosen)
+        for k in ALT_FACE_CAP: used[k][chosen[k]] = used[k].get(chosen[k], 0) + 1
+        vused[vibe] = vused.get(vibe, 0) + 1
+        # 머리 — 헤어스타일은 1안과 다른 묶음, 앞머리도 다르게. 같은 계열(1안 · 2안) 머리와 똑같지 않게, 상한(1안 + 2안)
+        h1 = f.get('hair') or {}
+        dep, cur = 0, c
+        while cur.get('from') in by and dep < 9: cur = by[cur['from']]; dep += 1
+        hsc, hwhy = hair_score(c, app.get(no), dep, not c.get('to'), H)
+        mate_hair = [hair_triple(h) for m in mates for h in [faces[m].get('hair') or {}] + ([faces[m]['alt']['hair']] if faces[m].get('alt') else []) if h.get(HS)]
+        cands = []
+        for s in H['female'][HS]:
+            if s == h1.get(HS): continue
+            for Ln in HAIR_LEN[s]:
+                for b in BANGS_OK.get(s, H['opts'][HB]):
+                    if h1.get(HB) and b == h1[HB]: continue
+                    v = hsc[HS][s] + hsc[HL][Ln] + hsc[HB][b] + h01(seed + '|' + s + '|' + Ln + '|' + b) * 1.2 - 1.5 * hcnt.get(s, 0) / max(1, (len(cards) + n_alt) / len(H['female'][HS]))
+                    if h1.get(HS) and hair_fam(s) == hair_fam(h1[HS]): v -= 3
+                    cands.append((v, {HS: s, HL: Ln, HB: b}))
+        cands.sort(key=lambda x: (-x[0], hair_triple(x[1])))
+        hair = None
+        for strict in (True, False):
+            for v, t in cands:
+                capk = hcap['bob' if t[HS] == 'bob' else 'all']
+                if hcnt.get(t[HS], 0) >= capk: continue
+                if hair_triple(t) in mate_hair: continue
+                if strict and h1.get(HS) and hair_fam(t[HS]) == hair_fam(h1[HS]): continue
+                hair = t; break
+            if hair: break
+        assert hair, ('2안 머리를 못 찾았다', c['name'])
+        hcnt[hair[HS]] = hcnt.get(hair[HS], 0) + 1
+        # 머리색 — 그 종의 색에서 1안 메인색(hue)이 아닌 것. 없으면 같은 hue 의 다른 결
+        col = COL[no]
+        pool = [x for x in col['pool'] if x['hue'] != col['main']]
+        if not pool: pool = [x for x in col['pool'] if x['en'] != col['main']]
+        hce = pool[int(h01(seed + '|hair colour') * len(pool)) % len(pool)]; hc = hce['en']
+        # 눈색 — 그 종의 색 hue 의 눈 낱말(IMP_EYES 와 같은 표 + 주황 · 청록), 1안 눈색 · 1안 눈 hue 는 피하고 2안 머리 hue 와도 되도록 다르게
+        e1 = imp1.get('eyes', ''); hue1 = c.get('color') or ''
+        tiers = [[], [], []]
+        for x in col['pool']:
+            key = HUE_EYES.get(x['hue'])
+            for e in ALT_EYES.get(key, []) if key else []:
+                if e == e1: continue
+                t = 0 if key != hue1 and x['hue'] != hce['hue'] else 1 if key != hue1 else 2
+                if e not in tiers[t]: tiers[t].append(e)
+        for e in ALT_EYES.get(hue1, []):
+            if e != e1 and all(e not in tt for tt in tiers): tiers[2].append(e)
+        pool_e = next(tt for tt in tiers + [['warm hazel']] if tt)
+        eyes = pool_e[int(h01(seed + '|eyes') * len(pool_e)) % len(pool_e)]
+        body, skin = fam_pick(c)
+        why = (f"2안({ALT_DATE}) — 분위기 {J['vibes'][vibe][0]} · 머리 {H['ko'][HS][hair[HS]]}({FAM_KO.get(hair_fam(hair[HS]), '')}) · 머리색 {hc} · 눈 {eyes} · 체형 {body} · 피부 {skin}")
+        f['alt'] = {'face': {k: v for k, v in chosen.items() if v != f1[k]}, 'hair': hair, 'hair_color': hc,
+                    'impression': {'vibe': vibe, 'eyes': eyes}, 'skin': skin, 'body': body, 'why': why}
+        made += 1
+    with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[2안] 만든 종 {made} · 2안이 있는 종 {sum(1 for f in faces.values() if f.get("alt"))}')
+
+
+def pick(name, variant):
+    """고른 안 — 사용자가 세계컷 여섯 장 가운데 2안(3 · 4번)을 고르면 2, 1안이나 GPT 설계를 고르면 1(칸을 지운다)"""
+    data = json.load(open(DATA)); faces = data['faces']
+    f = next((v for v in faces.values() if v['name'] == name), None)
+    if not f: sys.exit(f'카드가 없다: {name}')
+    if variant == 2:
+        if not f.get('alt'): sys.exit(f'{name} 에 2안이 없다 — python3 tools/face-design.py alt --card {name}')
+        f['pick'] = {ALT_WORLD: 2}
+    else:
+        f.pop('pick', None)
+    with open(DATA, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[고른 안] {name} {ALT_WORLD} = {variant}안')
+
+
+IMG_REPOS = ('pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5')
+
+
+def record_pick(r, name):
+    """① 기록 하나(records/<폴더>/light-ui.json)가 말하는 고른 안 — generation.design ours2 · 저장값 design 2 면 2,
+    ours1 · gpt1 · gpt2 · gpt_free · 저장값 design 1 이면 1, 아무 말이 없는 옛 기록은 None(안 센다)"""
+    g = (r.get('generation') or {}).get('design') or r.get('generation_design') or ''
+    st = ((r.get('storage') or {}).get('cards') or {}).get(name) or {}
+    if g == 'ours2': return 2
+    if g in ('ours1', 'gpt1', 'gpt2', 'gpt_free'): return 1
+    if r.get('design') == 2 or st.get('design') == 2: return 2
+    if r.get('design') == 1 or st.get('design') == 1: return 1
+    return None
+
+
+def picks(repos=None, check_only=False):
+    """그림 저장소 기록에서 고른 안 맞추기(2026-11-29 사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」).
+    ① 기록(records/<폴더>/light-ui.json)의 고른 안(record_pick)을 종마다 가장 늦은 기록(폴더 끝 날짜 · 폴더 이름 차례)으로 pick 에 — 2 면 {light: 2}, 1 이면 지운다.
+    GPT 세션 길은 기록만 올리고 설계표를 손대지 않는다 — 등록 워크플로가 이것을 돌린다(--repos img-repo,img-repo-2,…)"""
+    data = json.load(open(DATA)); faces = data['faces']
+    by = {f['name']: f for f in faces.values()}
+    dirs = [os.path.abspath(r) for r in repos if os.path.isdir(r)] if repos else [os.path.join(ROOT, '..', r) for r in IMG_REPOS if os.path.isdir(os.path.join(ROOT, '..', r))]
+    if not dirs: sys.exit('그림 저장소(' + ' · '.join(IMG_REPOS) + ')를 코드 저장소 옆에 받거나 --repos 로 준다')
+    seen = {}
+    for base in dirs:
+        rd = os.path.join(base, 'records')
+        if not os.path.isdir(rd): continue
+        for k in sorted(os.listdir(rd)):
+            f = os.path.join(rd, k, 'light-ui.json')
+            if not os.path.isfile(f): continue
+            try: r = json.load(open(f, encoding='utf-8'))
+            except (ValueError, OSError): continue
+            for name in ((r.get('storage') or {}).get('cards') or {}):
+                v = record_pick(r, name)
+                if v is None or name not in by: continue
+                at = ((re.search(r'(\d{8})(?:-[^/]*)?$', k) or [None, '00000000'])[1], k)
+                seen.setdefault(name, []).append((at, v))
+    out = []
+    for name, lst in sorted(seen.items()):
+        v = max(lst)[1]; f = by[name]
+        if v == 2 and not f.get('alt'): out.append(f'{name} — 2안 그림인데 설계표에 2안이 없다(건너뜀)'); continue
+        if (f.get('pick') or {}).get(ALT_WORLD, 1) != v:
+            out.append(f'{name} — {v}안')
+            if v == 2: f['pick'] = {ALT_WORLD: 2}
+            else: f.pop('pick', None)
+    if not check_only:
+        with open(DATA, 'w', encoding='utf-8') as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print('[고른 안 맞추기' + (' — 대조만' if check_only else '') + '] ' + (' · '.join(out) or '바뀐 것 없음'))
+    return out
+
+
+def check_alt(faces, cards, img, keys, opts, quiet=False):
+    """2안 — 그림 없는 종은 다 있다 · 값은 생성기 열쇠 · 1안과 모든 칸이 다르다 · 1안 + 2안 얼굴 겹침 규칙 · 머리 규칙 · 가족 체형 · 피부 · pick"""
+    bad = []
+    H, J, L = hair_spec(), imp_spec(), look_spec()
+    root = lines_of(cards)
+    for c in cards:
+        no = str(c['no']); f = faces[no]; a = f.get('alt')
+        p = f.get('pick')
+        if p is not None and (p != {ALT_WORLD: 2} or not a): bad.append(f"{c['name']} pick {p} — {{'{ALT_WORLD}': 2}} 이고 2안이 있어야 한다")
+        if not a:
+            if c['name'] not in img: bad.append(f"{c['name']} 그림이 없는데 2안이 없다 — python3 tools/face-design.py alt")
+            continue
+        m = merged(f)
+        for k in keys:
+            if m['face'].get(k) not in opts[k]: bad.append(f"{c['name']} 2안 {k}={m['face'].get(k)} 는 생성기에 없는 값")
+            elif m['face'][k] == f['face'][k] and not (k in OPTIONAL and f['face'][k] == ''): bad.append(f"{c['name']} 2안 {k} 가 1안과 같다")
+        if not compatible(m['face']): bad.append(f"{c['name']} 2안 서로 맞지 않는 조합")
+        h, h1 = a.get('hair') or {}, f.get('hair') or {}
+        if set(h) != set(HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 항목 셋이 다 없다")
+        else:
+            if any(h[k] not in H['opts'][k] or h[k] in H['male'][k] for k in HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 값 {h}")
+            if h[HL] not in HAIR_LEN.get(h[HS], []): bad.append(f"{c['name']} 2안 {h[HS]} 에 맞지 않는 길이 {h[HL]}")
+            if h[HB] not in BANGS_OK.get(h[HS], H['opts'][HB]): bad.append(f"{c['name']} 2안 {h[HS]} 에 맞지 않는 앞머리 {h[HB]}")
+            if h[HS] == h1.get(HS): bad.append(f"{c['name']} 2안 헤어스타일이 1안과 같다")
+            if h1.get(HB) and h[HB] == h1[HB]: bad.append(f"{c['name']} 2안 앞머리가 1안과 같다")
+        if not a.get('hair_color'): bad.append(f"{c['name']} 2안 머리색 없음")
+        im, im1 = a.get('impression') or {}, f.get('impression') or {}
+        if im.get('vibe') not in J['vibes'] or im.get('vibe') == im1.get('vibe'): bad.append(f"{c['name']} 2안 분위기 {im.get('vibe')}")
+        if not im.get('eyes') or im.get('eyes') == im1.get('eyes'): bad.append(f"{c['name']} 2안 눈색 {im.get('eyes')}")
+        if a.get('skin') not in L['skin'] or a.get('skin') == f.get('skin'): bad.append(f"{c['name']} 2안 피부 {a.get('skin')}")
+        if a.get('body') not in BODIES or a.get('body') == alt_body1(c, f, L): bad.append(f"{c['name']} 2안 체형 {a.get('body')}")
+    # 얼굴 겹침 — 1안 + 2안을 다 「다른 얼굴」 로
+    A = [(no, v, groups(t)) for no, v, t in all_faces(faces)]
+    sig = {}
+    for no, v, g in A:
+        if g in sig and v == 2 or g in sig and sig[g][1] == 2: bad.append(f"같은 얼굴 {faces[no]['name']} {v}안 · {faces[sig[g][0]]['name']} {sig[g][1]}안")
+        sig.setdefault(g, (no, v))
+    for i in range(len(GROUPS)):
+        seen = {}
+        for no, v, g in A:
+            k = tuple(x for j, x in enumerate(g) if j != i)
+            if k in seen and (v == 2 or seen[k][1] == 2) and seen[k][0] != no: bad.append(f"넷 이상 같은 얼굴 {faces[no]['name']} {v}안 · {faces[seen[k][0]]['name']} {seen[k][1]}안")
+            seen.setdefault(k, (no, v))
+    line = {}
+    for no, v, g in A: line.setdefault(root[faces[no]['name']], []).append((no, v, g))
+    for ms in line.values():
+        for x in range(len(ms)):
+            for y in range(x + 1, len(ms)):
+                a1, b1 = ms[x], ms[y]
+                if a1[0] == b1[0] or (a1[1] == 1 and b1[1] == 1): continue
+                if diff(a1[2], b1[2]) < LINE_MIN: bad.append(f"계열 {faces[a1[0]]['name']} {a1[1]}안 · {faces[b1[0]]['name']} {b1[1]}안 묶음 {diff(a1[2], b1[2])}개만 다르다")
+    # 머리 — 상한(1안 + 2안) · 같은 계열 머리가 똑같지 않다
+    n_alt = sum(1 for f in faces.values() if f.get('alt'))
+    caps = hair_caps(len(cards) + n_alt); cnt = {}
+    for f in faces.values():
+        for h in [f.get('hair') or {}] + ([f['alt'].get('hair') or {}] if f.get('alt') else []):
+            if h.get(HS): cnt[h[HS]] = cnt.get(h[HS], 0) + 1
+    one = {}
+    for f in faces.values():
+        if (f.get('hair') or {}).get(HS): one[f['hair'][HS]] = one.get(f['hair'][HS], 0) + 1
+    for s, k in cnt.items():
+        if k > max(caps['bob' if s == 'bob' else 'all'], one.get(s, 0)): bad.append(f'헤어스타일 {s} 1안 + 2안 {k} — 상한 {caps["bob" if s == "bob" else "all"]}')
+    for r, ms in line.items():
+        tri = []
+        for no in sorted({x[0] for x in ms}):
+            f = faces[no]
+            if f.get('alt'): tri.append((no, hair_triple(f['alt']['hair'])))
+        for no, t in tri:
+            for m in {x[0] for x in ms}:
+                others = ([faces[m].get('hair') or {}] if m != no else []) + ([faces[m]['alt']['hair']] if faces[m].get('alt') and m != no else [])
+                if any(hair_triple(o) == t for o in others if o.get(HS)): bad.append(f"같은 계열 {faces[no]['name']} 2안 머리가 {faces[m]['name']} 와 똑같다")
+    # 체형 · 피부 — 2안끼리 한 가족은 같다
+    fam = {}
+    for c in cards:
+        a = faces[str(c['no'])].get('alt')
+        if a: fam.setdefault(root[c['name']], set()).add((a.get('body'), a.get('skin')))
+    for r, v in fam.items():
+        if len(v) > 1: bad.append(f'가족 {r} 2안 체형 · 피부가 다르다 {sorted(map(str, v))}')
+    if not quiet:
+        print(f"[2안] {n_alt}종 · 고른 안 2안 {sum(1 for f in faces.values() if f.get('pick'))} · 문제 {len(bad)}")
+    return bad
+
+
 def face_line(f, keys, opts):
     """생성기와 같은 FACE 줄(lib/prompt-anthro.js faceLine) — 문서에 그대로 보인다"""
     t = dict(f['face'])
@@ -1720,6 +2126,9 @@ def imp_row(m, J):
 
 
 def render():
+    global HAIR_COLOR
+    HAIR_COLOR = subprocess.run(['node', '-e', "global.window={};require('./lib/prompt-spec.js');process.stdout.write(window.AtelierSpec.PROMPT_LINES.hairColor.replace('{color}','{color}'))"],
+                                cwd=ROOT, capture_output=True, text=True, check=True).stdout   # 2안 머리색 줄(lib/prompt-spec.js PROMPT_LINES.hairColor)
     keys, opts, ko, name = spec()
     data = json.load(open(DATA))
     faces = data['faces']
@@ -1785,11 +2194,22 @@ def render():
         '- 얼굴형 둘(V라인 · 역삼각형) · 눈매 넷(봉황눈 · 덮인 눈 · 고양이 눈 · 도화눈)을 더하고, 그림 없는 종에서 한 얼굴형은 20% · 턱은 22% · 눈매는 17% 까지(`FACE_CAP` — 계란형 40% · 둥근 턱 39% · 가는 눈 32% 였다). 그림 있는 종의 얼굴은 움직이지 않는다.',
         '- 외형 문구 늘리기(2026-11-29 — core v9 의 pkm 판, 보조개는 뺐다): 눈매 넷(여우눈 · 사슴눈 · 나른한 눈 · 쌍꺼풀 눈) · 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 하나(아기 볼)를 더하고, 새 칸 광대(윤곽 묶음) · 눈매 디테일(눈 묶음)은 빈 값이면 FACE 줄에 없다. `reface` 가 **그림이 하나도 없는 종만** 비슷한 옛 값을 종 이름 해시 몫으로 새 값으로 다듬고(인상 분위기 · 원작 단서가 고르는 쪽을 정한다) 광대 · 눈매 디테일을 더했다. 그림 있는 종의 FACE 줄은 그대로다.',
         '',
+        '## 우리 2안',
+        '',
+        '세계컷(① 경장)은 여섯 장이다(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」) — 1 · 2 = 1안(이 표의 위 칸), 3 · 4 = 2안(아래 「2안」 칸), 5 = GPT 1, 6 = GPT 2.',
+        '2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그림이 하나도 없는 종**마다 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).',
+        '',
+        '- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt`). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.',
+        '- 머리색 · 눈색은 **그 종의 색 안에서**(원소 공방과 같은 A2) — 원작 특징 글의 색 · 타입색 · 도감 색의 옅은 · 짙은 결(`lib/prompt-anthro.js` creatureColours) 가운데 1안 메인색(도감 색) hue 가 아닌 것. 2안 지시문엔 `HAIR COLOR: her hair is …` 줄이 실린다(1안은 지금처럼 종의 메인색).',
+        '- 1안 규칙을 그대로 지킨다 — 어울리지 않는 조합 · 긴 얼굴 · 광대(얼굴형 · 분위기) · 눈매 디테일(분위기) · 분위기에 안 맞는 눈 · 입 · 머리 길이와 앞머리 · 남성 전용 머리 · 상한. 2안 얼굴도 「다른 얼굴」 로 센다 — 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열(1안 · 2안)끼리는 셋 이상 다르다. 같은 진화 가족의 2안은 같은 체형 · 피부.',
+        '- 그림이 있는 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`. 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).',
+        '',
         '## 지금 상태',
         '',
         f'- 서로 다른 얼굴 {len(set(G))} / {len(faces)} · 넷 이상 같은 쌍 {near} · 규칙 위반 {len(bad)}',
         f'- 직접 쓴 설계 {sum(1 for f in faces.values() if f["how"] == "species")}종, 원작 단서 규칙으로 고른 것 {sum(1 for f in faces.values() if f["how"] == "draft")}종 · 겹침을 풀며 옮긴 종 {sum(1 for f in faces.values() if face_adjusted(f["adjusted"]))} · 머리를 옮긴 종 {sum(1 for f in faces.values() if HAIR_ADJ in f["adjusted"])}',
         f'- 그림이 이미 있는 종(①이 정본) {sum(1 for f in faces.values() if f["registered"])}',
+        f'- 2안 {sum(1 for f in faces.values() if f.get("alt"))}종 · 2안을 고른 종 {sum(1 for f in faces.values() if f.get("pick"))}',
         '- 항목별로 쓰인 값의 수: ' + ' · '.join(f"{name[k]} {len({f['face'][k] for f in faces.values()})}/{len(opts[k])}" for k in keys),
         f'- 머리: 확정 그림으로 잠근 종 {sum(1 for f in faces.values() if f.get("hair_locked"))}(기록값 있음 {sum(1 for f in faces.values() if f.get("hair_locked") and f["hair"])}) · 새로 고른 종 {sum(1 for f in faces.values() if not f.get("hair_locked"))}',
         '- 헤어스타일 분포(잠금 포함): ' + ' · '.join(f"{H['ko'][HS][s]} {k}" for s, k in sorted(hcount.items(), key=lambda x: (-x[1], x[0]))),
@@ -1828,6 +2248,19 @@ def render():
             if f.get('reface') and not f['reface'].endswith('그대로'): out += [f"**외형 문구 늘리기:** {f['reface'].split(' — ', 1)[-1]}", '']
             out += ['```text', face_line(f, keys, opts), '```', '']
             if hair_line(f['hair'], H['limits'], H['bold']): out += ['```text', hair_line(f['hair'], H['limits'], H['bold']), '```', '']
+            if f.get('alt'):   # 우리 2안(2026-11-29) — 1안 옆 칸. 지시문 묶음 light-prompt2.txt 의 FACE · HAIR · HAIR COLOR 줄과 같은 글
+                a, m = f['alt'], merged(f)
+                t2 = m['face']
+                out += [f"**2안**{' — **고른 안**(pick)' if f.get('pick') else ''}: {a.get('why', '').split(' — ', 1)[-1]}", '',
+                        '| 2안 | 설계 |', '|---|---|',
+                        f"| 윤곽 | {ko['face shape'][t2['face shape']]} · 길이 {ko['face length'][t2['face length']]} · 폭 {ko['face width'][t2['face width']]} · {ko['jaw & chin'][t2['jaw & chin']]}" + (f" · 광대 {ko['cheeks'][t2['cheeks']]}" if t2.get('cheeks') else '') + " |",
+                        f"| 눈 | {ko['eye shape'][t2['eye shape']]} · 크기 {ko['eye size'][t2['eye size']]} · {ko['eye tilt'][t2['eye tilt']]} · {ko['eye spacing'][t2['eye spacing']]}" + (f" · {ko['eye detail'][t2['eye detail']]}" if t2.get('eye detail') else '') + " |",
+                        f"| 눈썹 · 코 · 입 | {ko['eyebrows'][t2['eyebrows']]} · {ko['nose character'][t2['nose character']]} · {ko['lips'][t2['lips']]} |",
+                        '| 머리 | ' + ' · '.join(f"{H['name'][k]} {H['ko'][k][m['hair'][k]]}" for k in HAIR_KEYS if m['hair'].get(k)) + f" · 머리색 {m['hair_color']} |",
+                        imp_row(m.get('impression'), J),
+                        f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |", '',
+                        '```text', face_line(m, keys, opts), '```', '', '```text', hair_line(m['hair'], H['limits'], H['bold']), '```', '',
+                        '```text', HAIR_COLOR.format(color=m['hair_color']), '```', '']
     with open(DOC, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(out))
     print(f'[문서] {DOC} · {len(faces)}종')
@@ -1835,7 +2268,12 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks'])
+    ap.add_argument('--repos')
+    ap.add_argument('--dry', action='store_true')
+    ap.add_argument('rest', nargs='*')
+    ap.add_argument('--card', action='append')
+    ap.add_argument('--redo', action='store_true')
     ap.add_argument('--seed-doc')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--fresh-hair', action='store_true')
@@ -1847,6 +2285,11 @@ if __name__ == '__main__':
     elif a.cmd == 'relong': relong()
     elif a.cmd == 'spread': spread()
     elif a.cmd == 'reface': reface()
+    elif a.cmd == 'alt': alt(a.card, a.redo)
+    elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)
+    elif a.cmd == 'pick':
+        if len(a.rest) != 2 or a.rest[1] not in ('1', '2'): sys.exit('python3 tools/face-design.py pick <카드> <1|2>')
+        pick(a.rest[0], int(a.rest[1]))
     if a.check or not a.cmd:
         bad, _ = check()
         sys.exit(1 if bad else 0)

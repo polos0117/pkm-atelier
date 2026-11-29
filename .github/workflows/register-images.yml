@@ -119,6 +119,16 @@ jobs:
         continue-on-error: true
         run: node tools/casual-index.cjs --repos img-repo img-repo-2 img-repo-3 img-repo-4 img-repo-5
 
+      # 고른 안(2026-11-29 세계컷 여섯 장 — 사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」) —
+      # ① 기록(records/<폴더>/light-ui.json)의 generation.design 이 ours2(우리 2안)면 설계표 pick {light: 2}, 1안 · GPT 면 지운다. GPT 세션은 설계표를 손대지 않는다.
+      # 바뀌면 설계표 문서도 다시 그린다. 설계표 검사가 깨지면 설계표 · 문서만 되돌린다 — 그림 등록은 막지 않는다
+      - name: 고른 안
+        continue-on-error: true
+        run: |
+          python3 tools/face-design.py picks --repos img-repo,img-repo-2,img-repo-3,img-repo-4,img-repo-5
+          if git diff --quiet -- data/face-design.json; then echo "고른 안 그대로"; exit 0; fi
+          if python3 tools/face-design.py --check > /dev/null && python3 tools/face-design.py render; then echo "고른 안 적음"; else git checkout -- data/face-design.json docs/CHARACTER_FACE_DESIGNS.md; fi
+
       # 자료·등록기·화면이 같은 말을 하는지 — 깨지면 커밋하지 않는다
       - name: 검사
         run: |
@@ -129,14 +139,14 @@ jobs:
 
       - name: 되커밋
         run: |
-          if git diff --quiet -- data/img.json data/casual-look.json data/casual-index.json; then
+          if git diff --quiet -- data/img.json data/casual-look.json data/casual-index.json data/face-design.json docs/CHARACTER_FACE_DESIGNS.md; then
             echo "달라진 것 없음 — 커밋하지 않는다"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/img.json data/casual-look.json data/casual-index.json
-          git commit -m "자동 등록: 그림 저장소의 새 그림을 data/img.json 에 [skip actions]"
+          git add data/img.json data/casual-look.json data/casual-index.json data/face-design.json docs/CHARACTER_FACE_DESIGNS.md
+          git commit -m "자동 등록: 그림 저장소의 새 그림을 data/img.json 에 · 고른 안 [skip actions]"
           for i in 1 2 3; do
             git push && exit 0
             git pull --rebase origin main || exit 1

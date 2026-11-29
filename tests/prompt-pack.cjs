@@ -246,21 +246,81 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert(/^Hair: \[HAIRSTYLE: …\]\.$/m.test(lfTpl) && /\[ARMOR SILHOUETTE: …\]/.test(lfTpl) && /^Design idea: …$/m.test(lfTpl) && /^Setting detail: …$/m.test(lfTpl) && /^Type effects: \[TYPE EFFECTS: …\]$/m.test(lfTpl), '① 임의 설계 — 칸 다섯');
     const pkFx = (lt.match(/^Type effects: (.*)$/m) || [])[1] || '';
     assert(pkFx && lfHead.includes('Choose from ours — type effects') && pkFx.split(/(?<=\.) (?=[A-Z])/).every(x => lfHead.includes(x)) && !/Type effects line/.test(lfHead), '① 임의 설계 — 타입 효과는 우리 표의 손 · 몸 · 주변 문장에서(우리 것도 목록에)');
-    const tplRest = lfTpl.split('\n').filter(l => !/^Face|^Impression|\[HAIRSTYLE|\[ARMOR SILHOUETTE|\[TYPE EFFECTS|\[BODY TYPE|^Design idea: …$|^Setting detail: …$/.test(l));
-    assert.deepEqual(tplRest, lt.replace(/\n$/, '').split('\n').filter(l => !/^Face|^Impression|^Hair: |^Silhouette: |^Type effects: |^body type: /.test(l)), '① 임의 설계 — 칸 밖은 우리 지시문 그대로');
-    const pkFace = P.freeFace(lt.replace(/\n$/, ''));
-    assert(/^Face[^:]*: \[FACE SHAPE: …\]; \[JAW: …\]; \[EYE SHAPE: …\]; \[EYE COLOUR: …\]; \[BROWS: …\]; \[NOSE: …\]; \[LIPS: …\]\.$/m.test(lfTpl) && lfHead.includes('Must differ — her face: ') && Object.values(pkFace).every(x => x.list.length && !x.list.includes(x.ours)), '① 임의 설계 — 얼굴 칸 일곱(우리 것 뺀 목록, 2026-11-19)');
-    assert(/^body type: \[BODY TYPE: …\]$/m.test(lfTpl) && lfHead.includes('May keep or change — body type: ') && lfHead.includes(S.CARD_FIGURE) && Object.values(S.VOCAB_EN.body).every(x => lfHead.includes(x)), '① 임의 설계 — 체형 칸은 우리 체형 목록에서(2026-11-18)');
-    const fillIt = (h, k) => 'SUMMARY: hairstyle ' + h + '\n' + lfTpl.replace('[HAIRSTYLE: …]', h).replace('[ARMOR SILHOUETTE: …]', pkList[k]).replace('Design idea: …', 'Design idea: a lightning-bolt cut-out along the hip plates.').replace('Setting detail: …', 'Setting detail: a storm-lit rooftop.').replace('[TYPE EFFECTS: …]', pkFx).replace('[BODY TYPE: …]', S.VOCAB_EN.body.curvy).replace(/\[(FACE SHAPE|JAW|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS): …\]/g, (m0, lab) => Object.values(pkFace).find(x => x.label === lab).list[k]);
+    /* 2026-11-29 세계컷 여섯 장 — 머리색 칸(B7, 그 종의 색 목록) · 얼굴 칸 아홉(B8 광대 · 눈매 디테일) · 체형은 우리 것 빼고(B9). 피카츄는 그림이 있어 2안이 없다 */
+    const PK = require(TOOL), pkX = PK.freeExtra(PK.data(), pika, null), pkHcols = P.hairColourChoices(pkX.colours, '');
+    const tplRest = lfTpl.split('\n').filter(l => !/^Face|^Impression|\[HAIRSTYLE|\[HAIR COLOUR|\[ARMOR SILHOUETTE|\[TYPE EFFECTS|\[BODY TYPE|^Design idea: …$|^Setting detail: …$/.test(l));
+    assert.deepEqual(tplRest, lt.replace(/\n$/, '').split('\n').filter(l => !/^Face|^Impression|^Hair: |^Hair color: |^Silhouette: |^Type effects: |^body type: /.test(l)), '① 임의 설계 — 칸 밖은 우리 지시문 그대로');
+    assert(/^Hair color: \[HAIR COLOUR: …\]\.$/m.test(lfTpl) && pkHcols.length >= 2 && lfHead.includes('Must differ — hair colour: ') && pkHcols.every(x => lfHead.includes(') ' + x)) && !pkHcols.includes('yellow'), '① 임의 설계 — 머리색 칸(그 종의 색에서 메인색 빼고, 2026-11-29)');
+    const pkFace = P.freeFace(lt.replace(/\n$/, ''), pkX);
+    assert(/^Face[^:]*: \[FACE SHAPE: …\]; \[JAW: …\]; \[CHEEKS: …\]; \[EYE SHAPE: …\]; \[EYE COLOUR: …\]; \[EYE DETAIL: …\]; \[BROWS: …\]; \[NOSE: …\]; \[LIPS: …\]\.$/m.test(lfTpl) && lfHead.includes('Must differ — her face: ') && Object.values(pkFace).every(x => x.list.length && (!x.ours || !x.list.includes(x.ours) || x.label === 'EYE COLOUR')), '① 임의 설계 — 얼굴 칸 아홉(우리 것 뺀 목록, 2026-11-19 · 11-29)');
+    assert(pkFace['eye color'].keep.length === 1 && pkFace['eye color'].list[0] === pkFace['eye color'].keep[0], '① 임의 설계 — 눈색은 우리 것도(목록 맨 앞, B9)');
+    const bodyHead = lfHead.split('\n\n').find(x => x.startsWith('Must differ — body type: ')) || '';
+    assert(/^body type: \[BODY TYPE: …\]$/m.test(lfTpl) && bodyHead && !bodyHead.split('not on this list: ')[1].includes(S.CARD_FIGURE) && Object.values(S.VOCAB_EN.body).every(x => bodyHead.includes(x)), '① 임의 설계 — 체형 칸은 우리 체형 목록에서 우리 것 빼고(2026-11-29 B9)');
+    const fillIt = (h, k) => 'SUMMARY: hairstyle ' + h + '\n' + lfTpl.replace('[HAIRSTYLE: …]', h).replace('[HAIR COLOUR: …]', pkHcols[k]).replace('[ARMOR SILHOUETTE: …]', pkList[k]).replace('Design idea: …', 'Design idea: a lightning-bolt cut-out along the hip plates.').replace('Setting detail: …', 'Setting detail: a storm-lit rooftop.').replace('[TYPE EFFECTS: …]', pkFx).replace('[BODY TYPE: …]', S.VOCAB_EN.body.curvy).replace(/\[(FACE SHAPE|JAW|CHEEKS|EYE SHAPE|EYE COLOUR|EYE DETAIL|BROWS|NOSE|LIPS): …\]/g, (m0, lab) => { const L0 = Object.values(pkFace).find(x => x.label === lab).list; return L0[k % L0.length]; });
     const pkSt = lu.storage.cards['피카츄'], g1 = fillIt('a short wavy bob', 0), g2 = fillIt('a high twin-tail', pkList.length > 1 ? 1 : 0);
-    assert.deepEqual(P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1, pkList.length > 1 ? g2 : null), [], '① 칸 채우기 — 칸만 채우면 통과');
-    const bad = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^Pose: .*$/m, 'Pose: arms crossed.'), g1);
-    assert(bad.some(e => /줄이 바뀌었다: Pose/.test(e)) && bad.some(e => /헤어스타일이 같다/.test(e)), '① 칸 채우기 — 칸 밖을 고치거나 둘이 같으면 걸린다: ' + bad.join(' / '));
-    const badFx = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^Type effects: .*$/m, 'Type effects: Crackling purple lightning wraps her fists.'));
+    assert.deepEqual(P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1, pkList.length > 1 ? g2 : null, pkX), [], '① 칸 채우기 — 칸만 채우면 통과');
+    const bad = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^Pose: .*$/m, 'Pose: arms crossed.'), g1, pkX);
+    assert(bad.some(e => /줄이 바뀌었다: Pose/.test(e)) && bad.some(e => /헤어스타일이 같다/.test(e)) && bad.some(e => /머리색이 같다/.test(e)), '① 칸 채우기 — 칸 밖을 고치거나 둘이 같으면 걸린다: ' + bad.join(' / '));
+    const badFx = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^Type effects: .*$/m, 'Type effects: Crackling purple lightning wraps her fists.'), null, pkX);
     assert(badFx.some(e => /타입 효과가 우리 표의 문장이 아니다/.test(e)), '① 칸 채우기 — 표 밖 타입 효과는 걸린다: ' + badFx.join(' / '));
-    const badBody = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^body type: .*$/m, 'body type: a giant muscular frame'));
-    assert(badBody.some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)), '① 칸 채우기 — 목록 밖 체형은 걸린다: ' + badBody.join(' / '));
-    assert(idx.includes('light-free.txt') && idx.includes('멈추고 묻는다') && idx.includes('gpt_free'), '차례표에 ① 네 장 · 멈춤');
+    const badBody = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^body type: .*$/m, 'body type: ' + S.CARD_FIGURE).replace(/^Hair color: .*$/m, 'Hair color: yellow.'), null, pkX);
+    assert(badBody.some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)) && badBody.some(e => /머리색이 그 종의 색 목록의 글이 아니다/.test(e)), '① 칸 채우기 — 우리 체형 · 메인 머리색은 걸린다: ' + badBody.join(' / '));
+    assert(idx.includes('light-free.txt') && idx.includes('멈추고 묻는다') && idx.includes('여섯 장') && idx.includes('ours2') && !fs.existsSync(path.join(d7, 'light-prompt2.txt')), '차례표에 ① 여섯 장 · 멈춤 · 그림 있는 종은 2안 없음');
+    /* 우리 2안(2026-11-29) — 그림 없는 종: light-prompt2.txt · light-ui2.json, 1안은 그대로, GPT 주문은 1안 · 2안 둘 다와 다르게 */
+    {
+      const FD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/face-design.json'), 'utf8')).faces, IMGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/img.json'), 'utf8')).img;
+      const allCards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/card.json'), 'utf8')).cards.character;
+      const un = allCards.find(c => !IMGS[c.name] && FD[c.no].alt && !c.element2 && (CMT.types[c.element] || {}).silhouette), ud = path.join(tmp, 'alt-' + un.no);
+      r = run('init', un.name, '--dir', ud, '--repos', repo); assert.equal(r.status, 0, r.stderr);
+      const su = JSON.parse(fs.readFileSync(path.join(ud, 'settings.json'), 'utf8')).slots.light;
+      assert(su.mecha_alt && su.mecha_alt.set.silhouette !== su.mecha.set.silhouette && CMT.types[un.element].silhouette.includes(su.mecha_alt.set.silhouette), '2안 실루엣 — 그 타입 추천 안에서 1안과 다르게');
+      assert.deepEqual(su.mecha_alt.fx, su.mecha.fx, '2안 타입 표현은 1안 그대로'); assert.deepEqual(su.mecha_alt_auto, su.mecha_alt);
+      r = run('build', '--dir', ud, '--slot', 'light'); assert.equal(r.status, 0, r.stderr);
+      const u1 = fs.readFileSync(path.join(ud, 'light-prompt.txt'), 'utf8'), u2 = fs.readFileSync(path.join(ud, 'light-prompt2.txt'), 'utf8'), ui2 = JSON.parse(fs.readFileSync(path.join(ud, 'light-ui2.json'), 'utf8'));
+      const m2 = ST.designOf(FD[un.no], 2), x2 = PK.freeExtra(PK.data(), un, { text: u2.replace(/\n$/, ''), st: ui2.storage.cards[un.name] });
+      assert(!/her hair is /.test(u1) && u2.includes('Hair color: her hair is ' + m2.hair_color + ', one of the creature\'s own colours.'), '2안 머리색 줄(1안엔 없다)');
+      assert(u2.includes('body type: ' + S.VOCAB_EN.body[FD[un.no].alt.body]) && u2.includes(m2.impression.eyes + ' eyes') && u2 !== u1, '2안 체형 · 눈색');
+      assert.equal(ui2.design, 2); assert.equal(ui2.storage.cards[un.name].design, 2);
+      const ust = ST.initial(S, CT, CP, ui2.storage.cards[un.name], tree1, un, null, { C2, tree2 }).st, uapp = (JSON.parse(fs.readFileSync(path.join(ROOT, 'data/source-appearance.json'), 'utf8')).entries || {})[String(un.no)];
+      assert.equal(ST.prompt(P, L, ust, un, uapp, FD[un.no], tree1, tree2, CMT) + '\n', u2, '2안 저장값 → 같은 지시문');
+      const uf = fs.readFileSync(path.join(ud, 'light-free.txt'), 'utf8'), [uHead, uTpl] = uf.replace(/\n$/, '').split('\n\n---- our design prompt (copy it, fill only the marked parts) ----\n\n');
+      const sil2 = CMT.silhouettes.find(x => x.key === su.mecha_alt.set.silhouette).en.replace(/\.$/, ''), sil1 = CMT.silhouettes.find(x => x.key === su.mecha.set.silhouette).en.replace(/\.$/, '');
+      const silHead = uHead.split('\n\n').find(x => x.startsWith('Must differ — armor silhouette'));
+      assert(uHead.includes('We draw two designs of our own') && !silHead.includes(') ' + sil2) && !silHead.includes(') ' + sil1) && (silHead.match(/\d+\) /g) || []).length >= 2, 'GPT 주문 — 실루엣 목록은 1안 · 2안 빼고, 둘 이상');
+      const hcHead = uHead.split('\n\n').find(x => x.startsWith('Must differ — hair colour'));
+      assert(hcHead && hcHead.includes(' / ' + m2.hair_color + ')') && !hcHead.split('not on this list: ')[1].split(/; ?\d+\) |^\d+\) /).includes(m2.hair_color), 'GPT 주문 — 머리색 목록은 2안 머리색 빼고');
+      const uFace = P.freeFace(u1.replace(/\n$/, ''), x2);
+      assert(!uFace['face shape'].list.includes(uFace['face shape'].ours2) && uFace['face shape'].ours2 && uFace['eye color'].keep.length === 2, 'GPT 주문 — 얼굴 목록은 2안 것도 빼고, 눈색은 우리 둘 다 쓸 수 있다');
+      assert(!/(^|\D)\d+\) /.test((uHead.split('\n\n').find(x => x.startsWith('Must differ — body type')) || '').split('not on this list: ')[0]) && !uHead.split('not on this list: ').slice(1).some(x => x.startsWith(S.VOCAB_EN.body[FD[un.no].alt.body] + ';')), 'GPT 주문 — 체형 목록은 2안 체형 빼고');
+      /* 2안 칸으로 채우면 걸린다 */
+      const o2 = P.freeFillPicks(u1.replace(/\n$/, ''), ui2.storage.cards[un.name], CMT, '', x2);
+      const tryFill = (hair, hcol, body, sil) => 'SUMMARY: x\n' + uTpl.replace('[HAIRSTYLE: …]', hair).replace('[HAIR COLOUR: …]', hcol).replace('[ARMOR SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like its shell.').replace('Setting detail: …', 'Setting detail: a cave.')
+        .replace('[TYPE EFFECTS: …]', (u1.match(/^Type effects: (.*)$/m) || [])[1]).replace('[BODY TYPE: …]', body).replace(/\[([A-Z ]+): …\]/g, (m0, lab) => Object.values(uFace).find(x => x.label === lab).list[0]);
+      const hair2 = (u2.match(/^Hair: (.*)\.$/m) || [])[1].split(/\s*\(|,/)[0];
+      const e2 = P.freeFillErrors(u1.replace(/\n$/, ''), ui2.storage.cards[un.name] && JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name], CMT, tryFill(hair2, m2.hair_color, S.VOCAB_EN.body[FD[un.no].alt.body], sil2), null, x2);
+      assert(e2.some(x => /헤어스타일이 우리 설계와 같다/.test(x)) && e2.some(x => /머리색이 그 종의/.test(x)) && e2.some(x => /체형이/.test(x)) && e2.some(x => /실루엣이/.test(x)), 'GPT 칸 — 우리 2안 값이면 걸린다: ' + e2.join(' / '));
+      const okList = s0 => s0.split(/not on this list\)?: /)[1].replace(/\.$/, '').split(/; ?\d+\) /).map((x, i) => i ? x : x.replace(/^1\) /, ''));
+      const good = tryFill('a braided crown with loose curls', okList(hcHead)[0], okList(uHead.split('\n\n').find(x => x.startsWith('Must differ — body type')))[0], okList(silHead)[0]);
+      assert.deepEqual(P.freeFillErrors(u1.replace(/\n$/, ''), JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name], CMT, good, null, x2), [], 'GPT 칸 — 목록에서 고르면 통과');
+      fs.writeFileSync(path.join(ud, 'g.txt'), good);
+      r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/world-fill-check.cjs'), ud, path.join(ud, 'g.txt')], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr);
+      fs.writeFileSync(path.join(ud, 'b.txt'), tryFill(hair2, m2.hair_color, S.VOCAB_EN.body[FD[un.no].alt.body], sil2));
+      r = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/world-fill-check.cjs'), ud, path.join(ud, 'b.txt')], { encoding: 'utf8' }); assert(r.status === 1 && /머리색/.test(r.stdout), 'world-fill-check 가 2안을 읽는다: ' + r.stdout);
+      /* 고른 안(pick 2) — light-prompt.txt 는 1안 그대로(design 1), 일상컷 몸은 2안 */
+      {
+        const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/face-design.json'), 'utf8')), jf = path.join(tmp, 'face-design-picked.json');
+        J.faces[un.no].pick = { light: 2 }; fs.writeFileSync(jf, JSON.stringify(J));
+        r = cp.spawnSync(process.execPath, [TOOL, 'build', '--dir', ud, '--slot', 'light'], { encoding: 'utf8', env: { ...process.env, PKM_FACE_DESIGN: jf } }); assert.equal(r.status, 0, r.stderr);
+        assert.equal(fs.readFileSync(path.join(ud, 'light-prompt.txt'), 'utf8'), u1, '2안을 골라도 light-prompt.txt 는 1안');
+        assert.equal(JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name].design, 1, '고른 종의 1안 저장값엔 design 1');
+        assert.equal(fs.readFileSync(path.join(ud, 'light-prompt2.txt'), 'utf8'), u2, '2안도 그대로');
+      }
+      r = cp.spawnSync(process.execPath, [TOOL, 'submitted', '--dir', ud, '--slot', 'light2', '--file', path.join(ud, 'light-prompt2.txt')], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr);
+      const AF = require(path.join(ROOT, 'tools/api-fill.cjs'));
+      assert.deepEqual(AF.worldPlan({ dir: ud, out: ud, gpt1: 'a', gpt2: 'b' }).map(x => x[0]), ['light-ours1', 'light-ours2', 'light-alt1', 'light-alt2', 'light-gpt1', 'light-gpt2'], 'API 세계컷 여섯 장 차례');
+      assert.deepEqual(AF.worldPlan({ dir: d7, out: d7, gpt1: 'a', gpt2: 'b' }).map(x => x[0]), ['light-ours1', 'light-ours2', 'light-gpt1', 'light-gpt2'], '2안 없는 묶음은 네 장');
+      assert.equal(AF.WORLD_LABELS.length, 6); assert(/1안/.test(AF.WORLD_LABELS[1]) && /2안/.test(AF.WORLD_LABELS[2]) && /GPT 2/.test(AF.WORLD_LABELS[5]), 'sheet 이름표 1 · 2 1안 · 3 · 4 2안 · 5 · 6 GPT');
+    }
     assert(fs.readFileSync(path.join(d7, 'casual3-prompt.txt'), 'utf8').includes('BODY TYPE: ' + S.CARD_FIGURE + ' — '), '일상컷 몸 = 설계표 체형(2026-11-08)');
     /* mecha 를 바꾸면 사유, 표에 없는 값 · 다른 타입은 걸린다 */
     const s7c = JSON.parse(JSON.stringify(s7)); s7c.slots.light.mecha = { set: { silhouette: 'knight_plate' }, fx: [{ key: 'aura', type: '' }] };
@@ -393,5 +453,5 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     for (const [f, t] of Object.entries(beforeG)) assert.equal(fs.readFileSync(path.join(dg, f), 'utf8'), t, '다른 자리 그대로 ' + f);
     checks += 11;
   }
-  console.log('PASS 지시문 묶음: ① 임의 설계 주문(light-free · 네 장 · 멈춤) · 열한 자리(경장 + 일상 열 · 상황 줄 · 상황 빼기 · 자유 장면 두 장(갈래 · 상황 · 장면) · 옷 목록의 상황 · 열 자리 version 3 · 게임 코스프레(1회차 · 2회차 몫) · 여덟 자리 version 2 그대로 · anime_25d_gloss · 체형 · 일상 몸 라인 · ① 메카 실루엣 · 타입 표현 자동 · 최근 실루엣 피함 · 바꾸면 사유) · init(고칠 칸만·안내 — 고른 길의 트리 문장·덮지 않음) · build 아홉 자리(--legacy — 고정값·저장값 = 생성기 상태·지시문 = 조립부) · 일상(계획 값 잠김·주소 길과 같음·직접 입력과 사유·장부가 읽음) · 차례표(컷마다 고른 길) · 같은 글 · 틀린 칸 · 넘긴 글 대조 — ' + checks + '가지');
+  console.log('PASS 지시문 묶음: ① 세계컷 여섯 장(1안 · 2안 light-prompt2 · GPT 주문은 둘 다와 다르게 · 머리색 칸 · 얼굴 칸 아홉 · 체형 빼기 · 고른 안 · API 차례) · ① 임의 설계 주문(light-free · 멈춤) · 열한 자리(경장 + 일상 열 · 상황 줄 · 상황 빼기 · 자유 장면 두 장(갈래 · 상황 · 장면) · 옷 목록의 상황 · 열 자리 version 3 · 게임 코스프레(1회차 · 2회차 몫) · 여덟 자리 version 2 그대로 · anime_25d_gloss · 체형 · 일상 몸 라인 · ① 메카 실루엣 · 타입 표현 자동 · 최근 실루엣 피함 · 바꾸면 사유) · init(고칠 칸만·안내 — 고른 길의 트리 문장·덮지 않음) · build 아홉 자리(--legacy — 고정값·저장값 = 생성기 상태·지시문 = 조립부) · 일상(계획 값 잠김·주소 길과 같음·직접 입력과 사유·장부가 읽음) · 차례표(컷마다 고른 길) · 같은 글 · 틀린 칸 · 넘긴 글 대조 — ' + checks + '가지');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }

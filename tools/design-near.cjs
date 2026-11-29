@@ -3,7 +3,7 @@
    ① 임의 설계 주문(lib/prompt-anthro.js buildFree)에 「우리 설계와 가장 비슷한 등록작 — 이것들과도 다르게」 줄을 넣으려고,
    이 카드의 우리 설계(얼굴 설계표 data/face-design.json — 얼굴형 · 턱 · 눈매 · 눈썹 · 헤어스타일, 메카 실루엣)와 ① 이 등록된 다른 카드를 견준다.
      - 우리 설계로 등록된 ①: 같은 칸 수(여섯 칸 중) — 실루엣은 그림 저장소 기록(records/<폴더>/light-ui.json storage.cards[카드].mecha.set.silhouette)
-     - GPT 설계로 등록된 ①(기록 generation.design gpt_free): 기록의 설계 요약(generation.summary — 없으면 free_prompt 의 SUMMARY: 줄)과 우리 요약의 낱말 겹침 × 6
+     - GPT 설계로 등록된 ①(기록 generation.design gpt_free — 2026-11-29 부터 gpt1 · gpt2): 기록의 설계 요약(generation.summary — 없으면 free_prompt 의 SUMMARY: 줄)과 우리 요약의 낱말 겹침 × 6
    점수 3 이상에서 높은 차례로 n 개(기본 3).
 
    node tools/design-near.cjs <카드> [--sil <실루엣 열쇠>] [--n 3]
@@ -11,6 +11,7 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.join(__dirname, '..'), read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+const ST = require(path.join(ROOT, 'lib', 'prompt-state.js'));   /* 고른 안(2026-11-29 — 설계표 pick · alt, designOf) */
 const REPOS = ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'].map(n => path.join(ROOT, '..', n, 'records'));
 const KEYS = ['face shape', 'jaw & chin', 'eye shape', 'eyebrows', 'hairstyle', 'sil'];
 const words = t => new Set(String(t || '').toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !/^(and|the|with|her|face|eyes|brows|expression|hair|armor|silhouette|outline|shape)$/.test(w)));
@@ -28,7 +29,7 @@ function records() {
       const cards = ((r.storage || {}).cards) || {}, g = r.generation || {};
       for (const name of Object.keys(cards)) {
         const sil = ((((cards[name] || {}).mecha || {}).set) || {}).silhouette || '';
-        const gpt = (g.design || r.design) === 'gpt_free' ? (g.summary || ((/^SUMMARY:\s*(.+)$/m.exec(String(g.free_prompt || '')) || [])[1] || '')).trim() : null;
+        const gpt = /^gpt/.test(g.design || r.design || '') ? (g.summary || ((/^SUMMARY:\s*(.+)$/m.exec(String(g.free_prompt || '')) || [])[1] || '')).trim() : null;
         REC[name] = { sil, gpt };
       }
     }
@@ -43,7 +44,7 @@ function summary(k) {
 }
 function near(name, o = {}) {
   const F = read('face-design.json'), IMG = read('img.json'), n = o.n || 3;
-  const byName = {}; Object.values(F.faces || {}).forEach(f => { byName[f.name] = f; });
+  const byName = {}; Object.values(F.faces || {}).forEach(f => { byName[f.name] = ST.designOf(f, ST.pickOf(f, 'light')); });   /* 등록 ① 은 고른 안의 설계로 견준다 */
   const R = records(), mk = keysOf(byName[name], o.sil || (R[name] || {}).sil), ms = summary(mk), out = [];
   for (const other of Object.keys(IMG.img || {})) {
     if (other === name) continue;

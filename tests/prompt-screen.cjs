@@ -26,10 +26,10 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
   assert((await text()).includes('lightning-shaped tail becomes'),'source data is worn as costume');
   /* 종별 얼굴 설계 — 새 인물에만 FACE 줄, 끄면 빠지고, 무작위 변경은 얼굴 항목을 건드리지 않는다 */
   await p.waitForSelector('#face-design-list');
-  assert.equal(await p.locator('#face-design-list li').count(),11,'얼굴 항목 열하나');
+  assert.equal(await p.locator('#face-design-list li').count(),await p.evaluate(()=>window.AtelierSpec.FACE_KEYS.length),'얼굴 항목 열셋(2026-11-29 v9 광대 · 눈매 디테일 — 전엔 열하나)');
   assert((await text()).includes("\nFace — her own structure"),'새 인물 프롬프트에 FACE 줄');
-  /* 피카츄는 확정 그림에 머리 기록이 없어(모델 기본) 표가 머리를 정하지 않는다 — HAIR 줄 없음 */
-  assert(!(await text()).includes('\nHair: ')&&await p.locator('#hair-design-list').count()===0,'기록 없는 확정 종에 HAIR 줄');
+  /* 피카츄는 확정 그림을 보고 읽은 머리(2026-11-26 hair_record image)가 있다 — HAIR 줄 · 머리 목록(전엔 기록이 없어 없었다) */
+  assert((await text()).includes('\nHair: ')&&await p.locator('#hair-design-list').count()===1,'그림에서 읽은 머리가 HAIR 줄로');
   await p.locator('#face-design-on').click();await settled();
   assert(!(await text()).includes('\nFace — ')&&(await text()).includes('drawn to her own face'),'끄면 FACE 줄이 빠진다');
   assert.equal(await p.locator('#face-design-list').count(),0);
@@ -37,6 +37,7 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
   assert((await text()).includes('\nFace — '),'다시 켜면 돌아온다');
   await p.locator('#randomize').click();await settled();
   assert((await text()).includes('\nFace — ')&&!/\n(face shape|jaw & chin|eyebrows|lips): /.test(await text()),'무작위 변경이 얼굴 항목을 채우지 않았다');
+  assert.equal(await p.locator('#face-design-variant').count(),0,'2안이 없는 종(그림 있는 피카츄)엔 1안 · 2안 고르기가 없다');
   await p.locator('#appearance-settings button:has-text("'+await p.evaluate(()=>window.W('prompt.reset'))+'")').click();await settled();
   // The normal copy action includes the creation call instructions without a manual prefix.
   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
@@ -166,6 +167,20 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
      헤어스타일을 직접 고르면 HAIR 줄이 빠지며, 이어가기에는 싣지 않는다 */
   const shinx=JSON.parse(fs.readFileSync('data/face-design.json','utf8')).faces[403];
   const hairText='Hair: '+shinx.hair['hair length']+' '+shinx.hair.hairstyle+', '+shinx.hair.bangs+'.';
+  /* 우리 2안(2026-11-29 세계컷 여섯 장) — 2안이 있는 종은 1안 · 2안 고르기. 2안을 고르면 얼굴 · 머리 · 머리색 줄이 2안, 다시 1안이면 그대로 */
+  {
+   const alt=await harness.open('prompt.html?mech='+encodeURIComponent('모으령'),{viewport:FOLD.inner,mobile:true}),q=alt.page;
+   await q.waitForSelector('#face-design-variant');
+   const t=()=>q.locator('#prompt-output').inputValue(),one=await t();
+   assert(await q.locator('#face-design-variant input[value="1"]').isChecked()&&!one.includes('her hair is '),'처음은 고른 안(1안)');
+   await q.locator('#face-design-variant input[value="2"]').check();await q.waitForTimeout(90);
+   const two=await t();
+   assert(two!==one&&/\nHair color: her hair is [^\n]+, one of the creature's own colours\./.test(two),'2안 — 머리색 줄');
+   assert.notEqual(two.match(/\nFace — [^\n]*/)[0],one.match(/\nFace — [^\n]*/)[0],'2안 — 얼굴 줄이 다르다');
+   await q.locator('#face-design-variant input[value="1"]').check();await q.waitForTimeout(90);
+   assert.equal(await t(),one,'1안으로 돌아오면 그대로');
+   await alt.context?.close?.();
+  }
   const b=await harness.open('prompt.html?mech='+encodeURIComponent('꼬링크'),{viewport:FOLD.inner,mobile:true});
   const q=b.page,qtext=()=>q.locator('#prompt-output').inputValue();
   await q.waitForFunction(()=>document.querySelector('#prompt-output')?.value.includes('\n'+window.AtelierSpec.CORE_FRAME.anatomy));

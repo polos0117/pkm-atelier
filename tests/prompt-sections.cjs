@@ -153,6 +153,13 @@ for (const baseForm of ['light', 'heavy', 'mobility', 'reference']) KINDS.push({
 /* ── 가) 전 카드 × 지시문 종류 열(새 인물 3폼 · 이어가기 3폼 · 개방 4) — 기본 화풍 ── */
 let n = 0;
 for (const c of cards) for (const k of KINDS) { check(input(c, k), c.name + ' ' + JSON.stringify(k)); n++; }
+/* ── 가-2) 우리 2안(2026-11-29 세계컷 여섯 장) — 2안이 있는 종 × 종류 열, 2안 설계(lib/prompt-state.js designOf — 머리색 줄 「Hair color: her hair is …」 포함)도 같은 칸 틀 ── */
+const STATE = require('../lib/prompt-state.js');
+let nAlt = 0;
+for (const c of cards) if (faces[String(c.no)].alt) for (const k of KINDS) { check(input(c, { ...k, faceDesign: STATE.designOf(faces[String(c.no)], 2) }), c.name + ' 2안 ' + JSON.stringify(k)); n++; nAlt++; }
+assert(nAlt > 2000, '2안 지시문 ' + nAlt);
+{ const c = cards.find(x => faces[String(x.no)].alt), t = P.buildPrompt(input(c, { faceDesign: STATE.designOf(faces[String(c.no)], 2) }));
+  assert(t.split('\n\n')[2].split('\n').includes('Hair color: her hair is ' + faces[String(c.no)].alt.hair_color + ', one of the creature\'s own colours.'), '2안 머리색 줄은 2칸'); }
 /* ── 나) 화풍 열여덟 × 종류 열 — 화풍 글의 「No …」 · FACE 가리키는 말 ── */
 const few = ['이상해씨', '꼬부기', '피카츄', '갸라도스', '뮤츠', '루기아'].map(x => cards.find(c => c.name === x)).filter(Boolean);
 assert(few.length >= 5, '견본 카드');

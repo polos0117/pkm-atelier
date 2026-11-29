@@ -26,6 +26,7 @@
 
    자리마다 고정인 것(출력·인물 기준·장갑 폼·폭주 기준 장갑·첨부)은 도구가 정한다 — settings 에 없다. 고칠 수 있는 칸:
      light               motifs · formOverride · headFeature · faceDesignOn · params(외형) · scene(장면 칸 — 비워 두는 것이 기본) · mecha · mecha_why(여덟 자리만)
+                         · mecha_alt · mecha_alt_why(2026-11-29 — 우리 2안의 큰 실루엣, 2안이 있는 종만. build 가 light-prompt2.txt · light-ui2.json 도 쓴다 — 세계컷 여섯 장 3 · 4번)
      heavy · mobility    motifs · formOverride · scene
      *_overdrive         motifs · formOverride · custom(추가 연출 요청 — 생성기도 폭주엔 이 칸만 보인다)
      casual1~7(아홉 자리는 1~3)  scene · outfit · camera · custom(직접 입력) 과 why(칸마다 사유 — IMAGE_RULES 3절 4)
@@ -56,7 +57,8 @@ const NINE = {
   casual3: { n: '⑨', mode: 'casual', cut: 3, attach: ['light'], fields: ['scene', 'outfit', 'camera', 'custom', 'why', 'exposure', 'exposure_why'] }
 };
 /* 여덟 자리(2026-11-07 — settings.version 2) — 경장 ① + 일상 일곱. 2026-11-08 까지 만든 묶음 */
-const SLOTS7 = { light: Object.assign({}, NINE.light, { fields: NINE.light.fields.concat(['mecha', 'mecha_why']) }) };
+/* mecha_alt · mecha_alt_why(2026-11-29 세계컷 여섯 장) — 우리 2안의 큰 실루엣(1안 mecha 옆 칸 — 2안이 있는 종만, init 이 정한다. 비우면 build 가 같은 규칙으로 정한다) */
+const SLOTS7 = { light: Object.assign({}, NINE.light, { fields: NINE.light.fields.concat(['mecha', 'mecha_why', 'mecha_alt', 'mecha_alt_why']) }) };
 ['②', '③', '④', '⑤', '⑥', '⑦', '⑧'].forEach((n, i) => { SLOTS7['casual' + (i + 1)] = { n, mode: 'casual', cut: i + 1, attach: ['light'], fields: ['scene', 'outfit', 'camera', 'custom', 'why', 'exposure', 'exposure_why'] }; });
 /* 열 자리(2026-11-09 — settings.version 3, IMAGE_RULES 3절 표) — 경장 ① + 일상 아홉(사용자 「일상컷 룰에 '상황으로 만들기'를 필수로 넣어주고, 거기는 일상컷 생성 수를 9장으로」).
    일상 칸 situ — 비우면 계획 그대로, "none" 은 상황 노출 컷이 노출을 낮춰도 막혔을 때만 상황을 뺀다(exposure_why 필요) */
@@ -93,7 +95,9 @@ function data() {
   const cards = read('card.json').cards.character, tree = read('casual-tree.json'), tree2 = read('casual-tree-v2.json');
   const opt = f => { try { return read(f); } catch (e) { return null; } };
   const cosplay = opt('game-cosplay.json');   /* 게임 코스프레 목록(2026-11-15) */
-  return { cards, tree, tree2, cosplay, v2: { C2, tree2, own: opt('casual-own.json'), cosplay }, appearance: (opt('source-appearance.json') || {}).entries || null, faces: (opt('face-design.json') || {}).faces || null, concept: opt('concept-mecha.json') };
+  /* PKM_FACE_DESIGN — 설계표를 다른 파일에서(검사가 고른 안 pick 을 시험할 때 — 저장소 자료를 고치지 않게) */
+  const fd = process.env.PKM_FACE_DESIGN ? JSON.parse(fs.readFileSync(process.env.PKM_FACE_DESIGN, 'utf8')) : opt('face-design.json');
+  return { cards, tree, tree2, cosplay, v2: { C2, tree2, own: opt('casual-own.json'), cosplay }, appearance: (opt('source-appearance.json') || {}).entries || null, faces: (fd || {}).faces || null, concept: opt('concept-mecha.json') };
 }
 /* 화면과 같은 몫 — 원작 외형은 없으면 undefined, 얼굴 설계는 없으면 null(lib/prompt-ui.js App) */
 const extras = (d, c) => ({ appearance: d.appearance ? d.appearance[String(c.no)] : undefined, face: d.faces ? d.faces[String(c.no)] || null : null });
@@ -128,6 +132,23 @@ function recentSilhouettes(repos, except) {
    2026-11-12 종별 체형(S.CARD_BODY — 슬림 근육형 · 아담한 풍만형, 아직 그림 없는 진화 가족)이 있으면 그 글(S.VOCAB_EN.body) */
 /* 2026-11-16 그 다음은 설계표 종별 체형(face-design.json faces[번호].body — 그림 없는 진화 가족) */
 function figureOf(d, c) { const k = (S.CARD_BODY || {})[c.name] || ((d.faces || {})[String(c.no)] || {}).body; return (k && S.VOCAB_EN && S.VOCAB_EN.body[k]) || S.CARD_FIGURE || ''; }
+/* 우리 2안의 큰 실루엣(2026-11-29) — 그 종 타입 추천 안에서 1안 실루엣이 아닌 것(최근 ① 이 안 쓴 것 먼저), 종 이름 해시. 타입 표현은 1안 그대로 */
+const fnv = t => { let h = 2166136261; t = String(t); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+function altMecha(d, c, mecha, used) {
+  const C = d.concept; if (!C) return null;
+  const sil1 = ((mecha || {}).set || {}).silhouette || '', pref = [];
+  [c.element, c.element2].filter(Boolean).map(t => String(t).toLowerCase()).forEach(t => ((C.types[t] || {}).silhouette || []).forEach(k => { if (!pref.includes(k)) pref.push(k); }));
+  const all = C.silhouettes.map(x => x.key).filter(k => k !== 'none');
+  let pool = pref.filter(k => k !== sil1 && all.includes(k)); if (!pool.length) pool = all.filter(k => k !== sil1);
+  const fresh = pool.filter(k => !(used || []).includes(k)); if (fresh.length) pool = fresh;
+  return { set: { silhouette: pool[fnv(c.name + '|alt') % pool.length] }, fx: ((mecha || {}).fx || []).map(x => ({ key: x.key, type: x.type })) };
+}
+/* GPT 설계 주문 · 검사의 덤(lib/prompt-anthro.js buildFree · freeFillErrors 의 x) — 우리 2안 지시문 · 그 종의 색(머리색 칸 목록) */
+const freeExtra = (d, c, alt) => ({ alt: alt ? { text: alt.text, st: alt.st } : null, colours: { sourceAppearance: d.appearance ? d.appearance[String(c.no)] : undefined, cardColor: c.color || '', series: [c.element, c.element2].filter(Boolean).join(' / ') } });
+/* 그 종의 설계(얼굴 설계표 한 줄)와 2안 체형 글 */
+const faceRec = (d, c) => (d.faces || {})[String(c.no)] || null;
+const hasAlt = (d, c) => !!(faceRec(d, c) || {}).alt;
+function figureOf2(d, c) { const a = (faceRec(d, c) || {}).alt || {}; return (a.body && S.VOCAB_EN.body[a.body]) || figureOf(d, c); }
 function autoMecha(d, c, used) {
   const CM = cmOf(d);
   if (!CM) return null;
@@ -218,6 +239,8 @@ function init(o) {
     for (const f of def.fields) {
       if (f === 'params') { s.params = {}; const fig = !o.legacy && figureOf(d, c); if (fig) s.params['body type'] = fig; }
       else if (f === 'mecha') { s.mecha = autoMecha(d, c, used) || { set: {}, fx: [] }; s.mecha_auto = JSON.parse(JSON.stringify(s.mecha)); s.mecha_recent = used; }
+      else if (f === 'mecha_alt') { if (hasAlt(d, c)) { s.mecha_alt = altMecha(d, c, s.mecha, used) || { set: {}, fx: [] }; s.mecha_alt_auto = JSON.parse(JSON.stringify(s.mecha_alt)); } }   /* 우리 2안(2026-11-29) — 2안이 있는 종만 */
+      else if (f === 'mecha_alt_why') { if (hasAlt(d, c)) s[f] = ''; }
       else if (f === 'faceDesignOn') s.faceDesignOn = true;
       else if (f === 'scene' && def.mode === 'action') s.scene = blank();
       else if (f === 'why') s.why = {};
@@ -255,7 +278,7 @@ function lowerOf(s, where, bad) {
 function stateOf(set, slot, d, c, plan, bad) {
   const def = slotsOf(set)[slot], s = set.slots[slot] || {};
   const where = k => slot + '.' + k;
-  for (const k of Object.keys(s)) if (def.fields.indexOf(k) < 0 && k !== 'guide' && !(def.fields.indexOf('mecha') >= 0 && (k === 'mecha_auto' || k === 'mecha_recent'))) bad.push(where(k) + ' — 이 자리엔 없는 칸(고정값은 도구가 정한다)');
+  for (const k of Object.keys(s)) if (def.fields.indexOf(k) < 0 && k !== 'guide' && !(def.fields.indexOf('mecha') >= 0 && (k === 'mecha_auto' || k === 'mecha_recent' || k === 'mecha_alt_auto'))) bad.push(where(k) + ' — 이 자리엔 없는 칸(고정값은 도구가 정한다)');
   const str = k => { const v = s[k]; if (v != null && typeof v !== 'string') bad.push(where(k) + ' — 글이어야 한다'); return typeof v === 'string' ? v : ''; };
   if (def.mode === 'casual') {
     if (!plan) { if (!def.own) bad.push(slot + ' — 계획 파일이 없다(init --plan 또는 settings.plan)'); return null; }
@@ -333,33 +356,43 @@ function stateOf(set, slot, d, c, plan, bad) {
   if (def.fields.indexOf('custom') >= 0) scene.custom = str('custom');
   raw.scenes = { action: scene };
   /* 메카 큰 실루엣 · 부품 · 타입 표현(여덟 자리 ①) — 표에 있는 값만, 정한 값(mecha_auto)과 다르면 사유 */
-  if (def.fields.indexOf('mecha') >= 0 && s.mecha != null) {
-    const C = d.concept, m = s.mecha, types = [c.element, c.element2].filter(Boolean);
-    if (!C) bad.push(where('mecha') + ' — data/concept-mecha.json 이 없다');
-    else if (typeof m !== 'object' || Array.isArray(m)) bad.push(where('mecha') + ' — { set: {칸: 값}, fx: [{key, type}] }');
-    else {
-      for (const k of Object.keys(m)) if (k !== 'set' && k !== 'fx') bad.push(where('mecha.' + k) + ' — 없는 칸');
-      const optsOf = k => k === 'silhouette' ? C.silhouettes : C.parts[k];
-      for (const [k, v] of Object.entries(m.set || {})) {
-        if (!C.slots.some(x => x.key === k)) bad.push(where('mecha.set.' + k) + ' — 없는 칸(' + C.slots.map(x => x.key).join(' · ') + ')');
-        else if (v && !(optsOf(k) || []).some(x => x.key === v)) bad.push(where('mecha.set.' + k) + ' — 표에 없는 값 ' + JSON.stringify(v));
-      }
-      const seen = {};
-      for (const f of Array.isArray(m.fx) ? m.fx : []) {
-        if (!f || !C.fx.some(x => x.key === f.key)) bad.push(where('mecha.fx') + ' — 없는 타입 표현 ' + JSON.stringify(f && f.key));
-        else if (seen[f.key]) bad.push(where('mecha.fx') + ' — ' + f.key + ' 가 두 번');
-        else if (f.type && !types.includes(f.type)) bad.push(where('mecha.fx') + ' — ' + c.name + ' 의 타입은 ' + types.join(' · ') + ' (' + f.type + ' 아님)');
-        if (f && f.key) seen[f.key] = 1;
-      }
-      if (m.fx != null && !Array.isArray(m.fx)) bad.push(where('mecha.fx') + ' — 목록이어야 한다');
-      const norm = x => JSON.stringify(ST.normalizeMecha(x));
-      if (s.mecha_auto && norm(m) !== norm(s.mecha_auto) && !(typeof s.mecha_why === 'string' && s.mecha_why.trim())) bad.push(where('mecha_why') + ' — 정한 메카 값(mecha_auto)을 바꾸면 사유를 쓴다');
-      raw.mecha = ST.normalizeMecha(m);
+  /* 메카 값 하나(mecha · mecha_alt) — 표에 있는 값만, 정한 값(…_auto)과 다르면 사유 */
+  const mechaOf = (m, key, auto, why) => {
+    const C = d.concept, types = [c.element, c.element2].filter(Boolean);
+    if (!C) { bad.push(where(key) + ' — data/concept-mecha.json 이 없다'); return null; }
+    if (typeof m !== 'object' || Array.isArray(m) || !m) { bad.push(where(key) + ' — { set: {칸: 값}, fx: [{key, type}] }'); return null; }
+    for (const k of Object.keys(m)) if (k !== 'set' && k !== 'fx') bad.push(where(key + '.' + k) + ' — 없는 칸');
+    const optsOf = k => k === 'silhouette' ? C.silhouettes : C.parts[k];
+    for (const [k, v] of Object.entries(m.set || {})) {
+      if (!C.slots.some(x => x.key === k)) bad.push(where(key + '.set.' + k) + ' — 없는 칸(' + C.slots.map(x => x.key).join(' · ') + ')');
+      else if (v && !(optsOf(k) || []).some(x => x.key === v)) bad.push(where(key + '.set.' + k) + ' — 표에 없는 값 ' + JSON.stringify(v));
     }
-  }
+    const seen = {};
+    for (const f of Array.isArray(m.fx) ? m.fx : []) {
+      if (!f || !C.fx.some(x => x.key === f.key)) bad.push(where(key + '.fx') + ' — 없는 타입 표현 ' + JSON.stringify(f && f.key));
+      else if (seen[f.key]) bad.push(where(key + '.fx') + ' — ' + f.key + ' 가 두 번');
+      else if (f.type && !types.includes(f.type)) bad.push(where(key + '.fx') + ' — ' + c.name + ' 의 타입은 ' + types.join(' · ') + ' (' + f.type + ' 아님)');
+      if (f && f.key) seen[f.key] = 1;
+    }
+    if (m.fx != null && !Array.isArray(m.fx)) bad.push(where(key + '.fx') + ' — 목록이어야 한다');
+    const norm = x => JSON.stringify(ST.normalizeMecha(x));
+    if (auto && norm(m) !== norm(auto) && !(typeof why === 'string' && why.trim())) bad.push(where(key + '_why') + ' — 정한 메카 값(' + key + '_auto)을 바꾸면 사유를 쓴다');
+    return ST.normalizeMecha(m);
+  };
+  if (def.fields.indexOf('mecha') >= 0 && s.mecha != null) { const m = mechaOf(s.mecha, 'mecha', s.mecha_auto, s.mecha_why); if (m) raw.mecha = m; }
+  /* 우리 2안(2026-11-29) — 2안이 있는 종만. 실루엣은 1안과 달라야 한다(비우면 같은 규칙으로 정한다), 체형은 2안 체형 글 */
+  let alt = null;
+  if (def.fields.indexOf('mecha_alt') >= 0 && hasAlt(d, c)) {
+    const m2 = s.mecha_alt != null ? mechaOf(s.mecha_alt, 'mecha_alt', s.mecha_alt_auto, s.mecha_alt_why) : ST.normalizeMecha(altMecha(d, c, raw.mecha || {}, s.mecha_recent || []) || {});
+    if (m2 && raw.mecha && (m2.set || {}).silhouette && m2.set.silhouette === ((raw.mecha.set || {}).silhouette || '')) bad.push(where('mecha_alt') + ' — 2안 실루엣이 1안(mecha)과 같다');
+    if (m2) alt = Object.assign({}, raw, { mecha: m2, design: 2, params: Object.assign({}, raw.params, { 'body type': figureOf2(d, c) }) });
+  } else if (s.mecha_alt != null && def.fields.indexOf('mecha_alt') >= 0) bad.push(where('mecha_alt') + ' — 이 종엔 2안이 없다(python3 tools/face-design.py alt --card ' + c.name + ')');
+  if (alt && ST.pickOf(faceRec(d, c), 'light') === 2) raw.design = 1;   /* 2안을 고른 종도 light-prompt.txt 는 1안 그대로 */
   const lw = lowerOf(s, where, bad), st0 = ST.initial(S, CT, CP, raw, d.tree, c, null).st;
   if (lw) st0.mechaExposure = lw;   /* 메카 폼 노출 한 단계씩(2026-11-08) */
-  return { st: st0 };
+  const st2 = alt && ST.initial(S, CT, CP, alt, d.tree, c, null).st;
+  if (st2 && lw) st2.mechaExposure = lw;
+  return { st: st0, alt: st2 || null };
 }
 
 function build(o) {
@@ -389,7 +422,10 @@ function build(o) {
     if (ag) ui.again_prompt = ST.prompt(P, L, Object.assign({}, r.st, { scenes: Object.assign({}, r.st.scenes, { casual: ag }) }), c, x.appearance, x.face, d.tree, d.tree2, d.concept, d.cosplay);
     if (r.cut) { ui.plan = r.cut; ui.manual_inputs = r.manual; ui.manual_why = r.why; }
     if (r.cut && r.cut.own) ui.own = { job_ko: r.cut.job_ko, level: r.st.scenes.casual.axes.skin_exposure };   /* 캐릭터만의 컷 — 구분 열쇠(scene.own 과 같이) */
-    out.push({ slot, text, ui });
+    /* 우리 2안(2026-11-29 세계컷 여섯 장) — light-prompt2.txt · light-ui2.json. 1안(light-prompt.txt)은 그대로 */
+    const alt = r.alt ? { st: r.alt, text: ST.prompt(P, L, r.alt, c, x.appearance, x.face, d.tree, d.tree2, d.concept, d.cosplay) } : null;
+    if (alt) alt.ui = { storage: { last: c.name, cards: { [c.name]: r.alt } }, prompt: alt.text, design: 2 };
+    out.push({ slot, text, ui, alt });
   }
   if (bad.length) { console.error('고칠 칸 ' + bad.length + '개 — 아무것도 쓰지 않았다:\n  ' + bad.join('\n  ')); process.exit(1); }
   let rev = '';
@@ -402,8 +438,10 @@ function build(o) {
     fs.writeFileSync(path.join(o.dir, r.slot + '-prompt.txt'), r.text + '\n');
     fs.writeFileSync(path.join(o.dir, r.slot + '-ui.json'), JSON.stringify(r.ui, null, 1) + '\n');
     if (r.ui.again_prompt) fs.writeFileSync(path.join(o.dir, r.slot + '-again-prompt.txt'), r.ui.again_prompt + '\n');
-    /* ① GPT 임의 설계 주문(2026-11-11 — 삼국지 · 원소처럼 ① 네 장: 우리 설계 둘 + 임의 설계 둘) */
-    if (r.slot === 'light') fs.writeFileSync(path.join(o.dir, 'light-free.txt'), P.buildFree(r.text, r.ui.storage.cards[c.name], d.concept, NEAR(c.name, r.ui.storage.cards[c.name])) + '\n');
+    if (r.alt) { fs.writeFileSync(path.join(o.dir, r.slot + '-prompt2.txt'), r.alt.text + '\n'); fs.writeFileSync(path.join(o.dir, r.slot + '-ui2.json'), JSON.stringify(r.alt.ui, null, 1) + '\n'); }
+    else for (const f of [r.slot + '-prompt2.txt', r.slot + '-ui2.json']) if (fs.existsSync(path.join(o.dir, f))) fs.unlinkSync(path.join(o.dir, f));   /* 2안을 빼면 옛 파일도 지운다 */
+    /* ① GPT 임의 설계 주문(2026-11-11 — 삼국지 · 원소처럼 ① 네 장: 우리 설계 둘 + 임의 설계 둘 · 2026-11-29 여섯 장: 우리 1안 둘 · 2안 둘 · GPT 둘 — 주문은 1안 · 2안 둘 다와 다르게) */
+    if (r.slot === 'light') fs.writeFileSync(path.join(o.dir, 'light-free.txt'), P.buildFree(r.text, r.ui.storage.cards[c.name], d.concept, NEAR(c.name, r.ui.storage.cards[c.name]), freeExtra(d, c, r.alt)) + '\n');
   }
   /* 차례표 — 이 자리의 지시문을 읽어 그대로 제출하고, 적힌 그림을 첨부한다 */
   const sha = t => crypto.createHash('sha256').update(t + '\n').digest('hex').slice(0, 12);
@@ -411,7 +449,7 @@ function build(o) {
   const lines = ['# ' + c.name + ' (' + String(c.no).padStart(4, '0') + ' · ' + c.en + ') — 지시문 묶음', '',
     '화풍 `' + set.style + '` · 만든 도구 `tools/prompt-pack.cjs build` · 생성기 코드 ' + (rev || '?') + ' · ' + new Date().toISOString(), '',
     '자리마다 `<자리>-prompt.txt` 를 **고치지 않고 그대로** 제출하고, 첨부 칸의 그림을 붙인다. 고칠 것이 있으면 settings.json 을 고쳐 build 를 다시 돌린다.', '',
-    '**① → 멈춤 → 일상컷**(2026-11-11 삼국지 · 원소와 같이). ① 은 **네 장**(첨부 없이 한 장씩) — **두 장은 우리 설계 `light-prompt.txt` 그대로, 두 장은 임의 설계 `light-free.txt`**(칸 채우기 — 2026-11-18. 주문 아래 우리 경장 지시문을 그대로 싣고 칸만 비웠다: [HAIRSTYLE: …] 은 우리와 다른 헤어스타일, [ARMOR SILHOUETTE: …] 은 주문의 목록(그 타입 추천에서 우리 것 빼고)에서 하나를 글 그대로, Design idea 줄은 원작 형태 특징 하나를 장갑 구조에, [TYPE EFFECTS: …] 은 주문의 우리 효과 표에서 손 · 몸 · 주변 문장 하나씩 글 그대로(우리 것과 같아도 된다), [BODY TYPE: …] 은 우리 체형 목록(CARD_FIGURE · VOCAB_EN.body)에서 하나를 글 그대로(우리 것 그대로도 된다 — 2026-11-18 「피부랑 체형까지는 바꿈 허용해줘」), Face 줄은 얼굴 칸 일곱([FACE SHAPE] · [JAW] · [EYE SHAPE] · [EYE COLOUR] · [BROWS] · [NOSE] · [LIPS] — 칸마다 얼굴 설계표 선택지에서 우리 것 말고 하나를 글 그대로, 두 장도 칸마다 서로 다르게 — 2026-11-19 「Face 쪽은 다 다르게로 하자」), Impression(피부색 · 화장 · 표정) 줄은 고쳐도 되고 Setting detail 은 채우거나 지운다 — 나머지 줄은 글자 그대로, 첫 줄 SUMMARY:, 두 장은 헤어스타일 · 실루엣이 서로 다르게. 그리기 전에 `node tools/world-fill-check.cjs <이 폴더> <채운 글> --other <다른 장>` 이 통과해야 하고, 그릴 때는 SUMMARY 줄을 뺀 채운 글 그대로). 네 장을 「우리 설계 1 · 2 / GPT 설계 1 · 2」 로 붙여 보이고 **멈추고 묻는다** — 고르기 전엔 일상컷으로 넘어가지 않고 ① 도 올리지 않는다. 고른 장만 올리고 그 장을 붙여 일상컷을 그린다. 임의 설계 장이면 기록 `generation.design: "gpt_free"` · 몇째 설계인지(`generation.plan: "A"` 첫째 · `"B"` 둘째 — 2026-11-18) · 설계 요약(`generation.summary` — 지시문 첫 줄 `SUMMARY:` 그대로, 다음 주문의 비슷한 등록작 찾기 `tools/design-near.cjs` 가 읽는다) 와 실제로 넘긴 지시문(`generation.free_prompt`)을 남긴다.', '',
+    '**① → 멈춤 → 일상컷**(2026-11-11 삼국지 · 원소와 같이 · 2026-11-29 여섯 장 — 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」). ① 은 **여섯 장**(첨부 없이 한 장씩) — **1 · 2 = 우리 1안 `light-prompt.txt` 그대로 두 번, 3 · 4 = 우리 2안 `light-prompt2.txt` 그대로 두 번**(얼굴 · 머리 · 머리색 · 눈색 · 분위기 · 피부 · 체형 · 실루엣이 다른 둘째 설계 — `data/face-design.json` alt · settings `light.mecha_alt`. 2안이 없는 종 — 그림이 있는 종 — 은 1 · 2 와 GPT 둘), **5 = GPT 설계 1, 6 = GPT 설계 2 — 임의 설계 `light-free.txt` 에서 한 장씩**(칸 채우기 — 2026-11-18. 주문 아래 우리 1안 경장 지시문을 그대로 싣고 칸만 비웠다: [HAIRSTYLE: …] 은 우리 둘과 다른 헤어스타일, [HAIR COLOUR: …] 은 그 종의 색 목록에서 우리 둘 것 말고 하나(2026-11-29 고정 해제), [ARMOR SILHOUETTE: …] 은 주문의 목록(그 타입 추천에서 우리 둘 것 빼고)에서 하나를 글 그대로, Design idea 줄은 원작 형태 특징 하나를 장갑 구조에, [TYPE EFFECTS: …] 은 주문의 우리 효과 표에서 손 · 몸 · 주변 문장 하나씩 글 그대로(우리 것과 같아도 된다), [BODY TYPE: …] 은 우리 체형 목록에서 우리 둘 것 말고 하나(2026-11-29 「체형만 꼭 바꾸게」), Face 줄은 얼굴 칸 아홉([FACE SHAPE] · [JAW] · [CHEEKS] · [EYE SHAPE] · [EYE COLOUR] · [EYE DETAIL] · [BROWS] · [NOSE] · [LIPS] — 칸마다 얼굴 설계표 선택지에서 우리 둘 것 말고 하나를 글 그대로, 눈색만 우리 것을 써도 된다, 두 장도 칸마다 서로 다르게), Impression(피부색 · 화장 · 표정) 줄은 고쳐도 되고 Setting detail 은 채우거나 지운다 — 나머지 줄은 글자 그대로, 첫 줄 SUMMARY:, 두 장은 헤어스타일 · 머리색 · 실루엣이 서로 다르게. 그리기 전에 `node tools/world-fill-check.cjs <이 폴더> <채운 글> --other <다른 장>` 이 통과해야 하고, 그릴 때는 SUMMARY 줄을 뺀 채운 글 그대로). 여섯 장을 「1 · 2 우리 1안 / 3 · 4 우리 2안 / 5 GPT 1 / 6 GPT 2」 로 붙여 보이고(`node tools/api-fill.cjs sheet` — 이 차례로 이름표가 붙는다) **멈추고 묻는다** — 고르기 전엔 일상컷으로 넘어가지 않고 ① 도 올리지 않는다. 고른 장만 올리고 그 장을 붙여 일상컷을 그린다. 기록 `generation.design` 에 고른 장이 어느 설계인지 — `ours1`(1안) · `ours2`(2안) · `gpt1` · `gpt2`(GPT 설계는 설계 요약 `generation.summary` — 지시문 첫 줄 `SUMMARY:` 그대로, 다음 주문의 비슷한 등록작 찾기 `tools/design-near.cjs` 가 읽는다 — 와 실제로 넘긴 지시문 `generation.free_prompt` 도). 2안을 고르면 설계표 고른 안(pick)은 그림 등록 워크플로가 기록의 `generation.design` 으로 적는다(GPT 세션은 설계표를 손대지 않는다 — Claude 세션은 일상컷을 곧바로 이을 때 `python3 tools/face-design.py pick ' + c.name + ' 2`) — 그 뒤 build 를 다시 돌리면 일상컷 BODY TYPE 줄이 2안 체형으로 바뀐다(2안 지시문 기록은 `light-prompt2.txt` · `light-ui2.json` 을 `light-prompt.txt` · `light-ui.json` 자리에).', '',
     '**일상컷 옷 자유 컷 두 장** — 계획에 「옷 자유」 로 적힌 컷 가운데 「장면 자유」 가 아닌 한 장은 Outfit 줄이 「노출 의상을 네가 지어라」 다 — 이 묶음의 `outfit-catalog.md`(우리가 쓰는 옷 전부)를 읽고 **거기 없는 옷**을 지어 그 줄에만 써 넣는다(실제로 넘긴 글은 기록에).', '',
     '**일상컷 자유 장면 두 장**(2026-11-11) — 계획에 「장면 자유」(옷 자유 가운데 한 장) · 「갈래 · 상황 자유」 로 적힌 컷은 SCENE 칸이 설계 주문이다: **장소 · 활동 · 자세 · 구도 · 의상을 맡은 쪽이 짓는다** — 캐릭터의 특징에서 출발해 예상하지 못했지만 자연스럽게 어울리는 일상의 한 순간, 참신함은 장식보다 상황과 행동에서, 이 묶음의 다른 일상컷 · 이 세션에서 그린 컷과 비슷한 장면은 피한다. 장면 자유는 `outfit-catalog.md` 에 **없는 노출 의상**, 갈래 · 상황 자유는 필수 갈래(성인 롤플레이 · 수영복 · 란제리풍) 하나를 골라 **없는 옷** + 끝의 상황 목록에 **없는 노출 상황**. SCENE 밖의 칸(얼굴 · 화풍 · 체형 · 인체 · 옷 갈아입기 · 각도)과 표정 · 노출 강도 · 원작 영향도 줄은 우리 것 그대로 — 그 위에서 제 지시문을 써 그린다. 기록에 `generation.design: "gpt_free"` 와 실제로 넘긴 지시문(`generation.free_prompt`).', '',
     '**일상컷 게임 코스프레 한 장**(2026-11-15 — 필수, 상황 노출 자리) — 계획에 「게임 코스프레」 로 적힌 컷의 Outfit 줄은 게임 · 캐릭터 이름이 든 코스프레 글이다(실제 작품 이름을 쓰는 유일한 갈래). **캐릭터 이름이 적힌 줄은 그대로 그린다** — 주인공 하나 게임, 등장인물 많은 게임도 계획기가 캐릭터를 정한다(2026-11-16 — 세 공방이 그린 것 · 예약한 것과 안 겹치게, 목록을 다 쓰면 2회차). 기록 `generation.cosplay` 는 그 줄의 캐릭터 · 재단. **옛 계획에만**(2026-11-16 전에 짠 계획 — Outfit 줄 맨 앞이 「…」 인 1회차 pick 칸): 되면 먼저 계획기로 그 칸만 다시 짠다 — `node tools/casual-plan.cjs <카드> --recosplay --plan <계획 파일> --dir <이 폴더> --reserve --push`(장소 · 다른 칸은 그대로, 그 자리 지시문을 다시 쓴다). 그대로 그릴 때만 **맡은 쪽이 캐릭터를 고른다** — 괄호 안 「이미 쓴」 목록에 없는 그 게임의 캐릭터 하나를 골라, 「…」 자리에 캐릭터 이름 + 그 의상의 알아볼 색 · 조각 + 괄호 안 재단 글을 쓰고 괄호 주문은 지운다(그 줄만 — 다른 줄은 그대로). 고를 캐릭터가 더 없으면(다 썼거나 알아볼 만한 캐릭터가 없으면) 새로 지어내지 말고 **같은 자리의 `<자리>-again-prompt.txt`**(계획기가 쓴 캐릭터 가운데 덜 입은 하나 · 아직 안 입은 재단을 정해 둔 2회차 지시문)를 그대로 그린다 — 기록 `generation.cosplay` 는 그 지시문의 캐릭터 · 재단. 그 파일이 없으면(쓴 캐릭터가 아직 없다) 1회차로 고른다. 그래도 막히면 그 컷을 다시 짠다: `node tools/casual-plan.cjs <카드> --session <같은 세션> --keep <카드>:<다른 컷 번호> --cosplay-full <게임 열쇠> --reserve --push`. 그린 뒤 기록에 `generation.cosplay: { "game": "<게임 열쇠>", "character": "<그린 캐릭터 영어 이름 — 1회차는 채운 이름>", "cut": "<재단 열쇠>" }`(세 공방이 이 칸으로 쓴 캐릭터를 센다)와 실제로 넘긴 글(`submitted`).', '',
@@ -423,7 +461,10 @@ function build(o) {
   /* 그 자리의 그림 크기(2026-11-23 일상컷 화면비) — 폼 초상 · 연출컷은 2:3, 일상컷은 저장값 scenes.casual.aspect(계획) */
   const SIZE_OF = { '2:3': '1024×1536', '1:1': '1024×1024', '3:2': '1536×1024' };
   const sizeOf = r => { const st = ((r.ui.storage || {}).cards || {})[c.name] || {}, a = /^casual/.test(r.slot) ? (((st.scenes || {}).casual || {}).aspect || '2:3') : '2:3'; return a + ' ' + (SIZE_OF[a] || SIZE_OF['2:3']); };
-  for (const r of out) lines.push('| ' + SL[r.slot].n + ' | ' + r.slot + ' | ' + att(SL[r.slot].attach) + ' | `' + r.slot + '-prompt.txt` | ' + P.words(r.text) + ' | `' + sha(r.text) + '` | ' + sizeOf(r) + ' | `' + fileName(c.name, set.style, r.slot) + '` |');
+  for (const r of out) {
+    lines.push('| ' + SL[r.slot].n + ' | ' + r.slot + ' | ' + att(SL[r.slot].attach) + ' | `' + r.slot + '-prompt.txt` | ' + P.words(r.text) + ' | `' + sha(r.text) + '` | ' + sizeOf(r) + ' | `' + fileName(c.name, set.style, r.slot) + '` |');
+    if (r.alt) lines.push('| ' + SL[r.slot].n + ' 2안 | ' + r.slot + ' | ' + att(SL[r.slot].attach) + ' | `' + r.slot + '-prompt2.txt` | ' + P.words(r.alt.text) + ' | `' + sha(r.alt.text) + '` | ' + sizeOf(r) + ' | `' + fileName(c.name, set.style, r.slot) + '`(고르면) |');
+  }
   /* 일상 컷마다 고른 길 — 트리 문장(지시문에 그대로 들어간다) */
   for (const r of out.filter(x => x.ui.plan && x.ui.plan.treeV === 2)) {
     if (r.ui.own) {   /* 캐릭터만의 컷 — 표의 글 그대로 */
@@ -464,8 +505,9 @@ function build(o) {
 
 /* 실제로 넘긴 글 — 묶음 지시문과 글자 그대로인지(2026-11-03). 넘긴 글이 묶음과 다르면 그 그림은 묶음 지시문의 결과가 아니다 */
 function submitted(o) {
-  if (!o.dir || !(SLOTS[o.slot] || SLOTS7[o.slot] || NINE[o.slot]) || !o.file) throw new Error('submitted --dir <작업 폴더> --slot <자리> --file <넘긴 글>');   /* SLOTS 가 SLOTS9 를 품는다 */
-  const want = fs.readFileSync(path.join(o.dir, o.slot + '-prompt.txt'), 'utf8'), got = fs.readFileSync(o.file, 'utf8');
+  /* light2 — 우리 2안(light-prompt2.txt, 2026-11-29 세계컷 여섯 장) */
+  if (!o.dir || !(SLOTS[o.slot] || SLOTS7[o.slot] || NINE[o.slot] || o.slot === 'light2') || !o.file) throw new Error('submitted --dir <작업 폴더> --slot <자리 | light2> --file <넘긴 글>');   /* SLOTS 가 SLOTS9 를 품는다 */
+  const want = fs.readFileSync(path.join(o.dir, o.slot === 'light2' ? 'light-prompt2.txt' : o.slot + '-prompt.txt'), 'utf8'), got = fs.readFileSync(o.file, 'utf8');
   const out = path.join(o.dir, o.slot + '-submitted.txt');
   if (path.resolve(o.file) !== path.resolve(out)) fs.writeFileSync(out, got);
   const hash = t => crypto.createHash('sha256').update(t).digest('hex');
@@ -480,7 +522,7 @@ function submitted(o) {
   (log[o.slot] = log[o.slot] || []).push(r);
   fs.writeFileSync(logFile, JSON.stringify(log, null, 1) + '\n');
   console.log(JSON.stringify(r, null, 1));
-  if (!r.same) { console.error('넘긴 글이 ' + o.slot + '-prompt.txt 와 다르다 — 고쳐 쓰지 말고 파일 글 그대로 넘긴다(이미 그렸으면 그 그림은 올리지 말고 알린다)'); process.exit(1); }
+  if (!r.same) { console.error('넘긴 글이 ' + (o.slot === 'light2' ? 'light-prompt2.txt' : o.slot + '-prompt.txt') + ' 와 다르다 — 고쳐 쓰지 말고 파일 글 그대로 넘긴다(이미 그렸으면 그 그림은 올리지 말고 알린다)'); process.exit(1); }
 }
 
 if (require.main === module) {
@@ -490,4 +532,4 @@ if (require.main === module) {
     else { console.error('node tools/prompt-pack.cjs init <카드> --dir <작업 폴더> [--style 키] [--plan PLAN.json] | build --dir <작업 폴더> [--slot 자리] | submitted --dir <작업 폴더> --slot 자리 --file <넘긴 글>'); process.exit(2); }
   } catch (e) { console.error(e.message); process.exit(2); }
 }
-module.exports = { data, SLOTS, SLOTS9, SLOTS7, NINE, slotsOf, PACK_STYLE, init, build, submitted, stateOf, planCut, fileName, guideOfV2, recentSilhouettes, autoMecha };
+module.exports = { data, SLOTS, SLOTS9, SLOTS7, NINE, slotsOf, PACK_STYLE, init, build, submitted, stateOf, planCut, fileName, guideOfV2, recentSilhouettes, autoMecha, altMecha, freeExtra };

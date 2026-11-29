@@ -19,6 +19,7 @@ const CASUAL2 = { tree, tree2, treeV: 2, era: 'now', place: 'home_living', ofam:
 const GROUPS = [['face shape', 'face length', 'face width', 'jaw & chin', 'cheeks'], ['eye shape', 'eye size', 'eye tilt', 'eye spacing', 'eye detail'], ['eyebrows'], ['nose character'], ['lips']];
 const OPTIONAL = ['cheeks', 'eye detail'];
 const sig = t => GROUPS.map(g => g.map(k => t[k]).join('|'));
+const fill2 = (tpl, color) => tpl.replace('{color}', color);
 const diff = (a, b) => a.reduce((n, x, i) => n + (x !== b[i]), 0);
 
 /* 1. 자료 */
@@ -289,6 +290,98 @@ for (const c of cards) {
 for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 'heavy' }], ['개방', { form: 'overdrive', baseForm: 'light' }], ['끔', { faceDesignOn: false }], ['자료 없음', { faceDesign: null }]]) {
   const t = P.buildPrompt(input(free.name, { ...extra, style: 'anime_25d_gloss' }));   /* 「drawn to her own FACE line below」 를 가진 화풍(기본) */
   assert(t.includes('\n\n' + CF.s2 + '\n') && !/\n(?:Face — |Hair: |Impression \()/.test(t) && !t.includes(SE.faceRef.line) && t.split('\n\n')[1].includes(SE.faceRef.none), why + '에 칸 꼴 얼굴 · 머리 · 인상 줄이 실렸다');
+}
+/* 7. 우리 2안(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장」 · 「A1 추천대로 · A2 … 포켓몬은 팔렛트 안에서 · A4 추천대로 · A5 1안도 남기는식으로」)
+   - 그림 없는 종은 다 2안(alt)이 있다 · 1안 칸은 그대로(alt 옆 칸) · 값은 생성기 열쇠
+   - 2안은 1안과 얼굴 열세 칸(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(다른 묶음) · 앞머리 · 분위기 · 눈색 · 피부 · 체형이 다르고, 머리색은 그 종의 색(creatureColours)에서
+   - 1안 + 2안 얼굴 — 같은 얼굴 없음 · 넷 이상 같지 않음 · 같은 계열 셋 이상 다름 · 같은 진화 가족의 2안은 같은 체형 · 피부
+   - 고른 안(pick) — 생성기 입력 · 일상컷 BODY TYPE 이 그 안, design 으로 다른 안 · 문서 2안 줄 = 엔진 */
+const ST = require('../lib/prompt-state.js');
+{
+  const ALT = cards.filter(c => F[c.no].alt), undrawn = cards.filter(c => !img[c.name]);
+  for (const c of undrawn) assert(F[c.no].alt, c.name + ' 그림이 없는데 2안이 없다');
+  assert(ALT.length >= undrawn.length && ALT.length > 200, '2안 ' + ALT.length + '종');
+  const hopt2 = hopt, vibes = S.IMPRESSION_VIBES, bodies = Object.keys(S.VOCAB_EN.body), skins = Object.keys(S.SKIN_WORDS);
+  const lookOfFam = {};
+  for (const c of ALT) {
+    const f = F[c.no], a = f.alt, m = ST.designOf(f, 2), f1 = f.face;
+    assert.equal(m.variant, 2); assert.deepEqual(ST.designOf(f, 1), f, '1안은 그대로');
+    for (const k of S.FACE_KEYS) {
+      assert(allowed(k).includes(m.face[k]), c.name + ' 2안 ' + k + '=' + m.face[k]);
+      assert(m.face[k] !== f1[k] || (OPTIONAL.includes(k) && f1[k] === ''), c.name + ' 2안 ' + k + ' 가 1안과 같다');
+    }
+    const h = a.hair, h1 = f.hair || {};
+    assert(HK.every(k => hopt2[k].includes(h[k])) && HK.every(k => !male(k).includes(h[k])), c.name + ' 2안 머리 값');
+    assert(HR.length[h.hairstyle].includes(h['hair length']) && (!HR.bangs[h.hairstyle] || HR.bangs[h.hairstyle].includes(h.bangs)), c.name + ' 2안 머리 길이 · 앞머리');
+    assert(h.hairstyle !== h1.hairstyle && (!h1.bangs || h.bangs !== h1.bangs), c.name + ' 2안 헤어스타일 · 앞머리가 1안과 같다');
+    const st0 = { sourceAppearance: app[c.no], cardColor: c.color, series: [c.element, c.element2].filter(Boolean).join(' / ') };
+    const pool = P.creatureColours(st0);
+    assert(pool.some(x => x.en === a.hair_color), c.name + ' 2안 머리색 ' + a.hair_color + ' 은 그 종의 색이 아니다');
+    const hue = (pool.find(x => x.en === a.hair_color) || {}).hue;
+    assert(hue !== P.mainHue(st0) || pool.every(x => x.hue === P.mainHue(st0)), c.name + ' 2안 머리색이 1안 메인색 hue');
+    assert(vibes[a.impression.vibe] && a.impression.vibe !== f.impression.vibe, c.name + ' 2안 분위기');
+    assert(a.impression.eyes && a.impression.eyes !== f.impression.eyes, c.name + ' 2안 눈색');
+    assert(skins.includes(a.skin) && a.skin !== f.skin, c.name + ' 2안 피부');
+    assert(bodies.includes(a.body) && a.body !== (S.CARD_BODY[c.name] || f.body || 'hourglass'), c.name + ' 2안 체형');
+    (lookOfFam[root[c.name]] = lookOfFam[root[c.name]] || new Set()).add(a.body + '/' + a.skin);
+  }
+  assert(Object.values(lookOfFam).every(x => x.size === 1), '같은 진화 가족의 2안은 같은 체형 · 피부');
+  /* 1안 + 2안 얼굴 — 「다른 얼굴」 */
+  const allF = []; for (const c of cards) { allF.push([c, 1, sig(F[c.no].face)]); if (F[c.no].alt) allF.push([c, 2, sig(ST.designOf(F[c.no], 2).face)]); }
+  assert.equal(new Set(allF.map(x => x[2].join('/'))).size, allF.length, '1안 + 2안 같은 얼굴');
+  for (let i = 0; i < 5; i++) {
+    const seen = new Map();
+    for (const [c, v, g] of allF) { const k = g.filter((_, j) => j !== i).join('/'); if (seen.has(k) && (v === 2 || seen.get(k)[1] === 2)) assert.fail('넷 이상 같은 얼굴(2안): ' + c.name + ' · ' + seen.get(k)[0].name); if (!seen.has(k)) seen.set(k, [c, v]); }
+  }
+  const byLine = {}; for (const x of allF) (byLine[root[x[0].name]] = byLine[root[x[0].name]] || []).push(x);
+  for (const ms of Object.values(byLine)) for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++)
+    if (ms[i][0] !== ms[j][0] && (ms[i][1] === 2 || ms[j][1] === 2)) assert(diff(ms[i][2], ms[j][2]) >= 3, '같은 계열 2안 셋 이상 다름: ' + ms[i][0].name + ' · ' + ms[j][0].name);
+  /* 엔진 — 2안 FACE · HAIR · HAIR COLOR · IMPRESSION 줄, 문서 = 엔진 */
+  const one = ALT[0], f = F[one.no], m2 = ST.designOf(f, 2);
+  const t2 = build(input(one.name, { faceDesign: m2 })), t1 = build(input(one.name));
+  const hc = t => t.split('\n\n').find(x => x.startsWith('HAIR COLOR: '));
+  assert.equal(hc(t2), fill2(S.PROMPT_LINES.hairColor, m2.hair_color), '2안 머리색 줄');
+  assert(!hc(t1) || /creature's own main color/.test(hc(t1)), '1안 머리색 줄은 그대로');
+  assert(t2.includes(m2.impression.eyes + ' eyes') && t2.includes(S.SKIN_WORDS[m2.skin]) && t2.includes(S.IMPRESSION_VIBES[m2.impression.vibe][1]), '2안 인상 줄');
+  for (const c of ALT) {
+    const t = build(input(c.name, { faceDesign: ST.designOf(F[c.no], 2) }));
+    for (const l of [block(t), hb(t), hc(t)]) assert(l && doc.includes('```text\n' + l + '\n```'), '문서의 2안 줄이 생성기와 다르다: ' + c.name + ' ' + (l || '').slice(0, 40));
+  }
+  assert(doc.includes('## 우리 2안'), '문서에 2안 절');
+  /* 고른 안 — 생성기 입력(ST.input)은 pick, design 이 이긴다. 일상컷 BODY TYPE 은 고른 안의 체형 */
+  const picked = Object.assign({}, f, { pick: { light: 2 } }), card1 = card(one.name);
+  assert.equal(ST.pickOf(f, 'light'), 1); assert.equal(ST.pickOf(picked, 'light'), 2); assert.equal(ST.pickOf({ pick: { light: 2 } }, 'light'), 1, '2안 없이 pick 만 있으면 1안');
+  const inp = (face, extra) => ST.input(Object.assign({ mode: 'action', params: {}, scenes: { action: {} } }, extra || {}), card1, app[one.no], face, tree, tree2);
+  assert.equal(inp(picked).faceDesign.variant, 2, '고른 안 2'); assert.equal(inp(f).faceDesign, f, '안 고르면 1안 그대로');
+  assert.equal(inp(picked, { design: 1 }).faceDesign, picked, 'design 1 이 이긴다'); assert.equal(inp(f, { design: 2 }).faceDesign.variant, 2, 'design 2');
+  const cz = face => L.buildSingle(Object.assign({}, inp(face), { ...CASUAL2, mech: one.name, sourceName: one.en, outputMode: 'casual', identityMode: 'reference', style: 'anime_25d_gloss' }));
+  assert(cz(picked).includes('BODY TYPE: ' + S.VOCAB_EN.body[f.alt.body]) && !cz(f).includes('BODY TYPE: ' + S.VOCAB_EN.body[f.alt.body] + ' — '), '일상컷 BODY TYPE 은 고른 안');
+  /* 도구 쪽 검사가 2안 위반을 거는지(일부러 어겨 본다) */
+  const py = require('node:child_process').spawnSync('python3', ['-c', [
+    'import importlib.util,sys,json', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
+    "keys,opts,ko,name=m.spec();cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 'no=' + JSON.stringify(String(one.no)),
+    "F[no]['alt']['face']['face shape']=F[no]['face']['face shape'];F[no]['alt']['hair']=dict(F[no]['hair']);F[no]['pick']={'light':3}",
+    'b=m.check_alt(F,cards,img,keys,opts,quiet=True);print(json.dumps(b,ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
+  const pyBad = JSON.parse(py.stdout || '[]');
+  assert(pyBad.some(x => /face shape 가 1안과 같다/.test(x)) && pyBad.some(x => /헤어스타일이 1안과 같다/.test(x)) && pyBad.some(x => /pick/.test(x)), '도구 검사가 2안 위반을 건다: ' + (py.stderr || '').slice(0, 300) + pyBad.join(' / '));
+  /* 고른 안 맞추기(picks — 등록 워크플로가 돌린다, GPT 세션 길은 기록만 올린다) — 가짜 기록으로: ours2 면 pick 2, 더 늦은 GPT 기록이면 지운다, 2안 없는 종은 건너뛴다 */
+  {
+    const os = require('node:os'), path = require('node:path'), cpx = require('node:child_process');
+    const T = fs.mkdtempSync(path.join(os.tmpdir(), 'face-picks-')), fd = path.join(T, 'fd.json'), drawn = cards.find(c => !F[c.no].alt);
+    fs.copyFileSync('data/face-design.json', fd);
+    const rec = (repo, dir, name, ui) => { fs.mkdirSync(path.join(T, repo, 'records', dir), { recursive: true }); fs.writeFileSync(path.join(T, repo, 'records', dir, 'light-ui.json'), JSON.stringify(ui)); };
+    rec('img-repo', 'x-20261130', one.name, { storage: { cards: { [one.name]: { design: 2 } } }, design: 2, generation: { design: 'ours2' } });
+    rec('img-repo-5', 'y-20261130', drawn.name, { storage: { cards: { [drawn.name]: {} } }, generation: { design: 'ours2' } });
+    rec('img-repo-5', 'z-20261101', one.name, { storage: { cards: { [one.name]: {} } }, generation: { design: 'gpt_free' } });
+    const go = () => cpx.spawnSync('python3', ['tools/face-design.py', 'picks', '--repos', ['img-repo', 'img-repo-5'].map(r => path.join(T, r)).join(',')], { encoding: 'utf8', env: { ...process.env, PKM_FACE_DESIGN: fd } });
+    let r = go(); const got = () => JSON.parse(fs.readFileSync(fd, 'utf8')).faces;
+    assert(r.status === 0 && got()[one.no].pick && got()[one.no].pick.light === 2 && !got()[drawn.no].pick && /2안이 없다/.test(r.stdout), '가짜 ours2 기록 → pick 2, 2안 없는 종은 건너뜀: ' + r.stdout + r.stderr);
+    rec('img-repo-5', 'z-20261202', one.name, { storage: { cards: { [one.name]: {} } }, generation: { design: 'gpt2' } });
+    r = go(); assert(r.status === 0 && !got()[one.no].pick, '더 늦은 GPT 기록 → pick 지움: ' + r.stdout);
+    assert.deepEqual(JSON.parse(fs.readFileSync('data/face-design.json', 'utf8')).faces[one.no].pick, undefined, '저장소 설계표는 그대로');
+    fs.rmSync(T, { recursive: true, force: true });
+  }
+  console.log(`PASS 우리 2안: ${ALT.length}종(그림 없는 ${undrawn.length}종 모두) · 1안과 모든 칸 다름 · 머리색은 그 종의 색 · 1안 + 2안 얼굴 ${allF.length}개 서로 다름 · 같은 계열 셋 이상 · 가족 체형 · 피부 · 고른 안 · 문서=엔진 · 도구 검사가 위반을 건다 · 기록으로 고른 안 맞추기(워크플로)`);
 }
 const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => s + ' ' + k).join(', ');
 console.log(`PASS 얼굴 설계: 1025종 서로 다름 · 계열 ${Object.values(lines).filter(x => x.length > 1).length}개 ${pairs}쌍 셋 이상 다름 · 전체 둘 이상 다름 · 새 인물에만 FACE · 직접 고른 항목 우선 · 문서=엔진 · 칸 꼴 2칸에 같은 줄 ${secN}종 · 최대 ${most[0]}낱말(${most[1]})`);

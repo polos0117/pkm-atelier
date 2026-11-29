@@ -257,4 +257,27 @@ const SEC=10, CF=S.CORE_FRAME;
     assert(t.split('\n\n')[1].startsWith(CF.s1+'\n'+S.ACTION_STYLE_CORES[style].slice(0,40))&&!/undefined|\{\w+\}/.test(t),'칸 꼴 화풍 '+style);
   }
 }
+/* 우리 2안(2026-11-29 세계컷 여섯 장 — 「원소랑 포켓몬은 팔렛트 안에서」) — 설계표 alt.hair_color 가 있으면 HAIR COLOR 줄이 그 글(두 타입 섞기 줄 대신), 1안은 그대로.
+   머리를 직접 고르면 빠진다 · 칸 꼴엔 2칸 「Hair color:」 · 일상컷 옷 색은 그 머리 hue 를 피한다(outfitShade) */
+{
+  const fd={face:{},hair:{},impression:{},hair_color:'pale blue',variant:2};
+  const two=cards.find(c=>c.element2&&S.TYPE_HAIR[c.element2]&&c.element!==c.element2);
+  const one=build(two.name,{faceDesign:{face:{},hair:{}}}), alt=build(two.name,{faceDesign:fd});
+  const hc=t=>t.split('\n\n').filter(x=>x.startsWith('HAIR COLOR: '));
+  assert(hc(one).length===1&&/creature's own main color/.test(hc(one)[0]),'1안 — 두 타입 섞기 줄 그대로');
+  assert.deepEqual(hc(alt),[S.PROMPT_LINES.hairColor.replace('{color}','pale blue')],'2안 — 머리색 줄 하나(섞기 줄 대신)');
+  assert.deepEqual(hc(build(two.name,{faceDesign:fd,params:[['hair color','blue']]})),[],'머리색을 직접 고르면 빠진다');
+  assert.deepEqual(hc(build(two.name,{faceDesign:fd,faceDesignOn:false})).filter(x=>/her hair is/.test(x)),[],'설계를 끄면 빠진다');
+  assert(buildSec(two.name,{faceDesign:fd}).split('\n\n')[2].split('\n').includes('Hair color: her hair is pale blue, one of the creature\'s own colours.'),'칸 꼴 2칸 Hair color');
+  const solo=cards.find(c=>!c.element2);
+  assert(hc(build(solo.name,{faceDesign:fd})).length===1&&!hc(build(solo.name,{faceDesign:{face:{},hair:{}}})).length,'한 타입 종 — 2안에만 머리색 줄');
+  /* 그 종의 색 — 원작 특징 색 · 타입색 · 도감 색의 옅은 · 짙은 결, GPT 머리색 목록은 메인 hue 와 2안을 뺀다 */
+  const pk=cards.find(c=>c.name==='피카츄'), cs={sourceAppearance:app[String(pk.no)],cardColor:pk.color,series:pk.element};
+  const pool=P.creatureColours(cs).map(x=>x.en), mh=P.mainHue(cs), ch=P.hairColourChoices(cs,pool.find(x=>P.hueOfHair(x)!==mh));
+  assert(pool.includes(S.TYPE_HAIR.electric)&&pool.includes('pale '+pk.color)&&mh==='yellow','피카츄 색 '+pool.join(', '));
+  assert(ch.length>=2&&!ch.includes(pool.find(x=>P.hueOfHair(x)!==mh))&&ch.every(x=>P.hueOfHair(x)!=='yellow'||ch.length<3),'GPT 머리색 목록 '+ch.join(', '));
+  /* 일상컷 옷 색 — 2안 머리색 글이 있어도 구체 색 하나(머리 hue 는 그 글에서 — 계획기 subject.hair 와 같은 뜻) */
+  const g=S.OUTFIT_COLORS.find(x=>x.key==='blue'), r2=P.outfitShade({ocolor:'blue',cut:3},{mech:'x',world:'',cardColor:'yellow',faceDesign:{hair_color:'deep blue',variant:2}},'');
+  assert(r2&&g.shades.some(x=>x.key===r2.key),'2안 머리색이 있어도 옷 색 하나');
+}
 console.log(`PASS 프롬프트: 꼬부기 앵커 ${words(sq)}낱말 · 이어가기 ${words(ref)} · 일상 ${words(cas)} · 1025종 최대 ${most[0]}(${most[1]}) · 입는 법 없는 종 ${none} · 행렬 ${matrix} · 뒤돌아보기 줄`);
