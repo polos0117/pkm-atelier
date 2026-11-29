@@ -60,7 +60,9 @@ const block = t => t.split('\n\n').find(x => x.startsWith('FACE ('));
 const sq = build(input('꼬부기'));
 assert(block(sq), '새 인물에는 FACE 줄');
 assert(sq.indexOf('FACE (') > sq.indexOf('WEAR') && sq.indexOf('FACE (') < sq.indexOf('FORM —'), 'FACE 는 WEAR 뒤, FORM 앞');
-for (const k of S.FACE_KEYS) assert(block(sq).includes(F[card('꼬부기').no].face[k].replace(/ eyes$| eye spacing$/, '').replace(/^large$/, 'open rounded')), 'FACE 줄에 ' + k);
+/* 보통 값(얼굴 길이 balanced · 폭 medium · 눈 크기 medium)은 싣지 않는다(2026-11-29 「e넣고」) */
+const MID = { 'face length': 'balanced', 'face width': 'medium', 'eye size': 'medium' };
+for (const k of S.FACE_KEYS) if (MID[k] === F[card('꼬부기').no].face[k]) assert(!new RegExp('\\b' + MID[k] + ' (length|width|size)\\b').test(block(sq)), 'FACE 줄에 보통 값 없음 ' + k); else assert(block(sq).includes(F[card('꼬부기').no].face[k].replace(/ eyes$| eye spacing$/, '').replace(/^large$/, 'open rounded')), 'FACE 줄에 ' + k);
 for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 'heavy' }], ['개방', { form: 'overdrive', baseForm: 'light' }], ['끔', { faceDesignOn: false }], ['자료 없음', { faceDesign: null }]])
   assert(!build(input('꼬부기', extra)).includes('FACE ('), why + '에 FACE 줄이 실렸다');
 for (const sc of [CASUAL, CASUAL2]) assert(!L.buildSingle(input('꼬부기', { ...sc, outputMode: 'casual', identityMode: 'reference' })).includes('FACE ('), '일상에 FACE 줄' + (sc.treeV ? '(버전2)' : ''));

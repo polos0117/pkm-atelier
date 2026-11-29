@@ -1577,8 +1577,11 @@ def face_line(f, keys, opts):
     for k in soft: t[k] = soft[k].get(t[k], t[k])
     eye = 'open rounded' if t['eye shape'] == 'large' else t['eye shape']
     space = {'close-set eyes': 'close-set', 'average eye spacing': 'average spacing', 'wide-set eyes': 'wide-set'}[t['eye spacing']]
-    part = [f"{t['face shape']} face, {t['face length']} length, {t['face width']} width" + (' — only gently longer than average, never stretched or gaunt' if long_face else ''), t['jaw & chin'],
-            f"{eye} eyes, {t['eye size']} size, {t['eye tilt']}, {space}", t['eyebrows'],
+    raw = f['face']   # 보통 값(길이 balanced · 폭 medium · 눈 크기 medium)은 싣지 않는다(2026-11-29 「e넣고」 — 생성기와 같이)
+    shape = ', '.join([f"{t['face shape']} face"] + ([f"{t['face length']} length"] if raw['face length'] != 'balanced' else [])
+                      + ([f"{t['face width']} width"] if raw['face width'] != 'medium' else []))
+    part = [shape + (' — only gently longer than average, never stretched or gaunt' if long_face else ''), t['jaw & chin'],
+            ', '.join([f"{eye} eyes"] + ([f"{t['eye size']} size"] if raw['eye size'] != 'medium' else []) + [t['eye tilt'], space]), t['eyebrows'],
             t['nose character'] if 'nose' in t['nose character'] else t['nose character'] + ' nose', t['lips']]
     return "FACE (her own structure, not the style's default face): " + '; '.join(part) + '.'
 

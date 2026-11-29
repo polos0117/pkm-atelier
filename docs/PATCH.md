@@ -11,6 +11,13 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 얼굴 줄 보통 값 빼기 · 화풍 얼굴 말 · core v8
+- lib/prompt-anthro.js — FACE 줄에서 보통 값(얼굴 길이 balanced · 폭 medium · 눈 크기 medium)을 싣지 않는다(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」)
+- lib/prompt-spec.js — anime_25d_gloss 화풍 「A bright, adorable adult anime face」 → 「An adult anime face」(갑주 · 일상), core v8 블록
+- tools/face-design.py — 문서 FACE 줄도 같이, docs/CHARACTER_FACE_DESIGNS.md 다시 그림(11-26 머리 잠금 값도 반영)
+- tests/face-design.cjs — 보통 값은 FACE 줄에 없음
+- prompt.html — ?v=face8
+
 ## 2026-11-29 · gpt · 직업표 잘림 복구
 - data/casual-own.json — 도구 생략 문자열로 사라진 구간만 정상 이력에서 복구하고 미꾸리 자세 수정은 보존.
 
