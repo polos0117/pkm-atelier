@@ -91,6 +91,22 @@ let TRN = {};
   const here = C2.allPlaces(t).filter(p => tree2.places[p.key]).map(p => EV.filter(r => P.eventOk(t, { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', weather: '', time: '' }, r)).length);
   assert(here.every(n => n >= 1), '사건이 하나도 없는 장소가 있다'); assert(here.filter(n => n >= 3).length / here.length > 0.85, '장소 대부분에 사건이 셋은 있어야 한다');
   assert.deepEqual(P.EVENT_FRAMES, ['environmental', 'full_body', 'three_quarter']);
+  /* 사건의 거리(2026-11-30 「사건 컷 거리 섞기」) — 사건 줄 · 틀마다 frames: 넓은 셋은 늘 있고, 가까운 줄은 가슴 위 · 허리 위 둘 다, 얼굴 클로즈업은 가까운 줄에만, detail 은 없다.
+     not_cosplay(옷을 덮거나 바꾸는 사건)는 참만. 순간의 not_situ(상황과 겹치는 순간)도 참만 */
+  const ROWS = EV.concat(tree2.event_templates), CLOSE = ['chest_up', 'waist_up'];
+  for (const r of ROWS) {
+    const w = '사건 ' + r.key + ' frames ' + r.frames;
+    assert(Array.isArray(r.frames) && r.frames.every(f => frames.includes(f) && f !== 'detail' && f !== 'note') && new Set(r.frames).size === r.frames.length, w);
+    assert(P.EVENT_FRAMES.every(f => r.frames.includes(f)), w + ' — 넓은 셋은 늘');
+    assert(CLOSE.every(f => r.frames.includes(f)) || !CLOSE.some(f => r.frames.includes(f)), w + ' — 가슴 위 · 허리 위는 같이');
+    assert(!r.frames.includes('face_close') || r.frames.includes('chest_up'), w + ' — 얼굴 클로즈업은 가까운 줄에만');
+    assert(r.not_cosplay === undefined || r.not_cosplay === true, '사건 ' + r.key + ' not_cosplay');
+  }
+  const closeRows = ROWS.filter(r => r.frames.includes('chest_up'));
+  assert(closeRows.length / ROWS.length >= 0.3 && closeRows.length / ROWS.length <= 0.5, '가까운 사건 30 ~ 50% — ' + closeRows.length + ' / ' + ROWS.length);
+  assert(new RegExp(tree2.cosplay_event_prop_skip, 'i').test('a masquerade mask on a stick') && !new RegExp(tree2.cosplay_event_prop_skip, 'i').test('a cup'), '코스프레 컷에 안 쓰는 소품 꼴');
+  for (const m of tree2.moments) assert(m.not_situ === undefined || m.not_situ === true, '순간 ' + m.key + ' not_situ');
+  TRN.close = closeRows.length; TRN.rows = ROWS.length; TRN.face = ROWS.filter(r => r.frames.includes('face_close')).length; TRN.notCos = ROWS.filter(r => r.not_cosplay).length;
 }
 
 /* 2. 계획기 */
@@ -102,6 +118,7 @@ const check = (entries, plan) => {
 };
 const at = i => new Date(Date.UTC(2026, 10, 1) + i * 36e5).toISOString();
 const TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
+const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')), GC = tree.cosplay_required.outfit, CLF = P.CLOSE_EVENT_FRAMES, cosUsed = [];
 function planOne(entries, card, opts = {}) {
   let last = '';
   for (let k = 0; k < 40; k++) {
@@ -115,15 +132,23 @@ function planOne(entries, card, opts = {}) {
 const kindOf = x => P.eventKind(t, x), row = k => P.eventRowOf(tree2, k);
 const entries = [], N = 12, seen = [], planned = [], totals = [];
 let repeats = 0, reqN = 0, tplN = 0, ofN = 0, tyN = 0, trN = 0; const charSets = [];
+let closeN = 0, sets2 = 0, mixN = 0, cosN = 0, cosEv = 0, situN = 0, situMo = 0;   /* 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30) */
 let firstPlan = null;
 for (let i = 0; i < N; i++) {
   const TRK = tree2.event_traits.map(x => x.key), sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]], traits: [TRK[i % TRK.length], TRK[(i * 5 + 3) % TRK.length], TRK[(i * 11 + 7) % TRK.length]] };
-  const card = 'E' + i, { p, pl } = planOne(entries, card, { subject: sub }), cuts = p.cuts, w = card + ' ';
+  const card = 'E' + i, { p, pl } = planOne(entries, card, { subject: sub, cosplay: { list: LIST, used: cosUsed.slice(), full: [] } }), cuts = p.cuts, w = card + ' ';   /* 게임 코스프레 구성(2026-11-30 — 코스프레 컷도 사건을 받는다) */
   if (!firstPlan) firstPlan = pl;
   assert.equal(cuts.length, P.CUTS, w + '열한 장(2026-11-30)'); assert.equal(P.CUTS, 11);
   const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
   assert(ev.length <= P.EVENT_N, w + '계획 장면 사건은 ' + P.EVENT_N + '장까지');
-  assert(ev.filter(x => P.isRequired(tree, x)).length <= P.REQ_EVENT_MAX, w + '필수 갈래 컷의 사건은 ' + P.REQ_EVENT_MAX + '장까지');
+  assert(ev.filter(x => P.reqLikeOf(tree, x)).length <= P.REQ_EVENT_MAX, w + '필수 갈래 컷(게임 코스프레 포함)의 사건은 ' + P.REQ_EVENT_MAX + '장까지');
+  const close = ev.filter(x => CLF.includes(x.frame)), cos = cuts.filter(x => x.ofam === GC);
+  assert(close.length <= P.CLOSE_EVENT_MAX, w + '가까운 사건은 ' + P.CLOSE_EVENT_MAX + '장까지 — ' + close.map(x => x.frame));
+  closeN += close.length; if (ev.length >= 2) { sets2++; if (close.length && close.length < ev.length) mixN++; }
+  assert.equal(cos.length, 1, w + '게임 코스프레 컷 한 장'); cosN++; if (cos[0].event) cosEv++;
+  cuts.filter(x => x.situ).forEach(x => { situN++; if (x.moment) situMo++; assert(!x.event && !x.evkind, w + x.cut + '번 상황 컷은 사건 · 사건 종류 없음'); assert(!x.moment || !(tree2.moments.find(m => m.key === x.moment) || {}).not_situ, w + x.cut + '번 상황 컷에 겹치는 순간 ' + x.moment); });
+  assert(cuts.filter(x => x.moment).length <= 3, w + '순간은 묶음에 세 장까지');
+  if (cos[0].cosplay) cosUsed.push(cos[0].cosplay);
   assert(ev.filter(x => P.isCharEvent(row(x.event))).length <= P.TYPE_EVENT_MAX, w + '캐릭터 사건(타입 · 특징)은 ' + P.TYPE_EVENT_MAX + '장까지');
   assert(ev.some(x => P.isCharEvent(row(x.event))) && p.why.charEvent === true, w + '캐릭터 사건은 묶음마다 한 장 이상(2026-11-30 인물 사건 필수)');
   assert(ev.filter(x => (row(x.event) || {}).traits).length <= P.TRAIT_EVENT_MAX, w + '종 특징 사건은 ' + P.TRAIT_EVENT_MAX + '장까지');
@@ -132,9 +157,11 @@ for (let i = 0; i < N; i++) {
   for (const x of ev) {
     const r = row(x.event);
     assert(r, w + '표에 없는 사건 ' + x.event);
+    if (x.ofam !== GC || !x.cosplay) assert(x.ofam !== GC, w + x.cut + '번 코스프레 컷의 cosplay 칸');
     assert(!r.ofams || r.ofams.includes(x.ofam), w + x.cut + '번 필수 갈래 사건은 그 옷 갈래 컷에만');
-    assert(P.EVENT_FRAMES.includes(x.frame), w + x.cut + '번 사건 컷은 넓은 프레이밍 — ' + x.frame);
-    assert(!x.situ && !x.moment && !x.sfree && !x.xfree && !x.cosplay && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 코스튬과 안 겹친다');
+    assert(r.frames.includes(x.frame), w + x.cut + '번 사건 컷의 프레이밍은 그 사건의 frames 안 — ' + x.frame + ' ' + x.event);
+    assert(!x.situ && !x.moment && !x.sfree && !x.xfree && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 포켓몬 코스튬과 안 겹친다');
+    if (x.ofam === GC) assert(!r.not_cosplay && !(r.prop && new RegExp(tree2.cosplay_event_prop_skip, 'i').test((tree2.props.find(q => q.key === r.prop) || {}).en || '')), w + x.cut + '번 게임 코스프레 컷엔 옷을 덮거나 바꾸는 사건 · 다른 게임 물건 소품 없음 — ' + x.event);
     assert(!r.types || r.types.some(ty => sub.types.includes(ty)), w + x.cut + '번 타입 사건은 그 타입 캐릭터에게만 — ' + x.event + ' ' + sub.types);
     assert(!r.traits || r.traits.some(k => sub.traits.includes(k)), w + x.cut + '번 종 특징 사건은 그 특징이 있는 캐릭터에게만 — ' + x.event + ' ' + sub.traits);
     if (r.types) tyN++; if (r.traits) trN++;
@@ -160,6 +187,8 @@ assert(tyN >= N / 2, '캐릭터 타입 사건이 캐릭터 둘에 하나는 — 
 assert(trN >= N / 3, '종 특징 사건이 캐릭터 셋에 하나는 — ' + trN);
 assert(new Set(charSets.filter(Boolean)).size >= charSets.filter(Boolean).length - 1, '캐릭터 사건이 묶음마다 다르다 — ' + charSets.join(' · '));
 assert(reqN >= N && tplN >= 3 && ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
+assert(closeN >= N / 2 && mixN >= sets2 * 0.7, '거리 섞기 — 가까운 사건 ' + closeN + ' · 사건 둘 이상 ' + sets2 + ' 묶음 중 섞임 ' + mixN);
+assert(cosEv >= 2 && cosEv < cosN, '게임 코스프레 컷 사건 ' + cosEv + ' / ' + cosN);
 assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
 /* 피할 값 — 사건 · 종류 */
 {
@@ -199,6 +228,9 @@ let realN = 0;
   const over = JSON.parse(JSON.stringify(base)); over.characters[0].cuts.filter(x => !x.event && !x.evkind).slice(0, 3).forEach((x, i) => { x.event = i < 2 ? trk[i] : tyk[0]; });
   assert.match(check([], over), /캐릭터 사건이 \d장 — 2장까지/, '캐릭터 사건 셋 이상'); assert.match(check([], over), /종 특징 사건이 \d장 — 1장까지/, '특징 사건 둘 이상');
   assert.match(check([], { ...base, characters: [{ ...ch, count: 12 }] }), /묶음 장 수 count 12/, '모르는 count');
+  /* 가까운 사건 한 장까지(2026-11-30 거리 섞기) — 둘이면 걸린다 */
+  const near = JSON.parse(JSON.stringify(base)); near.characters[0].cuts.filter(x => x.event).slice(0, 2).forEach(x => { x.frame = 'chest_up'; });
+  assert.match(check([], near), /가까운 프레이밍\(얼굴 클로즈업 · 가슴 위 · 허리 위\)의 사건이 2장 — 1장까지/, '가까운 사건 둘');
   /* 열 장 묶음(2026-11-30 전에 짠 계획 · 예약 — count 없음 또는 count 10)은 캐릭터 사건이 없어도 그대로 통과 */
   let p10 = null; for (let k = 0; k < 20 && !p10; k++) { const p = P.planV2({ S, tree, tree2, subject: { gen: 1 }, entries: [], card: 'TEN', batch: [], seed: 'ten|' + k, count: 10 }), pl = { session: 't', characters: [{ card: 'TEN', species: 'TEN', cuts: p.cuts, claims: p.claims }] }; if (!check([], pl)) p10 = pl; }
   assert(p10 && p10.characters[0].cuts.length === 10 && !p10.characters[0].cuts.some(x => P.isCharEvent(row(x.event))), '열 장 · 캐릭터 사건 없는 옛 묶음');
@@ -232,12 +264,36 @@ let realN = 0;
   for (const x of fk) {
     const f = path.join(dir, 'casual' + x.cut + '-prompt.txt'), p = fs.readFileSync(f, 'utf8'), kd = KD.find(k => k.key === x.evkind);
     assert(p.includes('Event (required — kind: ' + kd.en + ')'), x.cut + '번 자유 장면의 사건 종류 주문\n' + p.slice(0, 1500));
+    assert(p.includes('\n' + S.FREE_SCENE.eventDistance + '\n') && p.indexOf(S.FREE_SCENE.eventDistance) > p.indexOf('Event (required'), x.cut + '번 자유 장면 사건의 거리 줄(2026-11-30 — 가까운 사건도 · 섞기)');
   }
   /* 무늬(2026-11-29 「1~5 다 해줘」 4) — 옷 색 줄에 「with <무늬>」(민무늬 · 색 줄 없는 컷엔 없음) */
   for (const x of cuts) { const p = text(x.cut), o = x.ostyle && tree2.outfit_style.axes.pattern.options.find(y => y.key === x.ostyle.pattern), ln = (p.match(/^Outfit colours: .*$/m) || [''])[0];
     if (ln && o && o.en) assert(ln.includes(' with ' + o.en + ' — ') || ln.includes(' and ' + o.en + ' — '), x.cut + '번 옷 색 줄에 무늬 — ' + ln);
     if (o && !o.en) assert(!/ with (a|an|small|soft|delicate) [^—]*— her own colour/.test(ln), x.cut + '번 민무늬엔 무늬 글 없음 — ' + ln); }
   for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p) && !/her eyes are on whatever the event/.test(p) && (!/^EXPRESSION: /m.test(p) || /Show it mildly/.test(p)), x.cut + '번 보통 컷은 그대로'); }
+}
+/* 3b. 게임 코스프레 컷의 사건(2026-11-30) — 지시문 조립(lib/prompt-lifestyle.js)으로: 사건이 있어도 코스프레 줄(OUTPUT · WARDROBE · Outfit)은 글자 그대로, EVENT 줄이 더해진다.
+   상황 컷의 순간도 — 상황 줄은 그대로, 순간 줄이 더해진다 */
+let cosLines = 0;
+{
+  const ctx = { window: {} }; vm.createContext(ctx);
+  for (const n of ['prompt-spec', 'casual-tree', 'casual-tree-v2', 'prompt-anthro', 'prompt-lifestyle', 'game-cosplay']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib', n + '.js'), 'utf8'), ctx);
+  const L = ctx.window.AtelierLifestyle, TL = ctx.window.AtelierSpec.PROMPT_LINES;
+  const build = sc => L.buildSingle(Object.assign({ mech: 'Gengar', series: 'Ghost', style: S.DEFAULT_STYLE, tree, tree2, gen: 1, treeV: 2, cosplayList: LIST }, sc));
+  const lines = (txt, rx) => txt.split('\n').filter(l => rx.test(l));
+  for (const e of entries) for (const x of e.cuts.filter(y => y.ofam === GC && y.event)) {
+    const a = build(x), b = build({ ...x, event: '' }), r = row(x.event);
+    assert(a.includes(TL.casualOutputCosplay) && a.includes(TL.casualWardrobeCosplay) && b.includes(TL.casualOutputCosplay), e.card + ' 코스프레 OUTPUT · WARDROBE 줄');
+    assert.deepEqual(lines(a, /^Outfit/), lines(b, /^Outfit/), e.card + ' 코스프레 Outfit 줄 그대로');
+    assert(lines(a, /^Outfit: a daring adult cosplay of /).length === 1 && a.includes('EVENT — the picture is about this instant, caught mid-way: ' + r.en + '.') && !b.includes('EVENT — '), e.card + ' 코스프레 컷 EVENT 줄');
+    cosLines++;
+  }
+  for (const e of entries) for (const x of e.cuts.filter(y => y.situ && y.moment)) {
+    const a = build(x), b = build({ ...x, moment: '' }), mo = tree2.moments.find(m => m.key === x.moment);
+    assert.deepEqual(lines(a, /^Situation: /), lines(b, /^Situation: /), e.card + ' 상황 줄 그대로');
+    assert(lines(a, /^Situation: /).length === 1 && a.includes('Small moment: ' + mo.en + '.') && !b.includes('Small moment: '), e.card + ' 상황 컷 순간 줄');
+  }
+  assert(cosLines >= 2, '코스프레 컷 사건 지시문 ' + cosLines);
 }
 /* 4. 도감 장면 풀이(tools/casual-detail.cjs, 2026-11-29 사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어」) — 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다 */
 {
@@ -247,4 +303,4 @@ let realN = 0;
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN);

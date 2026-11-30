@@ -102,6 +102,9 @@ def frame_limit(n):
 # 인물 사건 필수(2026-11-30 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고」) — 새 열한 장 묶음엔 캐릭터 사건(표 events 의 types · traits)이 한 장 이상,
 # 두 장까지(lib/casual-plan.js TYPE_EVENT_MAX), 그 가운데 종 특징 사건은 한 장까지(TRAIT_EVENT_MAX). 열 장 묶음 · 다시 채우기는 안 본다
 CHAR_EVENT_MAX, TRAIT_EVENT_MAX = 2, 1
+# 사건 컷 거리 섞기(2026-11-30 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」) — 가까운 프레이밍(얼굴 클로즈업 · 가슴 위 · 허리 위)의 사건은
+# 새 열한 장 묶음에 한 장까지(lib/casual-plan.js CLOSE_EVENT_FRAMES · CLOSE_EVENT_MAX). 섞임(가까운 것 하나 · 넓은 것 하나)은 계획기가 먼저 고르는 것 — 검사는 수만 본다
+CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX = ("face_close", "chest_up", "waist_up"), 1
 
 
 def same_axes_limit(n):
@@ -861,6 +864,9 @@ def check_plan(doc, plan, sp, ledger=None):
                 bad("캐릭터 사건이 %d장 — %d장까지" % (len(ce), CHAR_EVENT_MAX))
             if len(te) > TRAIT_EVENT_MAX:
                 bad("종 특징 사건이 %d장 — %d장까지" % (len(te), TRAIT_EVENT_MAX))
+            ne = [c for c in cuts if c.get("event") and c.get("frame") in CLOSE_EVENT_FRAMES]
+            if len(ne) > CLOSE_EVENT_MAX:
+                bad("가까운 프레이밍(얼굴 클로즈업 · 가슴 위 · 허리 위)의 사건이 %d장 — %d장까지" % (len(ne), CLOSE_EVENT_MAX))
         for c in xf:
             if is_required(c, sp) or c.get("ofam") in (sp.get("costume"), sp.get("cosplay")) or c.get("situ") or c.get("ofree") or c.get("frame") in sp.get("situ_not_frames", []):
                 bad("컷 %s: 갈래 · 상황 자유는 필수 갈래 · 코스튬 · 상황 · 옷 자유 · 얼굴 클로즈업이 아닌 컷에" % c.get("cut"))
