@@ -11,6 +11,17 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-30 · claude · 일상컷 인물 사건 필수 · 한 장 더
+- lib/casual-plan.js — 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고, 갈래나 의상 등의 늘은거에 비해 일상컷 수가 적으니 최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」. 새 묶음 열 장 → 열한 장(CUTS 11 · TEN_CUTS 10 · ELEVEN_SINCE — 보통 계획 장면 한 장, 필수 · 자유 설계 칸 수 그대로). 4e 가 캐릭터 사건이 없으면 먼저 한 장(같은 차례 — 필수 갈래 컷 → 넓은 컷, 프레이밍 넓히기 · 자유 장면과 맞바꾸기), 설 컷이 없으면 다른 씨앗으로 다시 짜기(여덟 번까지) · charRows · charable. 열한 장은 같은 프레이밍 세 장까지(frameLimit — 쓰는 프레이밍이 여섯뿐). 열 장 다시 채우기(refillCount — ELEVEN_SINCE + 24시간 앞 등록분)는 열 장, 자유 장면 · 갈래 자유 · 사건 · 환경 컷은 열 장 이상이면. 버전1 계획기는 열 장 그대로
+- tools/casual-plan.cjs — 새 계획 count 11(계획 칸에 count 를 적는다), 열 장 예약의 --keep 은 열 장, 버전1 은 열 장, 받을 캐릭터 사건이 없는 카드는 바로 멈춘다(1,025종 모두 있다)
+- tools/casual-ledger.py — CUTS 11 · TEN_CUTS · frame_limit · 계획의 count(없는 옛 계획 파일은 열 장 이하면 열 장). 새 열한 장 묶음(버전2)의 캐릭터 사건 0 · 셋 이상 · 특징 사건 둘 이상을 막는다. 열 장 묶음 · 다시 채우기는 그대로
+- tools/prompt-pack.cjs — settings version 5 열두 자리(casual11 ⑫), 계획이 열 장이면 init 이 version 4 열한 자리
+- tools/image-runner.py — 새 차례 slot_set light11 · light11own(casual1~11 + casual90), light10 · light10own 차례는 그대로
+- tools/prompt-snapshot.cjs — 일상 견본은 열한 장(settings version 5). 세계컷 · 폼 · GPT 주문은 diff 0
+- tests/casual-events.cjs · casual-plan-v2.cjs · casual-own.cjs · casual-ledger.py · prompt-pack.cjs · image-runner.py — 열한 장 · 캐릭터 사건 한 장 이상(타입 열여덟 실제 카드 · 1,025종 받을 사건) · 장부 check 0 · 셋 · 특징 둘 · count · 열 장 묶음 · 계획 · 차례 그대로
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · AGENTS.md — 3절 ①+②~⑫+◆, 열한 장 구성 · 바꾼 장부 수(프레이밍 세 장) · 인물 사건 필수 · 열 장 묶음 그대로 · light11
+- lib/words.js · prompt.html 외 html — 옷 색 도움말 「열 장」 → 「묶음의 컷」, ?v=casual8
+
 ## 2026-11-30 · claude · 일상컷 인물 · 세계 사건
 - 사용자 「지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 1 ~ 5 의 마지막 — 그 캐릭터 · 그 종에게서 나오는 사건.
 - data/casual-tree-v2.json — 타입 사건 +28(열여덟 타입 모두 넷 이상 — 토스트에 붙은 불 · 어깨에서 김이 되는 비 · 스프링클러 · 저절로 넘치는 물잔 · 손바닥 전구 · 재채기 눈송이 · 샌드백 · 보랏빛 수프 · 피해 가는 흙탕물 · 재채기 돌풍 · 저절로 따라지는 찻주전자 · 개미 행렬 · 나방 후광 · 물수제비 · 흐릿한 사진 · 그을린 케이크 · 한밤 냉장고 · 수저 탑 · 무지갯빛 웅덩이 · 하트 거품 …, 44 → 72). 종 특징 표 event_traits 스물여덟(생김새 shape · 알 그룹 egg · 키 · 몸무게 · 가장 높은 능력치 · 전설 · 환상 · 분류 + 도감 글 rx · 도감 번호)과 특징 사건 37(traits — 재채기 깃털 · 물속 미끄러지기 · 강아지처럼 몸 털기 · 공처럼 구르기 · 맨 위 칸 · 낮은 문틀 · 튀어 오른 소파 끝 · 번쩍 들린 몸 · 찻잔 받기 · 자판기 캔 · 돌풍 속 꼿꼿이 · 혼자 춤 · 몰려든 휴대폰 · 해를 보듯 돈 화분 · 손잡이 잡고 졸기 · 다 잠든 노래방 · 빈 그릇 탑 · 거울 마임 …). 글은 en + world 36 낱말까지(옛 사건 가장 긴 것 45).

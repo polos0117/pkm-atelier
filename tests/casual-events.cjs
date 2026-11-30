@@ -105,7 +105,7 @@ const TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting'
 function planOne(entries, card, opts = {}) {
   let last = '';
   for (let k = 0; k < 40; k++) {
-    let p; try { p = P.planV2({ S, tree, tree2, subject, entries, card, batch: [], seed: ['ev', card, k].join('|'), ...opts }); } catch (e) { if (!/^casual-plan/.test(e.message)) throw e; last = e.message; continue; }
+    let p; try { p = P.planV2({ S, tree, tree2, subject: { gen: 1, types: ['ghost', 'poison'] }, entries, card, batch: [], seed: ['ev', card, k].join('|'), ...opts }); }   /* 타입이 있는 주제 — 새 열한 장 묶음은 캐릭터 사건이 있어야 check 를 지난다(2026-11-30) */ catch (e) { if (!/^casual-plan/.test(e.message)) throw e; last = e.message; continue; }
     const pl = { session: 't', characters: [{ card, species: card, cuts: p.cuts, claims: p.claims }] };
     last = check(entries, pl);
     if (!last) return { p, pl };
@@ -120,11 +120,12 @@ for (let i = 0; i < N; i++) {
   const TRK = tree2.event_traits.map(x => x.key), sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]], traits: [TRK[i % TRK.length], TRK[(i * 5 + 3) % TRK.length], TRK[(i * 11 + 7) % TRK.length]] };
   const card = 'E' + i, { p, pl } = planOne(entries, card, { subject: sub }), cuts = p.cuts, w = card + ' ';
   if (!firstPlan) firstPlan = pl;
-  assert.equal(cuts.length, 10, w + '열 장');
+  assert.equal(cuts.length, P.CUTS, w + '열한 장(2026-11-30)'); assert.equal(P.CUTS, 11);
   const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
   assert(ev.length <= P.EVENT_N, w + '계획 장면 사건은 ' + P.EVENT_N + '장까지');
   assert(ev.filter(x => P.isRequired(tree, x)).length <= P.REQ_EVENT_MAX, w + '필수 갈래 컷의 사건은 ' + P.REQ_EVENT_MAX + '장까지');
   assert(ev.filter(x => P.isCharEvent(row(x.event))).length <= P.TYPE_EVENT_MAX, w + '캐릭터 사건(타입 · 특징)은 ' + P.TYPE_EVENT_MAX + '장까지');
+  assert(ev.some(x => P.isCharEvent(row(x.event))) && p.why.charEvent === true, w + '캐릭터 사건은 묶음마다 한 장 이상(2026-11-30 인물 사건 필수)');
   assert(ev.filter(x => (row(x.event) || {}).traits).length <= P.TRAIT_EVENT_MAX, w + '종 특징 사건은 ' + P.TRAIT_EVENT_MAX + '장까지');
   charSets.push(ev.filter(x => P.isCharEvent(row(x.event))).map(x => x.event).sort().join('+'));
   totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
@@ -170,6 +171,41 @@ assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건�
   assert(!d.cuts.some(x => kindOf(x) === k0), '--avoid evkind 로 그 종류를 피한다');
 }
 
+/* 2b. 인물 사건 필수(2026-11-30 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고」) —
+   1,025종 모두 받을 캐릭터 사건이 있다 · 실제 카드(타입 열여덟마다 한 종 + 특징 없는 종)의 새 열한 장 계획에 캐릭터 사건 한 장 이상(두 장까지 · 특징 한 장까지) ·
+   장부 check 가 새 열한 장 묶음의 캐릭터 사건 0 · 셋 · 특징 둘을 막고, 열 장 묶음(count 없는 옛 계획 · count 10)은 그대로 통과 */
+let realN = 0;
+{
+  const T2 = require('../tools/casual-plan.cjs'), cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/card.json'), 'utf8')).cards.character;
+  const none = cards.filter(c => !P.charable(tree2, T2.subjectOf(c))).map(c => c.name);
+  assert.deepEqual(none, [], '받을 캐릭터 사건이 없는 종 — 표에 사건을 더한다');
+  assert(!P.charable(tree2, { gen: 1 }) && P.charRows(tree2, { types: ['fire'] }).every(r => !r.types || r.types.includes('fire')), '타입 · 특징이 없으면 캐릭터 사건 없음');
+  const pickCards = TYPES.map(ty => cards.find(c => c.element === ty)).concat([cards.find(c => !P.traitsOf(tree2, c).length)]);
+  for (const cr of pickCards) {
+    const sub = T2.subjectOf(cr), p = P.planV2({ S, tree, tree2, subject: sub, entries, card: cr.name, batch: [], seed: 'char|' + cr.name });
+    const ce = p.cuts.filter(x => P.isCharEvent(row(x.event)));
+    assert.equal(p.cuts.length, P.CUTS, cr.name + ' 열한 장');
+    assert(ce.length >= 1 && ce.length <= P.TYPE_EVENT_MAX && ce.filter(x => row(x.event).traits).length <= P.TRAIT_EVENT_MAX, cr.name + ' 캐릭터 사건 ' + ce.map(x => x.event));
+    for (const x of ce) { const r = row(x.event); assert(P.eventOk(t, x, r, sub), cr.name + ' ' + x.cut + '번 캐릭터 사건이 그 캐릭터 · 자리에 맞는다 — ' + x.event); }
+    realN++;
+  }
+  /* 장부 check — 새 열한 장(count 11 · count 없는 열한 장)은 캐릭터 사건 0 · 셋 · 특징 둘이 걸린다 */
+  const base = JSON.parse(JSON.stringify(firstPlan)), ch = base.characters[0];
+  assert.equal(check([], base), '', '처음 계획은 통과');
+  const strip = pl => { const q = JSON.parse(JSON.stringify(pl)); for (const x of q.characters[0].cuts) if (P.isCharEvent(row(x.event))) x.event = ''; return q; };
+  assert.match(check([], strip(base)), /캐릭터 사건\(타입 · 종 특징 사건/, 'count 없는 열한 장 — 캐릭터 사건 0');
+  assert.match(check([], { ...strip(base), characters: [{ ...strip(base).characters[0], count: 11 }] }), /캐릭터 사건\(타입 · 종 특징 사건/, 'count 11 — 캐릭터 사건 0');
+  const trk = EV.filter(r => r.traits).map(r => r.key), tyk = EV.filter(r => r.types).map(r => r.key);
+  const over = JSON.parse(JSON.stringify(base)); over.characters[0].cuts.filter(x => !x.event && !x.evkind).slice(0, 3).forEach((x, i) => { x.event = i < 2 ? trk[i] : tyk[0]; });
+  assert.match(check([], over), /캐릭터 사건이 \d장 — 2장까지/, '캐릭터 사건 셋 이상'); assert.match(check([], over), /종 특징 사건이 \d장 — 1장까지/, '특징 사건 둘 이상');
+  assert.match(check([], { ...base, characters: [{ ...ch, count: 12 }] }), /묶음 장 수 count 12/, '모르는 count');
+  /* 열 장 묶음(2026-11-30 전에 짠 계획 · 예약 — count 없음 또는 count 10)은 캐릭터 사건이 없어도 그대로 통과 */
+  let p10 = null; for (let k = 0; k < 20 && !p10; k++) { const p = P.planV2({ S, tree, tree2, subject: { gen: 1 }, entries: [], card: 'TEN', batch: [], seed: 'ten|' + k, count: 10 }), pl = { session: 't', characters: [{ card: 'TEN', species: 'TEN', cuts: p.cuts, claims: p.claims }] }; if (!check([], pl)) p10 = pl; }
+  assert(p10 && p10.characters[0].cuts.length === 10 && !p10.characters[0].cuts.some(x => P.isCharEvent(row(x.event))), '열 장 · 캐릭터 사건 없는 옛 묶음');
+  assert.equal(check([], { ...p10, characters: [{ ...p10.characters[0], count: 10 }] }), '', 'count 10 도 통과');
+  assert.match(check([], { ...p10, characters: [{ ...p10.characters[0], count: 11 }] }), /일상컷은 11장/, '열 장인데 count 11 이면 걸린다');
+}
+
 /* 3. 지시문 — 묶음 도구로 실제 글을 쓴다(실제 카드 이름이 있어야 한다) */
 {
   const { pl } = planOne(entries, '팬텀'), dir = path.join(tmp, 'pack'), pf = path.join(tmp, 'PLAN-pack.json');
@@ -211,4 +247,4 @@ assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건�
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');

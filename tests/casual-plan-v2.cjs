@@ -15,7 +15,7 @@ const ST = require('../lib/prompt-state.js');
 const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib/prompt-spec.js'), 'utf8'), c);
 const S = c.window.AtelierSpec, CT = globalThis.AtelierCasualTree;
 const tree = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree-v2.json'), 'utf8'));
-const t = C2.make(tree2, tree), subject = { gen: 1 };
+const t = C2.make(tree2, tree), subject = { gen: 1, types: ['normal'] };   /* 타입 — 새 열한 장 묶음은 캐릭터 사건이 있어야 check 를 지난다(2026-11-30 인물 사건 필수) */
 /* 코스튬 컷엔 얼굴 클로즈업 안 씀(2026-11-02 사용자 「필수코스튬 컷은 얼굴 클로즈업 장면은 빼도록」) — 표 costume_required.not_frames, 두 모듈 다 */
 {
   const CT1 = globalThis.AtelierCasualTree, sc = { treeV: 2, era: 'now', place: 'stage_convention', ofam: 'pokemon_costume' };
@@ -73,7 +73,8 @@ let tries = 0; const situN = {};
 for (let i = 0; i < N_V2; i++) {
   const card = 'B' + i, r = batchPlan(entries, [card], 'seq', true), ch = r.plan.characters[0];
   tries += r.tries;
-  assert.equal(ch.cuts.length, 10);
+  assert.equal(ch.cuts.length, 11);   /* 2026-11-30 열한 장(그 전 열 장) */
+  assert(ch.cuts.some(x => P.isCharEvent(P.eventRowOf(tree2, x.event))), card + ' 캐릭터 사건 한 장 이상(2026-11-30)');
   /* 갈래 · 상황 자유 컷(2026-11-11) — 한 장, 필수 · 코스튬 · 상황 · 옷 자유 · 얼굴 클로즈업이 아닌 컷, 옷 색 없음 */
   { const xf = ch.cuts.filter(x => x.xfree); assert.equal(xf.length, 1, card + ' 갈래 · 상황 자유 한 장'); assert.equal(ch.cuts.filter(x => x.sfree).length, 1, card + ' 장면 자유 한 장'); assert(ch.cuts.filter(x => x.sfree).every(x => x.ofree), card + ' 장면 자유는 옷 자유 가운데'); assert(xf.every(x => !P.isRequired(tree, x) && x.ofam !== 'pokemon_costume' && !x.situ && !x.ofree && x.frame !== 'face_close' && !x.ocolor), card + ' 갈래 · 상황 자유 컷'); }
   /* 옷 자유 컷(2026-11-09) — 두 장, 필수 · 코스튬 · 상황 · 얼굴 클로즈업이 아닌 컷, 옷 색 없음 */
@@ -87,12 +88,12 @@ for (let i = 0; i < N_V2; i++) {
   ch.cuts.forEach(x => validV2(x, card + ' ' + x.cut));
   for (const f of tree.required.outfits) assert.equal(ch.cuts.filter(x => x.ofam === f).length, 1, card + ' 필수 ' + f + ' 한 장');
   const bh = x => x.body + '+' + x.head;
-  assert(ch.cuts.every(x => ch.cuts.filter(y => y.frame === x.frame).length <= 2 && ch.cuts.filter(y => bh(y) === bh(x)).length <= 2), card + ' 프레이밍 · 몸+머리 같은 값 두 장까지');
-  assert.equal(new Set(ch.cuts.map(x => bh(x) + '|' + x.frame)).size, 10, card + ' 같은 짝 없음');
-  assert.equal(new Set(ch.cuts.map(x => x.expose.slice().sort().join('+'))).size, 10, card + ' 드러내기 짝 겹침');
+  assert(ch.cuts.every(x => ch.cuts.filter(y => y.frame === x.frame).length <= P.frameLimit(11) && ch.cuts.filter(y => bh(y) === bh(x)).length <= 2), card + ' 프레이밍 같은 값 세 장까지(2026-11-30 열한 장 — 열 장은 둘) · 몸+머리 두 장까지');
+  assert.equal(new Set(ch.cuts.map(x => bh(x) + '|' + x.frame)).size, 11, card + ' 같은 짝 없음');
+  assert.equal(new Set(ch.cuts.map(x => x.expose.slice().sort().join('+'))).size, 11, card + ' 드러내기 짝 겹침');
   const freeFams = ch.cuts.filter(x => !P.isRequired(tree, x) && x.ofam !== 'pokemon_costume').map(x => x.ofam);
   assert.equal(new Set(freeFams).size, freeFams.length, card + ' 자유 컷 의상 계열 겹침: ' + freeFams);
-  assert.equal(new Set(ch.cuts.map(x => (C2.place(t, x.place) || {}).group)).size, 10, card + ' 다른 묶음');
+  assert.equal(new Set(ch.cuts.map(x => (C2.place(t, x.place) || {}).group)).size, 11, card + ' 다른 묶음');
   const recent = new Set(entries.slice(-10).flatMap(e => e.cuts.map(key)));
   for (const x of ch.cuts) assert(!recent.has(key(x)), card + ' 장소/짓 ' + key(x) + ' 최근 10명');
   entries.push({ card, status: 'done', at: at(entries.length), cuts: ch.cuts });

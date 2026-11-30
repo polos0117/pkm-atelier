@@ -65,7 +65,7 @@
 썸네일은 그림 저장소의 워크플로가 만든다.
 
 이미지를 만들고 올리고 등록하는 작업은 먼저 [IMAGE_RULES.md](IMAGE_RULES.md) 를 읽는다 —
-한 캐릭터 = 경장 ①(인물 기준) + 중장·고기동 + 폼별 개방 3 + 일상컷 3, 파일명, 두 저장소 순서,
+한 캐릭터 = 경장 ①(인물 기준) + 일상컷 ②~⑫ 열한 장(2026-11-30 — 열 장으로 시작한 캐릭터는 열 장, 예전 아홉 장 캐릭터는 폼 여섯 + 일상 셋) + 캐릭터만의 컷, 파일명, 두 저장소 순서,
 중단 복구가 거기 있다.
 
 캐릭터 작업 전에는 그림 저장소 `pkm-atelier-img-2/records/automation/state.json`의 `claims`와 기존 기록·예약을 함께 확인한다. 다른 owner/run이 잡은 캐릭터는 시작하지 않는다. 일상 예약은 전체 캐릭터 잠금이 아니며, interrupted나 예약 만료만으로 남의 작업을 인수하지 않는다. 자동화 작업의 일일 상한·실제 생성 호출 전후 기록·복구 명령은 [docs/IMAGE_AUTOMATION.md](docs/IMAGE_AUTOMATION.md)에 있다. `in_flight`는 재생성 지시가 아니라 결과 확인 대기다. 자동화 예약 뒤 외부 이미지가 게시되면 관리기의 `next`/`prepublish`로 완성·부분 게시를 구분해 건너뛴다. 생성 중인 결과는 먼저 보존하고, 반환된 새 대상에 이전 프롬프트를 제출하지 않는다.
@@ -152,17 +152,17 @@ python3 tools/casual-tree-v2.py check  # 일상컷 트리 버전2 표(docs/CASUA
 python3 tests/casual-tree-v2.py  # 버전2 검사기가 pkm 몫을 거는지
 node tests/casual-tree-v2.cjs    # 버전2 거르기 모듈 × pkm 표 — 검사기와 같은 길, 랜덤(카드 세대) · 포켓몬 세계 장소 · 칸 바꾸기 뒤 걸리는 칸 없음
 node tests/prompt-casual-v2.cjs  # 버전2 일상컷 지시문 — 추천 × 장소 · 랜덤마다 버전1 줄 없음 · 역할 · 동료 · 첫 등장의 해 · 1400 낱말(2026-11-11) · 자유 장면(갈래 · 상황 자유 · 장면 자유) · 버전1 기록은 버전1 지시문 · 게임 코스프레(이름 · 1회차 「…」 · 2회차 · 코스프레 OUTPUT · WARDROBE) · 옷 색 줄은 구체 색 하나(shade — 옛 장면은 결정적)
-node tests/prompt-pack.cjs       # 지시문 묶음 — ① 세계컷 여섯 장(1안 light-prompt · 2안 light-prompt2 · GPT 주문은 둘 다와 다르게 — 2026-11-29 · 의상 디테일 칸 [COSTUME DETAILS] 검사) · init·build 열한 자리(① + 일상 열 — 2026-11-11, version 3 열 · version 2 여덟 자리 그대로, ① 메카 자동)와 아홉 자리(--legacy) · 저장값 = 생성기 상태 · 일상 계획 값·사유 · 장부가 읽음 · 틀린 칸 · 게임 코스프레 1회차 칸 + <자리>-again-prompt.txt
+node tests/prompt-pack.cjs       # 지시문 묶음 — ① 세계컷 여섯 장(1안 light-prompt · 2안 light-prompt2 · GPT 주문은 둘 다와 다르게 — 2026-11-29 · 의상 디테일 칸 [COSTUME DETAILS] 검사) · init·build 열두 자리(① + 일상 열한 — 2026-11-30, 열 장 계획은 version 4 열한 자리 · version 3 열 · version 2 여덟 자리 그대로, ① 메카 자동)와 아홉 자리(--legacy) · 저장값 = 생성기 상태 · 일상 계획 값·사유 · 장부가 읽음 · 틀린 칸 · 게임 코스프레 1회차 칸 + <자리>-again-prompt.txt
 node tests/prompt-snapshot.cjs   # 1안 대조 도구(tools/prompt-snapshot.cjs, 2026-11-30) — 두 번 save → diff 0 · 설계표 사본에서 한 종만 바꾸면 그 종만 · --expect-none(약 25초). 설계를 넓힐 땐 save before → 고침 → save after → diff --drawn --variant 1 --expect-none(.claude/skills/design-expand)
 node tests/guard.cjs             # GPT 막기(tools/guard-check.cjs · guard.yml) — 임시 저장소: polos0117 의 지킨 칸 → 되돌림 · Claude · 워크플로 · [allow-text] · 직업컷 자세 · 그림 등록 → 그대로 · 일상 칸 + 얼굴 줄 같은 커밋 → 얼굴 줄만 · 칸이 다 protect · open 으로 나뉘었나
 node tests/concept-mecha.cjs     # 메카 옵션 표 — 부품 표 열쇠 · 실루엣 owns · 자동 · 직접 고르기 · 겹치는 칸 · 배치 실루엣 안 겹침 · 옵션 줄 자리 · 실루엣 27 · 타입 추천 여섯 · 1안 잠금(lock — 넓히기 전과 같은 실루엣) · 의상 디테일(fits · MECHA DETAILS 줄)(docs/CONCEPT_MECHA.md, 명령줄 도구는 2026-11-08 지웠다)
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/concept-mecha-screen.cjs  # 새 인물 만들기의 메카 옵션(기본 없음 = 그대로 · 실루엣 칸 막힘 · MECHA SILHOUETTE / TYPE EFFECTS 줄 · 두 타입 · 새로고침 · 이어가기 · 일상컷 · 폰)
 node tests/prompt-pack-screen.cjs # 지시문 묶음 = 생성기 화면 — 여덟 자리 · 아홉 자리 글자 하나 다르지 않다(브라우저)
-node tests/casual-plan.cjs       # 일상컷 계획기 버전1(--v1) — 열 장(2026-11-11 — 필수 셋 한 장씩 · 코스튬 · 상황 노출(목록을 주면 게임 코스프레 — 2026-11-15) · 옷 자유 · 장면 자유 · 갈래 · 상황 자유 · 자유 둘) 열두 명 차례로 check 통과 · 배치 · 다시 채우기(옛 칸 포함) · 피할 값 · 생성기 주소 · 옛 칸 같은 열쇠
-node tests/casual-plan-v2.cjs    # 일상컷 계획기 버전2(기본) — 예약 칸 · 버전2 컷 위 버전1 계획기 · 섞인 장부 위 열여섯 명 check 통과 · 모듈이 고칠 칸 없음 · 생성기 주소 → 상태 · 피할 값 · 만든 컷 · 장부 비교 열쇠(짓 · 몸+머리) · 게임 코스프레(필수 — 상황 노출 자리 · 고르기 1회차 pick · 2회차 again · 다 찬 게임 빠짐 · 세 공방 기록 · 장부가 거는 것 · 옛 구성 그대로) · 옷 색 구체 색(shade — 묶음 안 열쇠 · 겹침 없음 · 머리 hue · 덜 쓴 것 먼저 · 기록 + 예약 세기)
-node tests/casual-events.cjs    # 일상컷 사건(2026-11-29) — 표(events · event_kinds) · 계획기 4e(사건 두 장까지 · 넓은 컷 · 종류 안 겹침 · 환경 컷 둘 · 자유 장면의 사건 종류) · 장부 check · 지시문(EVENT · ACTION)
+node tests/casual-plan.cjs       # 일상컷 계획기 버전1(--v1) — 열 장 그대로(2026-11-30 열한 장은 버전2 만 · 2026-11-11 — 필수 셋 한 장씩 · 코스튬 · 상황 노출(목록을 주면 게임 코스프레 — 2026-11-15) · 옷 자유 · 장면 자유 · 갈래 · 상황 자유 · 자유 둘) 열두 명 차례로 check 통과 · 배치 · 다시 채우기(옛 칸 포함) · 피할 값 · 생성기 주소 · 옛 칸 같은 열쇠
+node tests/casual-plan-v2.cjs    # 일상컷 계획기 버전2(기본 — 2026-11-30 열한 장 · 캐릭터 사건 한 장 이상 · 같은 프레이밍 세 장까지) — 예약 칸 · 버전2 컷 위 버전1 계획기 · 섞인 장부 위 열여섯 명 check 통과 · 모듈이 고칠 칸 없음 · 생성기 주소 → 상태 · 피할 값 · 만든 컷 · 장부 비교 열쇠(짓 · 몸+머리) · 게임 코스프레(필수 — 상황 노출 자리 · 고르기 1회차 pick · 2회차 again · 다 찬 게임 빠짐 · 세 공방 기록 · 장부가 거는 것 · 옛 구성 그대로) · 옷 색 구체 색(shade — 묶음 안 열쇠 · 겹침 없음 · 머리 hue · 덜 쓴 것 먼저 · 기록 + 예약 세기)
+node tests/casual-events.cjs    # 일상컷 사건(2026-11-29) — 인물 사건 필수(2026-11-30 — 1,025종 받을 캐릭터 사건 · 타입 열여덟 실제 카드 계획마다 한 장 이상 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 표(events · event_kinds) · 계획기 4e(사건 두 장까지 · 넓은 컷 · 종류 안 겹침 · 환경 컷 둘 · 자유 장면의 사건 종류) · 장부 check · 지시문(EVENT · ACTION)
 node tests/casual-expand.cjs    # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건(outfit · not_outfit) · 새 갈래 여섯(닿는 시대 × 장소 · 놀이터 X) · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축(민무늬가 가장 많다 · styleText 밖 · patternText) · 옷 색 메탈릭 · 네온 · 더스티 · 딥 다크
-node tests/casual-own.cjs       # 캐릭터만의 컷(90번) — 임시 표로 계획(열 장 그대로 + 90번 · --own · --own-level) → 장부 check · reserve → 묶음 casual90(표의 글 · PROP 줄 · 기록 own) → 생성기 주소(글은 표에서)
+node tests/casual-own.cjs       # 캐릭터만의 컷(90번) — 임시 표로 계획(열한 장 그대로 + 90번 · --own · --own-level) → 장부 check · reserve → 묶음 casual90(표의 글 · PROP 줄 · 기록 own) → 생성기 주소(글은 표에서)
 node tests/casual-index.cjs     # 일상컷 색인(허브 「일상컷 목록」) — 꼴 · 한글 칸 · 곁가지 기록 합치기 · 필수 표시 · 코스프레 by · 자유 설계 Outfit 줄 · built 그대로
 (cd rust && cargo test -p casual-look)  # 일상컷 생김새 — 같은 그림·다시 칠한 그림·다른 그림의 거리(rust/README.md)
 node tests/casual-look-wasm.cjs  # 일상컷 생김새 wasm 판 — 소스와 같은가 · cargo 없이 같은 문턱 · 명령줄과 같은 글

@@ -12,7 +12,7 @@
               메카 실루엣은 init 과 같은 자동 값(최근 ① 없이 — 그림 저장소 기록에 안 묶이게), 체형은 init 의 body type 글
      form   — 이어가기 폼(② heavy · ③ mobility 는 노출 셋, 폭주 셋은 full) × 화풍 — 안은 1(인물 기준 그림을 따라 설계 글이 안 실린다)
      gpt    — ① GPT 설계 주문(light-free.txt) × 화풍 — 안 g. 비슷한 등록작 줄(design-near)은 빈 목록(그림 저장소에 안 묶이게)
-     casual — 일상컷 견본: 카드 번호 % 50 == 1 인 21종(--casual-every N 으로 바꾼다) × 고정 씨앗(snapshot|<카드>) 버전2 계획 열 장 + 캐릭터만의 컷(90) × 기본 화풍 — 안은 그 종의 고른 안(pick)
+     casual — 일상컷 견본: 카드 번호 % 50 == 1 인 21종(--casual-every N 으로 바꾼다) × 고정 씨앗(snapshot|<카드>) 버전2 계획 열한 장(2026-11-30 — 그 전 열 장) + 캐릭터만의 컷(90) × 기본 화풍 — 안은 그 종의 고른 안(pick)
    카드마다 drawn(어느 판 · 화풍이든 그림이 있다 — data/img.json) · drawnNew(새 판 기본 화풍 S.DEFAULT_STYLE 에 그림이 있다)를 같이 적는다.
    글은 견본만(번호 % 100 == 1 인 카드의 기본 화풍 전부 + --texts 카드) — diff 가 바뀐 열쇠의 줄 차이를 찍는다.
 
@@ -110,7 +110,7 @@ function cardPrompts(d, c, styles, kinds, emit, casualEvery) {
     catch (e) { if (!/^casual-plan own/.test(e.message)) throw e; emit(key(90), 'BAD: ' + e.message); }
     const plan = { characters: [{ card: c.name, cuts }] };
     for (const cut of cuts) {
-      const slot = cut.cut === 90 ? 'casual90' : 'casual' + cut.cut, set = { version: 4, card: c.name, no: c.no, style, slots: {} }, bad = [];
+      const slot = cut.cut === 90 ? 'casual90' : 'casual' + cut.cut, set = { version: 5, card: c.name, no: c.no, style, slots: {} }, bad = [];
       const r = PP.stateOf(set, slot, d, c, plan, bad);
       if (bad.length || !r) fail(key(cut.cut), bad); else emit(key(cut.cut), say(r.st));
     }

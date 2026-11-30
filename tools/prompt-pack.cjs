@@ -8,7 +8,7 @@
      경장 ① 한 장 + 일상컷 아홉 장(2026-11-09 — 필수 셋 · 코스튬 · 상황 노출 · 자유 넷), 화풍 기본 anime_25d_gloss_r2(생성기 기본 S.DEFAULT_STYLE 과 같다 — 2026-11-29 기본 화풍 2판, 그 전 anime_25d_gloss 2026-11-08). ① 의 메카 큰 실루엣 · 타입 표현은 init 이 정해 settings 에 적는다(아래 mecha).
      2026-11-15 일상 열 장의 상황 노출 자리가 게임 코스프레(계획의 cosplay). 2026-11-16 부터 등장인물 많은 게임도 계획기가 캐릭터를 정한다(assigned) — 그대로 그린다.
      옛 계획의 1회차 pick 칸만 Outfit 줄 「…」 을 그리는 쪽이 채우고, 2회차 몫이 있으면 <자리>-again-prompt.txt 를 같이 쓴다. 자리 · version 은 그대로.
-     settings.version 4 가 열한 자리(경장 + 일상 열 — 2026-11-11 갈래 · 상황 자유 한 장 더), version 3 은 열 자리(경장 + 일상 아홉 — 11-11 까지 만든 묶음), version 2 는 여덟 자리(일상 일곱 — 11-08 까지 만든 묶음), version 1(예전 · --legacy)은 아홉 자리 그대로 build 한다.
+     settings.version 5 가 열두 자리(경장 + 일상 열한 — 2026-11-30 보통 계획 장면 한 장 더), version 4 는 열한 자리(경장 + 일상 열 — 2026-11-11 갈래 · 상황 자유 한 장 더 · 11-30 까지 짠 열 장 계획), version 3 은 열 자리(경장 + 일상 아홉 — 11-11 까지 만든 묶음), version 2 는 여덟 자리(일상 일곱 — 11-08 까지 만든 묶음), version 1(예전 · --legacy)은 아홉 자리 그대로 build 한다.
 
    node tools/prompt-pack.cjs init <카드> --dir <작업 폴더> [--style <화풍 키>] [--plan PLAN.json] [--legacy] [--repos <그림 저장소> …]
      작업 폴더에 settings.json(고칠 수 있는 칸만)을 만든다 — 이미 있으면 덮지 않고 멈춘다.
@@ -70,8 +70,11 @@ const SLOTS9 = { light: SLOTS7.light };
    자세 · 구도는 계획의 90번 컷에서 온다. 계획에 90번이 없으면(표에 내용이 없는 카드 · 이미 그린 카드) 이 자리는 조용히 건너뛴다.
    노출 단계를 내릴 때는 settings 가 아니라 계획기로(casual-plan.cjs <카드> --own --own-level moderate) 다시 지어 build --slot casual90 --plan <새 계획> */
 const SLOTS = Object.assign({}, SLOTS9, { casual10: Object.assign({}, SLOTS9.casual9, { n: '⑪', cut: 10 }), casual90: { n: '◆', mode: 'casual', cut: 90, own: true, attach: ['light'], fields: [] } });
+/* 열두 자리(2026-11-30 — settings.version 5) — 경장 ① + 일상 열한(열 + 보통 계획 장면 한 장, 사용자 「최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」) + 캐릭터만의 컷.
+   init 은 계획의 그 카드가 열 장(열 장 때 짠 계획 · 열 장 예약의 --keep · 열 장 다시 채우기)이면 version 4 그대로 */
+const SLOTS11 = Object.assign({}, SLOTS9, { casual10: SLOTS.casual10, casual11: Object.assign({}, SLOTS9.casual9, { n: '⑫', cut: 11 }), casual90: SLOTS.casual90 });
 const OWN_TEXT = ['placeText', 'scene', 'outfit', 'ownProp'];
-const slotsOf = set => (set && set.version >= 4 ? SLOTS : set && set.version === 3 ? SLOTS9 : set && set.version === 2 ? SLOTS7 : NINE);
+const slotsOf = set => (set && set.version >= 5 ? SLOTS11 : set && set.version === 4 ? SLOTS : set && set.version === 3 ? SLOTS9 : set && set.version === 2 ? SLOTS7 : NINE);
 const PACK_STYLE = S.DEFAULT_STYLE, LEGACY_STYLE = 'glossy_promo';   /* 여덟 자리의 기본 화풍 = 생성기 화면의 기본(S.DEFAULT_STYLE — 2026-11-29 부터 anime_25d_gloss_r2) · 아홉 자리(--legacy)는 그때 기본 */
 const MECHA_RECENT = 10;
 const ACTION_SCENE = ['expr', 'pose', 'orient', 'frame', 'lens', 'aspect', 'camera', 'scene', 'outfit', 'custom', 'action'];
@@ -229,15 +232,18 @@ function init(o) {
   if (!o.card || !o.dir) throw new Error('init <카드> --dir <작업 폴더>');
   const d = data(), c = cardOf(d, o.card);
   if (!c) throw new Error('카드가 없다: ' + o.card + ' (data/card.json 의 이름 그대로)');
-  const SL = o.legacy ? NINE : SLOTS, style = o.style || (o.legacy ? LEGACY_STYLE : PACK_STYLE);
+  const plan0 = o.plan ? JSON.parse(fs.readFileSync(o.plan, 'utf8')) : null;
+  /* 일상 몇 장 — 계획의 그 카드에 11번이 없으면(열 장으로 짠 계획) 열 장 자리(version 4), 계획이 없거나 11번이 있으면 열한 장 자리(version 5) */
+  const ten = !!(plan0 && !planCut(plan0, c.name, 11) && planCut(plan0, c.name, 10));
+  const SL = o.legacy ? NINE : ten ? SLOTS : SLOTS11, style = o.style || (o.legacy ? LEGACY_STYLE : PACK_STYLE);
   if (!S.ACTION_STYLE_CORES[style]) throw new Error('화풍 키가 없다: ' + style);
   if (S.RETIRED_STYLES[style]) throw new Error('내린 화풍이다(' + S.RETIRED_STYLES[style].date + ' — ' + S.RETIRED_STYLES[style].why + '): ' + style);
   const file = path.join(o.dir, 'settings.json');
   if (fs.existsSync(file)) throw new Error('이미 있다 — 덮지 않는다: ' + file);
   const blank = () => { return { expr: '', pose: '', orient: '', frame: '', lens: '', aspect: '2:3', camera: '', scene: '', outfit: '', custom: '', action: ST.normalizeAction(S, {}) }; };
-  const set = { version: o.legacy ? 1 : 4, card: c.name, no: c.no, style, plan: o.plan ? path.resolve(o.plan) : '',
+  const set = { version: o.legacy ? 1 : ten ? 4 : 5, card: c.name, no: c.no, style, plan: o.plan ? path.resolve(o.plan) : '',
     note: '고칠 수 있는 칸만 있다. 자리마다 고정인 것(출력·인물 기준·장갑 폼·폭주 기준·첨부)은 tools/prompt-pack.cjs 가 정한다. 다 쓰면 build.', slots: {} };
-  const plan = o.plan ? JSON.parse(fs.readFileSync(o.plan, 'utf8')) : null;
+  const plan = plan0;
   const used = o.legacy ? [] : recentSilhouettes(o.repos, c.name);
   for (const [slot, def] of Object.entries(SL)) {
     if (def.own && !(plan && planCut(plan, c.name, def.cut))) continue;   /* 캐릭터만의 컷 자리는 계획에 90번이 있을 때만 만든다(build 는 settings 에 없어도 계획에 있으면 쓴다) */
@@ -476,7 +482,7 @@ function build(o) {
     if (r.ui.own) {   /* 캐릭터만의 컷 — 표의 글 그대로 */
       const q = r.ui.plan;
       lines.push('', '## ' + SL[r.slot].n + ' ' + r.slot + ' — 캐릭터만의 컷(' + r.ui.own.job_ko + ' · 노출 ' + r.ui.own.level + ')', '',
-        '일상 열 장에 더하는 한 장 — 채울 칸이 없다. 막히면 같은 지시문으로 두 번 더(모두 세 번), 그래도 막히면 계획기 `--own --own-level` 로 한 단계 내려 다시 짓는다(IMAGE_RULES 3절 「캐릭터만의 컷」).', '',
+        '일상 열한 장(열 장으로 짠 묶음은 열 장)에 더하는 한 장 — 채울 칸이 없다. 막히면 같은 지시문으로 두 번 더(모두 세 번), 그래도 막히면 계획기 `--own --own-level` 로 한 단계 내려 다시 짓는다(IMAGE_RULES 3절 「캐릭터만의 컷」).', '',
         '| 칸 | 표의 글 |', '|---|---|', '| 장소 | ' + q.placeText + ' |', '| 장면 | ' + q.scene + ' |', '| 의상 | ' + q.outfit + ' |', '| 도구 | ' + (q.ownProp ? q.ownProp + ' (' + q.use + ')' : '—') + ' |', '| 자세 추천 | ' + q.preset + ' |');
       continue;
     }
@@ -538,4 +544,4 @@ if (require.main === module) {
     else { console.error('node tools/prompt-pack.cjs init <카드> --dir <작업 폴더> [--style 키] [--plan PLAN.json] | build --dir <작업 폴더> [--slot 자리] | submitted --dir <작업 폴더> --slot 자리 --file <넘긴 글>'); process.exit(2); }
   } catch (e) { console.error(e.message); process.exit(2); }
 }
-module.exports = { data, SLOTS, SLOTS9, SLOTS7, NINE, slotsOf, PACK_STYLE, init, build, submitted, stateOf, planCut, fileName, guideOfV2, recentSilhouettes, autoMecha, altMecha, freeExtra, figureOf, extras };
+module.exports = { data, SLOTS11, SLOTS, SLOTS9, SLOTS7, NINE, slotsOf, PACK_STYLE, init, build, submitted, stateOf, planCut, fileName, guideOfV2, recentSilhouettes, autoMecha, altMecha, freeExtra, figureOf, extras };

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 일상컷 계획기 — 생성 전에 일상컷(새 캐릭터 열 장 — 2026-11-15 필수 셋 · 포켓몬 코스튬 · 게임 코스프레 · 옷 자유 둘 · 갈래 · 상황 자유 · 자유 둘, 일곱 장 · 아홉 장 · 세 장으로 등록된 캐릭터 다시 채우기는 그때 규칙)의 생성기 선택값을 도구가 정한다(lib/casual-plan.js). IMAGE_RULES.md 3절 "일상컷 장면 설정 순서" 0.
+/* 일상컷 계획기 — 생성 전에 일상컷(새 캐릭터 열한 장 — 2026-11-30 필수 셋 · 포켓몬 코스튬 · 게임 코스프레 · 옷 자유 둘 · 갈래 · 상황 자유 · 자유 셋 · 캐릭터 사건 한 장 이상, 열 장 · 일곱 장 · 아홉 장 · 세 장으로 등록된 캐릭터 다시 채우기는 그때 규칙)의 생성기 선택값을 도구가 정한다(lib/casual-plan.js). IMAGE_RULES.md 3절 "일상컷 장면 설정 순서" 0.
 
    node tools/casual-plan.cjs <카드> [<카드> …] --session <이름> [--reserve] [--push] [--v1]
        [--refill <카드> [--count <카드>=<장 수>]] [--avoid <카드>:<컷>:<칸>=<값>] [--keep <카드>:<컷,컷>] [--seed <씨앗>] [--out PLAN.json] [--no-pull] [--repos <img> <img-2> <img-3> <img-4> <img-5>]
@@ -86,7 +86,7 @@ function args(argv) {
     else if (a === '--own-level') o.ownLevel = argv[++i];
     else if (a === '--refill') o.refill.push(argv[++i]);
     else if (a === '--redraw') o.redraw = true;   /* 다시 그리기(2026-11-29) — 옛 판 일상컷이 있는 카드를 새 판 기본 화풍으로 열 장 새로. 새 판 세계컷 ① 을 고른 뒤에만 */
-    else if (a === '--count') { const m = /^(.+?)=(\d+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--count 는 카드=장수(10)'); (o.count = o.count || {})[m[1]] = Number(m[2]); }
+    else if (a === '--count') { const m = /^(.+?)=(\d+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--count 는 카드=장수(11)'); (o.count = o.count || {})[m[1]] = Number(m[2]); }
     else if (a === '--avoid') o.avoid.push(argv[++i]);
     else if (a === '--keep') { const m = /^(.+?):([\d,]+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--keep 은 카드:컷번호(1,3)'); o.keep[m[1]] = m[2].split(',').map(Number); }
     else if (a === '--repos') { o.repos = []; while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) o.repos.push(argv[++i]); }
@@ -239,16 +239,19 @@ function planBatch(o, S, entries, look, cards, attempt) {
     if (!refill && mine) throw new Error(card + ' 는 이미 일상컷이 등록됐다 — 빈 컷을 채우려면 --refill, 캐릭터만의 컷(90번) 한 장만이면 --own');
     if (!refill && mineOld && !o.redraw) throw new Error(card + ' 는 옛 판(' + (mineOld.style || '화풍 미상') + ')에 일상컷이 있다 — 새 판(' + S.DEFAULT_STYLE + ') 세계컷 ① 을 고른 뒤 다시 그리면 --redraw, 옛 판의 빈 컷을 채우려면 --refill, 캐릭터만의 컷(90번) 한 장만이면 --own');
     if (refill && !mine) throw new Error(card + ' 는 등록된 일상컷이 없다 — --refill 없이 새로 정한다');
-    let kept = refill ? mine.cuts.map(c => ({ ...c })) : [];
+    let kept = refill ? mine.cuts.map(c => ({ ...c })) : [], keepSize = null;
     if (o.keep[card]) {
       /* 이미 만든 컷은 이 세션의 예약에서 그대로 — 나머지만 다시 정한다 */
       const res = entries.filter(e => e.card === card && e.status === 'reserved' && e.session === o.session).pop();
       if (!res) throw new Error(card + ' 의 이 세션(' + o.session + ') 예약이 없다 — --keep 은 예약한 세션에서만');
       kept = res.cuts.filter(c => o.keep[card].includes(c.cut)).map(c => ({ ...c, kept: true }));
+      /* 열 장으로 짠 예약(2026-11-30 열한 장 전)은 열 장 그대로 다시 정한다 — 그 묶음을 열한 장으로 늘리지 않는다 */
+      if (!res.cuts.some(c => c.cut > P.TEN_CUTS && c.cut !== 90) && res.at && Date.parse(res.at) < Date.parse(P.ELEVEN_SINCE)) keepSize = P.TEN_CUTS;
     }
     /* 2026-11-09 아홉 장 — 세 장 · 일곱 장으로 등록된 캐릭터 다시 채우기는 그때 규칙(일곱 장은 상황 없이) */
-    /* --count 카드=N(2026-11-18 사용자 「꼬렛이랑 왕눈해 빈 묶음 채워서 같이 만들어줘」) — 일곱 · 아홉 장 캐릭터를 다시 채울 때 지금 장 수(열 장)까지 늘린다 */
-    const count = refill && o.count && o.count[card] ? o.count[card] : refill ? P.refillCount(mine) : P.CUTS;   /* 등록 시각이 NINE_SINCE 앞이고 7번까지면 일곱 장 */
+    /* --count 카드=N(2026-11-18 사용자 「꼬렛이랑 왕눈해 빈 묶음 채워서 같이 만들어줘」) — 일곱 · 아홉 · 열 장 캐릭터를 다시 채울 때 지금 장 수(열한 장 — 2026-11-30)까지 늘린다 */
+    /* 2026-11-30 열한 장 — 새 계획은 열한 장, 열 장으로 등록된 캐릭터 다시 채우기는 열 장(P.refillCount — 등록 시각 · 컷 번호), 열 장 예약의 --keep 은 열 장 */
+    const count = refill && o.count && o.count[card] ? o.count[card] : refill ? P.refillCount(mine) : keepSize || (o.v2 ? P.CUTS : P.TEN_CUTS);   /* 버전1(--v1)은 열 장 그대로 · 등록 시각이 NINE_SINCE 앞이고 7번까지면 일곱 장 */
     if (refill && kept.length >= count) throw new Error(card + ' 는 ' + count + '장이 다 있다');
     const avoid = o.avoid.map(a => { const m = /^(.+?):(\d+)?:(\w+)=(.+)$/.exec(a); if (!m) throw new Error('--avoid 는 카드:컷:칸=값'); return m; })
       .filter(m => m[1] === card).map(m => ({ cut: m[2] ? Number(m[2]) : null, field: m[3], value: m[4] }));
@@ -262,11 +265,13 @@ function planBatch(o, S, entries, look, cards, attempt) {
       return m ? { card: c, cuts: m.cuts } : null;
     }).filter(Boolean);
     const cardRow = cards.find(x => x.name === card) || {}, gen = cardRow.gen;
+    /* 인물 사건 필수(2026-11-30) — 그 카드가 받을 캐릭터 사건(타입 · 종 특징)이 표에 하나도 없으면 다시 짜도 안 된다: 씨앗을 돌리지 않고 바로 멈춘다(표 data/casual-tree-v2.json 에 사건을 더한다) */
+    if (o.v2 && !P.charable(TREE2, subjectOf(cardRow))) throw new Error(card + ' 가 받을 캐릭터 사건(타입 · 종 특징 — data/casual-tree-v2.json events 의 types · traits)이 없다 — 표에 그 타입 사건을 더한다');
     /* 게임 코스프레 — 쓴 기록 + 예약 + 이 배치에서 앞 카드가 고른 것 */
     const gc = cosplayOf(o, entries);
     if (gc) for (const b of batch) batchCosplay(gc, b.card, b.cuts);
     const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
-    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, cuts: p.cuts, why: p.why, claims: p.claims });
+    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, count, cuts: p.cuts, why: p.why, claims: p.claims });   /* count — 묶음 장 수(2026-11-30, 장부 check 가 본다 — 없는 옛 계획은 컷 수로) */
   }
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
   return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', characters: batch.concat(only).map(ch => {

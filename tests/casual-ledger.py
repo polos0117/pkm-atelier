@@ -73,6 +73,14 @@ fails(lambda c: c[4].update(cat="lingerie", ex="garter_set"), "lingerie 가 2장
 fails(lambda c: c[3].update(frame="full_body"), "frame full_body 가 3장")                                    # 같은 프레이밍 두 장까지
 fails(lambda c: c[3].update(orient="front_3q", frame="full_body"), "같은 (방향, 프레이밍) 짝")
 fails(lambda c: c.pop(), "일상컷은 10장")
+# 2026-11-30 열한 장 — count 없는 열 장 계획(그 전에 짠 것)은 열 장 그대로 통과(위 good), 계획기가 적은 count 11 이면 열한 장이어야 한다 · 모르는 count 는 걸린다
+_c11 = copy.deepcopy(good); _c11["characters"][0]["count"] = 11
+assert any("일상컷은 11장" in e for e in L.check_plan(doc, _c11, SP)), L.check_plan(doc, _c11, SP)
+_c10 = copy.deepcopy(good); _c10["characters"][0]["count"] = 10
+assert L.check_plan(doc, _c10, SP) == [], L.check_plan(doc, _c10, SP)
+_c12 = copy.deepcopy(good); _c12["characters"][0]["count"] = 12
+assert any("묶음 장 수 count 12" in e for e in L.check_plan(doc, _c12, SP)), L.check_plan(doc, _c12, SP)
+assert L.CUTS == 11 and L.TEN_CUTS == 10 and L.frame_limit(11) == 3 and L.frame_limit(10) == 2
 # 갈래 · 상황 자유(2026-11-11) — 열 장에 한 장, 필수 · 코스튬 · 상황 · 옷 자유 · 얼굴 클로즈업이 아닌 컷
 # 장면 자유(2026-11-11) — 열 장에 한 장, 옷 자유 컷 가운데
 fails(lambda c: c[8].pop("sfree"), "장면 자유 컷이 0장")

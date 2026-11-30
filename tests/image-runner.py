@@ -25,7 +25,8 @@ with tempfile.TemporaryDirectory() as td:
     q=R.prepare(state,'worker',cards,{},'2026-10-22','test-execution')
     assert len(q['queue'])==1
     # 2026-11-07 — 새 차례는 경장 ① + 일상 일곱(애니 광택). 화풍은 기본 화풍(data/style.json default — 2026-11-29 2판 anime_25d_gloss_r2)
-    assert R.STYLE=='anime_25d_gloss_r2' and q['queue'][0]['slot_set']=='light10own' and q['queue'][0]['style']==R.STYLE and R.slots_of(q['queue'][0])==['light']+['casual%d'%n for n in range(1,11)]+['casual90'] and R.slots_of({'slot_set':'light10'})==['light']+['casual%d'%n for n in range(1,11)]
+    assert R.STYLE=='anime_25d_gloss_r2' and q['queue'][0]['slot_set']=='light11own' and q['queue'][0]['style']==R.STYLE and R.slots_of(q['queue'][0])==['light']+['casual%d'%n for n in range(1,12)]+['casual90'] and R.slots_of({'slot_set':'light11'})==['light']+['casual%d'%n for n in range(1,12)]   # 2026-11-30 열한 장
+    assert R.slots_of({'slot_set':'light10own'})==['light']+['casual%d'%n for n in range(1,11)]+['casual90'] and R.slots_of({'slot_set':'light10'})==['light']+['casual%d'%n for n in range(1,11)]   # 열 장으로 잡은 차례는 그대로
     assert R.slots_of({'slot_set':'light9'})==['light']+['casual%d'%n for n in range(1,10)]
     assert R.slots_of({'slot_set': 'light7'})==['light']+['casual%d'%n for n in range(1,8)]   # 일곱 장으로 잡은 차례는 그대로(2026-11-09)
     rejects(lambda:R.prepare(state,'other',cards,{},'2026-10-22','test-execution'),'owner takeover')
@@ -86,20 +87,20 @@ with tempfile.TemporaryDirectory() as td:
     import io
     completed = copy.deepcopy(q)
     c = completed['queue'][0]
-    c['slots'] = {slot: copy.deepcopy(c['slots']['light']) for slot in R.SLOTS_OWN}
+    c['slots'] = {slot: copy.deepcopy(c['slots']['light']) for slot in R.slots_of(c)}
     for x in c['slots'].values(): x['status'] = 'accepted'
     raw = image.read_bytes(); buf = io.BytesIO()
     Image.open(io.BytesIO(raw)).save(buf, format='WEBP', quality=85, method=6)
     thumb = io.BytesIO(); Image.new('RGB', (341, 512)).save(thumb, format='WEBP')
     blobs = {c['slots']['light']['image']['path']: raw}
     entry = {'byForm': {}, 'casual': {'f': []}}; where = {}
-    for slot in R.SLOTS_OWN:
+    for slot in R.slots_of(c):
         f = R.filename(c, slot)
         if slot.startswith('casual'): entry['casual']['f'].append(f)
         else: entry['byForm'][slot] = {'f': f}
         blobs['img/' + f] = buf.getvalue(); blobs['img/thumb/' + f] = thumb.getvalue(); where[f] = 1
     registry = {'img': {c['name']: {'byStyle': {c['style']: entry}}}, 'where': where}
-    assert len(where) == 12   # 경장 + 일상 열(2026-11-11)
+    assert len(where) == 13   # 경장 + 일상 열한(2026-11-30 — 그 전 열) + 캐릭터만의 컷
     image_store = type('Images', (), {'base':'image-commit','read':lambda self,p:blobs[p]})()
     code_store = type('Code', (), {'base':'code-commit','read':lambda self,p:R.encoded(registry)})()
     broken = next(p for p in blobs if p.startswith('img/') and not p.startswith('img/thumb/'))

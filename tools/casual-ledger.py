@@ -83,7 +83,7 @@ STAMP_SINCE = "2026-10-25T02:55:00+00:00"
 SMALL_GROUP = 8         # 길(장소·하는 일)이 이 수 이하인 묶음은 한 바퀴를 다 돌기 전까지 같은 길을 다시 쓰지 않는다(옛 「작은 갈래」)
 PATH_KEYS = ("era", "place", "act", "ofam", "item")
 TWO_REQUIRED_EVERY = 5  # 다섯 명에 한 명은 필수 갈래를 두 장(세 장 시절 규칙)
-CUTS, NINE_CUTS, MID_CUTS, LEGACY_CUTS = 10, 9, 7, 3  # 2026-11-11 — 새 캐릭터는 열 장(아홉 장 + 갈래 · 상황 자유 한 장), 아홉 장으로 등록된 캐릭터 다시 채우기는 아홉 장. 2026-11-09 — 새 캐릭터는 아홉 장(필수 셋 한 장씩 + 코스튬 + 상황 노출 + 자유 넷), 일곱 장(2026-11-07 ~ 11-08) · 세 장으로 등록된 캐릭터 다시 채우기는 그때 규칙
+CUTS, TEN_CUTS, NINE_CUTS, MID_CUTS, LEGACY_CUTS = 11, 10, 9, 7, 3  # 2026-11-30 — 새 캐릭터는 열한 장(열 장 + 보통 계획 장면 한 장, 사용자 「최대 생성 이미지수를 한장씩 더」), 열 장으로 짠 계획(count 없는 옛 계획 파일 · count 10)과 열 장으로 등록된 캐릭터 다시 채우기는 열 장. 2026-11-11 — 새 캐릭터는 열 장(아홉 장 + 갈래 · 상황 자유 한 장), 아홉 장으로 등록된 캐릭터 다시 채우기는 아홉 장. 2026-11-09 — 새 캐릭터는 아홉 장(필수 셋 한 장씩 + 코스튬 + 상황 노출 + 자유 넷), 일곱 장(2026-11-07 ~ 11-08) · 세 장으로 등록된 캐릭터 다시 채우기는 그때 규칙
 MAX_CUT = CUTS
 OWN_CUT = 90  # 캐릭터만의 컷(2026-11-13, data/casual-own.json number) — 묶음 장수 · 묶음 규칙 · 겹침 비교 · 예약에 세지 않는다. 기록 읽기는 1..MAX_CUT 만 돌아 casual90-ui.json 을 안 읽는다
 OFREE_N = 2   # 옷 자유 컷(2026-11-09) — 아홉 장에 두 장, lib/casual-plan.js OFREE_N
@@ -92,6 +92,16 @@ OFREE_N = 2   # 옷 자유 컷(2026-11-09) — 아홉 장에 두 장, lib/casual
 def repeat_limit(n):
     """방향 · 프레이밍 같은 값 몇 장까지 — lib/casual-plan.js repeatLimit"""
     return 2 if n > LEGACY_CUTS else 1
+
+
+def frame_limit(n):
+    """같은 프레이밍 몇 장까지 — lib/casual-plan.js frameLimit(열한 장이면 셋 — 쓰는 프레이밍이 여섯뿐)"""
+    return 3 if n > TEN_CUTS else repeat_limit(n)
+
+
+# 인물 사건 필수(2026-11-30 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고」) — 새 열한 장 묶음엔 캐릭터 사건(표 events 의 types · traits)이 한 장 이상,
+# 두 장까지(lib/casual-plan.js TYPE_EVENT_MAX), 그 가운데 종 특징 사건은 한 장까지(TRAIT_EVENT_MAX). 열 장 묶음 · 다시 채우기는 안 본다
+CHAR_EVENT_MAX, TRAIT_EVENT_MAX = 2, 1
 
 
 def same_axes_limit(n):
@@ -190,7 +200,10 @@ def spec():
             "cosplay_places": set((tree.get("cosplay_required") or {}).get("places") or []),
             "cosplay_water": set((tree.get("cosplay_required") or {}).get("water_places") or []),
             "cosplay_water_cuts": set((tree.get("cosplay_required") or {}).get("water_cuts") or []),
-            "cosplay_not_frames": (tree.get("cosplay_required") or {}).get("not_frames") or []}
+            "cosplay_not_frames": (tree.get("cosplay_required") or {}).get("not_frames") or [],
+            # 캐릭터 사건(2026-11-30 인물 사건 필수) — 타입 사건(types) · 종 특징 사건(traits)의 열쇠. 틀 사건(<틀>.<소품>)은 캐릭터 사건이 아니다
+            "char_events": {r["key"] for r in tree2.get("events") or [] if r.get("types") or r.get("traits")},
+            "trait_events": {r["key"] for r in tree2.get("events") or [] if r.get("traits")}}
 
 
 SP = None
@@ -741,14 +754,21 @@ def check_plan(doc, plan, sp, ledger=None):
         refill = bool(ch.get("refill"))
         # 2026-11-11 열 장(그 전 11-09 아홉 장) — 세 장 · 일곱 장 · 아홉 장으로 등록된 캐릭터를 다시 채우는 계획만 그때 규칙
         under = lambda m: refill and all((c.get("cut") or 0) <= m for c in cuts) and len(cuts) <= m
-        n_cuts = LEGACY_CUTS if under(LEGACY_CUTS) else MID_CUTS if under(MID_CUTS) else NINE_CUTS if under(NINE_CUTS) else CUTS
+        n_cuts = LEGACY_CUTS if under(LEGACY_CUTS) else MID_CUTS if under(MID_CUTS) else NINE_CUTS if under(NINE_CUTS) else TEN_CUTS if under(TEN_CUTS) else CUTS
+        # 2026-11-30 열한 장 — 계획기가 적은 묶음 장 수(count)를 따른다. count 가 없는 옛 계획 파일(열 장 때 짠 것 — 다시 짜기 --recosplay 가 예약을 다시 적는다)은 열 장 이하면 열 장
+        if ch.get("count") in (LEGACY_CUTS, MID_CUTS, NINE_CUTS, TEN_CUTS, CUTS):
+            n_cuts = ch["count"]
+        elif ch.get("count") is not None:
+            bad("묶음 장 수 count %r — %s 가운데 하나" % (ch.get("count"), "·".join(map(str, (LEGACY_CUTS, MID_CUTS, NINE_CUTS, TEN_CUTS, CUTS)))))
+        elif not refill and all((c.get("cut") or 0) <= TEN_CUTS for c in cuts) and len(cuts) <= TEN_CUTS:
+            n_cuts = TEN_CUTS
         legacy = n_cuts == LEGACY_CUTS
         if len(cuts) != n_cuts:
             bad("일상컷은 %d장" % n_cuts)
         # 표정·자세는 비어 있어도 된다(하는 일이 정한다) — 고른 것끼리만 다르게. 일곱 장은 방향 · 프레이밍 같은 값 두 장까지, 같은 짝은 한 장
         for k in ("expr", "pose", "orient", "frame"):
             vals = [c.get(k) for c in cuts if c.get(k) or k in ("orient", "frame")]
-            lim = repeat_limit(n_cuts) if k in ("orient", "frame") else 1
+            lim = frame_limit(n_cuts) if k == "frame" else repeat_limit(n_cuts) if k == "orient" else 1
             over = sorted(v for v in set(vals) if vals.count(v) > lim)
             if over:
                 bad("%s %s 가 %d장 — 같은 값은 %d장까지" % (k, over[0], vals.count(over[0]), lim) if lim > 1 else "%d장의 %s 가 서로 달라야 한다" % (n_cuts, k))
@@ -820,17 +840,27 @@ def check_plan(doc, plan, sp, ledger=None):
                 bad("컷 %s: 옷 자유는 필수 갈래 · 코스튬 · 상황 · 얼굴 클로즈업이 아닌 컷에" % c.get("cut"))
         # 장면 자유(2026-11-11 「지금 맡겨놓은 일상컷 1장만 같이 이런식으로」) — 열 장이면 옷 자유 둘 가운데 한 장
         sf = [c for c in cuts if c.get("sfree")]
-        if n_cuts == CUTS and not refill and len(sf) != 1:
-            bad("장면 자유 컷이 %d장 — 열 장에 한 장(옷 자유 둘 가운데)" % len(sf))
+        if n_cuts >= TEN_CUTS and not refill and len(sf) != 1:
+            bad("장면 자유 컷이 %d장 — %d장에 한 장(옷 자유 둘 가운데)" % (len(sf), n_cuts))
         for c in sf:
             if not c.get("ofree"):
                 bad("컷 %s: 장면 자유는 옷 자유 컷에" % c.get("cut"))
         # 갈래 · 상황 자유 컷(2026-11-11 「gpt 담당 자유컷 1장더 추가해서 필수갈래랑 상황노출을 묶어서 우리쪽에 없는 목록으로」) — 열 장이면 한 장, 필수 · 코스튬 · 상황 · 옷 자유 컷이 아니고 얼굴 클로즈업 아님
         xf = [c for c in cuts if c.get("xfree")]
-        if n_cuts == CUTS and not refill and len(xf) != 1:
-            bad("갈래 · 상황 자유 컷이 %d장 — 열 장에 한 장" % len(xf))
-        if n_cuts < CUTS and xf:
-            bad("갈래 · 상황 자유 컷은 열 장 캐릭터에만")
+        if n_cuts >= TEN_CUTS and not refill and len(xf) != 1:
+            bad("갈래 · 상황 자유 컷이 %d장 — %d장에 한 장" % (len(xf), n_cuts))
+        if n_cuts < TEN_CUTS and xf:
+            bad("갈래 · 상황 자유 컷은 열 장 · 열한 장 캐릭터에만")
+        # 인물 사건 필수(2026-11-30) — 새 열한 장 묶음(버전2 컷)엔 캐릭터 사건 한 장 이상 · 두 장까지 · 특징 사건 한 장까지. 열 장 묶음 · 다시 채우기 · 옛 기록은 그대로 둔다
+        if n_cuts == CUTS and not refill and any(is_v2(c) for c in cuts) and sp.get("char_events"):
+            ce = [c for c in cuts if c.get("event") in sp["char_events"]]
+            te = [c for c in ce if c.get("event") in sp["trait_events"]]
+            if not ce:
+                bad("캐릭터 사건(타입 · 종 특징 사건 — 표 events 의 types · traits)이 없다 — %d장 묶음에 한 장은" % n_cuts)
+            if len(ce) > CHAR_EVENT_MAX:
+                bad("캐릭터 사건이 %d장 — %d장까지" % (len(ce), CHAR_EVENT_MAX))
+            if len(te) > TRAIT_EVENT_MAX:
+                bad("종 특징 사건이 %d장 — %d장까지" % (len(te), TRAIT_EVENT_MAX))
         for c in xf:
             if is_required(c, sp) or c.get("ofam") in (sp.get("costume"), sp.get("cosplay")) or c.get("situ") or c.get("ofree") or c.get("frame") in sp.get("situ_not_frames", []):
                 bad("컷 %s: 갈래 · 상황 자유는 필수 갈래 · 코스튬 · 상황 · 옷 자유 · 얼굴 클로즈업이 아닌 컷에" % c.get("cut"))

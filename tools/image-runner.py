@@ -24,18 +24,21 @@ SLOTS = ['light'] + ['casual%d' % n for n in range(1, 11)]
 # 2026-11-13 — 새로 잡는 캐릭터는 열 장 뒤에 캐릭터만의 컷 한 장(casual90 — data/casual-own.json, 사용자 「직업쪽은 항상 필수로 한장」). 열 장으로 잡은 차례(light10)는 그대로
 OWN_SLOT = 'casual90'
 SLOTS_OWN = SLOTS + [OWN_SLOT]
-ALL_SLOTS = LEGACY_SLOTS + [s for s in SLOTS_OWN if s not in LEGACY_SLOTS]
+# 2026-11-30 — 새로 잡는 캐릭터는 경장 ① + 일상 열한 장(열 장 + 보통 계획 장면 한 장 — 사용자 「최대 생성 이미지수를 한장씩 더」) + 캐릭터만의 컷. 열 장으로 잡은 차례(light10 · light10own)는 그대로
+SLOTS11 = ['light'] + ['casual%d' % n for n in range(1, 12)]
+SLOTS11_OWN = SLOTS11 + [OWN_SLOT]
+ALL_SLOTS = LEGACY_SLOTS + [s for s in SLOTS11_OWN if s not in LEGACY_SLOTS]
 # 새 차례의 화풍 = 기본 화풍(data/style.json default — lib/prompt-spec.js DEFAULT_STYLE 에서 tools/sync-styles.cjs 가 쓴다). 2026-11-29 애니 2.5D 광택 · 2판(anime_25d_gloss_r2 — 다시 그리기),
 # 그 전 anime_25d_gloss(2026-11-08 사용자 「새 화풍키로 등록해줘」) · anime_25d · anime_gloss · gloss_daylight. 이미 잡은 차례는 queue 의 style 그대로
 STYLE = json.loads((ROOT / 'data' / 'style.json').read_text(encoding='utf-8'))['default']
 
 
 def slots_of(c):
-    return SLOTS_OWN if c.get('slot_set') == 'light10own' else SLOTS if c.get('slot_set') == 'light10' else SLOTS9 if c.get('slot_set') == 'light9' else SLOTS7 if c.get('slot_set') == 'light7' else LEGACY_SLOTS
+    return SLOTS11_OWN if c.get('slot_set') == 'light11own' else SLOTS11 if c.get('slot_set') == 'light11' else SLOTS_OWN if c.get('slot_set') == 'light10own' else SLOTS if c.get('slot_set') == 'light10' else SLOTS9 if c.get('slot_set') == 'light9' else SLOTS7 if c.get('slot_set') == 'light7' else LEGACY_SLOTS
 
 
 def has_own(name):
-    """그 카드의 캐릭터만의 컷 내용이 표에 있나 — 없으면 열 장만 잡는다"""
+    """그 카드의 캐릭터만의 컷 내용이 표에 있나 — 없으면 일상 열한 장만 잡는다(2026-11-30 — 그 전 열 장)"""
     try:
         return bool(json.loads((ROOT / 'data' / 'casual-own.json').read_text(encoding='utf-8')).get('cards', {}).get(name, {}).get('worlds'))
     except (OSError, ValueError):
@@ -426,7 +429,7 @@ def prepare(state, owner, available, blocked, at, execution_id=None):
     charge(state, [picked['no']], at)
     ident = utc + '-' + str(len(state['runs']) + 1)
     r = {'id': ident, 'execution_id': execution_id, 'owner': owner, 'status': 'active', 'created_at': now(), 'queue': [
-        {'no': picked['no'], 'name': picked['name'], 'style': STYLE, 'slot_set': 'light10own' if has_own(picked['name']) else 'light10', 'status': 'claimed', 'slots': {}}]}
+        {'no': picked['no'], 'name': picked['name'], 'style': STYLE, 'slot_set': 'light11own' if has_own(picked['name']) else 'light11', 'status': 'claimed', 'slots': {}}]}
     state['runs'].append(r)
     state['claims'][str(picked['no'])] = {'owner': owner, 'run': ident, 'status': 'held', 'at': now()}
     return r
