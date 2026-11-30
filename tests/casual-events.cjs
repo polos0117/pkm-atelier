@@ -293,7 +293,37 @@ let cosLines = 0;
     assert.deepEqual(lines(a, /^Situation: /), lines(b, /^Situation: /), e.card + ' 상황 줄 그대로');
     assert(lines(a, /^Situation: /).length === 1 && a.includes('Small moment: ' + mo.en + '.') && !b.includes('Small moment: '), e.card + ' 상황 컷 순간 줄');
   }
+  /* 가까운 사건 컷의 ACTION(2026-11-30) — 다리 · 무게 · 서는 꼴 말 없는 줄, 넓은 컷은 원래 줄 그대로 */
+  let nearAct = 0;
+  for (const e of entries) for (const x of e.cuts.filter(y => y.event)) {
+    const a = build(x), near = CLF.includes(x.frame), act = lines(a, /^ACTION: /);
+    assert.deepEqual(act, [near ? TL.casualEventActionClose : TL.casualEventAction], e.card + ' ' + x.cut + '번 ' + x.frame + ' ACTION 줄');
+    if (near) { assert(!/legs|weight|whole body|stance/.test(act[0]), e.card + ' 가까운 컷 ACTION 에 몸 전체 말'); nearAct++; }
+  }
+  assert(nearAct >= 4, '가까운 사건 ACTION ' + nearAct);
   assert(cosLines >= 2, '코스프레 컷 사건 지시문 ' + cosLines);
+}
+/* 3c. 실제 묶음(tools/prompt-pack.cjs)의 낱말 수(2026-11-30) — 상황 + 순간 컷은 상한 1450 안, 자유 장면 거리 줄은 스무 낱말까지(공식 셈 — 낱말 = 빈칸으로 나눈 조각) */
+const realMax = { situ: 0, situN: 0, free: 0 };
+{
+  const words = x => (String(x).match(/\S+/g) || []).length, T2 = require('../tools/casual-plan.cjs'), cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/card.json'), 'utf8')).cards.character;
+  assert(words(S.FREE_SCENE.eventDistance) <= 20, '거리 줄 스무 낱말까지 — ' + words(S.FREE_SCENE.eventDistance));
+  const run = a => cp.execFileSync('node', ['tools/prompt-pack.cjs', ...a], { cwd: ROOT, stdio: 'pipe' }).toString();
+  for (let i = 0; i < 60 && realMax.situN < 3; i++) {   /* 묶음 둘은 늘 · 그다음은 상황 + 순간 컷이 있는 계획만, 세 장 볼 때까지 */
+    const cr = cards[(i * 157 + 11) % cards.length], p = P.planV2({ S, tree, tree2, subject: T2.subjectOf(cr), entries: [], card: cr.name, batch: [], seed: 'words|' + i, cosplay: { list: LIST, used: [], full: [] } });
+    /* 상황 컷마다 순간을 — 계획기가 안 준 컷엔 되는 순간 가운데 가장 긴 글(not_situ 빼고)을 얹어 가장 긴 꼴을 본다 */
+    for (const x of p.cuts.filter(y => y.situ && !y.moment)) { const ms = C2.moments(t, x).map(k => tree2.moments.find(m => m.key === k)).filter(m => !m.not_situ).sort((m1, m2) => m2.en.length - m1.en.length); if (ms.length) x.moment = ms[0].key; }
+    if (i >= 2 && !p.cuts.some(x => x.situ && x.moment)) continue;
+    const dir = path.join(tmp, 'w' + i), pf = path.join(tmp, 'w' + i + '.json');
+    fs.writeFileSync(pf, JSON.stringify({ session: 't', planner: 'test', characters: [{ card: cr.name, species: cr.en.toLowerCase(), cuts: p.cuts, claims: p.claims }] }));
+    run(['init', cr.name, '--dir', dir, '--plan', pf, '--repos', tmp]); run(['build', '--dir', dir]);
+    for (const x of p.cuts) {
+      const txt = fs.readFileSync(path.join(dir, 'casual' + x.cut + '-prompt.txt'), 'utf8'), w = words(txt);
+      if (x.situ && x.moment) { realMax.situN++; realMax.situ = Math.max(realMax.situ, w); assert(w <= 1450, cr.name + ' ' + x.cut + '번 상황 + 순간 ' + w + ' 낱말'); }
+      if (x.evkind) { realMax.free = Math.max(realMax.free, w); assert(txt.includes('\n' + S.FREE_SCENE.eventDistance + '\n'), cr.name + ' ' + x.cut + '번 거리 줄'); }
+      if (x.event) assert(txt.includes(CLF.includes(x.frame) ? S.PROMPT_LINES.casualEventActionClose : S.PROMPT_LINES.casualEventAction), cr.name + ' ' + x.cut + '번 ACTION 줄(묶음)');
+    }
+  }  assert(realMax.situN >= 3, '상황 + 순간 컷 묶음 ' + realMax.situN);
 }
 /* 4. 도감 장면 풀이(tools/casual-detail.cjs, 2026-11-29 사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어」) — 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다 */
 {
@@ -303,4 +333,4 @@ let cosLines = 0;
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN);
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN + ' · 실제 묶음 낱말(상황 + 순간 ' + realMax.situ + ' — ' + realMax.situN + '장 · 자유 장면 ' + realMax.free + ')');
