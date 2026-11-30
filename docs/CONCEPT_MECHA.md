@@ -10,8 +10,8 @@
 
 | 파일 | 무엇 |
 |---|---|
-| `data/concept-mecha.json` | 칸(`slots`) · 큰 실루엣(`silhouettes`) · 부품(`parts`) · 타입 표현(`fx` · `type_fx`) · 타입 추천(`types`) · 손글 종(`species` — `types` · `owns`) · 자동 초안(`auto`) |
-| `lib/concept-mecha.js` | `lines` — 고른 칸의 줄, `make(...).choose` — 자동 고르기 |
+| `data/concept-mecha.json` | 칸(`slots`) · 큰 실루엣(`silhouettes`) · 부품(`parts`) · 타입 표현(`fx` · `type_fx`) · 타입 추천(`types`) · 1안 잠금(`lock`) · 의상 디테일(`detail`) · 손글 종(`species` — `types` · `owns`) · 자동 초안(`auto`) |
+| `lib/concept-mecha.js` | `lines` — 고른 칸의 줄(+ 의상 디테일 줄), `make(...).choose` — 자동 고르기(`lock` · `detail`), `fits` — 디테일이 실루엣과 맞나 |
 | 생성기 `prompt.html` 액션 · 새 인물 만들기 「메카 실루엣 · 타입 표현 (선택)」 | 칸마다 없음(기본)/직접(큰 실루엣이 정하는 칸은 막힘) · 타입 표현 체크(두 타입 종은 표현마다 타입). 고른 칸만 FORM · ARMOR 줄 바로 뒤에 `MECHA SILHOUETTE:` · `TYPE EFFECTS:` 줄(`lines`) — 안 고르면 지시문 그대로. 저장값 `mecha`. 화풍 · 체형은 생성기 것 |
 | 지시문 묶음 `tools/prompt-pack.cjs init`(여덟 자리 ①, 2026-11-07) | 큰 실루엣 하나(타입 추천 안 · 최근 열 명의 ① `records/<폴더>/light-ui.json` 이 안 쓴 것) + 타입 표현 자동(두 타입 섞기)을 `light.mecha` 에. 부품은 비운다. 바꾸면 `mecha_why` (IMAGE_RULES 3절) |
 | `tests/concept-mecha.cjs` | 표 · 자동 · 직접 고르기 · 겹치는 칸 · 타입 표현 · 배치 · 자동 초안 · 옵션 줄 자리 |
@@ -29,3 +29,14 @@
 - 타입 표현 일곱 가지 — 손에서 내는 효과 · 장갑 이음새 빛 · 오라 · 머리끝 입자 · 몸 둘레를 도는 입자 · 발밑 바닥 · 등 · 발꿈치 자취. 자동은 손 + 몸 하나 + 주변 하나, 머리끝 입자는 직접 고를 때만.
 - 타입이 둘인 종은 표현마다 타입을 고른다 — 기본은 첫 타입, 섞기면 타입을 안 정한 표현에 두 타입을 번갈아. 낱말(빛 · 입자 · 바닥)은 그 타입의 `type_fx`.
 - 슬림 실루엣은 「슬림 밀착 장갑형」(2026-11-08 — 「armored bodysuit」 문장이 바디슈트처럼 그려져 판 장갑으로 고쳤다).
+
+## 세계컷 확장(2026-11-29)
+
+사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」.
+
+- **큰 실루엣 19 → 27** — 새 여덟(`added: 2026-11-29`): 무대 프릴 장갑형 `stage_frills` · 사무라이 소데형 `sode_plates` · 잠수 압력복형 `pressure_diver` · 레이싱 에어로형 `aero_racer` · 대형 방패 팔형 `shield_arm` · 투명 캐노피형 `canopy_glass` · 리본 추진기형 `ribbon_thrusters` · 등껍질 돔형 `shell_dome`. 무기 · 바디슈트 말 없음, 판은 판(천 아님).
+- **타입 추천 셋 → 여섯** — 앞 셋은 옛 추천 그대로, 뒤 셋은 그 타입에 맞는 것(옛 · 새 실루엣). 새 실루엣마다 추천하는 타입이 있다.
+- **1안 잠금 `lock`** — 그림이 있는 종(`data/img.json` 에 있는 종, 어느 판 · 화풍이든)의 ① 자동 실루엣은 추천 앞 셋 · `added` 없는 실루엣에서만(`choose(..., { lock: true })` — 넓히기 전과 같은 결과, `tests/concept-mecha.cjs` 가 견준다). 2안 · 그림 없는 종 · GPT 목록은 여섯.
+- **의상 디테일 `detail`** — 부위 부품(`parts` — 어깨 · 흉부 · 팔 · 허리·골반 · 다리·부츠 · 등 유닛 · 머리, 무게는 빼고)을 그대로 디테일 칸으로. 부위마다 여섯(등은 「없음」 빼고 여섯)으로 늘렸고, 값마다 `not_with`(맞지 않는 실루엣)와 `skin`(드러난 어깨 · 쇄골 흉갑 · 하이컷 — 노출을 올리므로 디테일로는 안 고른다). 설계표(`data/face-design.json`) `outfit_detail` = 서로 다른 부위 둘 — 그림 없는 종 1안 · 모든 2안(`tools/face-design.py detail` · `alt`).
+  지시문엔 실루엣 줄 바로 뒤 `MECHA DETAILS: …; ….`(칸 꼴 `Costume details:`). 실루엣이 그 부위를 쥐거나(`owns`) `not_with` 면 그 디테일은 빠지고, 생성기에서 그 부위를 직접 고르면 디테일이 빠진다. 지시문 묶음은 디테일과 맞는 실루엣에서 고른다(1안 `choose detail` · 2안 `altMecha`). 디테일이 없는 설계면 줄도 없다 — 그림 있는 종 1안 지시문은 그대로.
+- GPT 주문 `light-free.txt` 에 `[COSTUME DETAILS: …]` 칸 — 부위 목록 · 실루엣이 쥔 부위(실루엣 목록 번호별), 서로 다른 부위 둘, 우리 1안 · 2안 짝과 같지 않게(`freeFillErrors` · `tools/world-fill-check.cjs`).

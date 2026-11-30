@@ -11,6 +11,20 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일
+- 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」.
+- lib/prompt-spec.js — core v11 체형 여섯(`VOCAB_EN.body` athletic_hourglass · soft_plush · long_legged_curvy · muscular_curvy · wasp_waist · top_heavy_slim, 글은 core 글) · 외형 칸 body type 선택지 · 풀이 · 그림 수치(`BODY_V11_ROWS`, v6 꼴 — 값 + 「 — 」 + 풀이 = core 글). 헤어스타일 열둘의 pkm 판: 같은 뜻이 있는 넷은 그 값(high ponytail · twin braids · buns with tails · blunt cut), 나머지 여덟을 `HAIR_BOLD_ROWS` 끝에(french braid · bubble ponytail · butterfly layers · crimped waves · bob with front locks · wavy bob · half-up buns · side-shaved braid — 보브 둘은 짧게 고정, 나머지는 긴 · 아주 긴). 칸 머리 `MECHA DETAILS` → `Costume details`. GPT 칸 채우기 `fill.det` · `detailParts` · 검사 말 여섯. core:v11 블록(style-atelier `core/sync.cjs`, `--check` 같음)
+- data/concept-mecha.json — 큰 실루엣 19 → 27(무대 프릴 · 사무라이 소데 · 잠수 압력복 · 레이싱 에어로 · 대형 방패 팔 · 투명 캐노피 · 리본 추진기 · 등껍질 돔, `added`), 타입 추천 셋 → 여섯(앞 셋 = 옛 추천 — `lock.types_n`), 부위 부품 부위마다 여섯(어깨 · 흉부 · 팔 · 허리·골반 · 다리 · 등 · 머리 +13, `not_with` · `skin` — 드러난 어깨 · 쇄골 흉갑 · 하이컷은 노출이라 디테일로 안 고른다), 의상 디테일 칸 `detail`(부위 일곱 · 둘)
+- lib/concept-mecha.js — `fits`(디테일이 실루엣과 맞나 — owns · not_with · skin), `lines(C, types, sel, detail)` 가 실루엣 줄 바로 뒤 `MECHA DETAILS:` 줄(실루엣이 쥔 부위 · 직접 고른 부위는 빠진다), `choose` 의 `lock`(그림 있는 종 1안 — 넓히기 전과 같은 실루엣) · `detail`(디테일과 맞는 실루엣만)
+- lib/prompt-anthro.js — 설계표 `outfit_detail` 이 있으면(설계를 켰을 때) 디테일 줄, 칸 꼴은 3칸 Silhouette 줄 바로 뒤 `Costume details: …; ….`. GPT 주문 `[COSTUME DETAILS: …]` 칸(우리 줄이 없으면 실루엣 줄 뒤에 칸만) · 부위 목록 · 실루엣이 쥔 부위 · 검사 `detErrors`(목록 글 둘 · 다른 부위 · 우리 1안 · 2안 짝 아님 · 고른 실루엣과 맞게)
+- lib/prompt-state.js — designOf 가 2안 `outfit_detail` 을 잇는다. lib/prompt-ui.js · lib/words.js — 설계 칸에 의상 디테일 목록. prompt.html — prompt-spec · prompt-anthro · prompt-state · concept-mecha · prompt-ui `?v=worldx`
+- tools/prompt-pack.cjs — 1안 자동 실루엣: 그림 있는 종(data/img.json)은 `lock`, 그림 없는 종은 1안 디테일과 맞는 실루엣. 2안 `altMecha` 는 타입 추천 여섯에서 2안 디테일과 맞는 것
+- tools/face-design.py — 체형 열여덟(`BODIES` + v11 여섯 · 점수 표, 근육 굴곡형은 격투 · 드래곤 · 땅 · 바위 · 강철 가족만 3% 까지), 머리 여덟(묶음 · 길이 · 공들임 · 앞머리 · 가르마 · 단서 점수), 의상 디테일(`detail` · `check_detail` — 원작이 쥔 부위 빼고 · 같은 계열 같은 둘 없음 · 2안은 1안과 안 겹침 · 맞는 타입 추천 실루엣 셋 이상), `v11`(그림 없는 종 1안 — 가족 해시 35% 체형 · 종 해시 30% 머리를 새 값으로, 규칙을 다 지킬 때만), 2안 체형을 열여덟에 고르게(`BODY_BAL2`), `rules.hair` 를 `hair_rules()` 로, 문서 「의상 디테일」 절 · 1안 · 2안 디테일 줄
+- data/face-design.json — 그림 없는 종 1안: 체형 52종 · 머리 53종이 v11 새 값, 디테일 288종. 2안 1,025종 다시(`alt --redo` — pick 은 아무도 없었다): 새 체형 318종(롱다리 굴곡 89 · 말랑 풍만 59 · 탄탄한 모래시계 57 · 개미허리 46 · 상체 볼륨 37 · 근육 굴곡 30) · 새 머리 142종, 디테일 1,025종. `--check` 문제 0 — 1안 + 2안 얼굴 2,050개 서로 다름 · 넷 이상 같은 쌍 0 · 같은 계열 · 머리 상한 · 가족 체형 · 피부 · 디테일
+- docs/CHARACTER_FACE_DESIGNS.md — `render` 다시(의상 디테일 절 · 칸 · Costume details 줄, 체형 · 머리 v11). docs/CONCEPT_MECHA.md 「세계컷 확장」 절. AGENTS.md · IMAGE_RULES.md — 짧게
+- tests/concept-mecha.cjs(27 · 여섯 · lock 800번 같음 · detail · fits · 디테일 줄) · face-design.cjs(8. 의상 디테일) · prompt-pack.cjs(디테일 칸 · 틀린 디테일 다섯 가지 · 2안 디테일이면 걸린다) · prompt-sections.cjs(대조표에 MECHA DETAILS) · concept-mecha-screen.cjs(설계 칸 디테일 · 줄 자리)
+- 대조 — 그림 있는 737종 × 화풍 여덟의 1안 지시문(묶음 ① 1안 · 생성기 ① · 일상컷) 5,896 × 3 가 글자 하나 다르지 않다. 그림 없는 288종의 1안과 2안 전부는 바뀌었다(낱말 최대 1,002 · 2안 983 — 상한 안)
+
 ## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
 - lib/prompt-spec.js — 기본 화풍 2판 `anime_25d_gloss_r2`(「애니 2.5D 광택 · 2판」) — ART_STYLES 풀이 · ACTION/CASUAL_STYLE_CORES 는 `anime_25d_gloss` 와 글자 하나 다르지 않다. `DEFAULT_STYLE` 을 새 키로, 판 차례 `DEFAULT_EDITIONS`(옛 판 → 새 판). 사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」
 - tools/sync-styles.cjs · data/style.json — 화풍 열아홉, `default` · `editions` 칸(파이썬 도구가 읽는다). 옛 판 그림은 「애니 2.5D 광택」 그대로, 새 판 목록은 빈 채로(도감 화풍 고르개에 둘 다)

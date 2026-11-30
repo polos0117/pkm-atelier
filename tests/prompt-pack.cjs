@@ -251,15 +251,24 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert(pkFx && lfHead.includes('Choose from ours — type effects') && pkFx.split(/(?<=\.) (?=[A-Z])/).every(x => lfHead.includes(x)) && !/Type effects line/.test(lfHead), '① 임의 설계 — 타입 효과는 우리 표의 손 · 몸 · 주변 문장에서(우리 것도 목록에)');
     /* 2026-11-29 세계컷 여섯 장 — 머리색 칸(B7, 그 종의 색 목록) · 얼굴 칸 아홉(B8 광대 · 눈매 디테일) · 체형은 우리 것 빼고(B9). 피카츄는 2안이 없다(위 설계표 사본) */
     const PK = require(TOOL), pkX = PK.freeExtra(PK.data(), pika, null), pkHcols = P.hairColourChoices(pkX.colours, '');
-    const tplRest = lfTpl.split('\n').filter(l => !/^Face|^Impression|\[HAIRSTYLE|\[HAIR COLOUR|\[ARMOR SILHOUETTE|\[TYPE EFFECTS|\[BODY TYPE|^Design idea: …$|^Setting detail: …$/.test(l));
-    assert.deepEqual(tplRest, lt.replace(/\n$/, '').split('\n').filter(l => !/^Face|^Impression|^Hair: |^Hair color: |^Silhouette: |^Type effects: |^body type: /.test(l)), '① 임의 설계 — 칸 밖은 우리 지시문 그대로');
+    const tplRest = lfTpl.split('\n').filter(l => !/^Face|^Impression|\[HAIRSTYLE|\[HAIR COLOUR|\[ARMOR SILHOUETTE|\[TYPE EFFECTS|\[BODY TYPE|\[COSTUME DETAILS|^Design idea: …$|^Setting detail: …$/.test(l));
+    assert.deepEqual(tplRest, lt.replace(/\n$/, '').split('\n').filter(l => !/^Face|^Impression|^Hair: |^Hair color: |^Silhouette: |^Type effects: |^body type: |^Costume details: /.test(l)), '① 임의 설계 — 칸 밖은 우리 지시문 그대로');
+    /* 의상 디테일 칸(2026-11-29) — 실루엣 줄 바로 뒤(피카츄 1안은 그림이 있어 우리 디테일 줄이 없다 — 칸만 넣는다), 부위 목록 · 실루엣이 쥔 부위 */
+    { const TL = lfTpl.split('\n'), si = TL.findIndex(l => l.includes('[ARMOR SILHOUETTE: …]'));
+      assert(TL[si + 1] === 'Costume details: [COSTUME DETAILS: …].' && TL[si + 2] === 'Design idea: …' && !/^Costume details: /m.test(lt), '① 임의 설계 — 디테일 칸은 실루엣 줄 바로 뒤');
+      const dh = lfHead.split('\n\n').find(x => x.startsWith('Must differ — costume details')) || '';
+      assert(dh.includes('Shoulders — 1) ') && dh.includes('Head — ') && !dh.includes('her shoulders bare') && dh.includes('(ours: ') === false && dh.includes('not the same pair as ours (none)'), '① 임의 설계 — 디테일 목록(노출 값 빼고): ' + dh.slice(0, 200)); }
+    /* 디테일 둘 — 그 실루엣이 쥔 부위 · not_with 를 피해 표에서 첫 둘(우리 짝 avoid 와 다르게) */
+    const detFor = (silEn, avoid) => { const sl = CMT.silhouettes.find(x => x.en.replace(/\.$/, '') === silEn) || {}, out = [];
+      for (const pt of CMT.detail.parts) { if ((sl.owns || []).includes(pt) || out.length >= 2) continue; const o = CMT.parts[pt].find(o => o.en && !o.skin && !(o.not_with || []).includes(sl.key) && !(avoid || []).includes(o.en)); if (o) out.push(o.en); }
+      return out.join('; '); };
     assert(/^Hair color: \[HAIR COLOUR: …\]\.$/m.test(lfTpl) && pkHcols.length >= 2 && lfHead.includes('Must differ — hair colour: ') && pkHcols.every(x => lfHead.includes(') ' + x)) && !pkHcols.includes('yellow'), '① 임의 설계 — 머리색 칸(그 종의 색에서 메인색 빼고, 2026-11-29)');
     const pkFace = P.freeFace(lt.replace(/\n$/, ''), pkX);
     assert(/^Face[^:]*: \[FACE SHAPE: …\]; \[JAW: …\]; \[CHEEKS: …\]; \[EYE SHAPE: …\]; \[EYE COLOUR: …\]; \[EYE DETAIL: …\]; \[BROWS: …\]; \[NOSE: …\]; \[LIPS: …\]\.$/m.test(lfTpl) && lfHead.includes('Must differ — her face: ') && Object.values(pkFace).every(x => x.list.length && (!x.ours || !x.list.includes(x.ours) || x.label === 'EYE COLOUR')), '① 임의 설계 — 얼굴 칸 아홉(우리 것 뺀 목록, 2026-11-19 · 11-29)');
     assert(pkFace['eye color'].keep.length === 1 && pkFace['eye color'].list[0] === pkFace['eye color'].keep[0], '① 임의 설계 — 눈색은 우리 것도(목록 맨 앞, B9)');
     const bodyHead = lfHead.split('\n\n').find(x => x.startsWith('Must differ — body type: ')) || '';
     assert(/^body type: \[BODY TYPE: …\]$/m.test(lfTpl) && bodyHead && !bodyHead.split('not on this list: ')[1].includes(S.CARD_FIGURE) && Object.values(S.VOCAB_EN.body).every(x => bodyHead.includes(x)), '① 임의 설계 — 체형 칸은 우리 체형 목록에서 우리 것 빼고(2026-11-29 B9)');
-    const fillIt = (h, k) => 'SUMMARY: hairstyle ' + h + '\n' + lfTpl.replace('[HAIRSTYLE: …]', h).replace('[HAIR COLOUR: …]', pkHcols[k]).replace('[ARMOR SILHOUETTE: …]', pkList[k]).replace('Design idea: …', 'Design idea: a lightning-bolt cut-out along the hip plates.').replace('Setting detail: …', 'Setting detail: a storm-lit rooftop.').replace('[TYPE EFFECTS: …]', pkFx).replace('[BODY TYPE: …]', S.VOCAB_EN.body.curvy).replace(/\[(FACE SHAPE|JAW|CHEEKS|EYE SHAPE|EYE COLOUR|EYE DETAIL|BROWS|NOSE|LIPS): …\]/g, (m0, lab) => { const L0 = Object.values(pkFace).find(x => x.label === lab).list; return L0[k % L0.length]; });
+    const fillIt = (h, k) => 'SUMMARY: hairstyle ' + h + '\n' + lfTpl.replace('[COSTUME DETAILS: …]', detFor(pkList[k])).replace('[HAIRSTYLE: …]', h).replace('[HAIR COLOUR: …]', pkHcols[k]).replace('[ARMOR SILHOUETTE: …]', pkList[k]).replace('Design idea: …', 'Design idea: a lightning-bolt cut-out along the hip plates.').replace('Setting detail: …', 'Setting detail: a storm-lit rooftop.').replace('[TYPE EFFECTS: …]', pkFx).replace('[BODY TYPE: …]', S.VOCAB_EN.body.curvy).replace(/\[(FACE SHAPE|JAW|CHEEKS|EYE SHAPE|EYE COLOUR|EYE DETAIL|BROWS|NOSE|LIPS): …\]/g, (m0, lab) => { const L0 = Object.values(pkFace).find(x => x.label === lab).list; return L0[k % L0.length]; });
     const pkSt = lu.storage.cards['피카츄'], g1 = fillIt('a short wavy bob', 0), g2 = fillIt('a high twin-tail', pkList.length > 1 ? 1 : 0);
     assert.deepEqual(P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1, pkList.length > 1 ? g2 : null, pkX), [], '① 칸 채우기 — 칸만 채우면 통과');
     const bad = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^Pose: .*$/m, 'Pose: arms crossed.'), g1, pkX);
@@ -268,6 +277,12 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert(badFx.some(e => /타입 효과가 우리 표의 문장이 아니다/.test(e)), '① 칸 채우기 — 표 밖 타입 효과는 걸린다: ' + badFx.join(' / '));
     const badBody = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(/^body type: .*$/m, 'body type: ' + S.CARD_FIGURE).replace(/^Hair color: .*$/m, 'Hair color: yellow.'), null, pkX);
     assert(badBody.some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)) && badBody.some(e => /머리색이 그 종의 색 목록의 글이 아니다/.test(e)), '① 칸 채우기 — 우리 체형 · 메인 머리색은 걸린다: ' + badBody.join(' / '));
+    { const g0 = g1.split('\n').find(l => l.startsWith('Costume details: ')), one0 = g0.replace(/^Costume details: /, '').replace(/\.$/, '').split('; ');
+      const sl0 = CMT.silhouettes.find(x => x.en.replace(/\.$/, '') === pkList[0]), own = CMT.detail.parts.find(pt => (sl0.owns || []).includes(pt));
+      const tries = [['Costume details: a glowing heart sigil; ' + one0[1] + '.', /의상 디테일이 목록의 글이 아니다/], ['Costume details: ' + one0[0] + '.', /목록의 글 둘/],
+        ['Costume details: ' + CMT.parts.chest[1].en + '; ' + CMT.parts.chest[2].en + '.', /같은 부위/], ['Costume details: ….', /의상 디테일 칸을 안 채웠다/]];
+      if (own) tries.push(['Costume details: ' + CMT.parts[own].find(o => o.en && !o.skin).en + '; ' + one0[1] + '.', /고른 실루엣과 맞지 않는다/]);
+      for (const [line, re] of tries) { const e = P.freeFillErrors(lt.replace(/\n$/, ''), pkSt, CMT, g1.replace(g0, line), null, pkX); assert(e.some(x => re.test(x)), '① 칸 채우기 — 디테일 ' + re + ': ' + e.join(' / ')); } }
     assert(idx.includes('light-free.txt') && idx.includes('멈추고 묻는다') && idx.includes('여섯 장') && idx.includes('ours2') && !fs.existsSync(path.join(d7, 'light-prompt2.txt')), '차례표에 ① 여섯 장 · 멈춤 · 그림 있는 종은 2안 없음');
     /* 우리 2안(2026-11-29) — 그림 없는 종: light-prompt2.txt · light-ui2.json, 1안은 그대로, GPT 주문은 1안 · 2안 둘 다와 다르게 */
     {
@@ -297,11 +312,13 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
       assert(!/(^|\D)\d+\) /.test((uHead.split('\n\n').find(x => x.startsWith('Must differ — body type')) || '').split('not on this list: ')[0]) && !uHead.split('not on this list: ').slice(1).some(x => x.startsWith(S.VOCAB_EN.body[FD[un.no].alt.body] + ';')), 'GPT 주문 — 체형 목록은 2안 체형 빼고');
       /* 2안 칸으로 채우면 걸린다 */
       const o2 = P.freeFillPicks(u1.replace(/\n$/, ''), ui2.storage.cards[un.name], CMT, '', x2);
-      const tryFill = (hair, hcol, body, sil) => 'SUMMARY: x\n' + uTpl.replace('[HAIRSTYLE: …]', hair).replace('[HAIR COLOUR: …]', hcol).replace('[ARMOR SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like its shell.').replace('Setting detail: …', 'Setting detail: a cave.')
+      const det2 = ((u2.match(/^Costume details: (.*)\.$/m) || [])[1] || ''), det1 = ((u1.match(/^Costume details: (.*)\.$/m) || [])[1] || '');
+      assert(det1 && det2 && det1 !== det2 && !det2.split('; ').some(x => det1.split('; ').includes(x)), '1안 · 2안 디테일 줄(그림 없는 종) — 서로 안 겹친다');
+      const tryFill = (hair, hcol, body, sil, det) => 'SUMMARY: x\n' + uTpl.replace('[COSTUME DETAILS: …]', det == null ? detFor(sil, det1.split('; ').concat(det2.split('; '))) : det).replace('[HAIRSTYLE: …]', hair).replace('[HAIR COLOUR: …]', hcol).replace('[ARMOR SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like its shell.').replace('Setting detail: …', 'Setting detail: a cave.')
         .replace('[TYPE EFFECTS: …]', (u1.match(/^Type effects: (.*)$/m) || [])[1]).replace('[BODY TYPE: …]', body).replace(/\[([A-Z ]+): …\]/g, (m0, lab) => Object.values(uFace).find(x => x.label === lab).list[0]);
       const hair2 = (u2.match(/^Hair: (.*)\.$/m) || [])[1].split(/\s*\(|,/)[0];
-      const e2 = P.freeFillErrors(u1.replace(/\n$/, ''), ui2.storage.cards[un.name] && JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name], CMT, tryFill(hair2, m2.hair_color, S.VOCAB_EN.body[FD[un.no].alt.body], sil2), null, x2);
-      assert(e2.some(x => /헤어스타일이 우리 설계와 같다/.test(x)) && e2.some(x => /머리색이 그 종의/.test(x)) && e2.some(x => /체형이/.test(x)) && e2.some(x => /실루엣이/.test(x)), 'GPT 칸 — 우리 2안 값이면 걸린다: ' + e2.join(' / '));
+      const e2 = P.freeFillErrors(u1.replace(/\n$/, ''), ui2.storage.cards[un.name] && JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name], CMT, tryFill(hair2, m2.hair_color, S.VOCAB_EN.body[FD[un.no].alt.body], sil2, det2), null, x2);
+      assert(e2.some(x => /헤어스타일이 우리 설계와 같다/.test(x)) && e2.some(x => /머리색이 그 종의/.test(x)) && e2.some(x => /체형이/.test(x)) && e2.some(x => /실루엣이/.test(x)) && e2.some(x => /디테일 둘이 우리 설계와 같다/.test(x)), 'GPT 칸 — 우리 2안 값이면 걸린다: ' + e2.join(' / '));
       const okList = s0 => s0.split(/not on this list\)?: /)[1].replace(/\.$/, '').split(/; ?\d+\) /).map((x, i) => i ? x : x.replace(/^1\) /, ''));
       const good = tryFill('a braided crown with loose curls', okList(hcHead)[0], okList(uHead.split('\n\n').find(x => x.startsWith('Must differ — body type')))[0], okList(silHead)[0]);
       assert.deepEqual(P.freeFillErrors(u1.replace(/\n$/, ''), JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name], CMT, good, null, x2), [], 'GPT 칸 — 목록에서 고르면 통과');

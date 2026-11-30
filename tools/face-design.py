@@ -263,23 +263,31 @@ BOLD_LEN = {
     'floating hair': ['long', 'very long'], 'wind-wing hair': ['long', 'very long'], 'blocky layers': ['short', 'medium', 'long'],
     'drip-tip hair': ['medium', 'long'], 'petal curls': ['short', 'medium', 'long'], 'mermaid waves': ['very long'],
     'side braid': ['long', 'very long'],
+    # 2026-11-29 core v11 헤어스타일의 pkm 판(lib/prompt-spec.js HAIR_BOLD_ROWS 끝 여덟) — 보브 둘은 짧게, 나머지는 긴 · 아주 긴(글이 「long」 이거나 땋아 내리는 머리)
+    'french braid': ['long', 'very long'], 'bubble ponytail': ['long', 'very long'], 'butterfly layers': ['long', 'very long'],
+    'crimped waves': ['long', 'very long'], 'bob with front locks': ['short'], 'wavy bob': ['short'], 'half-up buns': ['long', 'very long'],
+    'side-shaved braid': ['long', 'very long'],
 }
-BOLD_FAM = {'crop': ['flared bob', 'fauxhawk', 'pompadour'],
+V11_HAIR = ('french braid', 'bubble ponytail', 'butterfly layers', 'crimped waves', 'bob with front locks', 'wavy bob', 'half-up buns', 'side-shaved braid')
+BOLD_FAM = {'crop': ['flared bob', 'fauxhawk', 'pompadour', 'bob with front locks', 'wavy bob'],
             'sleek': ['drill sidelocks', 'floor-length hair', 'jellyfish cut', 'razor-cut points', 'floating hair', 'drip-tip hair'],
             'layer': ['spiky hair', 'wild flare', 'winged sidelocks', 'horn locks', 'flame-tipped hair', 'leaf-layered hair', 'zigzag spikes',
-                      'wind-wing hair', 'blocky layers'],
-            'curl': ['drill curls', 'cloud hair', 'lion mane', 'wave-crest hair', 'petal curls', 'mermaid waves'],
-            'tail': ['giant twin tails', 'lopsided twin tails', 'looped twin tails', 'triple ponytails', 'spiky ponytail', 'segmented tail'],
-            'braid': ['giant braid', 'side braid'], 'bun': ['animal-ear buns', 'buns with tails']}
+                      'wind-wing hair', 'blocky layers', 'butterfly layers'],
+            'curl': ['drill curls', 'cloud hair', 'lion mane', 'wave-crest hair', 'petal curls', 'mermaid waves', 'crimped waves'],
+            'tail': ['giant twin tails', 'lopsided twin tails', 'looped twin tails', 'triple ponytails', 'spiky ponytail', 'segmented tail', 'bubble ponytail'],
+            'braid': ['giant braid', 'side braid', 'french braid', 'side-shaved braid'], 'bun': ['animal-ear buns', 'buns with tails', 'half-up buns']}
 BOLD_ELAB = {'flared bob': 1, 'fauxhawk': 1, 'pompadour': 2, 'drill sidelocks': 3, 'floor-length hair': 3, 'jellyfish cut': 2, 'razor-cut points': 2,
              'floating hair': 3, 'drip-tip hair': 2, 'spiky hair': 2, 'wild flare': 2, 'winged sidelocks': 2, 'horn locks': 2, 'flame-tipped hair': 2,
              'leaf-layered hair': 2, 'zigzag spikes': 2, 'wind-wing hair': 3, 'blocky layers': 2, 'drill curls': 3, 'cloud hair': 2, 'lion mane': 3,
              'wave-crest hair': 2, 'petal curls': 2, 'mermaid waves': 3, 'giant twin tails': 3, 'lopsided twin tails': 2, 'looped twin tails': 3,
-             'triple ponytails': 3, 'spiky ponytail': 2, 'segmented tail': 3, 'giant braid': 3, 'side braid': 2, 'animal-ear buns': 2, 'buns with tails': 3}
+             'triple ponytails': 3, 'spiky ponytail': 2, 'segmented tail': 3, 'giant braid': 3, 'side braid': 2, 'animal-ear buns': 2, 'buns with tails': 3,
+             'french braid': 2, 'bubble ponytail': 2, 'butterfly layers': 1, 'crimped waves': 2, 'bob with front locks': 1, 'wavy bob': 1, 'half-up buns': 2,
+             'side-shaved braid': 3}
 BOLD_BANGS = {'pompadour': ['none'], 'fauxhawk': ['none', 'side-swept bangs'],
               'spiky hair': ['choppy bangs', 'asymmetric bangs', 'side-swept bangs', 'none'],
               'drill sidelocks': ['straight bangs', 'parted bangs', 'curtain bangs'], 'jellyfish cut': ['straight bangs'],
-              'horn locks': ['parted bangs', 'choppy bangs', 'side-swept bangs', 'none']}
+              'horn locks': ['parted bangs', 'choppy bangs', 'side-swept bangs', 'none'],
+              'side-shaved braid': ['side-swept bangs', 'long side bangs', 'long side bangs covering one eye', 'asymmetric bangs']}   # 한쪽 민 머리는 옆 앞머리(side-shaved long hair 와 같이)
 BOLD_BONUS = 0.5
 # 원작 단서(HAIR_CUES 의 단서 이름) · 타입 · 몸 형태 → 새 머리 점수
 BOLD_CUE = {
@@ -301,6 +309,13 @@ BOLD_CUE = {
     '졸린 인상': {'cloud hair': .8}, '헝클어진 털': {'wild flare': 1.6}, '수염': {'drill sidelocks': .6},
     '별·초승달': {'looped twin tails': 1.0, 'animal-ear buns': .4},
 }
+# 2026-11-29 core v11 머리 여덟의 단서 점수 — 같은 단서 이름에 더한다
+for _l, _d in {'덩굴·줄기': {'french braid': 1.0}, '긴 꼬리': {'bubble ponytail': .8}, '줄무늬·마디': {'bubble ponytail': 1.2, 'french braid': .6},
+               '번개': {'crimped waves': 1.2}, '지느러미·물결': {'crimped waves': .4, 'wavy bob': .4}, '깃털·날개': {'butterfly layers': 1.2},
+               '버섯 갓·둥근 덮개': {'wavy bob': .8, 'bob with front locks': .8}, '길게 늘어진 귀·더듬이·리본': {'bob with front locks': 1.2, 'half-up buns': .6},
+               '선 귀': {'half-up buns': .8}, '둥글고 폭신한 몸': {'bubble ponytail': .6, 'wavy bob': .4}, '칼날': {'side-shaved braid': 1.0},
+               '가시·삐죽한 선': {'side-shaved braid': .4}, '꽃·꽃잎': {'half-up buns': .4, 'butterfly layers': .4}, '처진 귀': {'french braid': .4}}.items():
+    BOLD_CUE[_l] = {**BOLD_CUE.get(_l, {}), **_d}
 BOLD_TYPE = {
     'fairy': {'petal curls': 1.0, 'looped twin tails': .8, 'cloud hair': .6, 'drill curls': .5},
     'psychic': {'floating hair': 1.0, 'floor-length hair': .8, 'drill sidelocks': .6},
@@ -317,6 +332,12 @@ BOLD_TYPE = {
     'flying': {'wind-wing hair': 1.4, 'winged sidelocks': 1.0},
     'normal': {'cloud hair': .6, 'lopsided twin tails': .6, 'animal-ear buns': .6, 'buns with tails': .4},
 }
+for _t, _d in {'fighting': {'side-shaved braid': .6, 'french braid': .5}, 'dark': {'side-shaved braid': .6}, 'electric': {'crimped waves': .8},
+               'flying': {'butterfly layers': .8}, 'fairy': {'half-up buns': .6, 'bubble ponytail': .4}, 'normal': {'wavy bob': .5, 'bob with front locks': .4, 'half-up buns': .4},
+               'water': {'wavy bob': .4}, 'grass': {'french braid': .5, 'butterfly layers': .4}, 'psychic': {'bob with front locks': .5}, 'poison': {'crimped waves': .4},
+               'bug': {'bob with front locks': .4}, 'dragon': {'french braid': .5}, 'steel': {'bob with front locks': .3}, 'ghost': {'butterfly layers': .3},
+               'rock': {'side-shaved braid': .3}, 'ground': {'side-shaved braid': .3}, 'ice': {'wavy bob': .3}}.items():   # 2026-11-29 core v11 머리 여덟
+    BOLD_TYPE[_t] = {**BOLD_TYPE[_t], **_d}
 BOLD_SHAPE = {'ball': {'cloud hair': .6, 'looped twin tails': .6}, 'fish': {'mermaid waves': .8, 'wave-crest hair': .6},
               'squiggle': {'segmented tail': 1.0, 'giant braid': .6}, 'wings': {'wind-wing hair': .8, 'winged sidelocks': .6},
               'tentacles': {'floating hair': .6, 'jellyfish cut': .6}, 'heads': {'triple ponytails': 1.2, 'giant twin tails': .6},
@@ -324,6 +345,8 @@ BOLD_SHAPE = {'ball': {'cloud hair': .6, 'looped twin tails': .6}, 'fish': {'mer
               'bug-wings': {'winged sidelocks': .8, 'flared bob': .4}, 'armor': {'blocky layers': .8, 'razor-cut points': .4},
               'upright': {'spiky ponytail': .3}, 'arms': {'lopsided twin tails': .3}, 'legs': {'flared bob': .3},
               'blob': {'cloud hair': .6, 'drip-tip hair': .4}}
+for _t, _d in {'squiggle': {'french braid': .6}, 'fish': {'wavy bob': .4}, 'heads': {'half-up buns': .6}, 'ball': {'bubble ponytail': .4}, 'wings': {'butterfly layers': .6}}.items():
+    BOLD_SHAPE[_t] = {**BOLD_SHAPE[_t], **_d}   # 2026-11-29 core v11 머리 여덟
 HAIR_LEN.update(BOLD_LEN)
 for _f, _ss in BOLD_FAM.items(): FAMILY[_f] = FAMILY[_f] + _ss
 FAM_OF.update({_s: _f for _f, _ss in BOLD_FAM.items() for _s in _ss})
@@ -450,7 +473,8 @@ PART_BANGS = {'none': PARTS, 'face-framing side locks': PARTS, 'swept-back fring
 # 헤어스타일이 가르마를 좁힌다 — 넘긴 머리는 안 보임, 한쪽 민 머리는 깊은 옆, 둘로 묶는 머리는 가운데 쪽
 PART_STYLE = {'slicked back': ['no visible part'], 'wet-look slick': ['no visible part'], 'pompadour': ['no visible part'], 'fauxhawk': ['no visible part'],
               'side-shaved long hair': ['deep side part'], 'undercut': ['deep side part', 'slight off-center part', 'no visible part']}
-for _s in ('twin tail', 'twin braids', 'space buns', 'afro puffs', 'giant twin tails', 'lopsided twin tails', 'looped twin tails', 'animal-ear buns', 'buns with tails', 'triple ponytails'):
+PART_STYLE['side-shaved braid'] = ['deep side part']   # 2026-11-29 core v11 — 한쪽 민 땋은 머리는 깊은 옆, 양쪽 반묶음 번은 둘로 묶는 머리
+for _s in ('twin tail', 'twin braids', 'space buns', 'afro puffs', 'giant twin tails', 'lopsided twin tails', 'looped twin tails', 'animal-ear buns', 'buns with tails', 'triple ponytails', 'half-up buns'):
     PART_STYLE[_s] = ['center part', 'slight off-center part']
 # 숱 · 결이 가르마를 덮는 머리(땋아 붙인 줄 · 아프로 · 구름 · 갈기 · 사방으로 뻗는 머리)는 가르마가 없다
 PART_NONE = {'cornrows', 'afro', 'cloud hair', 'lion mane', 'wild flare', 'spiky hair', 'zigzag spikes', 'flame-tipped hair'}
@@ -933,7 +957,13 @@ def parting(names=None, redo=False):
     print(f'[가르마] 1안 {made[1]} · 2안 {made[2]} · 그대로 {kept} · 쓴 수 ' + ' · '.join(f'{p} {sum(n for (b, q), n in cnt.items() if q == p)}' for p in PARTS))
 
 
-DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로.'
+DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt).'
+
+
+def hair_rules():
+    """설계표 rules.hair — 검사(tests/face-design.cjs)가 읽는 머리 규칙(build · v11 · detail 이 쓴다)"""
+    return {'keys': HAIR_KEYS, 'cap': HAIR_CAP, 'bobCap': BOB_CAP, 'lengths': LENGTHS, 'length': HAIR_LEN, 'bangs': BANGS_OK,
+            'family': FAMILY, 'familyLocked': FAM_EXTRA, 'grow': {k: sorted(v) for k, v in GROW.items()}, 'elab': ELAB, 'parting': part_rules()}
 
 
 def part_rules():
@@ -1411,8 +1441,7 @@ def build(seed_doc=None):
     out = {'version': 1,
            'note': DATA_NOTE,
            'rules': {'lineMin': LINE_MIN, 'globalMin': GLOBAL_MIN, 'groups': [g for g, _ in GROUPS],
-                     'hair': {'keys': HAIR_KEYS, 'cap': HAIR_CAP, 'bobCap': BOB_CAP, 'lengths': LENGTHS, 'length': HAIR_LEN, 'bangs': BANGS_OK,
-                              'family': FAMILY, 'familyLocked': FAM_EXTRA, 'grow': {k: sorted(v) for k, v in GROW.items()}, 'elab': ELAB, 'parting': part_rules()}},
+                     'hair': hair_rules()},
            'sources': ['data/card.json', 'data/source-appearance.json (Bulbapedia contributors, CC BY-NC-SA 2.5)'],
            'faces': faces}
     with open(DATA, 'w', encoding='utf-8') as f:
@@ -1460,6 +1489,7 @@ def check(data=None, quiet=False):
     bad += check_impression(faces, quiet)
     bad += check_look(faces, cards, img, quiet)
     bad += check_alt(faces, cards, img, keys, opts, quiet)
+    bad += check_detail(faces, cards, img, quiet)
     if not quiet:
         print(f'[검사] {len(faces)}종 · 서로 다른 얼굴 {len(set(G.values()))} · 넷 이상 같은 쌍 {near} · 문제 {len(bad)}')
         for b in bad[:30]: print('  ' + b)
@@ -1641,7 +1671,16 @@ def check_impression(faces, quiet=False):
 # 피부는 IMPRESSION 줄 「… in her twenties with <SKIN_WORDS>」. 앞머리는 잠기지 않은 종만, 많이 쓰인 값에서 새 넷으로 고르게 옮긴다.
 LOOK_KEEP = ('body', 'skin', 'look_cues')
 BODIES = ['hourglass', 'voluptuous', 'curvy_athletic', 'busty_slender', 'curvy', 'tall_curvy', 'strong_curvy', 'petite_curvy', 'pear_curvy',
-          'willowy_curvy', 'lean_toned', 'petite_voluptuous']   # 삼국지 공방 BODY 와 같은 열둘(볼륨 · 굴곡이 있는 몸만)
+          'willowy_curvy', 'lean_toned', 'petite_voluptuous',   # 삼국지 공방 BODY 와 같은 열둘(볼륨 · 굴곡이 있는 몸만)
+          'athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim']   # 2026-11-29 core v11 여섯 — 다 볼륨 · 굴곡이 있는 몸
+V11_BODIES = ('athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim')
+# 근육 굴곡형(뚜렷한 근육 · 복근)은 건장형처럼 「어깨 형님」 이 되지 않게 격투 · 드래곤 · 땅 · 바위 · 강철 가족에만, 그 안에서 3% 까지(2026-11-29)
+MUSCLE_TYPES, MUSCLE_CAP = ('fighting', 'dragon', 'ground', 'rock', 'steel'), .03
+
+
+def muscle_ok(ms):
+    r = rep_of(ms)
+    return bool({r.get('element'), r.get('element2')} & set(MUSCLE_TYPES))
 BODY_CAP, SKIN_CAP = .11, .2
 # 건장형(strong_curvy — 「strong and broad-shouldered with firm muscle …」)은 큰 격투 · 땅 · 바위 · 강철 가족에만, 그림 없는 종의 2% 까지(2026-11-17 사용자 「건장형이 너무 많은거 같아. 실제이미지로 만들면 너무 어깨 형님들같아서」 → 「응 그렇게 진행해줘」).
 # 대표 종(최종 진화) 키 1.6m · 무게 100kg 이상이고, 가족 안에 키 0.5m 이하(아기 단계)가 없을 때. 이미 그린 가족(단단지 · 깜지곰 · 링곰)은 그대로 둔다
@@ -1667,6 +1706,22 @@ BODY_STAT = [{'voluptuous': .8, 'curvy': .5}, {'curvy_athletic': .8, 'voluptuous
 BODY_SHAPE = {'ball': {'petite_voluptuous': 1, 'voluptuous': .6}, 'blob': {'petite_voluptuous': .8, 'voluptuous': .8}, 'squiggle': {'willowy_curvy': 1},
               'fish': {'hourglass': .6}, 'humanoid': {'hourglass': .4, 'tall_curvy': .4}, 'quadruped': {'curvy_athletic': .5},
               'wings': {'willowy_curvy': .5, 'lean_toned': .4}, 'bug-wings': {'willowy_curvy': .5, 'lean_toned': .4}, 'armor': {'hourglass': .5, 'curvy_athletic': .3}}
+# 2026-11-29 core v11 체형 여섯의 점수(타입 · 가장 높은 능력치 · 몸 형태 — body_score 가 키 · 무게도 본다)
+for _t, _d in {'water': {'wasp_waist': .5}, 'fire': {'athletic_hourglass': .6}, 'fighting': {'muscular_curvy': 1.0, 'athletic_hourglass': .6},
+               'dragon': {'long_legged_curvy': .6, 'athletic_hourglass': .4, 'muscular_curvy': .4}, 'fairy': {'soft_plush': .5, 'top_heavy_slim': .3},
+               'psychic': {'long_legged_curvy': .5, 'top_heavy_slim': .4}, 'normal': {'soft_plush': .7}, 'grass': {'soft_plush': .5},
+               'electric': {'athletic_hourglass': .5, 'long_legged_curvy': .4}, 'ice': {'long_legged_curvy': .5}, 'ground': {'soft_plush': .4, 'muscular_curvy': .3},
+               'rock': {'muscular_curvy': .3}, 'steel': {'wasp_waist': .5, 'athletic_hourglass': .4}, 'poison': {'wasp_waist': .8, 'top_heavy_slim': .4},
+               'bug': {'wasp_waist': .6, 'long_legged_curvy': .4}, 'ghost': {'wasp_waist': .4, 'top_heavy_slim': .4},
+               'dark': {'wasp_waist': .5, 'athletic_hourglass': .4, 'top_heavy_slim': .4}, 'flying': {'long_legged_curvy': .6, 'top_heavy_slim': .3}}.items():
+    BODY_TYPE[_t] = {**BODY_TYPE[_t], **_d}
+for _i, _d in enumerate([{'soft_plush': .6}, {'muscular_curvy': .5, 'athletic_hourglass': .5}, {'soft_plush': .3}, {'top_heavy_slim': .5, 'wasp_waist': .3},
+                         {'wasp_waist': .4}, {'long_legged_curvy': .6, 'athletic_hourglass': .4}]):
+    BODY_STAT[_i] = {**BODY_STAT[_i], **_d}
+for _t, _d in {'ball': {'soft_plush': .8}, 'blob': {'soft_plush': .8}, 'squiggle': {'wasp_waist': .5}, 'fish': {'wasp_waist': .4},
+               'humanoid': {'long_legged_curvy': .4, 'athletic_hourglass': .3}, 'quadruped': {'athletic_hourglass': .4, 'long_legged_curvy': .4},
+               'wings': {'top_heavy_slim': .3}, 'bug-wings': {'wasp_waist': .6}, 'armor': {'muscular_curvy': .3}, 'upright': {'long_legged_curvy': .3}}.items():
+    BODY_SHAPE[_t] = {**BODY_SHAPE.get(_t, {}), **_d}
 SKIN_COLOR = {'white': {'pale': 1, 'light': .6}, 'pink': {'pale': .8, 'light': .6}, 'yellow': {'light': .6, 'golden beige': .8},
               'blue': {'pale': .5, 'light': .6, 'medium': .3}, 'purple': {'pale': .5, 'light': .5, 'olive': .3}, 'green': {'olive': .8, 'light': .4},
               'brown': {'tan': .8, 'bronze': .6, 'golden beige': .5}, 'red': {'golden beige': .4, 'tan': .5, 'medium': .4},
@@ -1712,11 +1767,11 @@ def body_score(c):
         for b, w in tab.items(): sc[b] += w
     h, w = c.get('h') or 0, c.get('w') or 0
     bmi = w / max(h, .1) ** 2
-    if h >= 1.8: add({'tall_curvy': 1.5, 'willowy_curvy': .8}, f'키 {h:g}m')
+    if h >= 1.8: add({'tall_curvy': 1.5, 'willowy_curvy': .8, 'long_legged_curvy': .8}, f'키 {h:g}m')
     elif 0 < h <= .7: add({'petite_curvy': 1.5, 'petite_voluptuous': 1.0}, f'키 {h:g}m')
-    if bmi >= 50: add({'voluptuous': 1, 'pear_curvy': 1}, f'무게 {w:g}kg')
-    elif bmi >= 35: add({'voluptuous': .5, 'curvy': .5, 'pear_curvy': .5}, f'무게 {w:g}kg')
-    elif bmi <= 17: add({'willowy_curvy': 1, 'busty_slender': 1, 'lean_toned': .6}, f'가벼운 몸 {w:g}kg')
+    if bmi >= 50: add({'voluptuous': 1, 'pear_curvy': 1, 'soft_plush': .8}, f'무게 {w:g}kg')
+    elif bmi >= 35: add({'voluptuous': .5, 'curvy': .5, 'pear_curvy': .5, 'soft_plush': .4}, f'무게 {w:g}kg')
+    elif bmi <= 17: add({'willowy_curvy': 1, 'busty_slender': 1, 'lean_toned': .6, 'long_legged_curvy': .4, 'top_heavy_slim': .4}, f'가벼운 몸 {w:g}kg')
     st = c.get('stats') or []
     if len(st) == 6:
         k = max(range(6), key=lambda i: st[i]); add(BODY_STAT[k], '능력치 ' + ['HP', '공격', '방어', '특공', '특방', '스피드'][k])
@@ -1859,6 +1914,7 @@ ALT_EYES = dict(IMP_EYES, orange=['tangerine orange', 'copper'], teal=['teal', '
 HUE_EYES = {'pink': 'pink', 'red': 'red', 'orange': 'orange', 'yellow': 'yellow', 'green': 'green', 'teal': 'teal', 'blue': 'blue', 'purple': 'purple',
             'brown': 'brown', 'black': 'black', 'white': 'white', 'grey': 'gray'}
 ALT_FACE_CAP = {'face shape': .2, 'jaw & chin': .22, 'eye shape': .17}
+BODY_BAL2 = .8   # 2안 체형을 고르게 나누는 무게(2026-11-29 — 열여덟)
 
 
 def colour_spec(cards, app):
@@ -1885,7 +1941,7 @@ def merged(f):
     out['face'] = {**f['face'], **(a.get('face') or {})}
     if a.get('hair'): out['hair'] = dict(a['hair'])
     out['impression'] = {**(f.get('impression') or {}), **(a.get('impression') or {})}
-    for k in ('skin', 'body', 'hair_color'):
+    for k in ('skin', 'body', 'hair_color', DETAIL_KEY):
         if a.get(k): out[k] = a[k]
     return out
 
@@ -1917,6 +1973,9 @@ def alt(names=None, redo=False):
     want = [c for c in want if not faces[str(c['no'])].get('alt')]
     if not want:
         print('[2안] 새로 만들 종이 없다'); return
+    want_c = want
+    M = mecha_spec(cards, app, faces)   # 의상 디테일(2026-11-29) — 메카 표 · 원작이 쥔 부위
+    dcnt = det_count(faces); n_items = sum(len(M['opts'][pt]) for pt in M['parts'])
     COL = colour_spec(cards, app)
     vibes = list(J['vibes'])
     n_alt = sum(1 for f in faces.values() if f.get('alt')) + len(want)
@@ -1950,10 +2009,13 @@ def alt(names=None, redo=False):
         rep = rep_of(ms); f = faces[str(c['no'])]
         b1 = alt_body1(c, f, L)
         sc, _ = body_score(rep)
-        bod = [b for b in sorted(sc, key=lambda b: -sc[b]) if b != b1 and not (b1 == 'hourglass' and b == 'hourglass') and (b != 'strong_curvy' or strong_ok(ms))]
+        bavg = max(1.0, n_alt / len(BODIES))   # 2026-11-29 — 체형 열여덟을 고르게(많이 쓴 체형일수록 깎는다 — 새 체형 여섯도 제 몫을 받게)
+        for b in sc: sc[b] -= BODY_BAL2 * bused.get(b, 0) / bavg
+        bod = [b for b in sorted(sc, key=lambda b: -sc[b]) if b != b1 and not (b1 == 'hourglass' and b == 'hourglass') and (b != 'strong_curvy' or strong_ok(ms))
+               and (b != 'muscular_curvy' or muscle_ok(ms))]
         bcap = max(3, int(n_alt * BODY_CAP) + 1)
-        k = sum(1 for m in ms if m in want)   # 상한은 종 수로 센다(1안 spread 와 같이)
-        body = next((b for b in bod if bused.get(b, 0) + k <= bcap), bod[0])
+        k = sum(1 for m in ms if m in want_c)   # 상한은 종 수로 센다(1안 spread 와 같이)
+        body = next((b for b in bod if bused.get(b, 0) + k <= (max(2, int(n_alt * MUSCLE_CAP)) if b == 'muscular_curvy' else bcap)), bod[0])
         s1 = f.get('skin')
         ssc, _ = skin_score(rep, L['skin'])
         sk = [v for v in sorted(ssc, key=lambda v: -ssc[v]) if v != s1]
@@ -2080,9 +2142,14 @@ def alt(names=None, redo=False):
         pool_e = next(tt for tt in tiers + [['warm hazel']] if tt)
         eyes = pool_e[int(h01(seed + '|eyes') * len(pool_e)) % len(pool_e)]
         body, skin = fam_pick(c)
-        why = (f"2안({ALT_DATE}) — 분위기 {J['vibes'][vibe][0]} · 머리 {H['ko'][HS][hair[HS]]}({FAM_KO.get(hair_fam(hair[HS]), '')}) · 머리색 {hc} · 눈 {eyes} · 체형 {body} · 피부 {skin}")
+        # 의상 디테일(2026-11-29) — 1안 디테일과 하나도 안 겹치게, 같은 계열(1안 · 2안)과 같은 둘 없이
+        davg = max(1.0, (sum(1 for x in faces.values() if x.get(DETAIL_KEY)) + sum(1 for x in faces.values() if (x.get('alt') or {}).get(DETAIL_KEY)) + 1) * 2 / n_items)
+        det = det_pick(M, c, c['name'] + '|' + ALT_WORLD + '|2|detail', dcnt, det_line_sets(faces, line, root, c['name'], (no, 2)), det_items(f.get(DETAIL_KEY)), davg)
+        for it in det_items(det): dcnt[it] = dcnt.get(it, 0) + 1
+        dko = ' · '.join(f"{M['ko_part'][pt]} {M['ko'][pt][k]}" for pt, k in det.items())
+        why = (f"2안({ALT_DATE}) — 분위기 {J['vibes'][vibe][0]} · 머리 {H['ko'][HS][hair[HS]]}({FAM_KO.get(hair_fam(hair[HS]), '')}) · 머리색 {hc} · 눈 {eyes} · 체형 {body} · 피부 {skin} · 디테일 {dko}")
         f['alt'] = {'face': {k: v for k, v in chosen.items() if v != f1[k]}, 'hair': hair, 'hair_color': hc,
-                    'impression': {'vibe': vibe, 'eyes': eyes}, 'skin': skin, 'body': body, 'why': why}
+                    'impression': {'vibe': vibe, 'eyes': eyes}, 'skin': skin, 'body': body, DETAIL_KEY: det, 'why': why}
         made += 1
     with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
         json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
@@ -2102,6 +2169,266 @@ def pick(name, variant):
     with open(DATA, 'w', encoding='utf-8') as fh:
         json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
     print(f'[고른 안] {name} {ALT_WORLD} = {variant}안')
+
+
+# ── 의상 디테일(2026-11-29 세계컷 확장) ─────────────────────────────────────────────────────
+# 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」.
+# 큰 실루엣 하나가 옷 전체를 정하던 것에 디테일 둘을 얹는다 — data/concept-mecha.json 의 부위 부품(parts — 어깨 · 흉부 · 팔 · 허리·골반 · 다리·부츠 · 등 유닛 · 머리)을
+# 그대로 디테일 칸으로 쓴다(detail.parts). 값 outfit_detail = {부위: 부품 열쇠} 둘(서로 다른 부위) — 1안은 그림 없는 종(data/img.json 에 없는 종)만, 2안(alt.outfit_detail)은 전부.
+# 고르는 법: 원작 특징이 쥔 부위(자동 초안 owns — 머리 장식 · 꼬리 · 날개)는 빼고, skin(드러난 어깨 · 쇄골 흉갑 · 하이컷 — 노출을 올린다)은 안 고른다.
+# 점수 = 타입 추천 부품(types[타입][부위]) + 종 이름 해시 − 많이 쓴 값. 같은 진화 계열(1안 · 2안)끼리 같은 둘이 없고, 2안은 1안 디테일과 하나도 겹치지 않는다.
+# 실루엣은 지시문 묶음이 정한다 — 그 타입 추천 실루엣 가운데 이 디테일과 맞는 것(owns · not_with)이 셋 이상 남는 둘만 고른다(묶음은 맞는 실루엣에서 고른다).
+DETAIL_KEY = 'outfit_detail'
+DET_TYPE_W, DET_HASH_W, DET_BAL = .8, 1.0, 1.2
+DET_FIT_MIN = 3
+
+
+def mecha_spec(cards, app, faces):
+    """메카 표(data/concept-mecha.json)와 종마다 원작 특징이 쥔 부위(lib/concept-mecha.js speciesOf(...).owns) · 타입"""
+    js = ("global.window=global;require('./lib/prompt-spec.js');require('./lib/prompt-anthro.js');const CM=require('./lib/concept-mecha.js');"
+          "const fs=require('fs');const C=JSON.parse(fs.readFileSync('data/concept-mecha.json','utf8'));const R=JSON.parse(fs.readFileSync(0,'utf8'));"
+          "const by={};R.cards.forEach(c=>{by[c.name]=c;});const M=CM.make(C,{faces:R.faces,appearance:R.app,cards:by,P:window.AtelierPrompt});"
+          "const sp={};R.cards.forEach(c=>{const x=M.speciesOf(c.name)||{};sp[c.name]={owns:x.owns||[],types:x.types||[]};});"
+          "process.stdout.write(JSON.stringify({C:C,sp:sp}))")
+    got = subprocess.run(['node', '-e', js], cwd=ROOT, input=json.dumps({'cards': cards, 'app': app, 'faces': faces}), capture_output=True, text=True, check=True).stdout
+    j = json.loads(got)
+    C = j['C']
+    D = C['detail']
+    opts = {pt: [o for o in C['parts'][pt] if o.get('en') and not o.get('skin')] for pt in D['parts']}
+    sil = {x['key']: x for x in C['silhouettes']}
+    return {'C': C, 'sp': j['sp'], 'parts': D['parts'], 'opts': opts, 'sil': sil,
+            'ko_part': {x['key']: x['ko'] for x in C['slots']}, 'ko': {pt: {o['key']: o['ko'] for o in C['parts'][pt]} for pt in D['parts']}}
+
+
+def det_fits(M, sil_key, det):
+    """lib/concept-mecha.js fits 와 같은 일 — 디테일 둘이 이 실루엣과 맞나"""
+    sl = M['sil'].get(sil_key) or {}
+    for pt, k in det.items():
+        o = next((x for x in M['opts'].get(pt, []) if x['key'] == k), None)
+        if not o or pt in (sl.get('owns') or []) or sil_key in (o.get('not_with') or []): return False
+    return True
+
+
+def det_pool(M, c):
+    """그 종 타입 추천 실루엣(넓힌 여섯 — 두 타입이면 합친 것)"""
+    out = []
+    for t in [x for x in [c.get('element'), c.get('element2')] if x]:
+        for k in (M['C']['types'].get(str(t).lower()) or {}).get('silhouette', []):
+            if k not in out: out.append(k)
+    return out or [k for k in M['sil'] if k != 'none']
+
+
+def det_items(det):
+    return {(pt, k) for pt, k in (det or {}).items()}
+
+
+def det_pick(M, c, seed, cnt, avoid_sets, ban_items, avg):
+    """디테일 둘 — 원작이 쥔 부위 · skin 값 빼고, 계열과 같은 둘(avoid_sets) · 금지 값(ban_items — 2안은 1안 값) 없이, 맞는 실루엣이 DET_FIT_MIN 개 이상 남게"""
+    owns = set((M['sp'].get(c['name']) or {}).get('owns') or [])
+    types = [str(t).lower() for t in [c.get('element'), c.get('element2')] if t]
+    pool = det_pool(M, c)
+    items = []
+    for pt in M['parts']:
+        if pt in owns: continue
+        for o in M['opts'][pt]:
+            if (pt, o['key']) in ban_items: continue
+            v = h01(seed + '|' + pt + '|' + o['key']) * DET_HASH_W - DET_BAL * cnt.get((pt, o['key']), 0) / max(1.0, avg)
+            for i, t in enumerate(types):
+                if o['key'] in (M['C']['types'].get(t) or {}).get(pt, []): v += DET_TYPE_W * (1 if i == 0 else .5)
+            items.append((v, pt, o['key']))
+    best = None
+    for strict in (True, False):
+        for a in range(len(items)):
+            for b in range(a + 1, len(items)):
+                va, pa, ka = items[a]; vb, pb, kb = items[b]
+                if pa == pb: continue
+                det = {pa: ka, pb: kb} if M['parts'].index(pa) < M['parts'].index(pb) else {pb: kb, pa: ka}
+                if frozenset(det_items(det)) in avoid_sets: continue
+                if strict and sum(1 for k in pool if det_fits(M, k, det)) < DET_FIT_MIN: continue
+                if best is None or va + vb > best[0] or (va + vb == best[0] and sorted(det.items()) < sorted(best[1].items())): best = (va + vb, det)
+        if best: break
+    assert best, ('디테일 둘을 못 찾았다', c['name'])
+    return best[1]
+
+
+def det_count(faces):
+    cnt = {}
+    for f in faces.values():
+        for det in [f.get(DETAIL_KEY)] + [(f.get('alt') or {}).get(DETAIL_KEY)]:
+            for it in det_items(det): cnt[it] = cnt.get(it, 0) + 1
+    return cnt
+
+
+def det_line_sets(faces, line, root, name, skip=None):
+    """같은 진화 계열의 디테일 둘(1안 · 2안) — 겹치지 않게 피할 묶음"""
+    out = set()
+    for m in line[root[name]]:
+        f = faces[m]
+        for v, det in ((1, f.get(DETAIL_KEY)), (2, (f.get('alt') or {}).get(DETAIL_KEY))):
+            if det and (m, v) != skip: out.add(frozenset(det_items(det)))
+    return out
+
+
+def detail(names=None, redo=False):
+    """의상 디테일 — 1안은 그림 없는 종(data/img.json 에 없는 종)만, 2안은 2안이 있는 종 전부. 이미 있으면 그대로(--redo 면 다시).
+    그림이 있는 종의 1안은 손대지 않는다(2026-11-29 「1안 그대로」) — 그 종의 1안 outfit_detail 은 없다"""
+    cards, app, img = load_inputs()
+    data = json.load(open(DATA)); faces = data['faces']
+    M = mecha_spec(cards, app, faces)
+    by = {c['name']: c for c in cards}
+    root = lines_of(cards)
+    line = {}
+    for c in cards: line.setdefault(root[c['name']], []).append(str(c['no']))
+    want = [by[n] for n in names] if names else sorted(cards, key=lambda c: c['no'])
+    if redo:
+        for c in want:
+            f = faces[str(c['no'])]
+            f.pop(DETAIL_KEY, None)
+            if f.get('alt'): f['alt'].pop(DETAIL_KEY, None)
+    cnt = det_count(faces)
+    n_items = sum(len(M['opts'][pt]) for pt in M['parts'])
+    made = {1: 0, 2: 0}
+    for v in (1, 2):
+        for c in want:
+            no = str(c['no']); f = faces[no]
+            tgt = f if v == 1 else f.get('alt')
+            if tgt is None or tgt.get(DETAIL_KEY): continue
+            if v == 1 and c['name'] in img: continue
+            total = sum(1 for x in faces.values() if x.get(DETAIL_KEY)) + sum(1 for x in faces.values() if (x.get('alt') or {}).get(DETAIL_KEY))
+            avg = max(1.0, (total + 1) * 2 / n_items)
+            ban = det_items(f.get(DETAIL_KEY)) if v == 2 else det_items((f.get('alt') or {}).get(DETAIL_KEY))
+            det = det_pick(M, c, c['name'] + '|' + ALT_WORLD + '|' + str(v) + '|detail', cnt, det_line_sets(faces, line, root, c['name'], (no, v)), ban, avg)
+            tgt[DETAIL_KEY] = det
+            for it in det_items(det): cnt[it] = cnt.get(it, 0) + 1
+            made[v] += 1
+    data['note'] = DATA_NOTE
+    data.setdefault('rules', {})['hair'] = hair_rules()   # 머리 여덟(2026-11-29)이 든 규칙
+    with open(DATA, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[의상 디테일] 1안 {made[1]} · 2안 {made[2]} · 가진 1안 {sum(1 for f in faces.values() if f.get(DETAIL_KEY))} · 2안 {sum(1 for f in faces.values() if (f.get("alt") or {}).get(DETAIL_KEY))}')
+
+
+def check_detail(faces, cards, img, quiet=False, M=None):
+    """의상 디테일 — 값은 표의 부위 · 부품(skin 아님) · 서로 다른 부위 둘 · 원작이 쥔 부위 아님 · 그림 있는 종의 1안엔 없다 · 그림 없는 종 1안 · 모든 2안에 있다 ·
+    2안은 1안 값과 안 겹친다 · 같은 계열(1안 · 2안)에 같은 둘이 없다 · 맞는 타입 추천 실루엣이 둘 이상"""
+    bad = []
+    M = M or mecha_spec(cards, json.load(open(os.path.join(ROOT, 'data', 'source-appearance.json')))['entries'], faces)
+    root = lines_of(cards)
+    sets = {}
+    for c in cards:
+        f = faces[str(c['no'])]
+        owns = set((M['sp'].get(c['name']) or {}).get('owns') or [])
+        for v, det in ((1, f.get(DETAIL_KEY)), (2, (f.get('alt') or {}).get(DETAIL_KEY))):
+            tag = f"{c['name']} {v}안 의상 디테일"
+            if det is None:
+                if v == 1 and c['name'] not in img: bad.append(tag + ' 없음 — python3 tools/face-design.py detail')
+                if v == 2 and f.get('alt'): bad.append(tag + ' 없음 — python3 tools/face-design.py detail')
+                continue
+            if v == 1 and c['name'] in img: bad.append(tag + ' — 그림이 있는 종의 1안은 그대로(디테일 없이)')
+            if not isinstance(det, dict) or len(det) != 2: bad.append(tag + f' 은 서로 다른 부위 둘 {det}'); continue
+            for pt, k in det.items():
+                if pt not in M['parts'] or not any(o['key'] == k for o in M['opts'][pt]): bad.append(tag + f' {pt}={k} 는 표의 값이 아니다(skin 값 · 없는 값)')
+                elif pt in owns: bad.append(tag + f' {pt} 는 원작 특징이 쥔 부위')
+            if list(det) != [pt for pt in M['parts'] if pt in det]: bad.append(tag + ' 칸 차례가 표와 다르다')
+            if sum(1 for k in det_pool(M, c) if det_fits(M, k, det)) < 2: bad.append(tag + ' 과 맞는 타입 추천 실루엣이 둘이 안 된다')
+            sets.setdefault(root[c['name']], []).append((c['name'], v, frozenset(det_items(det))))
+        a, b = det_items(f.get(DETAIL_KEY)), det_items((f.get('alt') or {}).get(DETAIL_KEY))
+        if a & b: bad.append(f"{c['name']} 2안 의상 디테일이 1안과 겹친다 {sorted(a & b)}")
+    for r, ms in sets.items():
+        for i in range(len(ms)):
+            for j in range(i + 1, len(ms)):
+                if ms[i][2] == ms[j][2]: bad.append(f'계열 {r}: {ms[i][0]} {ms[i][1]}안 · {ms[j][0]} {ms[j][1]}안 의상 디테일이 같다')
+    if not quiet:
+        n1 = sum(1 for f in faces.values() if f.get(DETAIL_KEY)); n2 = sum(1 for f in faces.values() if (f.get('alt') or {}).get(DETAIL_KEY))
+        print(f'[의상 디테일] 1안 {n1} · 2안 {n2} · 문제 {len(bad)}')
+    return bad
+
+
+# ── core v11 새 값을 그림 없는 종의 1안에도(2026-11-29 — v9 reface · v10 parting 과 같이 그림 없는 종만) ──────────────────────
+# 체형: 그림 없는 진화 가족(손으로 정한 CARD_BODY 가족 빼고) 가운데 가족 이름 해시 V11_BODY_SHARE 몫이 새 체형 여섯 가운데 가장 맞는 것으로(근육 굴곡형은 muscle_ok · MUSCLE_CAP).
+# 머리: 그림 없는 종 가운데 종 이름 해시 V11_HAIR_SHARE 몫이 같은 묶음의 새 머리 여덟 가운데 하나로 — 길이 · 앞머리 · 가르마 · 계열 잇기 · 같은 계열 · 옆 번호 · 상한 규칙을 다 지킬 때만.
+V11_BODY_SHARE, V11_HAIR_SHARE = .35, .3
+
+
+def v11():
+    cards, app, img = load_inputs()
+    data = json.load(open(DATA)); faces = data['faces']
+    H, L = hair_spec(), look_spec()
+    by = {c['name']: c for c in cards}; no_of = {c['name']: str(c['no']) for c in cards}
+    root = lines_of(cards)
+    fam = {}
+    for c in cards: fam.setdefault(root[c['name']], []).append(c)
+    # 체형
+    free = {r: ms for r, ms in fam.items() if not any(m['name'] in img for m in ms) and not any(m['name'] in L['card'] for m in ms)}
+    n_body = sum(len(ms) for ms in free.values())
+    cnt = {}
+    for f in faces.values():
+        if f.get('body'): cnt[f['body']] = cnt.get(f['body'], 0) + 1
+    moved_b = 0
+    for r, ms in sorted(free.items()):
+        if h01(r + '|v11|body') >= V11_BODY_SHARE: continue
+        sc, cues = body_score(rep_of(ms))
+        cand = [b for b in sorted(V11_BODIES, key=lambda b: -sc[b]) if (b != 'muscular_curvy' or muscle_ok(ms))]
+        cap = max(2, int(n_body * BODY_CAP))
+        b = next((b for b in cand if cnt.get(b, 0) + len(ms) <= (max(1, int(n_body * MUSCLE_CAP)) if b == 'muscular_curvy' else cap)), None)
+        if not b: continue
+        for m in ms:
+            f = faces[no_of[m['name']]]; old = f.get('body')
+            if old: cnt[old] -= 1
+            f['body'] = b; cnt[b] = cnt.get(b, 0) + 1
+            f['look_cues'] = [x for x in (f.get('look_cues') or []) if not x.startswith('체형 ←')] + [f'체형 ← core v11(2026-11-29, 옛 {old or "모래시계"}) · ' + ' · '.join(cues[:3])]
+        moved_b += len(ms)
+    # 머리
+    caps = hair_caps(len(cards))
+    hcnt = {}
+    for f in faces.values():
+        if (f.get('hair') or {}).get(HS): hcnt[f['hair'][HS]] = hcnt.get(f['hair'][HS], 0) + 1
+    line = {}
+    for c in cards: line.setdefault(root[c['name']], []).append(c['name'])
+    order = sorted(cards, key=lambda c: c['no'])
+    nbr = {}
+    for x, y in zip(order, order[1:]): nbr.setdefault(x['name'], []).append(y['name']); nbr.setdefault(y['name'], []).append(x['name'])
+    kids = {}
+    for c in cards:
+        if c.get('from') in by: kids.setdefault(c['from'], []).append(c['name'])
+    hairs = lambda n: faces[no_of[n]].get('hair') or {}
+    pcnt = {}
+    for f in faces.values():
+        h = f.get('hair') or {}
+        if h.get(PART) and not f.get('hair_locked'): part_count(pcnt, h, h[PART])
+    moved_h = 0
+    for c in order:
+        f = faces[no_of[c['name']]]; h = f.get('hair') or {}
+        if c['name'] in img or f.get('hair_locked') or not h.get(HS) or h01(c['name'] + '|v11|hair') >= V11_HAIR_SHARE: continue
+        fm = hair_fam(h[HS])
+        hsc, _ = hair_score(c, app.get(no_of[c['name']]), 0, not c.get('to'), H)
+        for s in sorted([s for s in V11_HAIR if FAM_OF.get(s) == fm and s != h[HS]], key=lambda s: -hsc[HS].get(s, 0)):
+            if hcnt.get(s, 0) >= caps['all']: continue
+            Ln = h[HL] if h[HL] in HAIR_LEN[s] else HAIR_LEN[s][-1 if LENGTHS.index(h[HL]) > LENGTHS.index(HAIR_LEN[s][-1]) else 0]
+            okb = BANGS_OK.get(s) or H['opts'][HB]
+            b = h[HB] if h[HB] in okb else max(okb, key=lambda x: (BANGS_BASE.get(x, 0), x))
+            t = {HS: s, HL: Ln, HB: b}
+            if any(hair_triple(hairs(m)) == hair_triple(t) for m in line[root[c['name']]] if m != c['name']): continue
+            if any(hairs(m).get(HS) == s and root[m] != root[c['name']] for m in nbr.get(c['name'], [])): continue
+            if c.get('from') in by and not hair_edge_ok(hairs(c['from']), t): continue
+            if any(not hair_edge_ok(t, hairs(k)) for k in kids.get(c['name'], [])): continue
+            old = dict(h)
+            if h.get(PART): part_count(pcnt, h, h[PART], -1)
+            h.clear(); h.update(t)
+            p_ = old.get(PART) if old.get(PART) in part_opts(h) else part_pick(c['name'] + '|' + ALT_WORLD + '|1|parting', h, pcnt)
+            if p_:
+                h[PART] = p_
+                if p_ == old.get(PART): part_count(pcnt, h, p_)
+            hcnt[old[HS]] -= 1; hcnt[s] = hcnt.get(s, 0) + 1
+            f['hair_why'] = (f.get('hair_why') or '') + f' · core v11(2026-11-29) 같은 묶음의 새 머리 ← 옛 {old[HS]}'
+            moved_h += 1
+            break
+    data.setdefault('rules', {})['hair'] = hair_rules()
+    data['note'] = DATA_NOTE
+    with open(DATA, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[core v11 1안] 그림 없는 가족 체형 {moved_b}종 · 머리 {moved_h}종 · 체형 ' + ' '.join(f'{b} {cnt.get(b, 0)}' for b in V11_BODIES) +
+          ' · 머리 ' + ' '.join(f'{s} {hcnt.get(s, 0)}' for s in V11_HAIR))
 
 
 IMG_REPOS = ('pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5')
@@ -2272,6 +2599,10 @@ def render():
     data = json.load(open(DATA))
     faces = data['faces']
     bad, near = check(data, quiet=True)
+    cards_, app_, img_ = load_inputs()
+    M = mecha_spec(cards_, app_, faces)   # 의상 디테일 한글(2026-11-29)
+    dko = lambda det: ' · '.join(f"{M['ko_part'][pt]} {M['ko'][pt][k]}" for pt, k in (det or {}).items())
+    DET_LINE_EN = lambda det: 'Costume details: ' + '; '.join(next(o['en'] for o in M['opts'][pt] if o['key'] == k) for pt, k in det.items()) + '.'
     H = hair_spec()
     J = imp_spec()
     hcount = {}
@@ -2310,6 +2641,7 @@ def render():
         '- 같은 진화 계열은 같은 묶음(' + ' · '.join(f'{FAM_KO[k]}' for k in FAMILY) + ') 안에서 길이가 줄지 않거나, 이어지는 묶음으로 더 공들인 쪽으로 간다. 계열 안 두 종이 똑같지는 않고, 도감 바로 옆 번호의 다른 계열과는 헤어스타일이 다르다.',
         f'- **기본 화풍의 판(' + ' · '.join(f'`{k}`' for k in H['editions']) + f' — 2026-11-29 부터 새 판 `{H["style"]}`, 옛 판 그림도 그대로 센다) 경장 ①이 등록된 종은 그림 저장소 기록(`records/*-ui.json`·제출 프롬프트)의 값으로 잠근다**(`hair_locked`). 기록에 머리 선택이 없으면(모델 기본) 표가 정하지 않는다. 다른 화풍 그림만 있는 종은 잠그지 않고 다시 고른다(2026-11-12).',
         '- 과장된 2D 머리 34가지(2026-11-12 — 드릴 롤 · 거대 트윈테일 · 구름 머리 · 불꽃처럼 솟은 머리 …, `HAIR_BOLD`)는 원작 단서 · 타입 · 몸 형태에 점수를 받고 가산점(BOLD_BONUS)으로 기본 화풍 그림이 없는 종의 약 60% 를 차지한다. HAIR 줄에는 낱말 뒤에 괄호로 모양 풀이가 붙는다.',
+        '- core v11 헤어스타일 열둘의 pkm 판(2026-11-29 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고」): 같은 뜻이 있는 넷은 그 값(하이 포니테일 · 양갈래 땋은 머리 · 꼬리 달린 번 · 일자컷 + 긴 길이), 나머지 여덟을 `HAIR_BOLD` 줄로 더했다 — ' + ' · '.join(H['ko'][HS][x] for x in V11_HAIR) + '. 보브 둘은 짧게 고정, 나머지는 긴 · 아주 긴(길이 칸). 그림 없는 종의 1안은 `v11` 이 종 이름 해시 30% 몫만 같은 묶음의 새 머리로(계열 잇기 · 상한 · 옆 번호 규칙을 지킬 때만), 2안은 전부 다시 고르며 새 값도 후보에 든다.',
         '- 가르마(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」 — 길이 칸은 이미 있어 가르마만 더했다): **앞머리가 가르마를 드러낼 때만** 생성기 가르마 값 넷(' + ' · '.join(H['ko'][PART][p] for p in PARTS) + ') 가운데 하나 — 앞머리 없음 · 얼굴을 감싸는 옆머리는 아무거나, 뒤로 넘긴 앞머리는 가운데 · 없음, 옆 · 긴 옆 · 한쪽 눈 · 비대칭 앞머리는 비낀 · 깊은 옆. 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리는 가르마를 가리거나 이미 말해 없다. 넘긴 머리(슬릭 · 퐁파두르 · 포호크)는 없음, 한쪽 민 머리는 깊은 옆, 둘로 묶는 머리는 가운데 쪽, 숱 · 결이 덮는 머리(' + ' · '.join(H['ko'][HS][s] for s in sorted(PART_NONE)) + ')는 가르마 없음. HAIR 줄에는 앞머리 뒤에 「a … part」.',
         '- 그림 없는 종의 1안과 그린 종(새 판 기본 화풍에 그림이 있는 종)이 아닌 종의 2안에 `python3 tools/face-design.py parting` 이 종 이름 · 안 해시와 쓴 수로 고르게 넣는다(그림 있는 종의 1안은 어느 판이든 그대로 — 옛 판 그림만 있는 종은 2안만, 새 판에 그린 종은 요청할 때 `alt --card` · `parting --card` 로 2안만). 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 바닥까지 · 무릎까지 …)은 길이 칸이 그 말과 맞는다 — 나머지 「길이 없는 머리」 는 길이 칸이 정한다.',
         '',
@@ -2328,12 +2660,22 @@ def render():
         '1,025종 가운데 944종이 같은 모래시계 몸(`CARD_FIGURE`) 하나였고 피부는 종별 설계가 없었다(2026-11-16 사용자 「1,2,3,4 로 해줘」). 그래서 **기본 화풍 ①이 하나도 없는 진화 가족**마다',
         '(같은 진화면 같은 몸 · 같은 피부) 대표 종(능력치 합이 가장 큰 종)의 키 · 무게 · 가장 높은 능력치 · 타입 · 몸 형태 · 도감 색에 점수를 주고 `python3 tools/face-design.py spread` 로 고른다.',
         '',
-        f'- 체형은 볼륨 · 굴곡이 있는 열둘(삼국지 공방과 같은 글, `VOCAB_EN.body`)에서, 한 체형은 그 종들의 {int(BODY_CAP * 100)}% 까지. 손으로 정한 `CARD_BODY`(81종)가 이기고, 이 표는 그다음 — 일상컷 BODY TYPE 줄 · 지시문 묶음 외형 칸 body type. 그림이 있는 가족은 그대로(`CARD_FIGURE`).',
+        f'- 체형은 볼륨 · 굴곡이 있는 열여덟(삼국지 공방과 같은 글, `VOCAB_EN.body` — 2026-11-29 core v11 여섯: 탄탄한 모래시계 · 말랑 풍만 · 롱다리 굴곡 · 근육 굴곡 · 개미허리 · 상체 볼륨)에서, 한 체형은 그 종들의 {int(BODY_CAP * 100)}% 까지. 손으로 정한 `CARD_BODY`(81종)가 이기고, 이 표는 그다음 — 일상컷 BODY TYPE 줄 · 지시문 묶음 외형 칸 body type. 그림이 있는 가족은 그대로(`CARD_FIGURE`).',
         f'- 건장형(어깨 넓고 단단한 근육)은 큰 격투 · 땅 · 바위 · 강철 가족(대표 종 키 {STRONG_H:g}m · 무게 {STRONG_W}kg 이상, 아기 단계 없음)에만, {int(STRONG_CAP * 100)}% 까지 — 2026-11-17 「어깨 형님들 같아서」 로 줄였다(그 자리는 풍만 · 서양배 · 모래시계 · 굴곡 쪽). 이미 그린 가족은 그대로.',
         f'- 피부는 외형 칸 skin tone 의 여덟 값에서, 한 값은 {int(SKIN_CAP * 100)}% 까지. 새 인물(경장 ①)의 IMPRESSION 줄에 「… in her twenties with <피부>」 로 실리고, 피부를 직접 고르면 빠진다.',
+        f'- 근육 굴곡형(뚜렷한 근육 · 복근)은 건장형처럼 어깨가 커지지 않게 격투 · 드래곤 · 땅 · 바위 · 강철 가족에만, {int(MUSCLE_CAP * 100)}% 까지. 그림 없는 가족의 1안은 `v11` 이 가족 이름 해시 {int(V11_BODY_SHARE * 100)}% 몫만 새 체형 여섯 가운데 가장 맞는 것으로, 2안은 열여덟을 고르게 나눈다(많이 쓴 체형일수록 깎는다).',
         '- 앞머리 넷(시스루 · 베이비 뱅 · 얼굴을 감싸는 옆머리 · 뒤로 넘긴 앞머리)을 더하고, 잠기지 않은 종에서 많이 쓰인 값부터 고르게 옮겼다.',
         '- 얼굴형 둘(V라인 · 역삼각형) · 눈매 넷(봉황눈 · 덮인 눈 · 고양이 눈 · 도화눈)을 더하고, 그림 없는 종에서 한 얼굴형은 20% · 턱은 22% · 눈매는 17% 까지(`FACE_CAP` — 계란형 40% · 둥근 턱 39% · 가는 눈 32% 였다). 그림 있는 종의 얼굴은 움직이지 않는다.',
         '- 외형 문구 늘리기(2026-11-29 — core v9 의 pkm 판, 보조개는 뺐다): 눈매 넷(여우눈 · 사슴눈 · 나른한 눈 · 쌍꺼풀 눈) · 눈썹 셋 · 코 둘 · 입 셋 · 얼굴형 하나(아기 볼)를 더하고, 새 칸 광대(윤곽 묶음) · 눈매 디테일(눈 묶음)은 빈 값이면 FACE 줄에 없다. `reface` 가 **그림이 하나도 없는 종만** 비슷한 옛 값을 종 이름 해시 몫으로 새 값으로 다듬고(인상 분위기 · 원작 단서가 고르는 쪽을 정한다) 광대 · 눈매 디테일을 더했다. 그림 있는 종의 FACE 줄은 그대로다.',
+        '',
+        '## 의상 디테일',
+        '',
+        '큰 실루엣 하나가 옷 전체를 정하던 것에 디테일 둘을 얹는다(2026-11-29 사용자 「실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」). 칸은 메카 표(`data/concept-mecha.json`)의 부위 부품을 그대로 쓴다 — ' + ' · '.join(f"{M['ko_part'][pt]} {len(M['opts'][pt])}" for pt in M['parts']) + '(노출을 올리는 값 — 드러난 어깨 · 쇄골 흉갑 · 하이컷 — 은 빼고).',
+        '',
+        '- 값 `outfit_detail` = 서로 다른 부위 둘. **1안은 그림이 없는 종만**(그림 있는 종의 1안은 그대로 — 디테일 없음), **2안은 전부**(`alt.outfit_detail`). `python3 tools/face-design.py detail`(1안 · 빠진 2안), `alt` 가 2안과 같이 고른다.',
+        '- 원작 특징이 쥔 부위(머리 장식 · 꼬리 · 날개 — 메카 자동 초안 owns)는 빼고, 타입 추천 부품에 점수 · 종 이름 해시 · 많이 쓴 값은 깎는다. 같은 진화 계열(1안 · 2안)에 같은 둘이 없고, 2안은 1안 값과 하나도 겹치지 않는다.',
+        '- 지시문엔 실루엣 줄 바로 뒤 `Costume details: …; ….`(칸 꼴). 실루엣이 그 부위를 쥐거나(owns) 그 값과 맞지 않는 실루엣(not_with)이면 그 디테일은 빠진다 — 지시문 묶음은 디테일과 맞는 실루엣에서 고르고, 디테일은 그 타입 추천 실루엣 셋 이상과 맞는 둘만 고른다. 생성기에서 그 부위 부품을 직접 고르면 디테일이 빠진다.',
+        '- GPT 주문(`light-free.txt`)엔 `[COSTUME DETAILS: …]` 칸 — 부위 목록에서 서로 다른 부위 둘, 우리 1안 · 2안 짝과 같지 않게, 고른 실루엣이 쥔 부위는 빼고(`tools/world-fill-check.cjs` 가 본다).',
         '',
         '## 우리 2안',
         '',
@@ -2341,7 +2683,8 @@ def render():
         '2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그린 종(새 판 기본 화풍 `' + H['style'] + '` 에 그림이 있는 종)이 아닌 종**마다 — 그림 없는 종과 옛 판 그림만 있는 종 — 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).',
         '2026-11-29 다시 그리기(사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」) — 기본 화풍 2판을 열고, 옛 판 그림만 있던 737종에도 2안을 더했다. 그래서 지금은 1,025종 모두 세계컷이 여섯 장이다.',
         '',
-        '- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt`). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.',
+        '- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt` — 타입 추천 여섯 가운데 1안이 아니고 2안 디테일과 맞는 것) · 의상 디테일(1안 값과 안 겹침). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.',
+        '- 2026-11-29 세계컷 확장(실루엣 27 · 타입 추천 여섯 · 체형 열여덟 · 머리 여덟 더함 · 의상 디테일)으로 1,025종의 2안을 모두 다시 골랐다(`alt --redo` — 아직 아무도 2안을 고르지 않았다, pick 0).',
         '- 머리색 · 눈색은 **그 종의 색 안에서**(원소 공방과 같은 A2) — 원작 특징 글의 색 · 타입색 · 도감 색의 옅은 · 짙은 결(`lib/prompt-anthro.js` creatureColours) 가운데 1안 메인색(도감 색) hue 가 아닌 것. 2안 지시문엔 `HAIR COLOR: her hair is …` 줄이 실린다(1안은 지금처럼 종의 메인색).',
         '- 1안 규칙을 그대로 지킨다 — 어울리지 않는 조합 · 긴 얼굴 · 광대(얼굴형 · 분위기) · 눈매 디테일(분위기) · 분위기에 안 맞는 눈 · 입 · 머리 길이와 앞머리 · 남성 전용 머리 · 상한. 2안 얼굴도 「다른 얼굴」 로 센다 — 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열(1안 · 2안)끼리는 셋 이상 다르다. 같은 진화 가족의 2안은 같은 체형 · 피부.',
         '- 새 판에 그린 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`(2안만). 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).',
@@ -2352,6 +2695,8 @@ def render():
         f'- 직접 쓴 설계 {sum(1 for f in faces.values() if f["how"] == "species")}종, 원작 단서 규칙으로 고른 것 {sum(1 for f in faces.values() if f["how"] == "draft")}종 · 겹침을 풀며 옮긴 종 {sum(1 for f in faces.values() if face_adjusted(f["adjusted"]))} · 머리를 옮긴 종 {sum(1 for f in faces.values() if HAIR_ADJ in f["adjusted"])}',
         f'- 그림이 이미 있는 종(①이 정본) {sum(1 for f in faces.values() if f["registered"])}',
         f'- 2안 {sum(1 for f in faces.values() if f.get("alt"))}종 · 2안을 고른 종 {sum(1 for f in faces.values() if f.get("pick"))}',
+        f'- 의상 디테일: 1안 {sum(1 for f in faces.values() if f.get(DETAIL_KEY))}종(그림 없는 종) · 2안 {sum(1 for f in faces.values() if (f.get("alt") or {}).get(DETAIL_KEY))}종',
+        '- 체형 분포(1안 설계 · 2안): ' + ' · '.join(f"{b} {sum(1 for f in faces.values() if f.get('body') == b)}/{sum(1 for f in faces.values() if (f.get('alt') or {}).get('body') == b)}" for b in BODIES),
         '- 항목별로 쓰인 값의 수: ' + ' · '.join(f"{name[k]} {len({f['face'][k] for f in faces.values()})}/{len(opts[k])}" for k in keys),
         f'- 머리: 확정 그림으로 잠근 종 {sum(1 for f in faces.values() if f.get("hair_locked"))}(기록값 있음 {sum(1 for f in faces.values() if f.get("hair_locked") and f["hair"])}) · 새로 고른 종 {sum(1 for f in faces.values() if not f.get("hair_locked"))}',
         f'- 가르마: 1안 {sum(1 for f in faces.values() if f["hair"].get(PART))} · 2안 {sum(1 for f in faces.values() if f.get("alt") and f["alt"]["hair"].get(PART))} — ' + ' · '.join(f"{H['ko'][PART][p]} {sum(1 for f in faces.values() for h in [f['hair']] + ([f['alt']['hair']] if f.get('alt') else []) if h.get(PART) == p)}" for p in PARTS),
@@ -2381,7 +2726,9 @@ def render():
                     '| 머리 | ' + (' · '.join(f"{H['name'][k]} {H['ko'][k][f['hair'][k]]}" for k in HAIR_ALL if f['hair'].get(k)) or '정하지 않음') +
                     (' (확정 그림으로 잠금)' if f.get('hair_locked') else '') + ' |',
                     imp_row(f.get('impression'), J),
-                    '| 체형 · 피부 | ' + (' · '.join(x for x in ['체형 ' + f['body'] if f.get('body') else '', '피부 ' + f['skin'] if f.get('skin') else ''] if x) or '정하지 않음(그림 있는 가족 · CARD_BODY)') + ' |', '']
+                    '| 체형 · 피부 | ' + (' · '.join(x for x in ['체형 ' + f['body'] if f.get('body') else '', '피부 ' + f['skin'] if f.get('skin') else ''] if x) or '정하지 않음(그림 있는 가족 · CARD_BODY)') + ' |']
+            if f.get(DETAIL_KEY): out += [f"| 의상 디테일 | {dko(f[DETAIL_KEY])} |"]
+            out += ['']
             if f['why']: out += [f"**이유:** {f['why']}", '']
             if f.get('hair_why'): out += [f"**머리:** {f['hair_why']}", '']
             if f.get('hair_cues'): out += ['**머리 단서:** ' + ' · '.join(f['hair_cues']), '']
@@ -2391,6 +2738,7 @@ def render():
             if f.get('reface') and not f['reface'].endswith('그대로'): out += [f"**외형 문구 늘리기:** {f['reface'].split(' — ', 1)[-1]}", '']
             out += ['```text', face_line(f, keys, opts), '```', '']
             if hair_line(f['hair'], H['limits'], H['bold']): out += ['```text', hair_line(f['hair'], H['limits'], H['bold']), '```', '']
+            if f.get(DETAIL_KEY): out += ['```text', DET_LINE_EN(f[DETAIL_KEY]), '```', '']
             if f.get('alt'):   # 우리 2안(2026-11-29) — 1안 옆 칸. 지시문 묶음 light-prompt2.txt 의 FACE · HAIR · HAIR COLOR 줄과 같은 글
                 a, m = f['alt'], merged(f)
                 t2 = m['face']
@@ -2401,9 +2749,9 @@ def render():
                         f"| 눈썹 · 코 · 입 | {ko['eyebrows'][t2['eyebrows']]} · {ko['nose character'][t2['nose character']]} · {ko['lips'][t2['lips']]} |",
                         '| 머리 | ' + ' · '.join(f"{H['name'][k]} {H['ko'][k][m['hair'][k]]}" for k in HAIR_ALL if m['hair'].get(k)) + f" · 머리색 {m['hair_color']} |",
                         imp_row(m.get('impression'), J),
-                        f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |", '',
+                        f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |"] + ([f"| 의상 디테일 | {dko(m[DETAIL_KEY])} |"] if m.get(DETAIL_KEY) else []) + ['',
                         '```text', face_line(m, keys, opts), '```', '', '```text', hair_line(m['hair'], H['limits'], H['bold']), '```', '',
-                        '```text', HAIR_COLOR.format(color=m['hair_color']), '```', '']
+                        '```text', HAIR_COLOR.format(color=m['hair_color']), '```', ''] + (['```text', DET_LINE_EN(m[DETAIL_KEY]), '```', ''] if m.get(DETAIL_KEY) else [])
     with open(DOC, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(out))
     print(f'[문서] {DOC} · {len(faces)}종')
@@ -2411,7 +2759,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'v11'])
     ap.add_argument('--repos')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('rest', nargs='*')
@@ -2430,6 +2778,8 @@ if __name__ == '__main__':
     elif a.cmd == 'reface': reface()
     elif a.cmd == 'alt': alt(a.card, a.redo)
     elif a.cmd == 'parting': parting(a.card, a.redo)
+    elif a.cmd == 'detail': detail(a.card, a.redo)
+    elif a.cmd == 'v11': v11()
     elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)
     elif a.cmd == 'pick':
         if len(a.rest) != 2 or a.rest[1] not in ('1', '2'): sys.exit('python3 tools/face-design.py pick <카드> <1|2>')

@@ -14,7 +14,7 @@ const SLOTS = C.slots.map(s => s.key);
 /* 도구는 지웠다 — 표에도 그 몫(틀 · 화풍 · 체형)이 없다 */
 assert(!fs.existsSync(path.join(ROOT, 'tools', 'concept-mecha.cjs')), '명령줄 도구는 지웠다');
 for (const k of ['template', 'styles', 'style_default', 'card_figure', 'hands_rest']) assert(!(k in C), '도구 몫 ' + k + ' 없음');
-assert.deepEqual(Object.keys(CML).sort(), ['lines', 'make']);
+assert.deepEqual(Object.keys(CML).sort(), ['fits', 'lines', 'make']);
 assert(!('build' in M) && !('faceText' in M), '지시문 틀 조립은 없다');
 
 /* 표 — 칸마다 값이 있고 열쇠가 겹치지 않으며, owns 는 있는 칸만 */
@@ -24,7 +24,18 @@ assert.deepEqual(C.fx.map(f => f.key), ['hand', 'seams', 'aura', 'hair', 'orbit'
 assert.deepEqual(Object.keys(C.type_fx).sort(), Object.keys(C.types).sort(), '타입 표현 낱말 = 타입 추천 타입');
 for (const [t, w] of Object.entries(C.type_fx)) for (const k of ['glow', 'motes', 'ground']) assert(w[k], t + ' ' + k);
 for (const k of SLOTS) { const o = k === 'silhouette' ? C.silhouettes : C.parts[k]; assert(o.length >= 3, k); assert.equal(new Set(o.map(x => x.key)).size, o.length, k + ' 열쇠 겹침'); o.forEach(x => assert(x.ko, k + ' ' + x.key + ' 한글')); }
-assert.equal(C.silhouettes.length, 19, '삼국지 공방 메카 실루엣 18 + 없음');
+assert.equal(C.silhouettes.length, 27, '삼국지 공방 메카 실루엣 18 + 없음 + 2026-11-29 여덟');
+assert.equal(C.silhouettes.filter(s => s.added).length, 8, '더한 실루엣 여덟(added)'); assert(C.silhouettes.slice(0, 19).every(s => !s.added), '옛 열아홉은 앞에 그대로');
+/* 타입 추천 여섯(2026-11-29) — 서로 다르고, 앞 셋(1안 잠금 lock.types_n)은 옛 실루엣, 더한 실루엣마다 추천하는 타입이 있다 */
+assert.equal(C.lock.types_n, 3);
+for (const [t, p] of Object.entries(C.types)) { assert.equal(p.silhouette.length, 6, t + ' 추천 여섯'); assert.equal(new Set(p.silhouette).size, 6, t + ' 추천 겹침'); assert(p.silhouette.slice(0, 3).every(k => !C.silhouettes.find(s => s.key === k).added), t + ' 앞 셋은 옛 실루엣'); }
+for (const s of C.silhouettes.filter(s => s.added)) assert(Object.values(C.types).some(p => p.silhouette.includes(s.key)), s.key + ' 를 추천하는 타입');
+/* 의상 디테일 칸(2026-11-29) — 부위 일곱(무게 빼고), 부위마다 디테일 값 다섯 이상(skin 값 빼고), not_with 는 있는 실루엣 */
+assert.deepEqual(C.detail.parts, ['shoulders', 'chest', 'arms', 'hips', 'legs', 'back', 'head']); assert.equal(C.detail.n, 2);
+for (const pt of C.detail.parts) { const n = C.parts[pt].filter(o => o.en && !o.skin).length; assert(n >= 5 && n <= 8, pt + ' 디테일 ' + n); }
+for (const pt of Object.keys(C.parts)) for (const o of C.parts[pt]) for (const k of o.not_with || []) assert(C.silhouettes.some(s => s.key === k), pt + ' ' + o.key + ' not_with ' + k);
+assert.deepEqual(['shoulders.collar_only', 'chest.open_plate', 'hips.highcut'].filter(k => { const [pt, key] = k.split('.'); return C.parts[pt].find(o => o.key === key).skin; }).length, 3, '노출 값 셋은 skin');
+assert(CML.fits(C, 'slim_suit', { chest: 'core', legs: 'heels' }) && !CML.fits(C, 'knight_plate', { chest: 'core' }) && !CML.fits(C, 'hover_rings', { back: 'ring_frame' }) && !CML.fits(C, '', { shoulders: 'collar_only' }), 'fits — owns · not_with · skin');
 for (const s of C.silhouettes) for (const k of s.owns) assert(SLOTS.includes(k) && k !== 'silhouette', s.key + ' owns ' + k);
 for (const [t, p] of Object.entries(C.types)) for (const [k, v] of Object.entries(p)) for (const x of v) assert((k === 'silhouette' ? C.silhouettes : C.parts[k]).some(o => o.key === x), t + ' ' + k + ' ' + x);
 const all = JSON.stringify(C.silhouettes) + JSON.stringify(C.parts);
@@ -67,6 +78,17 @@ assert(M.choose('피카츄', { fx: [{ key: 'hand' }, { key: 'aura' }], mix: true
 assert.throws(() => M.choose('팬텀', { fx: [{ key: 'aura', type: 'water' }] }, []), e => e.code === 'type');
 assert.throws(() => M.choose('팬텀', { fx: [{ key: 'laser' }] }, []), e => e.code === 'fx');
 assert.throws(() => M.choose('팬텀', { fx: [{ key: 'aura' }, { key: 'aura' }] }, []), e => e.code === 'fx.twice');
+/* 1안 잠금(2026-11-29) — lock 이면 넓히기 전 그대로(앞 셋 · 옛 실루엣), detail 이면 맞는 실루엣만 */
+{
+  const oldTypes = JSON.parse(JSON.stringify(C.types)); for (const p of Object.values(oldTypes)) p.silhouette = p.silhouette.slice(0, 3);
+  const C0 = Object.assign({}, C, { types: oldTypes, silhouettes: C.silhouettes.filter(s => !s.added) }), M0 = CML.make(C0, { faces: read('face-design.json').faces, appearance: read('source-appearance.json').entries || {}, cards: CARDS, P: W.AtelierPrompt });
+  let nl = 0;
+  for (const nm of Object.keys(CARDS).slice(0, 400)) for (const used of [[], ['slim_suit', 'knight_plate', 'heavy_assault']]) {
+    assert.equal(M.choose(nm, { mix: true, strict: false, lock: true }, used).ch.silhouette, M0.choose(nm, { mix: true, strict: false }, used).ch.silhouette, nm + ' 잠금 실루엣'); nl++; }
+  const det = { chest: 'core', legs: 'heels' };
+  for (const nm of Object.keys(CARDS).slice(0, 200)) assert(CML.fits(C, M.choose(nm, { mix: true, detail: det }, []).ch.silhouette, det), nm + ' 디테일과 맞는 실루엣');
+  console.log('  잠금 ' + nl + '번 같음');
+}
 /* 배치 — 큰 실루엣이 서로 겹치지 않는다(지시문 묶음이 최근 실루엣을 넘긴다) */
 for (let i = 0; i < 20; i++) {
   const used = [];
@@ -119,6 +141,13 @@ assert(na > 1000, '자동 초안 ' + na);
     assert(ref.startsWith('Input: the attached image') && !/^(?:Silhouette|Type effects|MECHA|TYPE EFFECTS)\b/m.test(ref) && !ref.includes(want[0].replace(/^MECHA SILHOUETTE: /, '')), '이어가기에는 없다(칸 꼴)'); }
   assert(C.silhouettes.find(o => o.key === 'knight_plate').owns.includes('shoulders'));
   assert(!want[0].includes(C.parts.shoulders.find(o => o.key === 'balloon').en), '실루엣이 정하는 칸은 안 싣는다');
+  /* 의상 디테일 줄(2026-11-29) — 실루엣 줄 바로 뒤, 칸 차례, 실루엣이 쥔 칸 · 직접 고른 칸은 빠진다, 디테일만 있어도 줄 */
+  { const d1 = CML.lines(C, ['water', 'flying'], sel, { head: 'goggles', arms: 'ring_cuffs' });
+    assert.deepEqual(d1.slice(0, 1).concat(d1.slice(2)), want, '디테일 말고는 그대로');
+    assert.equal(d1[1], 'MECHA DETAILS: stacked ring cuffs around the forearms.', '기사 갑주형이 머리를 쥔다 — 팔만');
+    assert.deepEqual(CML.lines(C, ['water'], null, { chest: 'core', back: 'fins' }), ['MECHA DETAILS: a chest plate with a softly glowing round core at its centre; slim fin plates rising from her back.']);
+    assert.deepEqual(CML.lines(C, ['water'], { set: { chest: 'layered' } }, { chest: 'core', back: 'fins' })[1], 'MECHA DETAILS: slim fin plates rising from her back.', '직접 고른 칸은 디테일이 빠진다');
+    assert.deepEqual(CML.lines(C, ['water', 'flying'], sel, null), want, '디테일이 없으면 그대로'); }
   assert.equal(nz({ mode: 'concept', concept: { set: {} } }).mode, 'action', '잠깐 있던 갈래는 액션으로');
 }
 console.log('PASS 메카 옵션: 칸 ' + SLOTS.length + ' · 큰 실루엣 ' + C.silhouettes.length + ' · 손글 종 ' + Object.keys(C.species).length + ' × 자동 ' + n + ' · 자동 초안 ' + na + ' · 직접 고르기 · 겹치는 칸 · 타입 표현 · 배치 안 겹침 · 옵션 줄 자리 · 명령줄 도구 없음');

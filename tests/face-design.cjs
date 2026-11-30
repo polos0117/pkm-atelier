@@ -4,7 +4,7 @@
    - 문서(docs/CHARACTER_FACE_DESIGNS.md)의 FACE 줄이 생성기가 실제로 만드는 줄과 글자까지 같다(도구와 엔진이 따로 놀지 않게) */
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const ctx = { window: {}, console }; vm.createContext(ctx);
-for (const f of ['prompt-spec', 'figures', 'toolkit', 'casual-tree', 'casual-tree-v2', 'prompt-anthro', 'prompt-lifestyle'])
+for (const f of ['prompt-spec', 'figures', 'toolkit', 'casual-tree', 'casual-tree-v2', 'prompt-anthro', 'prompt-lifestyle', 'concept-mecha'])
   vm.runInContext(fs.readFileSync('lib/' + f + '.js', 'utf8'), ctx);
 const { AtelierSpec: S, AtelierPrompt: P, AtelierLifestyle: L } = ctx.window;
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -431,6 +431,46 @@ const ST = require('../lib/prompt-state.js');
     fs.rmSync(T, { recursive: true, force: true });
   }
   console.log(`PASS 우리 2안: ${ALT.length}종(새 판에 그림 없는 ${undrawn.length}종 모두 — 그린 종은 새 판 기준) · 1안과 모든 칸 다름 · 머리색은 그 종의 색 · 1안 + 2안 얼굴 ${allF.length}개 서로 다름 · 같은 계열 셋 이상 · 가족 체형 · 피부 · 고른 안 · 문서=엔진 · 도구 검사가 위반을 건다 · 기록으로 고른 안 맞추기(워크플로)`);
+}
+/* 8. 의상 디테일(2026-11-29 세계컷 확장 — 사용자 「실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」)
+   - outfit_detail = 메카 표 부위 부품(detail.parts, skin 값 빼고) 서로 다른 부위 둘 · 1안은 그림 없는 종만(그림 있는 종 1안엔 없다) · 2안은 전부 · 2안은 1안 값과 안 겹친다
+   - 지시문 — 실루엣 줄 바로 뒤 「Costume details: …; ….」, 실루엣이 쥔 부위는 빠진다, 설계를 끄면 · 이어가기 · 그림 있는 종 1안엔 없다 · 문서 = 엔진 */
+{
+  const CM = read('data/concept-mecha.json'), DP = CM.detail.parts, opt = (pt, k) => (CM.parts[pt] || []).find(o => o.key === k && o.en && !o.skin);
+  let n1 = 0, n2 = 0;
+  for (const c of cards) {
+    const f = F[c.no], d1 = f.outfit_detail, d2 = (f.alt || {}).outfit_detail;
+    if (img[c.name]) assert(!d1, c.name + ' 그림이 있는 종 1안에 의상 디테일'); else { assert(d1, c.name + ' 그림 없는 종 1안 의상 디테일 없음'); n1++; }
+    if (f.alt) { assert(d2, c.name + ' 2안 의상 디테일 없음'); n2++; }
+    for (const d of [d1, d2].filter(Boolean)) {
+      assert.equal(Object.keys(d).length, 2, c.name + ' 디테일 둘'); assert.deepEqual(Object.keys(d), DP.filter(pt => pt in d), c.name + ' 부위 차례');
+      for (const [pt, k] of Object.entries(d)) assert(opt(pt, k), c.name + ' 디테일 ' + pt + '=' + k);
+    }
+    if (d1 && d2) assert(!Object.entries(d2).some(([pt, k]) => d1[pt] === k), c.name + ' 2안 디테일이 1안과 겹친다');
+  }
+  const fr = cards.find(c => !img[c.name] && F[c.no].alt), dr = cards.find(c => img[c.name] && F[c.no].alt);
+  const SIL = (det, types) => CM.silhouettes.find(s => s.key !== 'none' && ctx.window.AtelierConceptMecha.fits(CM, s.key, det));
+  const pr = (c, design, extra) => { const m = ST.designOf(F[c.no], design), det = m.outfit_detail;
+    return P.buildPrompt(input(c.name, { faceDesign: m, mechaTable: CM, mecha: det ? { set: { silhouette: SIL(det).key }, fx: [] } : { set: { silhouette: 'slim_suit' }, fx: [] }, style: S.DEFAULT_STYLE, ...extra })); };
+  const detText = det => 'Costume details: ' + Object.entries(det).map(([pt, k]) => opt(pt, k).en).join('; ') + '.';
+  for (const [c, v] of [[fr, 1], [fr, 2], [dr, 2]]) {
+    const t = pr(c, v), L = t.split('\n'), i = L.findIndex(l => l.startsWith('Silhouette: '));
+    assert(i > 0 && L[i + 1] === detText(ST.designOf(F[c.no], v).outfit_detail), c.name + ' ' + v + '안 — 실루엣 줄 바로 뒤 Costume details');
+    assert(doc.includes('```text\n' + detText(ST.designOf(F[c.no], v).outfit_detail) + '\n```'), c.name + ' ' + v + '안 문서 = 엔진');
+  }
+  assert(!/Costume details:/.test(pr(dr, 1)), '그림 있는 종 1안엔 디테일 줄 없음');
+  assert(!/Costume details:/.test(pr(fr, 1, { faceDesignOn: false })) && !/Costume details:|MECHA DETAILS/.test(pr(fr, 1, { identityMode: 'reference', form: 'heavy' })), '설계를 끄면 · 이어가기엔 없다');
+  { const d = F[fr.no].outfit_detail, pt0 = Object.keys(d)[0], owner = CM.silhouettes.find(s => (s.owns || []).includes(pt0));
+    const t = P.buildPrompt(input(fr.name, { faceDesign: F[fr.no], mechaTable: CM, mecha: { set: { silhouette: owner.key }, fx: [] } }));
+    assert(!t.includes(opt(pt0, d[pt0]).en), '실루엣이 쥔 부위의 디테일은 빠진다 — ' + owner.key + ' · ' + pt0); }
+  const pyd = require('node:child_process').spawnSync('python3', ['-c', [
+    'import importlib.util,sys,json', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
+    "cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 'a=' + JSON.stringify(String(dr.no)) + ';b=' + JSON.stringify(String(fr.no)),
+    "F[a]['outfit_detail']=dict(F[a]['alt']['outfit_detail']);F[b]['alt']['outfit_detail']=dict(F[b]['outfit_detail'])",
+    'print(json.dumps(m.check_detail(F,cards,img,quiet=True),ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
+  const dBad = JSON.parse(pyd.stdout || '[]');
+  assert(dBad.some(x => /그림이 있는 종의 1안은 그대로/.test(x)) && dBad.some(x => /1안과 겹친다/.test(x)), '도구 검사가 디테일 위반을 건다: ' + (pyd.stderr || '').slice(-300));
+  console.log(`PASS 의상 디테일: 1안 ${n1}종(그림 없는 종) · 2안 ${n2}종 · 부위 둘 · 2안은 1안과 안 겹침 · 실루엣 줄 바로 뒤 · 쥔 부위 빠짐 · 끄면 · 이어가기 · 그림 있는 1안 없음 · 문서=엔진 · 도구 검사가 위반을 건다`);
 }
 const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => s + ' ' + k).join(', ');
 console.log(`PASS 얼굴 설계: 1025종 서로 다름 · 계열 ${Object.values(lines).filter(x => x.length > 1).length}개 ${pairs}쌍 셋 이상 다름 · 전체 둘 이상 다름 · 새 인물에만 FACE · 직접 고른 항목 우선 · 문서=엔진 · 칸 꼴 2칸에 같은 줄 ${secN}종 · 최대 ${most[0]}낱말(${most[1]})`);

@@ -61,6 +61,19 @@ const MECHA_LINE = /(?:^|\n)(?:MECHA SILHOUETTE|TYPE EFFECTS|Silhouette|Type eff
       const g = CM.lines(C, ['water', 'flying'], { fx: [{ key: 'hand', type: '' }, { key: 'aura', type: 'flying' }] });
       txt = await out();
       assert(txt.includes('\n' + asSec(g[0])) && g[0].includes('pale sky-blue glow') && !/\n(?:Silhouette|MECHA SILHOUETTE): /.test(txt), '두 타입 = lines · 오라는 비행'); n++;
+      /* 의상 디테일(2026-11-29) — 그림 없는 종의 1안: 설계 칸에 디테일 목록, 지시문엔 Silhouette 줄 바로 뒤 Costume details 줄(실루엣을 안 골라도) */
+      { const FD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'face-design.json'), 'utf8')).faces, IMG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'img.json'), 'utf8')).img;
+        const fr = Object.values(FD).find(f => !IMG[f.name] && f.outfit_detail), det = fr.outfit_detail;
+        const dl = 'Costume details: ' + CM.lines(C, [], null, det)[0].replace(/^MECHA DETAILS: /, '');
+        await p.selectOption('#source', fr.name); await p.waitForSelector('#detail-design-list');
+        assert.equal(await p.$$eval('#detail-design-list li', ls => ls.length), 2, '설계 칸에 디테일 둘'); n++;
+        txt = await out();
+        assert(txt.includes('\n' + dl + '\n') && !/\nSilhouette: /.test(txt), '실루엣을 안 골라도 디테일 줄'); n++;
+        const ok = C.silhouettes.find(s => s.key !== 'none' && CM.fits(C, s.key, det));
+        await p.selectOption('#mecha-silhouette', ok.key); txt = await out();
+        const rows2 = txt.split('\n'), si = rows2.findIndex(l => l.startsWith('Silhouette: '));
+        assert.equal(rows2[si + 1], dl, 'Silhouette 줄 바로 뒤 Costume details'); n++;
+        await p.click('#mecha-clear'); }
       /* 폰 — 가로 넘침 없음 */
       const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert(over <= 1, '가로 넘침 ' + over + ' @' + vp.width); n++;

@@ -39,6 +39,7 @@ const fs = require('node:fs'), path = require('node:path'), cp = require('node:c
 const ROOT = path.resolve(__dirname, '..');
 global.window = global;
 for (const f of ['prompt-spec', 'casual-tree', 'casual-tree-v2', 'prompt-anthro', 'prompt-lifestyle', 'game-cosplay', 'casual-plan', 'prompt-state', 'concept-mecha']) require(path.join(ROOT, 'lib', f + '.js'));
+const CML = window.AtelierConceptMecha;
 const S = window.AtelierSpec, CT = window.AtelierCasualTree, C2 = window.AtelierCasualTreeV2, P = window.AtelierPrompt, L = window.AtelierLifestyle, CP = window.AtelierCasualPlan, ST = window.AtelierPromptState, GCM = window.AtelierGameCosplay;
 const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 /* 비슷한 등록 ①(세계컷 GPT 설계안 3단계, 2026-11-18) — 임의 설계 주문에 「이것들과도 다르게」. 그림 저장소 기록이 없으면 얼굴 설계표만으로 */
@@ -97,7 +98,8 @@ function data() {
   const cosplay = opt('game-cosplay.json');   /* 게임 코스프레 목록(2026-11-15) */
   /* PKM_FACE_DESIGN — 설계표를 다른 파일에서(검사가 고른 안 pick 을 시험할 때 — 저장소 자료를 고치지 않게) */
   const fd = process.env.PKM_FACE_DESIGN ? JSON.parse(fs.readFileSync(process.env.PKM_FACE_DESIGN, 'utf8')) : opt('face-design.json');
-  return { cards, tree, tree2, cosplay, v2: { C2, tree2, own: opt('casual-own.json'), cosplay }, appearance: (opt('source-appearance.json') || {}).entries || null, faces: (fd || {}).faces || null, concept: opt('concept-mecha.json') };
+  return { cards, tree, tree2, cosplay, v2: { C2, tree2, own: opt('casual-own.json'), cosplay }, appearance: (opt('source-appearance.json') || {}).entries || null, faces: (fd || {}).faces || null, concept: opt('concept-mecha.json'),
+    img: (opt('img.json') || {}).img || {} };   /* 그림이 있는 종(어느 판 · 화풍이든) — 1안 실루엣 잠금(2026-11-29) */
 }
 /* 화면과 같은 몫 — 원작 외형은 없으면 undefined, 얼굴 설계는 없으면 null(lib/prompt-ui.js App) */
 const extras = (d, c) => ({ appearance: d.appearance ? d.appearance[String(c.no)] : undefined, face: d.faces ? d.faces[String(c.no)] || null : null });
@@ -134,12 +136,14 @@ function recentSilhouettes(repos, except) {
 function figureOf(d, c) { const k = (S.CARD_BODY || {})[c.name] || ((d.faces || {})[String(c.no)] || {}).body; return (k && S.VOCAB_EN && S.VOCAB_EN.body[k]) || S.CARD_FIGURE || ''; }
 /* 우리 2안의 큰 실루엣(2026-11-29) — 그 종 타입 추천 안에서 1안 실루엣이 아닌 것(최근 ① 이 안 쓴 것 먼저), 종 이름 해시. 타입 표현은 1안 그대로 */
 const fnv = t => { let h = 2166136261; t = String(t); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+/* 2026-11-29 세계컷 확장 — 추천은 타입마다 여섯, 2안 의상 디테일(설계표 alt.outfit_detail)과 맞는 실루엣만(맞는 것이 없으면 거르지 않는다) */
 function altMecha(d, c, mecha, used) {
   const C = d.concept; if (!C) return null;
-  const sil1 = ((mecha || {}).set || {}).silhouette || '', pref = [];
+  const sil1 = ((mecha || {}).set || {}).silhouette || '', pref = [], det = (((faceRec(d, c) || {}).alt) || {}).outfit_detail || null;
   [c.element, c.element2].filter(Boolean).map(t => String(t).toLowerCase()).forEach(t => ((C.types[t] || {}).silhouette || []).forEach(k => { if (!pref.includes(k)) pref.push(k); }));
   const all = C.silhouettes.map(x => x.key).filter(k => k !== 'none');
   let pool = pref.filter(k => k !== sil1 && all.includes(k)); if (!pool.length) pool = all.filter(k => k !== sil1);
+  if (det && CML.fits) { const ok = pool.filter(k => CML.fits(C, k, det)); if (ok.length) pool = ok; }
   const fresh = pool.filter(k => !(used || []).includes(k)); if (fresh.length) pool = fresh;
   return { set: { silhouette: pool[fnv(c.name + '|alt') % pool.length] }, fx: ((mecha || {}).fx || []).map(x => ({ key: x.key, type: x.type })) };
 }
@@ -152,7 +156,9 @@ function figureOf2(d, c) { const a = (faceRec(d, c) || {}).alt || {}; return (a.
 function autoMecha(d, c, used) {
   const CM = cmOf(d);
   if (!CM) return null;
-  const r = CM.choose(c.name, { mix: true, strict: false }, used || []);
+  /* 1안 잠금(2026-11-29) — 그림이 있는 종은 넓히기 전 추천(앞 셋 · 옛 실루엣)에서, 그림 없는 종은 설계표 의상 디테일(outfit_detail)과 맞는 실루엣에서 */
+  const lock = !!(d.img || {})[c.name], det = !lock && (faceRec(d, c) || {}).outfit_detail || null;
+  const r = CM.choose(c.name, Object.assign({ mix: true, strict: false }, lock ? { lock: true } : {}, det ? { detail: det } : {}), used || []);
   return { set: { silhouette: r.ch.silhouette }, fx: r.ch.fx.map(x => ({ key: x.key, type: x.type })) };
 }
 const fileName = (card, style, slot) => card + (slot.startsWith('casual') ? '' : '_' + slot) + '_' + style + '_f' + (slot.startsWith('casual') ? '_' + slot : '') + '.webp';   // tools/image-runner.py filename

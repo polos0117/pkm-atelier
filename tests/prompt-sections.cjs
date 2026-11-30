@@ -22,7 +22,7 @@ const MAP = [
   [/^FACE \(her own structure, not the style's default face\): /, 2, "Face — her own structure, not the style's default face: "],
   [/^HAIR: /, 2, 'Hair: '], [/^HAIR COLOR: /, 2, 'Hair color: '], [/^IMPRESSION (?=\()/, 2, 'Impression '], [/^IDENTITY (?=\()/, 2, 'Identity '],
   [/^ANATOMY: /, 2, 'Proportions: '], [/^BODY: /, 2, 'Body: '], [/^HANDS: /, 2, 'Hands: '],
-  [/^FORM — (?:LIGHT|HEAVY|MOBILITY): /, 3, 'Costume: '], [/^FORM NOTE: /, 3, 'Form note: '], [/^ARMOR: /, 3, 'Armor: '], [/^MECHA SILHOUETTE: /, 3, 'Silhouette: '],
+  [/^FORM — (?:LIGHT|HEAVY|MOBILITY): /, 3, 'Costume: '], [/^FORM NOTE: /, 3, 'Form note: '], [/^ARMOR: /, 3, 'Armor: '], [/^MECHA SILHOUETTE: /, 3, 'Silhouette: '], [/^MECHA DETAILS: /, 3, 'Costume details: '],   /* 의상 디테일(2026-11-29) */
   [/^PALETTE: /, 3, 'Colours: '], [/^WEAR: /, 3, 'Wear: '], [/^WEAR (?=\(user choice\): )/, 3, 'Wear '], [/^HEAD: /, 3, 'Head: '], [/^MOTIFS (?=to keep: )/, 3, 'Motifs '], [/^EXPOSURE: /, 3, 'Exposure: '],
   [/^TYPE EFFECTS: /, 4, 'Type effects: '], [/^NOTE: /, 4, 'Note: '], [/^Chosen settings below /, 4, 'Chosen settings below '],
   [/^ONE FIGURE ONLY\. /, 5, 'One figure only. ']
