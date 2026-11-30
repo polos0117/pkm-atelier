@@ -144,7 +144,7 @@ assert(/Activity: /.test(v1) && !/POSTURE: /.test(v1) && v1.includes(T.handsCasu
   const sc0 = { era: 'now', place: 'cafe', ofam: 'everyday', posture: 'stand', frame: 'knee_up', body: 'front_3q', head: 'with_body', camera: 'eye', expr: '' };
   const line = (sc, extra) => (/^Outfit colours: (.*?) — her own colour choice/m.exec(block(L.buildSingle(Object.assign({}, base, extra || {}, sc)), 'SCENE')) || [])[1];
   for (const g of S.OUTFIT_COLORS) {
-    assert(g.shades.length >= 4 && g.shades.length <= 5, g.key + ' shade 넷 ~ 다섯');
+    assert(g.shades.length >= 4 && g.shades.length <= 6, g.key + ' shade 넷 ~ 여섯');   /* 여섯 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */
     for (const x of g.shades) {
       assert(x.key && x.ko && x.en && x.hue, g.key + ' shade 칸');
       assert(!/\bsuch as\b|,| and | or /.test(x.en), x.key + ' 색 하나만: ' + x.en);

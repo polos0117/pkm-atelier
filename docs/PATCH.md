@@ -11,6 +11,21 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 일상컷 확장 — 사건 다듬기 · 사건 · 갈래 · 색 · 무늬 · 옷 결
+- 사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? 지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아. 그리고 갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아.」 → (제안 1 ~ 5) → 「1~5 다 해줘.」 — 포켓몬 · 원소 · 삼국지 · 도시 네 공방 같은 글(공통 몫은 한 번 써서 같은 손으로 넣었다).
+- data/casual-tree-v2.json — 사건 121 → 173: 종류 9 → 15(설렘 · 로맨스 — 상대는 손 · 어깨만 · 장난 · 몰래 · 요리 · 손재주 실패 · 고장 · 길 잃음 · 계절 행사 — 종교 의식 없이 · 일하다 생긴 일 — 일터 k_work 만), 공통 사건 +52(옛 종류 20 · 새 종류 32, 한 장면에서 보이는 순간 · 오늘의 기계 없이), 틀 12 → 20(얼굴 숨기기 · 몰래 맛보기 · 부서짐 · 손재주 실패 · 수줍게 건네기 · 계절 선물 포장 · 일하다 보여 주기 · 갑자기 안 됨).
+- data/casual-tree-v2.json — 다듬기: 그림으로 안 읽히던 사건(소리 · 화면 밖 원인)을 보이는 순간으로(탄 토스트 연기 · 문 두드리는 손 · 무대 옆 손짓 · 코스튬 대회 런웨이 · 창밖 등불 · 놓친 정거장 · 터진 튜브 — 공방이 고쳐 쓴 글은 그대로), 조건 조이기 — 옷 특징 outfit · not_outfit(다이빙 = 수영복 특징 · 질주 · 정상 · 슛 · 풍선 · 막차 · 지각 · 낚시에 하이힐 X · 돌 틈 굽 = 하이힐), 날씨 · 시간대(폭풍 창 = 비 · 선크림 · 아이스크림 · 스프링클러는 낮), 무지개는 실내 X, 틀 소품(높이 걸린 것은 가벼운 것만 · 질주 · 되찾기엔 쏟는 것 · 무거운 것 X).
+- data/casual-tree-v2.json — 빈도(검사에 숫자): 열 장 묶음 계획 장면 사건 2 ~ 4장(검사 12명 343333333322 — 일곱 장당 3장 안팎) + 자유 장면 두 칸의 사건 종류, 한 캐릭터 안 종류 겹침 0. 사용자가 앞서 정한 「4 ~ 6장」(자유 칸 포함)은 그대로 두었다.
+- data/casual-tree-v2.json — 옷 결: 소재 16 → 21(워싱 데님 · 크러쉬드 벨벳 · 시퀸 · 비닐 · 페이크 퍼 — 추운 철에만), 핏 7 → 10(오버사이즈 크롭 · 바디콘 · 릴랙스 와이드), 무늬 축 새로(민무늬 · 체크 · 스트라이프 · 도트 · 꽃무늬 · 레이스 · 퀼팅 · 애니멀 · 페이즐리 · 하운드투스 · 그라데이션 — 무늬 · 레이스 · 비침 · 갑옷이 든 옷엔 없음, 코스프레 · 무대 · 할로윈은 민무늬만, 민무늬 무게 6 — 옷 색 줄이 있는 컷 넷에 셋쯤). 새 갈래 옷 특징 기본값 · 옷마다 더하기 · outfit_rules(여섯 다 놀이터 X · 클럽은 직업 현장 X · 고딕은 직업 현장 X · 오피스 · 겨울옷은 물가 X · 아웃도어는 바깥만) · awkward 넷 · 옛 꾸밈 fams 에 새 갈래.
+- data/casual-tree.json — 갈래 22 → 28(스트리트 · 테크웨어 17 · 오피스 · 비즈니스 16 · 아웃도어 · 캠핑 15 · 클럽 · 파티 17 · 겨울 아우터 · 니트 16 · 고딕 · 다크 16), 얇은 갈래 열셋 +5벌(홈웨어 · 목욕 · 운동복 · 저녁 · 서브컬처 · 화보 · 웨딩 · 레트로 · 동탄룩 · 모험가 · 드레이프 · 휴양지 · 직업복 work 15 → 20) — 옷 598 → 760, 새 옷은 start_median. 시대(지금 · 현실 쪽, 파티 · 고딕은 무대 · 환상도)와 어울리는 장소 outfits 에 붙였다(버전1 길 · 검사기).
+- lib/prompt-spec.js — 옷 색 묶음 12 → 16(메탈릭 · 네온 · 더스티 · 딥 다크 — 어스톤 · 모노 · 주얼 색은 이미 카멜 · 블랙 · 에메랄드 같은 갈래 안에 있다).
+- lib/casual-tree-v2.js — 공용 모듈(style-atelier shared — sync): eventOutfitOk(outfit · not_outfit) · patternText(무늬 축 line color 는 styleText 밖) · spreadStyles 의 값 무게(weight).
+- lib/prompt-anthro.js — 옷 색 줄(Outfit colours)에 무늬 — 「<색> with <무늬>」(색 글에 with 가 있으면 and), 줄 수 그대로.
+- tools/casual-detail.cjs — 도감 장면 풀이에 민무늬(글 없는 값)는 안 적는다.
+- lib/casual-plan.js — 새 갈래(옷이 다 start_median)는 쓴 갈래의 가운데 값에서 시작(freshFams — 원소 · 삼국지 · 도시 계획기의 FAMS 와 같다, 안 그러면 한동안 옷 자유 칸마다 새 갈래).
+- prompt.html — prompt-spec · casual-tree-v2 · prompt-anthro · casual-plan ?v=casualx.
+- IMAGE_RULES.md · AGENTS.md — 일상컷 확장 한 줄 · 검사 줄. tests/casual-expand.cjs(새) · tests/casual-events.cjs — 옷 색 줄 무늬.
+
 ## 2026-11-29 · claude · 세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일
 - 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자」.
 - lib/prompt-spec.js — core v11 체형 여섯(`VOCAB_EN.body` athletic_hourglass · soft_plush · long_legged_curvy · muscular_curvy · wasp_waist · top_heavy_slim, 글은 core 글) · 외형 칸 body type 선택지 · 풀이 · 그림 수치(`BODY_V11_ROWS`, v6 꼴 — 값 + 「 — 」 + 풀이 = core 글). 헤어스타일 열둘의 pkm 판: 같은 뜻이 있는 넷은 그 값(high ponytail · twin braids · buns with tails · blunt cut), 나머지 여덟을 `HAIR_BOLD_ROWS` 끝에(french braid · bubble ponytail · butterfly layers · crimped waves · bob with front locks · wavy bob · half-up buns · side-shaved braid — 보브 둘은 짧게 고정, 나머지는 긴 · 아주 긴). 칸 머리 `MECHA DETAILS` → `Costume details`. GPT 칸 채우기 `fill.det` · `detailParts` · 검사 말 여섯. core:v11 블록(style-atelier `core/sync.cjs`, `--check` 같음)

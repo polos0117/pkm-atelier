@@ -161,6 +161,10 @@ assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건�
     const f = path.join(dir, 'casual' + x.cut + '-prompt.txt'), p = fs.readFileSync(f, 'utf8'), kd = KD.find(k => k.key === x.evkind);
     assert(p.includes('Event (required — kind: ' + kd.en + ')'), x.cut + '번 자유 장면의 사건 종류 주문\n' + p.slice(0, 1500));
   }
+  /* 무늬(2026-11-29 「1~5 다 해줘」 4) — 옷 색 줄에 「with <무늬>」(민무늬 · 색 줄 없는 컷엔 없음) */
+  for (const x of cuts) { const p = text(x.cut), o = x.ostyle && tree2.outfit_style.axes.pattern.options.find(y => y.key === x.ostyle.pattern), ln = (p.match(/^Outfit colours: .*$/m) || [''])[0];
+    if (ln && o && o.en) assert(ln.includes(' with ' + o.en + ' — ') || ln.includes(' and ' + o.en + ' — '), x.cut + '번 옷 색 줄에 무늬 — ' + ln);
+    if (o && !o.en) assert(!/ with (a|an|small|soft|delicate) [^—]*— her own colour/.test(ln), x.cut + '번 민무늬엔 무늬 글 없음 — ' + ln); }
   for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p) && !/her eyes are on whatever the event/.test(p) && (!/^EXPRESSION: /m.test(p) || /Show it mildly/.test(p)), x.cut + '번 보통 컷은 그대로'); }
 }
 /* 4. 도감 장면 풀이(tools/casual-detail.cjs, 2026-11-29 사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어」) — 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다 */
