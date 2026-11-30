@@ -11,6 +11,11 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
+- 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
+- lib/prompt-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈
+- prompt.html — prompt-spec.js · look-spec.js ?v=core12
+
 ## 2026-11-30 · claude · 눈 감은 웃음 사건 컷에서도 빼기
 - 사용자 「소리내어 웃는 · 눈 감김 이 표정 다시 들어갔네? 표정 기괴해서 뺐던거 같은데.」 — 삼국 · 원소에선 뺐는데 이 공방은 일상컷 후보 · 의상 계열 표정에도 남아 있었고 사건 컷이 사건 줄의 exprs 에서 그대로 골라 다시 나왔다
 - lib/casual-plan.js — 일상 표정 WARM · 의상 계열 EXPR_FOR 의 laughing → laughing_open(눈 뜬 웃음), 사건 컷 표정에서 laughing 뺌. 환경 컷 두 장(WIDE_MIN)이 모자라면 다른 씨앗으로 다시 짠다(_wideTries, 표정 후보가 바뀌자 한 묶음이 환경 컷 한 장으로 나왔다) · prompt.html ?v=nolaugh
