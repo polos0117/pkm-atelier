@@ -53,7 +53,7 @@ python3 tools/image-runner.py record --owner pkm-daily --card 345 --slot heavy -
 python3 tools/image-runner.py review --owner pkm-daily --card 345 --slot heavy --qa /path/qa.json
 ```
 
-① 은 여섯 장(2026-11-29 — 1 · 2 우리 1안 `light-prompt.txt` 둘 + 3 · 4 우리 2안 `light-prompt2.txt` 둘 + 5 · 6 GPT 설계 `light-free.txt` 한 장씩, 2안이 없는 종은 네 장. 그 전 11-11 ~ 11-29 는 네 장, IMAGE_RULES 「① 경장」. 2안 intent 는 `--prompt light-prompt2.txt --ui light-ui2.json`, `submitted --slot light2`)을 뽑아 사용자에게 보이고 사용자가 고른 장만 accepted 로 올린다. ①이 accepted가 되기 전에는 다음 slot의 intent를 기록할 수 없다. 중장·고기동·일상은 ① 해시를, 개방은 해당 폼의 해시를 references에 기록한다. 에이전트는 그 파일을 실제 첨부해야 하며 관리기가 첨부를 대신하거나 외부 호출 사실을 증명하지 않는다. `intent_recorded:true`와 대상 번호·slot을 확인한 호출만 생성한다. `reconciled_external_skip` 응답이면 기존 원문을 제출하지 말고 새 대상의 실제 UI부터 준비한다.
+① 은 여섯 장(2026-11-29 — 1 · 2 우리 1안 `light-prompt.txt` 둘 + 3 · 4 우리 2안 `light-prompt2.txt` 둘 + 5 · 6 GPT 설계 `light-free.txt` 한 장씩. 같은 날 다시 그리기로 모든 종이 2안을 받아 누구나 여섯 장 — 2안이 없는 묶음만 네 장. 그 전 11-11 ~ 11-29 는 네 장, IMAGE_RULES 「① 경장」. 2안 intent 는 `--prompt light-prompt2.txt --ui light-ui2.json`, `submitted --slot light2`)을 뽑아 사용자에게 보이고 사용자가 고른 장만 accepted 로 올린다. ①이 accepted가 되기 전에는 다음 slot의 intent를 기록할 수 없다. 중장·고기동·일상은 ① 해시를, 개방은 해당 폼의 해시를 references에 기록한다. 에이전트는 그 파일을 실제 첨부해야 하며 관리기가 첨부를 대신하거나 외부 호출 사실을 증명하지 않는다. `intent_recorded:true`와 대상 번호·slot을 확인한 호출만 생성한다. `reconciled_external_skip` 응답이면 기존 원문을 제출하지 말고 새 대상의 실제 UI부터 준비한다.
 
 `--card`는 현재 도감 번호와 일치해야 한다. 외부 작업 때문에 큐가 바뀌었을 때 이전 캐릭터의 원문·결과·QA가 새 캐릭터에 붙는 것을 막는다.
 
@@ -73,6 +73,8 @@ python3 tools/image-runner.py resume --reason '확인한 해결 내용'
 계획기의 view/check/reserve는 모두 --fresh로 같은 원본 기록과 기존 예약을 합친다. 공유 장부 파일을 덮어쓰지 않는다. 직접 Python 검사를 할 때도 `casual-ledger.py check PLAN.json --fresh`를 쓴다. 검사를 완화하거나 실패를 무한 재시도로 숨기지 않는다.
 
 ## 업로드와 완료
+
+새 차례의 화풍은 기본 화풍(`data/style.json` `default` — 2026-11-29 부터 애니 2.5D 광택 · 2판 `anime_25d_gloss_r2`, 옛 판 `anime_25d_gloss` 그림은 그대로)이고, 이미 잡은 차례는 queue 의 `style` 그대로다. 이 관리기의 후보는 아직 그림이 없는 캐릭터뿐이다 — 옛 판 캐릭터를 새 판으로 다시 그리는 일(세계컷 ① 여섯 장 → 고른 뒤 일상컷 `casual-plan.cjs --redraw`)은 관리기 밖에서 한다.
 
 그 차례의 slot을 모두 승인한 뒤(2026-11-11 부터 새 차례는 `slot_set: light10` — 경장 ① + casual1~10 열한 개. `light9`(11-09 ~ 11-11) 은 열 개, `light7`(11-07 ~ 11-08) 은 여덟 개, 그 전에 잡은 차례는 아홉 개 그대로) IMAGE_RULES대로 새 WebP를 만들고 이름·중복 검사를 수행한다. PNG는 quality85/method6, 기존 WebP는 재인코딩하지 않는다. 이미지(img/)와 종별 records는 한 캐릭터 단위 커밋으로 **열린 저장소 img-4/main**(2026-10-31 부터 — img-3 은 약 938MB 라 닫힘)에 올린다 — 생성 원본 PNG 없이(아래 "원본은 세션 안에만"). 상태(`records/automation/state.json`)는 그대로 img-2. 업로드 직전에 `python3 tools/image-runner.py prepublish --owner pkm-daily --card 345`를 실행한다. 반환 `operation`이 prepublish이고 `upload_base`가 있을 때만 그 commit을 부모로 업로드 커밋을 만든다. 로컬 업로드 checkout의 HEAD가 그 SHA와 일치하는지 확인하고, 기존 경로에는 다른 바이트를 쓰지 않는다. 일반 push가 밀리면 rebase 후 재push하지 말고 prepublish부터 다시 대조한다. prepublish는 이미지를 업로드하지 않는다. 기존 원격 원본 기록은 보존하지만 새 원본 PNG/JPG는 업로드하지 않는다. 썸네일/등록 Actions의 실패·경고를 확인한다.
 

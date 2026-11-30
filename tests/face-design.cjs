@@ -159,7 +159,7 @@ const HR = data.rules.hair, HK = S.HAIR_KEYS, HK3 = HK.filter(k => k !== 'partin
 const hopt = Object.fromEntries(HK.map(k => [k, S.PARAM_DEFS.find(d => d.key === k).options.map(o => o[0]).filter(v => v && v !== '__custom__')]));
 const male = k => Object.entries(S.ONLY[k] || {}).filter(([, s]) => s === 'male').map(([v]) => v);
 for (const v of ['buzz cut', 'crew cut', 'fade', 'man bun', 'mullet']) assert(male('hairstyle').includes(v), '남성 전용 표에 ' + v);
-const lightReg = new Set(Object.entries(img).filter(([, v]) => { const s = (v.byStyle || {})[S.DEFAULT_STYLE]; return s && s.byForm && s.byForm.light; }).map(([n]) => n));   /* 잠금은 기본 화풍 그림만(2026-11-12) */
+const lightReg = new Set(Object.entries(img).filter(([, v]) => S.DEFAULT_EDITIONS.some(k => { const s = (v.byStyle || {})[k]; return s && s.byForm && s.byForm.light; })).map(([n]) => n));   /* 잠금은 기본 화풍 그림만(2026-11-12) — 2026-11-29 기본 화풍의 판 둘(옛 판 · 새 판) 다 */
 const fam = s => Object.keys(HR.family).find(f => HR.family[f].includes(s)) || HR.familyLocked[s];
 const edgeOk = (p, c) => {
   const a = p.hairstyle, b = c.hairstyle; if (!a || !b) return true;
@@ -321,9 +321,10 @@ for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 
    - 고른 안(pick) — 생성기 입력 · 일상컷 BODY TYPE 이 그 안, design 으로 다른 안 · 문서 2안 줄 = 엔진 */
 const ST = require('../lib/prompt-state.js');
 {
-  const ALT = cards.filter(c => F[c.no].alt), undrawn = cards.filter(c => !img[c.name]);
-  for (const c of undrawn) assert(F[c.no].alt, c.name + ' 그림이 없는데 2안이 없다');
-  assert(ALT.length >= undrawn.length && ALT.length > 200, '2안 ' + ALT.length + '종');
+  /* 그린 종(2026-11-29 다시 그리기) = 새 판 기본 화풍(S.DEFAULT_STYLE)에 그림이 있는 종 — 그 밖의 종(그림 없는 종 · 옛 판 그림만 있는 종)은 다 2안이 있다 */
+  const ALT = cards.filter(c => F[c.no].alt), undrawn = cards.filter(c => !((img[c.name] || {}).byStyle || {})[S.DEFAULT_STYLE]);
+  for (const c of undrawn) assert(F[c.no].alt, c.name + ' 새 판에 그림이 없는데 2안이 없다');
+  assert(ALT.length >= undrawn.length && ALT.length > 1000, '2안 ' + ALT.length + '종');
   const hopt2 = hopt, vibes = S.IMPRESSION_VIBES, bodies = Object.keys(S.VOCAB_EN.body), skins = Object.keys(S.SKIN_WORDS);
   const lookOfFam = {};
   for (const c of ALT) {
@@ -382,7 +383,7 @@ const ST = require('../lib/prompt-state.js');
   /* 도구 쪽 검사가 2안 위반을 거는지(일부러 어겨 본다) */
   const py = require('node:child_process').spawnSync('python3', ['-c', [
     'import importlib.util,sys,json', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
-    "keys,opts,ko,name=m.spec();cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 'no=' + JSON.stringify(String(one.no)),
+    "keys,opts,ko,name=m.spec();cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 'no=' + JSON.stringify(String(ALT.find(c => !img[c.name]).no)),   /* 머리 셋이 다 있는 1안(그림 없는 종)으로 */
     "F[no]['alt']['face']['face shape']=F[no]['face']['face shape'];F[no]['alt']['hair']=dict(F[no]['hair']);F[no]['pick']={'light':3}",
     "pn=next(k for k,f in F.items() if k!=no and f['name'] not in img and f['hair'].get('parting'));F[pn]['hair']['bangs']='straight bangs'",   /* 가르마를 가리는 앞머리에 가르마 */
     'b=m.check_alt(F,cards,img,keys,opts,quiet=True)+m.check_hair(F,cards,img,m.hair_spec(),quiet=True);print(json.dumps(b,ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
@@ -391,8 +392,8 @@ const ST = require('../lib/prompt-state.js');
   /* 고른 안 맞추기(picks — 등록 워크플로가 돌린다, GPT 세션 길은 기록만 올린다) — 가짜 기록으로: ours2 면 pick 2, 더 늦은 GPT 기록이면 지운다, 2안 없는 종은 건너뛴다 */
   {
     const os = require('node:os'), path = require('node:path'), cpx = require('node:child_process');
-    const T = fs.mkdtempSync(path.join(os.tmpdir(), 'face-picks-')), fd = path.join(T, 'fd.json'), drawn = cards.find(c => !F[c.no].alt);
-    fs.copyFileSync('data/face-design.json', fd);
+    const T = fs.mkdtempSync(path.join(os.tmpdir(), 'face-picks-')), fd = path.join(T, 'fd.json'), drawn = cards.find(c => c !== one && F[c.no].alt);
+    { const j = JSON.parse(fs.readFileSync('data/face-design.json', 'utf8')); delete j.faces[drawn.no].alt; fs.writeFileSync(fd, JSON.stringify(j)); }   /* 2안 없는 종 하나(사본에서만) */
     const rec = (repo, dir, name, ui) => { fs.mkdirSync(path.join(T, repo, 'records', dir), { recursive: true }); fs.writeFileSync(path.join(T, repo, 'records', dir, 'light-ui.json'), JSON.stringify(ui)); };
     rec('img-repo', 'x-20261130', one.name, { storage: { cards: { [one.name]: { design: 2 } } }, design: 2, generation: { design: 'ours2' } });
     rec('img-repo-5', 'y-20261130', drawn.name, { storage: { cards: { [drawn.name]: {} } }, generation: { design: 'ours2' } });
@@ -405,7 +406,31 @@ const ST = require('../lib/prompt-state.js');
     assert.deepEqual(JSON.parse(fs.readFileSync('data/face-design.json', 'utf8')).faces[one.no].pick, undefined, '저장소 설계표는 그대로');
     fs.rmSync(T, { recursive: true, force: true });
   }
-  console.log(`PASS 우리 2안: ${ALT.length}종(그림 없는 ${undrawn.length}종 모두) · 1안과 모든 칸 다름 · 머리색은 그 종의 색 · 1안 + 2안 얼굴 ${allF.length}개 서로 다름 · 같은 계열 셋 이상 · 가족 체형 · 피부 · 고른 안 · 문서=엔진 · 도구 검사가 위반을 건다 · 기록으로 고른 안 맞추기(워크플로)`);
+  /* 그린 종(2026-11-29) — 도구가 손대는 것: alt · parting 은 새 판 그림이 있는 종을 건너뛰고, 옛 판 그림만 있는 종은 2안만(1안 그대로). 사본 설계표 · 가짜 등록부로 */
+  {
+    const os = require('node:os'), path = require('node:path');
+    const T = fs.mkdtempSync(path.join(os.tmpdir(), 'face-drawn-')), fd = path.join(T, 'fd.json');
+    const oldOnly = cards.find(c => img[c.name] && !F[c.no].hair_locked && (F[c.no].hair || {}).hairstyle && !(F[c.no].hair || {}).parting && !((img[c.name].byStyle || {})[S.DEFAULT_STYLE]));
+    const newOne = cards.find(c => c !== oldOnly && img[c.name] && F[c.no].alt);
+    const py = require('node:child_process').spawnSync('python3', ['-c', [
+      'import importlib.util,sys,json,copy', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
+      'o=' + JSON.stringify(String(oldOnly.no)) + ';n=' + JSON.stringify(String(newOne.no)) + ';nn=' + JSON.stringify(newOne.name),
+      "keys,opts,ko,name=m.spec();cards,app,img=m.load_inputs();H=m.hair_spec()",
+      "img=copy.deepcopy(img);img[nn].setdefault('byStyle',{})[H['style']]={'byForm':{'light':{'f':'x.webp'}}}",   /* newOne 을 새 판에 그린 것으로 */
+      "m.load_inputs=lambda:(cards,app,img)",
+      "d=json.load(open(m.DATA));F=d['faces'];one1=copy.deepcopy(F[o]);F[o].pop('alt',None);alt_n=copy.deepcopy(F[n]['alt']);F[n].pop('alt',None)",
+      "b=m.check_alt(F,cards,img,keys,opts,quiet=True)",
+      "json.dump(d,open(" + JSON.stringify(fd) + ",'w'),ensure_ascii=False);m.DATA=" + JSON.stringify(fd),
+      "m.alt();m.parting();G=json.load(open(m.DATA))['faces']",
+      "x=dict(G[o]);x.pop('alt',None);y=dict(one1);y.pop('alt',None)",
+      "print(json.dumps({'bad':b,'old_alt':bool(G[o].get('alt')),'old_1':x==y,'new_alt':bool(G[n].get('alt'))},ensure_ascii=False))"].join('\n')], { encoding: 'utf8' });
+    const r = JSON.parse((py.stdout || '').trim().split('\n').pop() || '{}');
+    assert(r.bad && r.bad.some(x => x.startsWith(oldOnly.name + ' 새 판')) && !r.bad.some(x => x.startsWith(newOne.name + ' ')), '옛 판만 그린 종은 2안이 있어야 하고 새 판에 그린 종은 없어도 된다: ' + (py.stderr || '').slice(-400) + JSON.stringify(r.bad || []).slice(0, 300));
+    assert(r.old_alt && r.old_1, '옛 판만 그린 종 — alt 가 2안을 만들고 1안(가르마 포함)은 그대로');
+    assert(!r.new_alt, '새 판에 그린 종 — alt 가 2안을 만들지 않는다(--card 로 부를 때만)');
+    fs.rmSync(T, { recursive: true, force: true });
+  }
+  console.log(`PASS 우리 2안: ${ALT.length}종(새 판에 그림 없는 ${undrawn.length}종 모두 — 그린 종은 새 판 기준) · 1안과 모든 칸 다름 · 머리색은 그 종의 색 · 1안 + 2안 얼굴 ${allF.length}개 서로 다름 · 같은 계열 셋 이상 · 가족 체형 · 피부 · 고른 안 · 문서=엔진 · 도구 검사가 위반을 건다 · 기록으로 고른 안 맞추기(워크플로)`);
 }
 const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => s + ' ' + k).join(', ');
 console.log(`PASS 얼굴 설계: 1025종 서로 다름 · 계열 ${Object.values(lines).filter(x => x.length > 1).length}개 ${pairs}쌍 셋 이상 다름 · 전체 둘 이상 다름 · 새 인물에만 FACE · 직접 고른 항목 우선 · 문서=엔진 · 칸 꼴 2칸에 같은 줄 ${secN}종 · 최대 ${most[0]}낱말(${most[1]})`);

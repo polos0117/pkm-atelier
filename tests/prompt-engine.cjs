@@ -23,19 +23,19 @@ function input(name,extra){
 const build=(name,extra)=>P.buildPrompt(input(name,extra),{sections:false});
 const buildSec=(name,extra)=>P.buildPrompt(input(name,extra));
 assert(Object.values(S).every(x=>typeof x!=='function'),'spec stays data');
-assert.equal(S.ART_STYLES.length,18);   // 2026-11-08 anime_25d · anime_25d_gloss
+assert.equal(S.ART_STYLES.length,19);   // 2026-11-08 anime_25d · anime_25d_gloss · 2026-11-29 anime_25d_gloss_r2(기본 화풍 2판)
 /* 2026-11-11 그림 없는 열하나를 내렸다 — 정의(18)는 기록으로 남고, 새 작업에서 고르는 것은 일곱 */
-assert.deepEqual(Array.from(S.LIVE_STYLES,r=>r[0]),['cinematic_semi_real','glossy_promo','mecha_cinematic_keyart','anime_gloss','gloss_daylight','anime_25d','anime_25d_gloss']);
+assert.deepEqual(Array.from(S.LIVE_STYLES,r=>r[0]),['cinematic_semi_real','glossy_promo','mecha_cinematic_keyart','anime_gloss','gloss_daylight','anime_25d','anime_25d_gloss','anime_25d_gloss_r2']);
 assert.deepEqual(Array.from(Object.keys(S.RETIRED_STYLES)).sort(),['anime_illust','bright_catalog','cel_anime','game_cgi','game_keyart','glossy_kr_game','ink_wash','painterly','photoreal','retro_anime','semi_real_paint']);
 assert(!S.RETIRED_STYLES[S.DEFAULT_STYLE],'기본 화풍은 내린 화풍이 아니다');
 assert(!S.PROMPT_LINES.anatomy.includes('enlargement'),'ANATOMY 에 신체 과장 금지 말 없음(2026-11-07 — 체형 줄과 부딪혔다)');   // 2026-11-06 anime_gloss · 2026-11-07 gloss_daylight
-assert.equal(S.DEFAULT_STYLE,'anime_25d_gloss','기본 화풍은 애니 2.5D 광택(IMAGE_RULES 와 같이 — 2026-11-08)');
+assert.equal(S.DEFAULT_STYLE,'anime_25d_gloss_r2','기본 화풍은 애니 2.5D 광택 · 2판(IMAGE_RULES 와 같이 — 2026-11-29, 그 전 anime_25d_gloss 2026-11-08)');
 assert(/glossy sheen/.test(S.ACTION_STYLE_CORES.anime_25d_gloss)&&/glossy sheen/.test(S.CASUAL_STYLE_CORES.anime_25d_gloss)&&!/glossy sheen/.test(S.ACTION_STYLE_CORES.anime_25d)&&!/glossy sheen/.test(S.CASUAL_STYLE_CORES.anime_25d),'피부 광택은 새 키에만 — anime_25d 는 광택 전 그대로');
-assert(P.buildPrompt({mech:'꼬부기',sourceName:'Squirtle'},{sections:false}).includes(S.ACTION_STYLE_CORES.anime_25d_gloss),'화풍을 안 고르면 애니 2.5D 광택');
+assert(P.buildPrompt({mech:'꼬부기',sourceName:'Squirtle'},{sections:false}).includes(S.ACTION_STYLE_CORES[S.DEFAULT_STYLE]),'화풍을 안 고르면 애니 2.5D 광택');
 /* 칸 꼴 — 1칸이 애니 2.5D 광택 문장(얼굴 줄이 없으니 「FACE line below」 는 「her own face」, 「No …」 나열이 있으면 Avoid 로) */
-assert.equal(P.buildPrompt({mech:'꼬부기',sourceName:'Squirtle'}).split('\n\n')[1],S.CORE_FRAME.s1+'\n'+P.splitNo(S.ACTION_STYLE_CORES.anime_25d_gloss).text.replace(S.SECTIONS.faceRef.from,S.SECTIONS.faceRef.none),'화풍을 안 고르면 애니 2.5D 광택(칸 꼴)');
+assert.equal(P.buildPrompt({mech:'꼬부기',sourceName:'Squirtle'}).split('\n\n')[1],S.CORE_FRAME.s1+'\n'+P.splitNo(S.ACTION_STYLE_CORES[S.DEFAULT_STYLE]).text.replace(S.SECTIONS.faceRef.from,S.SECTIONS.faceRef.none),'화풍을 안 고르면 애니 2.5D 광택(칸 꼴)');
 /* 2026-11-09 — 애니 2.5D 광택 화풍 문장은 얼굴을 정하지 않는다(큰 눈 · 작은 코 · 좁은 턱이 모든 종의 FACE 줄을 이겼다). 얼굴은 FACE · IMPRESSION 줄 */
-for(const C of [S.ACTION_STYLE_CORES.anime_25d_gloss,S.CASUAL_STYLE_CORES.anime_25d_gloss]) assert(!/large expressive eyes|compact tapered jaw|small simplified nose/.test(C)&&C.includes('drawn to her own FACE line'),'anime_25d_gloss 얼굴 묘사 없음');
+for(const C of [S.ACTION_STYLE_CORES.anime_25d_gloss,S.CASUAL_STYLE_CORES.anime_25d_gloss,S.ACTION_STYLE_CORES.anime_25d_gloss_r2,S.CASUAL_STYLE_CORES.anime_25d_gloss_r2]) assert(!/large expressive eyes|compact tapered jaw|small simplified nose/.test(C)&&C.includes('drawn to her own FACE line'),'anime_25d_gloss 얼굴 묘사 없음');
 assert(/large expressive eyes/.test(S.ACTION_STYLE_CORES.anime_25d),'anime_25d 는 그대로');
 for(const [k] of S.ART_STYLES) assert(S.ACTION_STYLE_CORES[k]&&S.CASUAL_STYLE_CORES[k],'style lines: '+k);
 

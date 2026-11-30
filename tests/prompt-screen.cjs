@@ -17,7 +17,7 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
    groups.order.map(k=>groups.name[k]));
   /* 고르개엔 지금 쓰는 화풍만(2026-11-11 그림 없는 열하나를 내렸다 — S.RETIRED_STYLES). 18 → 7 */
   const live=await p.evaluate(()=>window.AtelierSpec.LIVE_STYLES.map(r=>r[0])),retired=await p.evaluate(()=>Object.keys(window.AtelierSpec.RETIRED_STYLES));
-  assert.deepEqual(live,['cinematic_semi_real','glossy_promo','mecha_cinematic_keyart','anime_gloss','gloss_daylight','anime_25d','anime_25d_gloss']);
+  assert.deepEqual(live,['cinematic_semi_real','glossy_promo','mecha_cinematic_keyart','anime_gloss','gloss_daylight','anime_25d','anime_25d_gloss','anime_25d_gloss_r2']);
   assert.deepEqual(await p.locator('#style option').evaluateAll(es=>es.map(e=>e.value)),live,'화풍 고르개 = 지금 쓰는 일곱');
   assert.equal(retired.length,11);
   for(const k of retired) assert.equal(await p.locator('#style option[value="'+k+'"]').count(),0,'내린 화풍이 고르개에: '+k);
@@ -37,7 +37,7 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
   assert((await text()).includes('\nFace — '),'다시 켜면 돌아온다');
   await p.locator('#randomize').click();await settled();
   assert((await text()).includes('\nFace — ')&&!/\n(face shape|jaw & chin|eyebrows|lips): /.test(await text()),'무작위 변경이 얼굴 항목을 채우지 않았다');
-  assert.equal(await p.locator('#face-design-variant').count(),0,'2안이 없는 종(그림 있는 피카츄)엔 1안 · 2안 고르기가 없다');
+  assert.equal(await p.locator('#face-design-variant').count(),1,'옛 판 그림만 있는 피카츄도 2안이 있어 1안 · 2안 고르기가 있다(2026-11-29 다시 그리기 — 전엔 그림 있는 종이라 없었다)');
   await p.locator('#appearance-settings button:has-text("'+await p.evaluate(()=>window.W('prompt.reset'))+'")').click();await settled();
   // The normal copy action includes the creation call instructions without a manual prefix.
   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
@@ -215,6 +215,6 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
   await corrupt.page.waitForSelector('#prompt-output');
   assert.deepEqual(corrupt.errors,[]);
   await corrupt.close();
-  console.log('PASS prompt screen: action/casual, wear from data, reference identity, overdrive, forms, 7 live styles (11 retired hidden), copy, saved settings, figures, 44px controls and 3 viewport sizes');
+  console.log('PASS prompt screen: action/casual, wear from data, reference identity, overdrive, forms, 8 live styles (11 retired hidden), copy, saved settings, figures, 44px controls and 3 viewport sizes');
  }finally{await harness.stop()}
 })().catch(e=>{console.error(e);process.exitCode=1});

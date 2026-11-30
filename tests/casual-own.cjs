@@ -100,6 +100,11 @@ try {
   /* 5. --own — 일상컷이 이미 등록된 카드의 그 한 장만. --own-level 은 의상 줄 · 단계만 바꾼다 */
   const done = [{ card: '잠만보', species: 'snorlax-20261101', status: 'done', at: '2026-11-01T00:00:00Z', cuts: ch.cuts.slice(0, 10) }];
   assert.throws(() => PL.planBatch(opts(['잠만보', '--session', 't'], OWN), spec, done, null, cards, 0), /--own/);
+  /* 다시 그리기(2026-11-29 기본 화풍 2판) — 새 판(S.DEFAULT_STYLE) 등록분이면 이미 있다, 옛 판 등록분만이면 --redraw 로 열 장 + 90번을 새 판으로 새로(예약에 그 화풍) */
+  assert.throws(() => PL.planBatch(opts(['잠만보', '--session', 't'], OWN), spec, [{ ...done[0], style: S.DEFAULT_STYLE }], null, cards, 0), /이미 일상컷이 등록됐다/);
+  assert.throws(() => PL.planBatch(opts(['잠만보', '--session', 't'], OWN), spec, [{ ...done[0], style: 'anime_25d_gloss' }], null, cards, 0), /옛 판\(anime_25d_gloss\).*--redraw/);
+  const rd = planned(['잠만보', '--redraw', '--session', 't'], OWN, [{ ...done[0], style: 'anime_25d_gloss' }]).plan.characters[0];
+  assert(rd.style === S.DEFAULT_STYLE && !rd.refill && rd.cuts.length === 11 && rd.cuts[10].cut === 90, '다시 그리기 — 열 장 + 90번 · 새 판 화풍: ' + JSON.stringify([rd.style, rd.refill, rd.cuts.length]));
   const o1 = planned(['잠만보', '--own', '--session', 't'], OWN, done).plan.characters[0];
   assert.deepEqual([o1.species, o1.own_only, o1.cuts.length], ['snorlax-20261101', true, 1]);
   assert.deepEqual(o1.cuts[0], own, '같은 세션이면 같은 컷');

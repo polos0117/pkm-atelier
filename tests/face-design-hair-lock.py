@@ -49,6 +49,8 @@ with tempfile.TemporaryDirectory() as td:
         assert not any(e[0] == 'prompt' for e in m.read_records([td]).get('렌트라', [])), '칸 꼴 중장 지시문은 경장 ① 기록이 아니다'
     # 다른 화풍 그림만 있는 종은 잠그지 않는다(2026-11-12 「그림있는건 지금 기본화풍 기준으로」)
     other = {'렌트라': {'byStyle': {'glossy_promo': {'byForm': {'light': {}}}}}}
-    style = m.hair_spec()['style']
+    style = m.hair_spec()['editions']   # 기본 화풍의 판 — 옛 판(anime_25d_gloss) · 새 판(DEFAULT_STYLE) 둘 다 1안을 잠근다(2026-11-29)
     assert '렌트라' in m.light_registered(img, style) and '렌트라' not in m.light_registered(other, style), '옛 화풍 그림만 있는 종을 잠근다'
+    new = {'렌트라': {'byStyle': {m.hair_spec()['style']: {'byForm': {'light': {}}}}}}
+    assert m.hair_spec()['style'] != 'anime_25d_gloss' and '렌트라' in m.light_registered(new, style), '새 판 ① 도 잠근다'
 print('PASS canonical HAIR: first lock, repeated build, legacy unspecified hair, sections-form prompt, default-style lock only')

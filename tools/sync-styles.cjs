@@ -30,9 +30,14 @@ function registry() {
       assert(typeof S[table][key] === 'string' && S[table][key], 'Missing prompt style: ' + table + '/' + key);
   }
   assert(styles.some(s => s.key === S.DEFAULT_STYLE), 'Default style is not selectable');
+  /* 기본 화풍의 판(2026-11-29 — 옛 판 → 새 판, 마지막이 기본). 파이썬 도구(tools/image-runner.py · tools/face-design.py)가 이 둘을 읽는다 */
+  const editions = Array.from(S.DEFAULT_EDITIONS || [S.DEFAULT_STYLE]);
+  assert(editions.length && editions[editions.length - 1] === S.DEFAULT_STYLE && editions.every(k => styles.some(s => s.key === k)), 'Default editions must be styles ending with the default');
   return {
     version: 1,
-    note: 'Generated from lib/prompt-spec.js ART_STYLES. Do not edit separately. Run node tools/sync-styles.cjs --write after changing prompt styles. Keys are shared by prompts, gallery, image registration and filenames. Shape: styles = [{key, name, retired?, retired_why?}] — a row with retired (date, from RETIRED_STYLES) stays for registration and history but is not offered for new work.',
+    note: 'Generated from lib/prompt-spec.js ART_STYLES. Do not edit separately. Run node tools/sync-styles.cjs --write after changing prompt styles. Keys are shared by prompts, gallery, image registration and filenames. Shape: styles = [{key, name, retired?, retired_why?}] — a row with retired (date, from RETIRED_STYLES) stays for registration and history but is not offered for new work. default = DEFAULT_STYLE (new drawings), editions = DEFAULT_EDITIONS (editions of the default style, old to new — 2026-11-29: old-edition art stays under its own key).',
+    default: S.DEFAULT_STYLE,
+    editions,
     styles,
   };
 }

@@ -24,8 +24,8 @@ with tempfile.TemporaryDirectory() as td:
     cards=[{'no':345,'name':'릴링'},{'no':346,'name':'릴리요'},{'no':347,'name':'아노딥스'}]
     q=R.prepare(state,'worker',cards,{},'2026-10-22','test-execution')
     assert len(q['queue'])==1
-    # 2026-11-07 — 새 차례는 경장 ① + 일상 일곱(애니 광택)
-    assert q['queue'][0]['slot_set']=='light10own' and q['queue'][0]['style']=='anime_25d_gloss' and R.slots_of(q['queue'][0])==['light']+['casual%d'%n for n in range(1,11)]+['casual90'] and R.slots_of({'slot_set':'light10'})==['light']+['casual%d'%n for n in range(1,11)]
+    # 2026-11-07 — 새 차례는 경장 ① + 일상 일곱(애니 광택). 화풍은 기본 화풍(data/style.json default — 2026-11-29 2판 anime_25d_gloss_r2)
+    assert R.STYLE=='anime_25d_gloss_r2' and q['queue'][0]['slot_set']=='light10own' and q['queue'][0]['style']==R.STYLE and R.slots_of(q['queue'][0])==['light']+['casual%d'%n for n in range(1,11)]+['casual90'] and R.slots_of({'slot_set':'light10'})==['light']+['casual%d'%n for n in range(1,11)]
     assert R.slots_of({'slot_set':'light9'})==['light']+['casual%d'%n for n in range(1,10)]
     assert R.slots_of({'slot_set': 'light7'})==['light']+['casual%d'%n for n in range(1,8)]   # 일곱 장으로 잡은 차례는 그대로(2026-11-09)
     rejects(lambda:R.prepare(state,'other',cards,{},'2026-10-22','test-execution'),'owner takeover')

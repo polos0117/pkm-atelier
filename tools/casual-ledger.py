@@ -320,7 +320,7 @@ def read_records(repos):
         if not os.path.isdir(base):
             continue
         for d in sorted(os.listdir(base)):
-            cuts, card, files = [], None, []
+            cuts, card, files, styles = [], None, [], []
             for i in range(1, MAX_CUT + 1):
                 f = os.path.join(base, d, "casual%d-ui.json" % i)
                 # 다시 채운 컷 — 막힌 앞 시도의 casualN-ui.json 이 남아 있어도 등록된 그림을 만든 상태는 casualN-refill-ui.json 이다
@@ -353,6 +353,8 @@ def read_records(repos):
                 if imgs and not mine:
                     continue
                 files += mine
+                if isinstance(cd.get("style"), str) and cd["style"]:
+                    styles.append(cd["style"])
                 ax = c.get("axes") or {}
                 if is_v2(c):
                     cuts.append({"cut": i, "treeV": 2, **{k: c.get(k) or None for k in V2_KEYS}, "ocolor": c.get("ocolor") or None, "shade": c.get("shade") or None, "situ": c.get("situ") or None, "cosplay": c.get("cosplay") or None, "ofree": bool(c.get("ofree")) or None, "sfree": bool(c.get("sfree")) or None, "xfree": bool(c.get("xfree")) or None, "expose": c.get("expose") or None,
@@ -364,8 +366,14 @@ def read_records(repos):
                              "axes": {k: ax.get(k) for k in ("action_level", "source_influence", "separates_preference")},
                              "expose": c.get("expose") or None, "garments": garments_of(c.get("outfit"))})
             if cuts:
-                entries.append({"species": d, "card": card, "repo": os.path.basename(repo),
-                                "at": added_at(repo, os.path.join("records", d), card, files), "status": "done", "cuts": cuts})
+                e = {"species": d, "card": card, "repo": os.path.basename(repo),
+                     "at": added_at(repo, os.path.join("records", d), card, files), "status": "done", "cuts": cuts}
+                # 화풍(2026-11-29 기본 화풍 2판 — 다시 그리기): 생성기 상태의 style, 없으면 그림 이름 <카드>_<화풍>_f_casualN 의 가운데 토막.
+                # 예약(style 이 있는 것)은 같은 화풍의 등록분이 올라와야 끝난다 — 옛 판 일상컷이 있는 카드를 새 판으로 다시 그리는 예약이 지워지지 않게
+                styles += [n[len(card) + 1:n.rindex("_f_casual")] for n in files if card and n.startswith(card + "_") and "_f_casual" in n and not styles]
+                if styles:
+                    e["style"] = max(sorted(set(styles)), key=styles.count)
+                entries.append(e)
     return entries
 
 
@@ -471,6 +479,8 @@ def stamp_of(session, e):
     import hashlib
     body = {"session": session, "card": e.get("card"), "species": e.get("species"), "at": e.get("at"),
             "refill": bool(e.get("refill")), "cuts": e.get("cuts") or []}
+    if e.get("style"):   # 화풍(2026-11-29 — 계획기가 적는다). 없던 예약의 도장은 그대로
+        body["style"] = e["style"]
     return hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
@@ -544,6 +554,13 @@ def pathed(e):
     return {**e, "cuts": [with_path(c) for c in e.get("cuts") or []]}
 
 
+def done_for(done, e):
+    """예약 e 의 캐릭터가 등록을 마쳤나 — done = {카드: {등록분의 화풍}}. 화풍을 적은 예약(2026-11-29 계획기)은 같은 화풍의 등록분만,
+    화풍이 없는 예약(그 전)은 어느 등록분이든(전과 같이)"""
+    got = done.get(e.get("card"))
+    return bool(got) and (not e.get("style") or e["style"] in got)
+
+
 def live(doc, ledger=None):
     """장부의 칸 + 세션별 예약. 등록된 캐릭터(done)의 예약은 빼고(다시 채우기는 남긴다), 같은 캐릭터 예약은 늦은 것 하나만.
     칸마다 트리 길을 붙여 준다(옛 칸은 변환표로) — 계획기·check 가 같은 열쇠로 본다"""
@@ -558,13 +575,16 @@ def live(doc, ledger=None):
                     k = (e.get("card"), c.get("cut"), path_key(c))
                     if not c.get("expose") and plans.get(k):
                         c["expose"] = plans[k]
-    done = {e["card"] for e in es if e.get("status") != "reserved"}
+    done = {}
+    for e in es:
+        if e.get("status") != "reserved":
+            done.setdefault(e["card"], set()).add(e.get("style"))
     completed_cuts = {(e["card"], c.get("cut"), path_key(c))
                       for e in es if e.get("status") != "reserved" for c in e["cuts"]}
     last = {}
     for e in sorted(es, key=when):
         if e.get("status") == "reserved":
-            if e.get("card") in done and not e.get("refill"):
+            if done_for(done, e) and not e.get("refill"):
                 continue
             if e.get("refill") and e.get("cuts") and all(
                     (e.get("card"), c.get("cut"), path_key(c)) in completed_cuts
@@ -581,14 +601,16 @@ def build(args):
         raise SystemExit("그림 저장소가 없다: %s — pkm-atelier 옆에 넷 다 받은 뒤 build 한다" % ", ".join(gone))
     old = load(args.ledger)
     done = read_records(args.repos)
-    cards = {e["card"] for e in done}
+    cards = {}
+    for e in done:
+        cards.setdefault(e["card"], set()).add(e.get("style"))
     got = {(e["card"], c["cut"], path_key(with_path(c))) for e in done for c in e["cuts"]}
 
     def pending(e):
-        """등록되지 않은 예약 — 새 캐릭터이거나, 다시 채우는 컷이 아직 기록에 없다"""
+        """등록되지 않은 예약 — 새 캐릭터(또는 그 화풍으로 아직 안 그린 캐릭터 — 다시 그리기)이거나, 다시 채우는 컷이 아직 기록에 없다"""
         if e.get("status") != "reserved" or not fresh(e):
             return False
-        if e.get("card") not in cards:
+        if not done_for(cards, e):
             return True
         return bool(e.get("refill")) and any((e["card"], c["cut"], path_key(with_path(c))) not in got
                                              for c in e["cuts"] if not c.get("kept"))
@@ -936,6 +958,8 @@ def check(args, write=False):
                           for c in ch["cuts"]]}
             if ch.get("refill"):
                 e["refill"] = True
+            if ch.get("style"):   # 그 계획의 화풍(2026-11-29 — 계획기가 적는다, 다시 그리기 예약이 옛 판 등록분으로 지워지지 않게)
+                e["style"] = ch["style"]
             e["stamp"] = stamp_of(plan.get("session"), e)
             old[ch["card"]] = e
         with open(path, "w", encoding="utf-8") as f:

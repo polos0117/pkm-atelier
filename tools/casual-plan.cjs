@@ -85,6 +85,7 @@ function args(argv) {
     else if (a === '--own') o.ownOnly = true;
     else if (a === '--own-level') o.ownLevel = argv[++i];
     else if (a === '--refill') o.refill.push(argv[++i]);
+    else if (a === '--redraw') o.redraw = true;   /* 다시 그리기(2026-11-29) — 옛 판 일상컷이 있는 카드를 새 판 기본 화풍으로 열 장 새로. 새 판 세계컷 ① 을 고른 뒤에만 */
     else if (a === '--count') { const m = /^(.+?)=(\d+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--count 는 카드=장수(10)'); (o.count = o.count || {})[m[1]] = Number(m[2]); }
     else if (a === '--avoid') o.avoid.push(argv[++i]);
     else if (a === '--keep') { const m = /^(.+?):([\d,]+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--keep 은 카드:컷번호(1,3)'); o.keep[m[1]] = m[2].split(',').map(Number); }
@@ -110,20 +111,25 @@ function args(argv) {
 }
 /* ══ 캐릭터만의 컷(2026-11-13) — 표 data/casual-own.json, 장면 짓기는 lib/casual-plan.js ownCutV2. o.ownTable 은 검사가 넣는 임시 표 */
 const ownTable = o => o.ownTable || (o.ownTable = fs.existsSync(path.join(ROOT, 'data', 'casual-own.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'casual-own.json'), 'utf8')) : { cards: {} });
-/* 90번이 벌써 있나 — 등록부(data/img.json 의 그 카드 어디든 …_casual90.webp) 또는 그림 저장소 기록(records/<폴더>/casual90-ui.json 의 카드) */
+/* 90번이 벌써 있나 — 새 판 기본 화풍(S.DEFAULT_STYLE, 2026-11-29 다시 그리기 — 옛 판 90번은 세지 않는다)의 등록부(data/img.json 의 그 카드 그 화풍 몫 …_casual90.webp)
+   또는 그림 저장소 기록(records/<폴더>/casual90-ui.json 의 카드 — 저장값 화풍이 새 판) */
 function ownDone(o, card) {
-  const n = ownTable(o).number || 90, f = path.join(ROOT, 'data', 'img.json');
+  const n = ownTable(o).number || 90, f = path.join(ROOT, 'data', 'img.json'), def = defaultStyle();
   const img = o.img || (o.img = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).img || {} : {});
-  if (new RegExp('_casual' + n + '\\.webp"').test(JSON.stringify(img[card] || {}))) return true;
+  if (new RegExp('_casual' + n + '\\.webp"').test(JSON.stringify(((img[card] || {}).byStyle || {})[def] || {}))) return true;
   for (const r of o.repos) {
     let dirs = []; try { dirs = fs.readdirSync(path.join(r, 'records')); } catch (e) { continue; }
     for (const d of dirs) {
       let ui; try { ui = JSON.parse(fs.readFileSync(path.join(r, 'records', d, 'casual' + n + '-ui.json'), 'utf8')); } catch (e) { continue; }
-      if (((ui.storage || ui).last || ui.card) === card) return true;
+      const st = ui.storage || ui, who = st.last || ui.card;
+      if (who === card && (((st.cards || {})[who] || {}).style || ui.style) === def) return true;
     }
   }
   return false;
 }
+/* 기본 화풍(새 판) — lib/prompt-spec.js DEFAULT_STYLE */
+let DEF_STYLE = null;
+const defaultStyle = () => DEF_STYLE || (DEF_STYLE = spec().DEFAULT_STYLE);
 /* 그 카드의 캐릭터만의 컷 한 걸음 — { cut } 또는 { note }(없음 · 이미 있음 · 표가 트리에 안 맞음). 씨앗에 시도 번호를 안 섞는다 — 단계를 내려도 의상 줄만 바뀌게 */
 function ownStep(o, card, cardRow) {
   const OWN = ownTable(o), n = OWN.number || 90;
@@ -220,14 +226,18 @@ function planBatch(o, S, entries, look, cards, attempt) {
   const batch = [], owns = {}, only = [];
   for (const card of o.cards) {
     const refill = o.refill.includes(card);
-    const mine = entries.filter(e => e.card === card && e.status !== 'reserved').pop();
+    /* 등록된 일상컷 — 새 판 기본 화풍(S.DEFAULT_STYLE) 것과 옛 판(그 밖의 화풍) 것. 2026-11-29 다시 그리기 — 옛 판만 있는 카드는 --redraw 로 열 장 새로 */
+    const done = entries.filter(e => e.card === card && e.status !== 'reserved');
+    const mineNew = done.filter(e => e.style === S.DEFAULT_STYLE).pop(), mineOld = done.filter(e => e.style !== S.DEFAULT_STYLE).pop();
+    const mine = refill ? mineNew || mineOld : mineNew;
     owns[card] = ownStep(o, card, cards.find(x => x.name === card) || {});
     if (o.ownOnly) {   /* --own — 90번 한 장만. 일상 묶음은 안 건드린다(이미 등록된 카드도 된다) */
       if (!owns[card].cut) throw new Error(card + ' — ' + owns[card].note);
-      only.push({ card, species: mine ? mine.species : speciesOf(cards, card), own_only: true, cuts: [] });
+      only.push({ card, species: (mine || mineOld) ? (mine || mineOld).species : speciesOf(cards, card), own_only: true, cuts: [] });
       continue;
     }
     if (!refill && mine) throw new Error(card + ' 는 이미 일상컷이 등록됐다 — 빈 컷을 채우려면 --refill, 캐릭터만의 컷(90번) 한 장만이면 --own');
+    if (!refill && mineOld && !o.redraw) throw new Error(card + ' 는 옛 판(' + (mineOld.style || '화풍 미상') + ')에 일상컷이 있다 — 새 판(' + S.DEFAULT_STYLE + ') 세계컷 ① 을 고른 뒤 다시 그리면 --redraw, 옛 판의 빈 컷을 채우려면 --refill, 캐릭터만의 컷(90번) 한 장만이면 --own');
     if (refill && !mine) throw new Error(card + ' 는 등록된 일상컷이 없다 — --refill 없이 새로 정한다');
     let kept = refill ? mine.cuts.map(c => ({ ...c })) : [];
     if (o.keep[card]) {
@@ -256,7 +266,7 @@ function planBatch(o, S, entries, look, cards, attempt) {
     const gc = cosplayOf(o, entries);
     if (gc) for (const b of batch) batchCosplay(gc, b.card, b.cuts);
     const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
-    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), refill: refill || undefined, cuts: p.cuts, why: p.why, claims: p.claims });
+    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, cuts: p.cuts, why: p.why, claims: p.claims });
   }
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
   return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', characters: batch.concat(only).map(ch => {

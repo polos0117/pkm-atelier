@@ -265,6 +265,19 @@ with tempfile.TemporaryDirectory() as tmp:
     assert es[0]["cuts"][0]["garments"] == ["dress"]
     reserved = {**es[0], "status": "reserved", "at": L.now()}
     assert [e["status"] for e in L.live({"entries": es + [reserved]})] == ["done"]
+    # 화풍(2026-11-29 기본 화풍 2판 — 다시 그리기): 등록분은 그림 이름(또는 생성기 상태)의 화풍을 적고,
+    # 화풍을 적은 예약은 같은 화풍의 등록분이 올라와야 끝난다(옛 판 일상컷이 있는 카드를 새 판으로 다시 그리는 예약이 지워지지 않게). 화풍 없는 예약은 전과 같이
+    assert es[0].get("style") == "glossy_promo", es[0]
+    redraw = {**reserved, "style": "anime_25d_gloss_r2"}
+    assert [e["status"] for e in L.live({"entries": es + [redraw]})] == ["done", "reserved"], "다시 그리기 예약이 옛 판 등록분으로 지워졌다"
+    assert [e["status"] for e in L.live({"entries": [{**es[0], "style": "anime_25d_gloss_r2"}, redraw]})] == ["done"], "같은 화풍 등록분이면 예약이 끝난다"
+    plain = {k: v for k, v in redraw.items() if k != "style"}
+    assert L.stamp_of("s", plain) != L.stamp_of("s", redraw), "화풍도 도장에 든다"
+    assert L.stamp_of("s", plain) == L.stamp_of("s", {**plain, "style": None}), "화풍 없는 예약의 도장은 그대로"
+    (rec / "casual1-ui.json").write_text(json.dumps({
+        "card": "Compact", "storage": {"last": "Compact", "cards": {"Compact": {"style": "anime_25d_gloss_r2", "scenes": {"casual": scene}}}}
+    }))
+    assert L.read_records([str(repo)])[0].get("style") == "anime_25d_gloss_r2", "생성기 상태의 화풍이 먼저"
 
 # 새 기록(트리 길) — 생성기 상태의 시대·장소·하는 일·의상 계열·옷을 그대로 읽는다(옛 칸 cat·ex 는 없다)
 with tempfile.TemporaryDirectory() as tmp:

@@ -7,7 +7,8 @@
     python3 tools/face-design.py relong                             # 긴 얼굴 특징을 셋 이상 겹친 종만 얼굴 값을 다시 고른다(2026-11-09)
     python3 tools/face-design.py spread                             # 체형 · 피부(그림 없는 진화 가족) · 앞머리 나누기(2026-11-16)
     python3 tools/face-design.py reface                             # 외형 문구 늘리기(2026-11-29, core v9 의 pkm 판) — 그림 없는 종만 비슷한 옛 값을 새 값으로 · 광대 · 눈매 디테일
-    python3 tools/face-design.py alt [--card <이름> …] [--redo]       # 우리 2안(2026-11-29) — 그림 없는 종에 2안을 alt 칸에(그림 있는 종은 --card 로 다시 그릴 때만)
+    python3 tools/face-design.py alt [--card <이름> …] [--redo]       # 우리 2안(2026-11-29) — 그린 종(새 판 기본 화풍에 그림이 있는 종)이 아닌 종에 2안을 alt 칸에(1안은 그대로 · 그린 종은 --card 로 부를 때만)
+    python3 tools/face-design.py parting [--card <이름> …] [--redo]   # 가르마(2026-11-29) — 그림 없는 종의 1안 · 그린 종이 아닌 종의 2안(옛 판 그림만 있는 종은 2안만)
     python3 tools/face-design.py pick <이름> <1|2>                   # 세계컷 여섯 장에서 고른 안 — 2 면 pick {light: 2}(생성기 · 지시문 묶음 · 일상컷이 2안을 쓴다)
     python3 tools/face-design.py picks [--repos img-repo,img-repo-2,…] [--dry]   # 그림 저장소 ① 기록(generation.design ours2 · 저장값 design 2)으로 pick 맞추기 — 등록 워크플로가 돌린다(GPT 세션 길)
     python3 tools/face-design.py --check                            # 쓰지 않고 규칙만 본다(검사가 부른다)
@@ -503,7 +504,7 @@ def hair_spec():
     """생성기 머리 항목 셋의 값·한글 이름, 여성 인물에 쓸 수 있는 헤어스타일, 길이가 고정되는 헤어스타일"""
     out = subprocess.run(['node', '-e', "global.window={};require('./lib/prompt-spec.js');const S=window.AtelierSpec;"
                           f"const K={json.dumps(HAIR_ALL)};"
-                          "process.stdout.write(JSON.stringify({defs:S.PARAM_DEFS.filter(d=>K.includes(d.key)),only:S.ONLY,limits:S.HAIR_LENGTH_LIMITS,keys:S.HAIR_KEYS||null,bold:S.HAIR_BOLD||{},style:S.DEFAULT_STYLE}))"],
+                          "process.stdout.write(JSON.stringify({defs:S.PARAM_DEFS.filter(d=>K.includes(d.key)),only:S.ONLY,limits:S.HAIR_LENGTH_LIMITS,keys:S.HAIR_KEYS||null,bold:S.HAIR_BOLD||{},style:S.DEFAULT_STYLE,editions:S.DEFAULT_EDITIONS||[S.DEFAULT_STYLE]}))"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
     j = json.loads(out)
     by = {d['key']: d for d in j['defs']}
@@ -521,7 +522,7 @@ def hair_spec():
     assert set(sum(FAMILY.values(), [])) == set(HAIR_LEN) and set(ELAB) == set(HAIR_LEN)
     assert all(set(v) <= set(opts[HB]) for v in BANGS_OK.values()) and set(BANGS_BASE) == set(opts[HB])
     assert set(j['bold']) == set(BOLD_LEN), ('새 머리가 생성기(HAIR_BOLD)와 다르다', set(j['bold']) ^ set(BOLD_LEN))
-    return {'opts': opts, 'ko': ko, 'name': name, 'male': male, 'female': female, 'limits': j['limits'], 'bold': j['bold'], 'style': j['style']}
+    return {'opts': opts, 'ko': ko, 'name': name, 'male': male, 'female': female, 'limits': j['limits'], 'bold': j['bold'], 'style': j['style'], 'editions': j['editions']}
 
 
 # ── 확정한 그림의 머리 — 그림 저장소의 기록(records)에서 읽는다(읽기만) ─────────────────────────
@@ -557,9 +558,16 @@ def working_cards():
 
 
 def light_registered(img, style=None):
-    """경장 ①이 등록된 종. style 을 주면 그 화풍만 — 머리 잠금은 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE) 그림만 센다
-    (2026-11-12 사용자 「그림있는건 지금 기본화풍 기준으로」 — 옛 화풍 그림만 있는 종은 새 머리로 다시 고른다)"""
-    return {n for n, v in img.items() if any('light' in (b.get('byForm') or {}) for k, b in (v.get('byStyle') or {}).items() if style is None or k == style)}
+    """경장 ①이 등록된 종. style 을 주면 그 화풍(들)만 — 1안 잠금(머리 hair_locked · build 얼굴 · spread 체형 · 피부)은 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS) 그림을 센다
+    (2026-11-12 사용자 「그림있는건 지금 기본화풍 기준으로」 — 옛 화풍 그림만 있는 종은 새 머리로 다시 고른다. 2026-11-29 기본 화풍 2판 — 옛 판(anime_25d_gloss) ① 도 1안을 그대로 잠근다)"""
+    want = None if style is None else {style} if isinstance(style, str) else set(style)
+    return {n for n, v in img.items() if any('light' in (b.get('byForm') or {}) for k, b in (v.get('byStyle') or {}).items() if want is None or k in want)}
+
+
+def drawn_new(img, H):
+    """그린 종 — 새 판 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE)에 그림이 한 장이라도 있는 종(2026-11-29 다시 그리기 — 사용자 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」).
+    2안 · 2안 가르마 같은 설계 도구는 이 종만 손대지 않는다(--card 로 부르면 2안만). 옛 판 그림만 있는 종은 2안을 새로 받는다 — 1안은 그 그림 그대로(1안은 data/img.json 에 그림이 있으면 잠근다)"""
+    return {n for n, v in img.items() if (v.get('byStyle') or {}).get(H['style'])}
 
 
 def read_records(dirs):
@@ -721,7 +729,7 @@ def design_hair(cards, app, img, old, roots, H):
         while cur.get('from') in by and cur['name'] not in seen:
             seen.add(cur['name']); cur = by[cur['from']]; d += 1
         return d
-    reg = light_registered(img, H.get('style'))
+    reg = light_registered(img, H['editions'])
     dirs = record_dirs()
     found = read_records(dirs) if dirs else {}
     if not dirs: print('[머리] 그림 저장소 기록이 없다 — 잠금은 json 의 이전 값을 쓴다')
@@ -893,24 +901,26 @@ def part_bad(name, h, undrawn, H, tag=''):
 
 
 def parting(names=None, redo=False):
-    """그림 없는 종(data/img.json 에 없는 종)의 1안 머리 · 2안(alt) 머리에 가르마 — 앞머리가 가르마를 드러낼 때만(part_opts), 종 이름 · 안 해시와 쓴 수로 고르게.
-    이미 있는 가르마는 그대로(--redo 면 다시). --card <이름> 이면 그 종만 — 그림 있는 종도 되지만 잠근 1안 머리(hair_locked)는 손대지 않고 2안만"""
+    """가르마 — 앞머리가 가르마를 드러낼 때만(part_opts), 종 이름 · 안 해시와 쓴 수로 고르게. 이미 있는 가르마는 그대로(--redo 면 다시).
+    1안 머리는 그림 없는 종(data/img.json 에 없는 종)만 — 그림이 있는 종(어느 판이든)의 1안은 그대로(2026-11-29 「1안은 그대로 두고」), 잠근 1안 머리(hair_locked)도.
+    2안(alt) 머리는 그린 종(drawn_new — 새 판 기본 화풍에 그림이 있는 종)이 아닌 종 전부 — 옛 판 그림만 있는 종도 2안만 받는다. --card <이름> 이면 그 종만(그린 종도 2안만)"""
     H = hair_spec()
     cards, app, img = load_inputs()
     data = json.load(open(DATA)); faces = data['faces']
     by = {c['name']: c for c in cards}
-    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in img]
+    drawn = drawn_new(img, H)
+    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in drawn]
     cnt = {}
-    def each(f):
-        if not f.get('hair_locked'): yield 1, f.get('hair') or {}
-        if f.get('alt') and f['alt'].get('hair'): yield 2, f['alt']['hair']
-    for f in faces.values():
-        for _, h in each(f):
+    def each(f, named=True):
+        if not f.get('hair_locked') and f['name'] not in img: yield 1, f.get('hair') or {}
+        if f.get('alt') and f['alt'].get('hair') and (named or f['name'] not in drawn): yield 2, f['alt']['hair']
+    for f in faces.values():   # 쓴 수는 지금 있는 가르마 전부(잠근 1안 · 그린 종 몫 빼고 — 전과 같이 고를 몫만)
+        for _, h in ([(1, f.get('hair') or {})] if not f.get('hair_locked') else []) + ([(2, f['alt']['hair'])] if f.get('alt') and f['alt'].get('hair') else []):
             if h.get(PART): part_count(cnt, h, h[PART])
     made, kept = {1: 0, 2: 0}, 0
     for c in want:
         f = faces[str(c['no'])]
-        for v, h in each(f):
+        for v, h in each(f, bool(names)):
             if not h.get(HS): continue
             if h.get(PART) and not redo and h[PART] in part_opts(h): kept += 1; continue
             if h.get(PART): part_count(cnt, h, h.pop(PART), -1)
@@ -923,7 +933,7 @@ def parting(names=None, redo=False):
     print(f'[가르마] 1안 {made[1]} · 2안 {made[2]} · 그대로 {kept} · 쓴 수 ' + ' · '.join(f'{p} {sum(n for (b, q), n in cnt.items() if q == p)}' for p in PARTS))
 
 
-DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍(lib/prompt-spec.js DEFAULT_STYLE) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick).'
+DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로.'
 
 
 def part_rules():
@@ -936,7 +946,7 @@ def check_hair(faces, cards, img, H, quiet=False):
     caps = hair_caps(n)
     roots = lines_of(cards)
     by = {c['name']: c for c in cards}
-    reg = light_registered(img, H.get('style'))
+    reg = light_registered(img, H['editions'])
     cnt, lcnt = {}, {}
     for c in cards:
         f = faces.get(str(c['no'])) or {}
@@ -1308,7 +1318,7 @@ def build(seed_doc=None):
     names = {c['name']: c for c in cards}
     taken, by_line, four = {}, {}, [set() for _ in GROUPS]
     faces, fallback = {}, []
-    drawn = light_registered(img, hair_spec()['style'])      # 기본 화풍 ①이 있는 종(2026-11-16 사용자 「1,2,3,4 로 해줘」)
+    drawn = light_registered(img, hair_spec()['editions'])      # 기본 화풍 ①이 있는 종(2026-11-16 사용자 「1,2,3,4 로 해줘」) — 2026-11-29 부터 옛 판 · 새 판 둘 다(1안은 그대로)
     free_n = sum(1 for c in cards if c['name'] not in drawn)
     capn = {k: int(free_n * v) for k, v in FACE_CAP.items()}
     used = {k: {} for k in FACE_CAP}
@@ -1683,7 +1693,7 @@ def look_spec():
 
 def free_families(cards, img, H):
     """기본 화풍 ①이 하나도 없는 진화 가족 {뿌리: [카드]}"""
-    drawn = light_registered(img, H['style'])
+    drawn = light_registered(img, H['editions'])   # 1안 체형 · 피부 — 기본 화풍의 판 둘 다(2026-11-29)
     root = lines_of(cards)
     fam = {}
     for c in cards: fam.setdefault(root[c['name']], []).append(c)
@@ -1890,6 +1900,8 @@ def all_faces(faces):
 
 
 def alt(names=None, redo=False):
+    """우리 2안 — 2안이 없는 종마다(1안은 손대지 않는다). 대상은 그린 종(drawn_new — 새 판 기본 화풍에 그림이 있는 종)이 아닌 종 전부:
+    그림 없는 종과 옛 판 그림만 있는 종(2026-11-29 다시 그리기 — 사용자 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가」). --card 면 그 종만(그린 종도 2안만), --redo 면 다시"""
     keys, opts, ko, name = spec()
     cards, app, img = load_inputs()
     H, J, L = hair_spec(), imp_spec(), look_spec()
@@ -1898,7 +1910,8 @@ def alt(names=None, redo=False):
     root = lines_of(cards)
     line = {}
     for c in cards: line.setdefault(root[c['name']], []).append(str(c['no']))
-    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in img]
+    drawn = drawn_new(img, H)
+    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in drawn]
     for c in want:
         if redo: faces[str(c['no'])].pop('alt', None)
     want = [c for c in want if not faces[str(c['no'])].get('alt')]
@@ -2144,16 +2157,17 @@ def picks(repos=None, check_only=False):
 
 
 def check_alt(faces, cards, img, keys, opts, quiet=False):
-    """2안 — 그림 없는 종은 다 있다 · 값은 생성기 열쇠 · 1안과 모든 칸이 다르다 · 1안 + 2안 얼굴 겹침 규칙 · 머리 규칙 · 가족 체형 · 피부 · pick"""
+    """2안 — 그린 종(drawn_new)이 아니면 다 있다 · 값은 생성기 열쇠 · 1안과 모든 칸이 다르다 · 1안 + 2안 얼굴 겹침 규칙 · 머리 규칙 · 가족 체형 · 피부 · pick"""
     bad = []
     H, J, L = hair_spec(), imp_spec(), look_spec()
     root = lines_of(cards)
+    drawn = drawn_new(img, H)   # 2026-11-29 — 새 판 기본 화풍에 그림이 없는 종은 다 2안이 있다(옛 판 그림만 있는 종도)
     for c in cards:
         no = str(c['no']); f = faces[no]; a = f.get('alt')
         p = f.get('pick')
         if p is not None and (p != {ALT_WORLD: 2} or not a): bad.append(f"{c['name']} pick {p} — {{'{ALT_WORLD}': 2}} 이고 2안이 있어야 한다")
         if not a:
-            if c['name'] not in img: bad.append(f"{c['name']} 그림이 없는데 2안이 없다 — python3 tools/face-design.py alt")
+            if c['name'] not in drawn: bad.append(f"{c['name']} 새 판({H['style']})에 그림이 없는데 2안이 없다 — python3 tools/face-design.py alt")
             continue
         m = merged(f)
         for k in keys:
@@ -2164,7 +2178,7 @@ def check_alt(faces, cards, img, keys, opts, quiet=False):
         if set(h) - {PART} != set(HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 항목 셋이 다 없다")
         else:
             if any(h[k] not in H['opts'][k] or h[k] in H['male'][k] for k in HAIR_KEYS): bad.append(f"{c['name']} 2안 머리 값 {h}")
-            bad += part_bad(c['name'], h, c['name'] not in img, H, ' 2안')
+            bad += part_bad(c['name'], h, c['name'] not in drawn, H, ' 2안')
             if h[HL] not in HAIR_LEN.get(h[HS], []): bad.append(f"{c['name']} 2안 {h[HS]} 에 맞지 않는 길이 {h[HL]}")
             if h[HB] not in BANGS_OK.get(h[HS], H['opts'][HB]): bad.append(f"{c['name']} 2안 {h[HS]} 에 맞지 않는 앞머리 {h[HB]}")
             if h[HS] == h1.get(HS): bad.append(f"{c['name']} 2안 헤어스타일이 1안과 같다")
@@ -2294,10 +2308,10 @@ def render():
         '- 길이는 컷에 맞춘다(`HAIR_LENGTH_LIMITS` 와 같은 뜻 — 픽시는 짧게, 보브는 짧은 머리, 한쪽 민 긴 머리는 길게). 히메컷은 일자 앞머리, 넘긴 머리는 앞머리 없음.',
         f'- 한 헤어스타일은 1,025종의 {int(HAIR_CAP * 100)}%(={hair_caps(len(faces))["all"]}종), 보브는 {int(BOB_CAP * 100)}%(={hair_caps(len(faces))["bob"]}종)를 넘지 않는다. 확정한 그림이 이미 그보다 많으면 새로 고르지 않는다.',
         '- 같은 진화 계열은 같은 묶음(' + ' · '.join(f'{FAM_KO[k]}' for k in FAMILY) + ') 안에서 길이가 줄지 않거나, 이어지는 묶음으로 더 공들인 쪽으로 간다. 계열 안 두 종이 똑같지는 않고, 도감 바로 옆 번호의 다른 계열과는 헤어스타일이 다르다.',
-        f'- **기본 화풍(`{H["style"]}`) 경장 ①이 등록된 종은 그림 저장소 기록(`records/*-ui.json`·제출 프롬프트)의 값으로 잠근다**(`hair_locked`). 기록에 머리 선택이 없으면(모델 기본) 표가 정하지 않는다. 다른 화풍 그림만 있는 종은 잠그지 않고 다시 고른다(2026-11-12).',
+        f'- **기본 화풍의 판(' + ' · '.join(f'`{k}`' for k in H['editions']) + f' — 2026-11-29 부터 새 판 `{H["style"]}`, 옛 판 그림도 그대로 센다) 경장 ①이 등록된 종은 그림 저장소 기록(`records/*-ui.json`·제출 프롬프트)의 값으로 잠근다**(`hair_locked`). 기록에 머리 선택이 없으면(모델 기본) 표가 정하지 않는다. 다른 화풍 그림만 있는 종은 잠그지 않고 다시 고른다(2026-11-12).',
         '- 과장된 2D 머리 34가지(2026-11-12 — 드릴 롤 · 거대 트윈테일 · 구름 머리 · 불꽃처럼 솟은 머리 …, `HAIR_BOLD`)는 원작 단서 · 타입 · 몸 형태에 점수를 받고 가산점(BOLD_BONUS)으로 기본 화풍 그림이 없는 종의 약 60% 를 차지한다. HAIR 줄에는 낱말 뒤에 괄호로 모양 풀이가 붙는다.',
         '- 가르마(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」 — 길이 칸은 이미 있어 가르마만 더했다): **앞머리가 가르마를 드러낼 때만** 생성기 가르마 값 넷(' + ' · '.join(H['ko'][PART][p] for p in PARTS) + ') 가운데 하나 — 앞머리 없음 · 얼굴을 감싸는 옆머리는 아무거나, 뒤로 넘긴 앞머리는 가운데 · 없음, 옆 · 긴 옆 · 한쪽 눈 · 비대칭 앞머리는 비낀 · 깊은 옆. 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리는 가르마를 가리거나 이미 말해 없다. 넘긴 머리(슬릭 · 퐁파두르 · 포호크)는 없음, 한쪽 민 머리는 깊은 옆, 둘로 묶는 머리는 가운데 쪽, 숱 · 결이 덮는 머리(' + ' · '.join(H['ko'][HS][s] for s in sorted(PART_NONE)) + ')는 가르마 없음. HAIR 줄에는 앞머리 뒤에 「a … part」.',
-        '- 그림 없는 종의 1안 · 2안에만 `python3 tools/face-design.py parting` 이 종 이름 · 안 해시와 쓴 수로 고르게 넣는다(그림 있는 종은 요청할 때 `alt --card` · `parting --card` — 잠근 1안 머리는 그대로). 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 바닥까지 · 무릎까지 …)은 길이 칸이 그 말과 맞는다 — 나머지 「길이 없는 머리」 는 길이 칸이 정한다.',
+        '- 그림 없는 종의 1안과 그린 종(새 판 기본 화풍에 그림이 있는 종)이 아닌 종의 2안에 `python3 tools/face-design.py parting` 이 종 이름 · 안 해시와 쓴 수로 고르게 넣는다(그림 있는 종의 1안은 어느 판이든 그대로 — 옛 판 그림만 있는 종은 2안만, 새 판에 그린 종은 요청할 때 `alt --card` · `parting --card` 로 2안만). 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 바닥까지 · 무릎까지 …)은 길이 칸이 그 말과 맞는다 — 나머지 「길이 없는 머리」 는 길이 칸이 정한다.',
         '',
         '## 인상',
         '',
@@ -2324,12 +2338,13 @@ def render():
         '## 우리 2안',
         '',
         '세계컷(① 경장)은 여섯 장이다(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」) — 1 · 2 = 1안(이 표의 위 칸), 3 · 4 = 2안(아래 「2안」 칸), 5 = GPT 1, 6 = GPT 2.',
-        '2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그림이 하나도 없는 종**마다 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).',
+        '2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그린 종(새 판 기본 화풍 `' + H['style'] + '` 에 그림이 있는 종)이 아닌 종**마다 — 그림 없는 종과 옛 판 그림만 있는 종 — 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).',
+        '2026-11-29 다시 그리기(사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」) — 기본 화풍 2판을 열고, 옛 판 그림만 있던 737종에도 2안을 더했다. 그래서 지금은 1,025종 모두 세계컷이 여섯 장이다.',
         '',
         '- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt`). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.',
         '- 머리색 · 눈색은 **그 종의 색 안에서**(원소 공방과 같은 A2) — 원작 특징 글의 색 · 타입색 · 도감 색의 옅은 · 짙은 결(`lib/prompt-anthro.js` creatureColours) 가운데 1안 메인색(도감 색) hue 가 아닌 것. 2안 지시문엔 `HAIR COLOR: her hair is …` 줄이 실린다(1안은 지금처럼 종의 메인색).',
         '- 1안 규칙을 그대로 지킨다 — 어울리지 않는 조합 · 긴 얼굴 · 광대(얼굴형 · 분위기) · 눈매 디테일(분위기) · 분위기에 안 맞는 눈 · 입 · 머리 길이와 앞머리 · 남성 전용 머리 · 상한. 2안 얼굴도 「다른 얼굴」 로 센다 — 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열(1안 · 2안)끼리는 셋 이상 다르다. 같은 진화 가족의 2안은 같은 체형 · 피부.',
-        '- 그림이 있는 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`. 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).',
+        '- 새 판에 그린 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`(2안만). 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).',
         '',
         '## 지금 상태',
         '',

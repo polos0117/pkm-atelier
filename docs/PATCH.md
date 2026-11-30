@@ -11,6 +11,22 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
+- lib/prompt-spec.js — 기본 화풍 2판 `anime_25d_gloss_r2`(「애니 2.5D 광택 · 2판」) — ART_STYLES 풀이 · ACTION/CASUAL_STYLE_CORES 는 `anime_25d_gloss` 와 글자 하나 다르지 않다. `DEFAULT_STYLE` 을 새 키로, 판 차례 `DEFAULT_EDITIONS`(옛 판 → 새 판). 사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」
+- tools/sync-styles.cjs · data/style.json — 화풍 열아홉, `default` · `editions` 칸(파이썬 도구가 읽는다). 옛 판 그림은 「애니 2.5D 광택」 그대로, 새 판 목록은 빈 채로(도감 화풍 고르개에 둘 다)
+- tools/image-runner.py — 새 차례의 화풍 STYLE 을 `data/style.json` default 에서(하드코딩 빼기)
+- tools/prompt-pack.cjs · prompt.html — 기본 화풍 말 · `prompt-spec.js?v=redraw`(묶음 기본 화풍은 S.DEFAULT_STYLE 그대로 따라간다)
+- tools/face-design.py — 1안 잠금(hair_locked · build 얼굴 무게 · spread 체형 · 피부)은 두 판의 ① 을 다 센다(1안 그대로). 「그린 종」 `drawn_new` = 새 판에 그림이 있는 종 — alt 기본 대상 · parting 2안 · check_alt 가 이것으로. parting 은 그림 있는 종(어느 판이든)의 1안을 손대지 않는다. 문서 그리기 말
+- data/face-design.json — `alt` 로 옛 판 그림만 있던 737종에 2안(288 → 1,025종, 1안 · 기존 2안 288종은 그대로, 2안 가르마는 alt 가 같이). `--check` 문제 0 — 1안 + 2안 얼굴 2,050개 서로 다름 · 넷 이상 같은 쌍 0 · 같은 계열 · 머리 상한 · 가족 체형 · 피부
+- docs/CHARACTER_FACE_DESIGNS.md — `render` 다시(2안 1,025종 · 2안 절 · 머리 잠금 판 말)
+- tools/casual-ledger.py — 등록분에 화풍(`style` — 생성기 상태, 없으면 그림 이름), 예약에 화풍(계획기가 적으면 도장에도), 화풍을 적은 예약은 같은 화풍 등록분이 올라와야 끝난다(다시 그리기 예약이 옛 판 등록분으로 지워지지 않게 — 화풍 없는 예약은 전과 같이)
+- tools/casual-plan.cjs — `--redraw`(옛 판 일상컷이 있는 카드는 새 판 세계컷 ① 을 고른 뒤 열 장 + 90번 새로 — 없으면 멈춘다), 계획 캐릭터에 `style`, 90번 있음(ownDone)은 새 판 것만
+- tools/api-fill.cjs — 2안 없는 묶음 말
+- IMAGE_RULES.md · AGENTS.md · docs/IMAGE_AUTOMATION.md — 기본 화풍 2판 · 옛 판은 「애니 2.5D 광택」 에 그대로 · 세계컷 먼저 → 고른 뒤 일상컷(`--redraw`) · 누구나 여섯 장 · 「그린 종」 = 새 판
+- tests/styles.cjs · prompt-engine.cjs · prompt-screen.cjs · prompt-pack.cjs · image-runner.py · face-design.cjs · face-design-hair-lock.py · casual-ledger.py · casual-own.cjs — 2판 = 1판 글 · 기본 · 판 차례, 피카츄 2안 고르기, 2안 없는 종 길은 설계표 사본으로, 그린 종 = 새 판(옛 판만 그린 종은 2안만 받고 1안 그대로), 화풍 있는 예약 · 다시 그리기 계획
+- 대조 — 1,025종 × 화풍 여덟(새 키 포함)의 1안 지시문(① 경장 새 인물 1안 · 일상컷 고른 안) 7,175개가 고치기 전과 글자 하나 다르지 않고, 새 키 1,025개는 옛 기본 화풍 것과 같다. 견본 15종의 묶음 `light-prompt.txt` 도 그대로(다른 것은 settings · ui 의 화풍 키뿐)
+
+
 ## 2026-11-29 · claude · 가르마 · 머리 길이 설계
 - tools/face-design.py — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」. pkm 은 길이 칸이 이미 있어 가르마(parting)만 더했다: 앞머리가 가르마를 드러낼 때만(없음 · 옆머리 아무거나, 뒤로 넘긴 앞머리 가운데 · 없음, 옆 · 긴 옆 · 한쪽 눈 · 비대칭은 비낀 · 깊은 옆, 일자 · 베이비 · 삐침 · 시스루 · 커튼 · 가운데 가른 앞머리는 없음), 헤어스타일이 좁힌다(넘긴 머리 없음 · 한쪽 민 머리 깊은 옆 · 둘로 묶는 머리 가운데 쪽 · 숱이 덮는 머리 없음). 새 명령 `parting`(그림 없는 종의 1안 · 2안, 종 이름 · 안 해시 + 앞머리별로 쓴 수가 적은 쪽, `--card` · `--redo`), `alt` 가 새 2안에 같이 넣고, `build` 는 머리가 그대로면 가르마를 지키고 빠진 것은 채운다(그리고 2안 alt · 고른 안 pick 을 지우던 것도 이어받게 고쳤다). check: 값은 생성기 열쇠 넷 · 앞머리 · 헤어스타일에 맞게 · 그림 없는 종은 맞으면 꼭 · 길이를 말하는 헤어스타일 글(픽시 · 보브 · 한쪽 민 긴 머리 · 무릎 · 바닥 · 허리 …)과 길이 칸이 맞는다(지금 위반 0 — 고칠 것 없음). 문서 머리 칸 · 규칙 · 분포
 - data/face-design.json — 그림 없는 288종에 가르마: 1안 128 · 2안 111(가운데 21 · 살짝 비낀 100 · 깊은 옆 100 · 안 보임 18). rules.hair.parting · note. 그림 있는 737종의 머리는 그대로

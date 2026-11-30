@@ -69,12 +69,13 @@
 강제 push·이력 재작성·기존 파일 삭제는 이 승인에 들지 않고 각자의 규칙(IMAGE_RULES.md)을 따른다.
 
 
-신규 경장의 얼굴과 머리는 생성기가 `data/face-design.json` 의 그 종을 FACE 줄·HAIR 줄(헤어스타일·길이·앞머리 · 가르마 — 가르마는 2026-11-29, 앞머리가 가르마를 드러낼 때만 그림 없는 종의 1안 · 2안에 `tools/face-design.py parting`)로 싣는다
+신규 경장의 얼굴과 머리는 생성기가 `data/face-design.json` 의 그 종을 FACE 줄·HAIR 줄(헤어스타일·길이·앞머리 · 가르마 — 가르마는 2026-11-29, 앞머리가 가르마를 드러낼 때만 그림 없는 종의 1안 · 새 판에 그림 없는 종의 2안에 `tools/face-design.py parting`)로 싣는다
 (표: `docs/CHARACTER_FACE_DESIGNS.md`, 고치는 도구: `tools/face-design.py`). 무작위 배정 없이 원작 특징을 사람 얼굴·머리로 옮기며,
 머리는 한 가지가 4%(보브 3%)를 넘지 않고 계열 안에서 이어진다. 과장된 2D 머리 34가지(`HAIR_BOLD` — 드릴 롤 · 거대 트윈테일 · 구름 머리 …)는 HAIR 줄에 괄호 풀이가 붙는다(2026-11-12).
-기본 화풍(`anime_25d_gloss`) 경장 ①이 등록된 종의 머리는 그림 기록값으로 잠근다 — 다른 화풍 그림만 있는 종은 잠그지 않는다.
+**기본 화풍은 애니 2.5D 광택 · 2판(`anime_25d_gloss_r2`, 2026-11-29 — 다시 그리기)** 이다. 글은 1판 `anime_25d_gloss` 와 글자 하나 다르지 않고(키 · 이름만 새로), 옛 판 그림은 「애니 2.5D 광택」(`anime_25d_gloss`)에 그대로 남아 도감 화풍 고르개로 본다 — 새 판 목록은 비어서 시작한다(`lib/prompt-spec.js` `DEFAULT_STYLE` · `DEFAULT_EDITIONS`, `data/style.json` `default` · `editions` — `tools/image-runner.py` 도 이것을 읽는다). 다시 그리기는 세계컷(①)부터, 일상컷은 새 판 ① 을 고른 뒤에(계획기 `--redraw`).
+기본 화풍의 판(옛 판 · 새 판) 경장 ①이 등록된 종의 머리는 그림 기록값으로 잠근다(1안 — 그대로) — 다른 화풍 그림만 있는 종은 잠그지 않는다. 설계 도구가 손대지 않는 「그린 종」은 새 판에 그림이 있는 종이다(2안 · 2안 가르마).
 이미 확정한 경장 ①이 있으면 표보다 그 이미지가 우선이고 후속 생성에 외형 문장을 다시 싣지 않는다.
-**우리 2안**(2026-11-29 — 세계컷(①) 여섯 장: 1 · 2 = 1안, 3 · 4 = 2안, 5 = GPT 1, 6 = GPT 2): 그림 없는 종마다 설계표 `alt` 칸에 둘째 설계(얼굴 · 머리 · 그 종의 색 안의 머리색 · 눈색 · 분위기 · 피부 · 체형이 1안과 다르다 — `tools/face-design.py alt`, 그림 있는 종은 `--card` 로 요청할 때만), 고른 안은 `pick` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`tools/face-design.py picks --repos …` — GPT 세션은 설계표를 손대지 않는다, Claude 세션은 `pick <이름> 2` 로 먼저 적어도 된다). 생성기 · 지시문 묶음 · 일상컷 · 설계 주문 · 비슷한 등록작 찾기는 고른 안을 쓴다(공용 손 `lib/prompt-state.js` designOf · pickOf). 지시문 묶음은 `light-prompt.txt`(1안) · `light-prompt2.txt`(2안) · `light-free.txt`(GPT — 우리 둘 다와 다르게). 규칙은 IMAGE_RULES 「① 경장」.
+**우리 2안**(2026-11-29 — 세계컷(①) 여섯 장: 1 · 2 = 1안, 3 · 4 = 2안, 5 = GPT 1, 6 = GPT 2): 모든 종(2026-11-29 다시 그리기 — 옛 판 그림만 있던 737종에도, 1안은 그대로)에 설계표 `alt` 칸에 둘째 설계(얼굴 · 머리 · 그 종의 색 안의 머리색 · 눈색 · 분위기 · 피부 · 체형이 1안과 다르다 — `tools/face-design.py alt`, 새 판에 그린 종은 `--card` 로 요청할 때만) — 그래서 세계컷은 누구나 여섯 장, 고른 안은 `pick` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`tools/face-design.py picks --repos …` — GPT 세션은 설계표를 손대지 않는다, Claude 세션은 `pick <이름> 2` 로 먼저 적어도 된다). 생성기 · 지시문 묶음 · 일상컷 · 설계 주문 · 비슷한 등록작 찾기는 고른 안을 쓴다(공용 손 `lib/prompt-state.js` designOf · pickOf). 지시문 묶음은 `light-prompt.txt`(1안) · `light-prompt2.txt`(2안) · `light-free.txt`(GPT — 우리 둘 다와 다르게). 규칙은 IMAGE_RULES 「① 경장」.
 
 앞선 저장소는 그림을 같이 두었다가 `.git` 이 323 MB 가 되었다. 그중 250 MB 가
 그림이고, 이력을 지워도 46 MB 밖에 안 줄어든다 — 옮기려면 이력 재작성이 필요하고
@@ -162,7 +163,7 @@ node tests/lane-sim.cjs --quick   # 진화 결투 — 규칙·AI·보상 (--quic
 node tests/gwent-sim.cjs --quick  # 폼 결투 — 규칙·AI·보상 (--quick 없이 돌리면 균형 보고)
 node tests/patch.cjs             # 패치 기록의 모양 — 날짜·차례·빈 칸
 node tests/source-appearance.cjs # 1025종 외형 자료 — 출처·길이·색과 입는 법·이어가기 격리
-node tests/styles.cjs            # 화풍 18가지(지금 쓰는 일곱 · 2026-11-11 내린 열하나)가 프롬프트를 내고 견본 파일명이 맞나 · 내린 화풍은 그림 없음 · 저장값에서 기본으로
+node tests/styles.cjs            # 화풍 19가지(지금 쓰는 여덟 — 2026-11-29 기본 화풍 2판 anime_25d_gloss_r2 = 1판 글 그대로 · 2026-11-11 내린 열하나)가 프롬프트를 내고 견본 파일명이 맞나 · 내린 화풍은 그림 없음 · 저장값에서 기본으로
 ```
 
 즐겨찾기 `lib/favorites.js` 는 공방 모음(polos0117.github.io)의 `favorites.js` 를 글자 하나 다르지 않게 복사한 공용 모듈이다(열쇠 `atelier_favorites_v1`, 약속은 그쪽 README 「즐겨찾기」절). 2026-11-25부터 원본은 style-atelier `shared/lib/favorites.js` — `node shared/sync.cjs` 가 덮으니 여기서 고치지 않는다. 3000칸까지, 가득 차면 오래된 것을 빼지 않고 담기를 거절한다(하트 알림은 `FAV.message() || 막힘 말`). 고치면 다섯 저장소를 같이 고치고, `tests/dex-favorites.cjs` 가 원본과 견준다.
@@ -224,7 +225,7 @@ ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/header-layout.cjs   # �
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/region-header.cjs   # 머리의 지역 그림 · 나무 표지판 · 반투명 제목판 — 아홉 지역 대비 · 그림 못 받음 · 접힘
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/region-map.cjs      # 여행 지도 — 표지판 → 엽서 아홉, 지금 지역 도장, 고르면 표지판 · 진열 현황, Esc · 바깥 · 뒤로 닫기, ⚙ · 진열도 한 길 · 세 크기
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/patch-screen.cjs    # 패치 기록 단추 — 열고 읽고 닫기
-node tests/face-design.cjs              # 종별 얼굴·머리 설계 — 1025종 겹침 규칙·머리 분포와 계열 잇기·새 인물에만 FACE/HAIR 줄·문서=엔진 · 우리 2안(그림 없는 종 · 1안과 모든 칸 다름 · 1안 + 2안 겹침 · 그 종의 색 머리색 · 고른 안)
+node tests/face-design.cjs              # 종별 얼굴·머리 설계 — 1025종 겹침 규칙·머리 분포와 계열 잇기·새 인물에만 FACE/HAIR 줄·문서=엔진 · 우리 2안(새 판에 그림 없는 종 전부 · 1안과 모든 칸 다름 · 1안 + 2안 겹침 · 그 종의 색 머리색 · 고른 안 · 그린 종 = 새 판)
 python3 tools/face-design.py --check  # 같은 규칙을 도구 쪽에서
 NODE_PATH=<jsdom·preact 가 든 node_modules> node tests/prompt-appearance-dom.cjs   # 생성기 화면(jsdom) — 외형·입는 법·머리 특징·개방·저장
 NODE_PATH=<같은 경로> node tests/source-appearance-dom.cjs                        # 자료 자동 채움·수동 보정·자료 실패

@@ -11,7 +11,7 @@
    node tools/api-fill.cjs world --dir <지시문 묶음> --out <폴더> [--gpt1 <채운 글>] [--gpt2 <채운 글>] [--only ours1,alt2,…]
         세계컷(① 경장) 여섯 장(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장」) — 첨부 없이 images/generations:
         light-prompt.txt 두 번 → light-ours1 · light-ours2, light-prompt2.txt(우리 2안) 두 번 → light-alt1 · light-alt2, GPT 설계(world-fill-check 를 통과한 채운 글 — SUMMARY 줄은 빼고 보낸다) 한 번씩 → light-gpt1 · light-gpt2.
-        2안이 없는 묶음(그림 있는 종)은 alt 를 건너뛴다. 끝나면 sheet 명령을 찍는다 */
+        2안이 없는 묶음(2026-11-29 다시 그리기 뒤로는 모든 종에 2안이 있다 — 새 판에 그린 종 가운데 2안을 지운 것만)은 alt 를 건너뛴다. 끝나면 sheet 명령을 찍는다 */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), cp = require('child_process');
 

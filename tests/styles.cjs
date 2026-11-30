@@ -57,7 +57,14 @@ for (const [name, entry] of Object.entries(images)) {
 }
 /* 내린 화풍(2026-11-11) — style.json 에 남되 retired · retired_why 가 붙고, 그 키로 등록된 그림이 없다(그림 없는 것만 내렸다).
    새 작업 쪽: 생성기 저장값의 내린 화풍은 기본 화풍으로 돌아간다 */
-const LIVE = ['cinematic_semi_real', 'glossy_promo', 'mecha_cinematic_keyart', 'anime_gloss', 'gloss_daylight', 'anime_25d', 'anime_25d_gloss'];
+const LIVE = ['cinematic_semi_real', 'glossy_promo', 'mecha_cinematic_keyart', 'anime_gloss', 'gloss_daylight', 'anime_25d', 'anime_25d_gloss', 'anime_25d_gloss_r2'];
+/* 기본 화풍 2판(2026-11-29 다시 그리기) — 옛 판 anime_25d_gloss 를 글자 그대로 옮긴 새 키가 기본. 옛 판은 이름 · 그림 그대로 고를 수 있다 */
+assert.equal(S.DEFAULT_STYLE, 'anime_25d_gloss_r2', '기본 화풍 2판');
+assert.deepEqual(Array.from(S.DEFAULT_EDITIONS), ['anime_25d_gloss', 'anime_25d_gloss_r2'], '기본 화풍의 판 — 옛 판 → 새 판');
+assert(actual.default === S.DEFAULT_STYLE && actual.editions.join() === S.DEFAULT_EDITIONS.join(), 'style.json default · editions');
+for (const T of ['ACTION_STYLE_CORES', 'CASUAL_STYLE_CORES']) assert.equal(S[T].anime_25d_gloss_r2, S[T].anime_25d_gloss, '2판 화풍 글 = 1판 글: ' + T);
+const row = k => S.ART_STYLES.find(r => r[0] === k);
+assert(row('anime_25d_gloss_r2')[1] === row('anime_25d_gloss')[1] + ' · 2판' && row('anime_25d_gloss_r2')[2] === row('anime_25d_gloss')[2], '2판 이름 「· 2판」 · 풀이 그대로');
 assert.deepEqual(actual.styles.filter(s => !s.retired).map(s => s.key), LIVE, 'Live styles');
 const retiredRows = actual.styles.filter(s => s.retired);
 assert.equal(retiredRows.length, 11, 'Retired styles');

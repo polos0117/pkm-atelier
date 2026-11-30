@@ -5,7 +5,7 @@
    글자 하나 다르지 않은지는 tests/prompt-pack-screen.cjs 가 실제 생성기 화면과 견준다.
 
    2026-11-07 여덟 자리(사용자 「gpt 생성룰을 이제 지금 화풍(애니광택)으로 해서 경장1장만 만들자」 · 「필수3 코스튬1 자유3」):
-     경장 ① 한 장 + 일상컷 아홉 장(2026-11-09 — 필수 셋 · 코스튬 · 상황 노출 · 자유 넷), 화풍 기본 anime_25d_gloss(생성기 기본과 같다 — 2026-11-08). ① 의 메카 큰 실루엣 · 타입 표현은 init 이 정해 settings 에 적는다(아래 mecha).
+     경장 ① 한 장 + 일상컷 아홉 장(2026-11-09 — 필수 셋 · 코스튬 · 상황 노출 · 자유 넷), 화풍 기본 anime_25d_gloss_r2(생성기 기본 S.DEFAULT_STYLE 과 같다 — 2026-11-29 기본 화풍 2판, 그 전 anime_25d_gloss 2026-11-08). ① 의 메카 큰 실루엣 · 타입 표현은 init 이 정해 settings 에 적는다(아래 mecha).
      2026-11-15 일상 열 장의 상황 노출 자리가 게임 코스프레(계획의 cosplay). 2026-11-16 부터 등장인물 많은 게임도 계획기가 캐릭터를 정한다(assigned) — 그대로 그린다.
      옛 계획의 1회차 pick 칸만 Outfit 줄 「…」 을 그리는 쪽이 채우고, 2회차 몫이 있으면 <자리>-again-prompt.txt 를 같이 쓴다. 자리 · version 은 그대로.
      settings.version 4 가 열한 자리(경장 + 일상 열 — 2026-11-11 갈래 · 상황 자유 한 장 더), version 3 은 열 자리(경장 + 일상 아홉 — 11-11 까지 만든 묶음), version 2 는 여덟 자리(일상 일곱 — 11-08 까지 만든 묶음), version 1(예전 · --legacy)은 아홉 자리 그대로 build 한다.
@@ -71,7 +71,7 @@ const SLOTS9 = { light: SLOTS7.light };
 const SLOTS = Object.assign({}, SLOTS9, { casual10: Object.assign({}, SLOTS9.casual9, { n: '⑪', cut: 10 }), casual90: { n: '◆', mode: 'casual', cut: 90, own: true, attach: ['light'], fields: [] } });
 const OWN_TEXT = ['placeText', 'scene', 'outfit', 'ownProp'];
 const slotsOf = set => (set && set.version >= 4 ? SLOTS : set && set.version === 3 ? SLOTS9 : set && set.version === 2 ? SLOTS7 : NINE);
-const PACK_STYLE = S.DEFAULT_STYLE, LEGACY_STYLE = 'glossy_promo';   /* 여덟 자리의 기본 화풍 = 생성기 화면의 기본(anime_25d_gloss) · 아홉 자리(--legacy)는 그때 기본 */
+const PACK_STYLE = S.DEFAULT_STYLE, LEGACY_STYLE = 'glossy_promo';   /* 여덟 자리의 기본 화풍 = 생성기 화면의 기본(S.DEFAULT_STYLE — 2026-11-29 부터 anime_25d_gloss_r2) · 아홉 자리(--legacy)는 그때 기본 */
 const MECHA_RECENT = 10;
 const ACTION_SCENE = ['expr', 'pose', 'orient', 'frame', 'lens', 'aspect', 'camera', 'scene', 'outfit', 'custom', 'action'];
 const CASUAL_TEXT = ['scene', 'outfit', 'camera', 'custom'];

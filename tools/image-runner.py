@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STATE = 'records/automation/state.json'
 LEGACY_SLOTS = ['light', 'heavy', 'mobility', 'light_overdrive', 'heavy_overdrive', 'mobility_overdrive', 'casual1', 'casual2', 'casual3']
-# 2026-11-07 — 새 캐릭터는 경장 ① 한 장 + 일상 일곱 장(화풍 anime_25d_gloss). 그 전에 잡은 차례(slot_set 없음)는 아홉 자리 그대로
+# 2026-11-07 — 새 캐릭터는 경장 ① 한 장 + 일상 일곱 장(화풍은 기본 화풍 — 아래 STYLE). 그 전에 잡은 차례(slot_set 없음)는 아홉 자리 그대로
 SLOTS7 = ['light'] + ['casual%d' % n for n in range(1, 8)]
 # 2026-11-09 — 새로 잡는 캐릭터는 경장 ① + 일상 아홉 장(필수 셋 · 코스튬 · 상황 노출 · 자유 넷 — 사용자 「일상컷 생성 수를 9장으로」). 일곱 장으로 잡은 차례(light7)는 그대로
 SLOTS9 = ['light'] + ['casual%d' % n for n in range(1, 10)]
@@ -25,7 +25,9 @@ SLOTS = ['light'] + ['casual%d' % n for n in range(1, 11)]
 OWN_SLOT = 'casual90'
 SLOTS_OWN = SLOTS + [OWN_SLOT]
 ALL_SLOTS = LEGACY_SLOTS + [s for s in SLOTS_OWN if s not in LEGACY_SLOTS]
-STYLE = 'anime_25d_gloss'   # 2026-11-08 애니 2.5D 광택(사용자 「새 화풍키로 등록해줘」) — 그 전 anime_25d · anime_gloss · gloss_daylight
+# 새 차례의 화풍 = 기본 화풍(data/style.json default — lib/prompt-spec.js DEFAULT_STYLE 에서 tools/sync-styles.cjs 가 쓴다). 2026-11-29 애니 2.5D 광택 · 2판(anime_25d_gloss_r2 — 다시 그리기),
+# 그 전 anime_25d_gloss(2026-11-08 사용자 「새 화풍키로 등록해줘」) · anime_25d · anime_gloss · gloss_daylight. 이미 잡은 차례는 queue 의 style 그대로
+STYLE = json.loads((ROOT / 'data' / 'style.json').read_text(encoding='utf-8'))['default']
 
 
 def slots_of(c):

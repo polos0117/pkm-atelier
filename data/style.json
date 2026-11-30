@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "note": "Generated from lib/prompt-spec.js ART_STYLES. Do not edit separately. Run node tools/sync-styles.cjs --write after changing prompt styles. Keys are shared by prompts, gallery, image registration and filenames. Shape: styles = [{key, name, retired?, retired_why?}] — a row with retired (date, from RETIRED_STYLES) stays for registration and history but is not offered for new work.",
+  "note": "Generated from lib/prompt-spec.js ART_STYLES. Do not edit separately. Run node tools/sync-styles.cjs --write after changing prompt styles. Keys are shared by prompts, gallery, image registration and filenames. Shape: styles = [{key, name, retired?, retired_why?}] — a row with retired (date, from RETIRED_STYLES) stays for registration and history but is not offered for new work. default = DEFAULT_STYLE (new drawings), editions = DEFAULT_EDITIONS (editions of the default style, old to new — 2026-11-29: old-edition art stays under its own key).",
+  "default": "anime_25d_gloss_r2",
+  "editions": [
+    "anime_25d_gloss",
+    "anime_25d_gloss_r2"
+  ],
   "styles": [
     {
       "key": "cinematic_semi_real",
@@ -95,6 +100,10 @@
     {
       "key": "anime_25d_gloss",
       "name": "애니 2.5D 광택"
+    },
+    {
+      "key": "anime_25d_gloss_r2",
+      "name": "애니 2.5D 광택 · 2판"
     }
   ]
 }

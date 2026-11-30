@@ -13,6 +13,9 @@ for (const f of ['prompt-spec', 'casual-tree', 'prompt-anthro', 'prompt-lifestyl
 const S = window.AtelierSpec, CT = window.AtelierCasualTree, P = window.AtelierPrompt, L = window.AtelierLifestyle, CP = window.AtelierCasualPlan, ST = window.AtelierPromptState;
 const run = (...a) => cp.spawnSync(process.execPath, [TOOL, ...a], { encoding: 'utf8' });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prompt-pack-'));
+/* 2026-11-29 다시 그리기 — 1,025종 모두 2안이 생겼다. 「2안이 없는 종」 길(세계컷 네 장 — 새 판에 그린 종)은 피카츄의 2안을 뺀 설계표 사본으로 본다(저장소 자료는 그대로) */
+{ const J0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/face-design.json'), 'utf8')), no0 = Object.keys(J0.faces).find(k => J0.faces[k].name === '피카츄');
+  delete J0.faces[no0].alt; delete J0.faces[no0].pick; process.env.PKM_FACE_DESIGN = path.join(tmp, 'face-design-no-alt.json'); fs.writeFileSync(process.env.PKM_FACE_DESIGN, JSON.stringify(J0)); }
 const AX = { overall_intensity: 'strong', skin_exposure: 'bold', action_level: 'mostly posed', source_influence: 'subtle', separates_preference: 'balanced' };
 const CUTS = [
   { cut: 1, era: 'now', place: 'water_pool', act: 'sunbed', ofam: 'swimwear', item: 'classic_bikini', expr: 'confident', pose: '', orient: 'side', frame: 'three_quarter', lens: 'portrait85', aspect: '2:3', axes: AX, garments: ['bikini'], expose: ['strapless top'], lead: 'place' },
@@ -200,7 +203,7 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     fs.mkdirSync(path.join(repo, 'records'), { recursive: true });
     r = run('init', '피카츄', '--dir', d7, '--plan', plan7, '--repos', repo); assert.equal(r.status, 0, r.stderr);
     const s7 = JSON.parse(fs.readFileSync(path.join(d7, 'settings.json'), 'utf8'));
-    assert.equal(s7.version, 4); assert.equal(s7.style, 'anime_25d_gloss', '기본 화풍 애니 2.5D 광택(2026-11-08)');
+    assert.equal(s7.version, 4); assert.equal(s7.style, 'anime_25d_gloss_r2', '기본 화풍 애니 2.5D 광택 · 2판(2026-11-29 — 그 전 anime_25d_gloss 2026-11-08)');
     assert.deepEqual(Object.keys(s7.slots), ['light', 'casual1', 'casual2', 'casual3', 'casual4', 'casual5', 'casual6', 'casual7', 'casual8', 'casual9', 'casual10']);
     const m = s7.slots.light.mecha, sil = CMT.silhouettes.find(x => x.key === m.set.silhouette);
     assert(sil && sil.key !== 'none' && Object.keys(m.set).length === 1, '큰 실루엣 하나만(부위 부품은 비운다)');
@@ -234,7 +237,7 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert.deepEqual(lu.storage.cards['피카츄'].mecha, m, '저장값에 mecha');
     assert.equal(ST.prompt(P, L, ST.initial(S, CT, CP, lu.storage.cards['피카츄'], tree1, pika, null, { C2, tree2 }).st, pika, appear, faces, tree1, tree2, CMT) + '\n', lt, '저장값 → 같은 지시문');
     const idx = fs.readFileSync(path.join(d7, 'INDEX.md'), 'utf8');
-    assert(idx.includes('| ⑪ | casual10 | ① 피카츄_light_anime_25d_gloss_f.webp |') && idx.includes('`피카츄_anime_25d_gloss_f_casual10.webp`') && !idx.includes('heavy-prompt'), '차례표 열한 자리');
+    assert(idx.includes('| ⑪ | casual10 | ① 피카츄_light_anime_25d_gloss_r2_f.webp |') && idx.includes('`피카츄_anime_25d_gloss_r2_f_casual10.webp`') && !idx.includes('heavy-prompt'), '차례표 열한 자리');
     for (let n = 1; n <= 9; n++) assert(fs.existsSync(path.join(d7, 'casual' + n + '-prompt.txt')), 'casual' + n);
     /* ① GPT 임의 설계 주문(2026-11-11 — 삼국지 · 원소처럼 ① 네 장: 우리 설계 둘 + 임의 설계 둘, 멈추고 묻기) */
     const lf = fs.readFileSync(path.join(d7, 'light-free.txt'), 'utf8'), pikaSil = CMT.types.electric.silhouette.map(k => CMT.silhouettes.find(x => x.key === k).en);
@@ -246,7 +249,7 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert(/^Hair: \[HAIRSTYLE: …\]\.$/m.test(lfTpl) && /\[ARMOR SILHOUETTE: …\]/.test(lfTpl) && /^Design idea: …$/m.test(lfTpl) && /^Setting detail: …$/m.test(lfTpl) && /^Type effects: \[TYPE EFFECTS: …\]$/m.test(lfTpl), '① 임의 설계 — 칸 다섯');
     const pkFx = (lt.match(/^Type effects: (.*)$/m) || [])[1] || '';
     assert(pkFx && lfHead.includes('Choose from ours — type effects') && pkFx.split(/(?<=\.) (?=[A-Z])/).every(x => lfHead.includes(x)) && !/Type effects line/.test(lfHead), '① 임의 설계 — 타입 효과는 우리 표의 손 · 몸 · 주변 문장에서(우리 것도 목록에)');
-    /* 2026-11-29 세계컷 여섯 장 — 머리색 칸(B7, 그 종의 색 목록) · 얼굴 칸 아홉(B8 광대 · 눈매 디테일) · 체형은 우리 것 빼고(B9). 피카츄는 그림이 있어 2안이 없다 */
+    /* 2026-11-29 세계컷 여섯 장 — 머리색 칸(B7, 그 종의 색 목록) · 얼굴 칸 아홉(B8 광대 · 눈매 디테일) · 체형은 우리 것 빼고(B9). 피카츄는 2안이 없다(위 설계표 사본) */
     const PK = require(TOOL), pkX = PK.freeExtra(PK.data(), pika, null), pkHcols = P.hairColourChoices(pkX.colours, '');
     const tplRest = lfTpl.split('\n').filter(l => !/^Face|^Impression|\[HAIRSTYLE|\[HAIR COLOUR|\[ARMOR SILHOUETTE|\[TYPE EFFECTS|\[BODY TYPE|^Design idea: …$|^Setting detail: …$/.test(l));
     assert.deepEqual(tplRest, lt.replace(/\n$/, '').split('\n').filter(l => !/^Face|^Impression|^Hair: |^Hair color: |^Silhouette: |^Type effects: |^body type: /.test(l)), '① 임의 설계 — 칸 밖은 우리 지시문 그대로');
