@@ -11,6 +11,15 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-11-30 · claude · 설계 확장 스킬 · 1안 대조 도구 · GPT 막기
+- 사용자 「gpt 에 작업을 맡길 때나 지금 같은 반복적인 작업을 할 때, 우리 공방에 skill 을 만들어서 넣어놓으면 더 작업에 수월한게 있을까?」 → 「추천대로 1, 2랑 GPT 막기 먼저 만들어줘」 · 「응 일상컷 문구는 고칠 수 있게 풀어줘」.
+- tools/prompt-snapshot.cjs(새) — save: 1,025종 × 화풍 여덟 × ① 1안 · 2안 × 노출 셋(world) · 이어가기 폼 다섯(form) · GPT 설계 주문(gpt) · 일상 견본 21종 × 고정 씨앗 열 장 + 90번(casual)을 생성기와 같은 길(prompt-pack stateOf · ST.prompt · buildFree)로 뽑아 {열쇠: sha256} + 그린 종(어느 판 · 새 판) + 견본 글. diff: 그린/안 그린 × 안 × 종류 묶음 수 · 바뀐 열쇠 · 줄 차이 · --expect-none. 전부 열쇠 131,431 · 약 40초 · 16.6 MB. 어제(acf7e7e) → 오늘 대조: 그린 종 1안 바뀜 0(세계컷 확장 기록과 같다). 막힌 열쇠 하나 — 마기아나 90번(표의 left 손이 버전2 트리에 안 맞는다, 일상 표 몫)
+- tools/prompt-pack.cjs — figureOf · extras 를 내보낸다(대조 도구가 init 과 같은 체형 글을 쓰게)
+- .claude/skills/design-expand/SKILL.md(새) — 설계 넓히기 차례(core → pkm 표 · 메카 표 · face-design.py → save before → 1안은 그림 없는 종만 · 2안은 새 판에 안 그린 종 → diff --drawn --variant 1 --expect-none → 바꾼 것만 검사 → ?v= · PATCH · 커밋)와 오늘 함정
+- tools/guard-check.cjs(새) · .github/workflows/guard.yml(새) — GPT 막기: 기준점 뒤 커밋 가운데 작성자가 Claude · github-actions[bot] 이 아니고 [allow-text] 도 없는 커밋이 지킨 파일(설계표 · 설계표 문서 · 메카 표 · 화풍 · 원작 외형 · 가드 자신)이나 lib/prompt-spec.js 의 세계컷 칸(얼굴 · 머리 · 체형 낱말 · 화풍 글 · 메카 폼 · 칸 꼴 · GPT 칸 채우기 · PROMPT_LINES 세계 줄 · core 블록)을 바꾸면 그 칸만 커밋 앞 글로 되돌려 github-actions[bot] 커밋(Guard-Reverted 줄로 두 번 안 되돌림). 일상 칸 · 일상 자료 · 직업컷 자세 · 그림 등록은 그대로. push 마다 + 매시(그림 등록 push 는 [skip actions] 라 안 깨우므로). 이력 대조 — 일상컷 커밋 열 개는 지킨 칸 0, 세계컷 커밋 셋은 걸린다. 로컬 검사 `node tools/guard-check.cjs`
+- AGENTS.md — 「GPT 세션이 손대면 안 되는 파일 · 칸」 절 · 검사 두 줄. IMAGE_RULES.md — 머리에 한 줄
+- tests/prompt-snapshot.cjs(새) · tests/guard.cjs(새)
+
 ## 2026-11-29 · claude · 일상컷 확장 — 사건 다듬기 · 사건 · 갈래 · 색 · 무늬 · 옷 결
 - 사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? 지금 다른 세션에서 사건을 추가했더니, 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아. 그리고 갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아.」 → (제안 1 ~ 5) → 「1~5 다 해줘.」 — 포켓몬 · 원소 · 삼국지 · 도시 네 공방 같은 글(공통 몫은 한 번 써서 같은 손으로 넣었다).
 - data/casual-tree-v2.json — 사건 121 → 173: 종류 9 → 15(설렘 · 로맨스 — 상대는 손 · 어깨만 · 장난 · 몰래 · 요리 · 손재주 실패 · 고장 · 길 잃음 · 계절 행사 — 종교 의식 없이 · 일하다 생긴 일 — 일터 k_work 만), 공통 사건 +52(옛 종류 20 · 새 종류 32, 한 장면에서 보이는 순간 · 오늘의 기계 없이), 틀 12 → 20(얼굴 숨기기 · 몰래 맛보기 · 부서짐 · 손재주 실패 · 수줍게 건네기 · 계절 선물 포장 · 일하다 보여 주기 · 갑자기 안 됨).

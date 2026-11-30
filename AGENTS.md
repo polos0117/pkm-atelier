@@ -17,6 +17,15 @@
 | `docs/HOME_CAPSULE_PLAN.md` | 집 화면 정비 캡슐 줄 — 작업 계획서(gpt 가 맡음) |
 | `docs/PATCH.md` | 무엇을 고쳤나 — 고친 쪽이 직접 적는다 (아래 규칙 5) |
 
+## GPT 세션이 손대면 안 되는 파일 · 칸
+
+(2026-11-30 — GPT 세션이 지시문 글을 잘못 고친 일이 있어서.) 세계컷(① 경장) 글 원본 · 설계 자료는 **Claude 세션만** 고친다. 작성자가 `Claude` · `github-actions[bot]` 이 아닌 커밋(GPT 세션 · 사용자 이름 `polos0117`)이 아래를 바꾸면 워크플로 `.github/workflows/guard.yml` 이 **그 칸만** 커밋 앞 글로 되돌리고 `가드: GPT 세션이 바꾼 글 원본을 되돌림 — …` 커밋을 남긴다(push 마다 · 매시).
+- 파일 통째: `data/face-design.json` · `docs/CHARACTER_FACE_DESIGNS.md` · `data/concept-mecha.json` · `data/style.json` · `data/source-appearance.json` · `data/source-appearance-corrections.json` · 가드 자신(`tools/guard-check.cjs` · `.github/workflows/guard.yml`)
+- `lib/prompt-spec.js` 의 칸(파일 통째가 아니다): 얼굴 · 머리 · 체형 낱말(`PARAM_DEFS` · `PARAM_GUIDES` · `VOCAB_EN` · `HAIR_BOLD_ROWS` · `BODY_V11_ROWS` · `FACE_*` · `IMPRESSION_*` …), 화풍 글(`ART_STYLES` · `*_STYLE_CORES` · `DEFAULT_STYLE`), 메카 폼 · 칸 꼴 · ① GPT 칸 채우기 주문(`FORM_LINES` · `SECTIONS` · `FREE_DESIGN` …), `PROMPT_LINES` 의 세계컷 줄(`face` · `hair` · `impression` · `anatomy` · `createOutput` …), core:vN 블록. 정확한 목록은 `tools/guard-check.cjs` 의 `SEGMENTED.protect`.
+- **GPT 가 고쳐도 되는 것**: 일상컷 코드 · 자료(`data/casual-own.json` 직업컷 자세 · `data/casual-tree*.json` · `lib/casual-*.js` …), 그림 등록(`data/img.json` · `data/casual-index.json`), 그리고 `lib/prompt-spec.js` 의 일상 · 장면 칸(`SITUATIONS` · `OUTFIT_COLORS` · `FREE_SCENE` · `PROMPT_LINES.casual*` · `POSE_GUIDES` … — `SEGMENTED.open`). 한 커밋이 일상 칸과 지킨 칸을 같이 고쳤으면 지킨 칸만 되돌아간다.
+- GPT 는 push 전에 `node tools/guard-check.cjs` (기본 `origin/main` ↔ 작업 폴더)로 본다 — 1 로 끝나면 찍힌 파일을 되돌린다. 세계컷 글 · 설계를 고칠 일이면 사용자에게 **Claude 세션에 맡겨 달라고** 한다.
+- 사용자가 손으로 고친 커밋은 메시지에 `[allow-text]` 를 넣으면 지나간다. Claude 세션은 늘 `git -c user.name=Claude -c user.email=noreply@anthropic.com commit` 으로 커밋한다(사용자 이름으로 커밋하면 가드가 되돌린다). `lib/prompt-spec.js` 에 새 칸(`const`) · `PROMPT_LINES` 새 열쇠를 더하면 `SEGMENTED` 의 protect · open 에도 적는다 — `node tests/guard.cjs` 가 본다.
+
 ## 지켜야 할 것 여섯
 
 ### 1. 화면에 말을 적지 않는다
@@ -144,6 +153,8 @@ python3 tests/casual-tree-v2.py  # 버전2 검사기가 pkm 몫을 거는지
 node tests/casual-tree-v2.cjs    # 버전2 거르기 모듈 × pkm 표 — 검사기와 같은 길, 랜덤(카드 세대) · 포켓몬 세계 장소 · 칸 바꾸기 뒤 걸리는 칸 없음
 node tests/prompt-casual-v2.cjs  # 버전2 일상컷 지시문 — 추천 × 장소 · 랜덤마다 버전1 줄 없음 · 역할 · 동료 · 첫 등장의 해 · 1400 낱말(2026-11-11) · 자유 장면(갈래 · 상황 자유 · 장면 자유) · 버전1 기록은 버전1 지시문 · 게임 코스프레(이름 · 1회차 「…」 · 2회차 · 코스프레 OUTPUT · WARDROBE) · 옷 색 줄은 구체 색 하나(shade — 옛 장면은 결정적)
 node tests/prompt-pack.cjs       # 지시문 묶음 — ① 세계컷 여섯 장(1안 light-prompt · 2안 light-prompt2 · GPT 주문은 둘 다와 다르게 — 2026-11-29 · 의상 디테일 칸 [COSTUME DETAILS] 검사) · init·build 열한 자리(① + 일상 열 — 2026-11-11, version 3 열 · version 2 여덟 자리 그대로, ① 메카 자동)와 아홉 자리(--legacy) · 저장값 = 생성기 상태 · 일상 계획 값·사유 · 장부가 읽음 · 틀린 칸 · 게임 코스프레 1회차 칸 + <자리>-again-prompt.txt
+node tests/prompt-snapshot.cjs   # 1안 대조 도구(tools/prompt-snapshot.cjs, 2026-11-30) — 두 번 save → diff 0 · 설계표 사본에서 한 종만 바꾸면 그 종만 · --expect-none(약 25초). 설계를 넓힐 땐 save before → 고침 → save after → diff --drawn --variant 1 --expect-none(.claude/skills/design-expand)
+node tests/guard.cjs             # GPT 막기(tools/guard-check.cjs · guard.yml) — 임시 저장소: polos0117 의 지킨 칸 → 되돌림 · Claude · 워크플로 · [allow-text] · 직업컷 자세 · 그림 등록 → 그대로 · 일상 칸 + 얼굴 줄 같은 커밋 → 얼굴 줄만 · 칸이 다 protect · open 으로 나뉘었나
 node tests/concept-mecha.cjs     # 메카 옵션 표 — 부품 표 열쇠 · 실루엣 owns · 자동 · 직접 고르기 · 겹치는 칸 · 배치 실루엣 안 겹침 · 옵션 줄 자리 · 실루엣 27 · 타입 추천 여섯 · 1안 잠금(lock — 넓히기 전과 같은 실루엣) · 의상 디테일(fits · MECHA DETAILS 줄)(docs/CONCEPT_MECHA.md, 명령줄 도구는 2026-11-08 지웠다)
 ESM_DIR=<node_modules> CHROMIUM_PATH=<chrome> node tests/concept-mecha-screen.cjs  # 새 인물 만들기의 메카 옵션(기본 없음 = 그대로 · 실루엣 칸 막힘 · MECHA SILHOUETTE / TYPE EFFECTS 줄 · 두 타입 · 새로고침 · 이어가기 · 일상컷 · 폰)
 node tests/prompt-pack-screen.cjs # 지시문 묶음 = 생성기 화면 — 여덟 자리 · 아홉 자리 글자 하나 다르지 않다(브라우저)
