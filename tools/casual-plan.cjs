@@ -66,8 +66,8 @@ function hairOf(cardRow, faces) {   /* faces — 설계표 faces(검사가 고�
   const d = f && ST.designOf(f, ST.pickOf(f, 'light'));
   return (d && d.hair_color) || undefined;
 }
-/* types — 캐릭터 타입 사건(2026-11-29, 표 events[].types)이 그 타입 캐릭터에게만 가게 */
-const subjectOf = (cardRow, faces) => Object.assign({ gen: cardRow.gen, color: cardRow.color, types: [cardRow.element, cardRow.element2].filter(Boolean) }, hairOf(cardRow, faces) ? { hair: hairOf(cardRow, faces) } : {});
+/* types — 캐릭터 타입 사건(2026-11-29, 표 events[].types)이 그 타입 캐릭터에게만 가게 · traits — 종 특징 사건(2026-11-30, 표 event_traits — 생김새 · 알 그룹 · 키 · 몸무게 · 능력치 · 도감 글) */
+const subjectOf = (cardRow, faces) => Object.assign({ gen: cardRow.gen, color: cardRow.color, types: [cardRow.element, cardRow.element2].filter(Boolean), traits: P.traitsOf(TREE2, cardRow) }, hairOf(cardRow, faces) ? { hair: hairOf(cardRow, faces) } : {});
 
 function args(argv) {
   const o = { v2: true, cards: [], avoid: [], refill: [], keep: {}, repos: ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'].map(n => path.join(ROOT, '..', n)) };   // [1] 이 장부·예약 자리

@@ -15,6 +15,7 @@ const S = c.window.AtelierSpec;
 const tree = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-tree-v2.json'), 'utf8'));
 const t = C2.make(tree2, tree), subject = { gen: 1 };
 const EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key);
+let TRN = {};
 
 /* 1. 표 */
 {
@@ -52,9 +53,39 @@ const EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key);
   /* 캐릭터 타입 사건(types, 2026-11-29 「케릭터 특징에서도 넣어줘」) — 열여덟 타입마다 둘 이상, 그 타입 캐릭터에게만 */
   const TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
   for (const r of EV) for (const ty of r.types || []) assert(TYPES.includes(ty), '사건 ' + r.key + ' 타입 ' + ty);
-  for (const ty of TYPES) assert(EV.filter(r => (r.types || []).includes(ty)).length >= 2, '타입 ' + ty + ' 사건');
+  for (const ty of TYPES) assert(EV.filter(r => (r.types || []).includes(ty)).length >= 4, '타입 ' + ty + ' 사건 넷 이상(2026-11-30 — 둘 · 셋에서 넷 · 다섯으로)');
   { const r = EV.find(x => x.types), cc = { place: 'street_park', era: 'now', ofam: 'everyday', frame: 'environmental', weather: '', time: '' };
     assert(!P.eventOk(t, cc, r) && !P.eventOk(t, cc, r, { types: ['__'] }), '타입이 다르면 타입 사건 안 됨'); }
+  /* 종 특징 사건(traits, 2026-11-30 「인물 · 세계 사건」) — 특징 표(event_traits) · 그 특징이 있는 종에게만 · 카드에서 읽기 */
+  { const TR = tree2.event_traits, trk = TR.map(x => x.key), cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/card.json'), 'utf8')).cards.character;
+    const RULE = ['key', 'ko', 'shape', 'egg', 'h_max', 'h_min', 'w_min', 'w_max', 'top', 'rare', 'rx', 'nos'], shapes = new Set(cards.map(c => c.shape)), eggs = new Set(cards.flatMap(c => c.egg || []));
+    assert.equal(new Set(trk).size, trk.length, '특징 열쇠가 겹친다');
+    for (const x of TR) {
+      assert(x.ko && HAN.test(x.ko) && Object.keys(x).every(k => RULE.includes(k)) && Object.keys(x).length > 2, '특징 ' + x.key + ' 규칙');
+      for (const v of x.shape || []) assert(shapes.has(v), '특징 ' + x.key + ' 생김새 ' + v);
+      for (const v of x.egg || []) assert(eggs.has(v), '특징 ' + x.key + ' 알 그룹 ' + v);
+      assert(!x.top || ['hp', 'attack', 'defense', 'spatk', 'spdef', 'speed'].includes(x.top), '특징 ' + x.key + ' 능력치');
+      const n = cards.filter(c => P.traitsOf(tree2, c).includes(x.key)).length;
+      assert(n >= 5, '특징 ' + x.key + ' 이 있는 종 ' + n);
+      assert(EV.some(r => (r.traits || []).includes(x.key)), '특징 ' + x.key + ' 의 사건');
+    }
+    for (const r of EV) { for (const k of r.traits || []) assert(trk.includes(k), '사건 ' + r.key + ' 특징 ' + k); assert(!(r.traits && r.types), '사건 ' + r.key + ' — 타입 · 특징을 같이 걸지 않는다'); }
+    const named = n => cards.find(c => c.name === n);
+    for (const [n, k] of [['잠만보', 'sleepy'], ['잠만보', 'hungry'], ['잠만보', 'heavy'], ['푸린', 'singer'], ['메타몽', 'mimic'], ['피카츄', 'tiny']]) assert(P.traitsOf(tree2, named(n)).includes(k), n + ' 특징 ' + k);
+    assert.deepEqual(P.traitsOf(tree2, null), []);
+    assert(cards.filter(c => P.traitsOf(tree2, c).length).length / cards.length > 0.9, '종 대부분에 특징이 하나는');
+    /* 걸림 — 특징이 없거나 다르면 안 되고, 맞으면 어딘가에서 된다(새 사건 모두 — 장소 특징 · 옷 특징 조건까지) */
+    const OFAMS = tree.outfits.map(f => f.key), allP = C2.allPlaces(t).filter(p => tree2.places[p.key]);
+    const where = (r, sub) => allP.some(p => (p.eras || ['now']).some(era => OFAMS.some(ofam => ['environmental', 'full_body'].some(frame => P.eventOk(t, { place: p.key, era, ofam, frame, weather: '', time: '' }, r, sub)))));
+    for (const r of EV.filter(x => x.traits || x.types)) {
+      const sub = { gen: 1, types: r.types || [], traits: r.traits || [] };
+      assert(where(r, sub), '캐릭터 사건 ' + r.key + ' 이 맞는 캐릭터에게 되는 자리가 없다');
+      assert(!where(r, { gen: 1, types: r.types ? [] : TYPES, traits: r.traits ? trk.filter(k => !r.traits.includes(k)) : [] }), '캐릭터 사건 ' + r.key + ' 이 안 맞는 캐릭터에게 된다');
+    }
+    const tc = P.eventCands(t, { place: 'street_park', era: 'now', ofam: 'everyday', frame: 'environmental', weather: '', time: '' }, () => 0.3, { gen: 1, types: [], traits: [] });
+    assert(!tc.some(r => r.traits || r.types), 'eventCands — 특징 · 타입이 없는 캐릭터엔 캐릭터 사건 없음');
+    TRN = { traits: TR.length, events: EV.filter(r => r.traits).length, types: EV.filter(r => r.types).length };
+  }
   assert.equal(P.eventRowOf(tree2, 'nope.cup'), null); assert.equal(P.eventRowOf(tree2, TP[0].key + '.nope'), null);
   /* 장소마다 고를 사건 — 넓은 컷 기준. 사건이 하나도 없는 장소는 없고, 셋 이상인 곳이 대부분 */
   const here = C2.allPlaces(t).filter(p => tree2.places[p.key]).map(p => EV.filter(r => P.eventOk(t, { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', weather: '', time: '' }, r)).length);
@@ -83,17 +114,19 @@ function planOne(entries, card, opts = {}) {
 }
 const kindOf = x => P.eventKind(t, x), row = k => P.eventRowOf(tree2, k);
 const entries = [], N = 12, seen = [], planned = [], totals = [];
-let repeats = 0, reqN = 0, tplN = 0, ofN = 0, tyN = 0;
+let repeats = 0, reqN = 0, tplN = 0, ofN = 0, tyN = 0, trN = 0; const charSets = [];
 let firstPlan = null;
 for (let i = 0; i < N; i++) {
-  const sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]] };
+  const TRK = tree2.event_traits.map(x => x.key), sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]], traits: [TRK[i % TRK.length], TRK[(i * 5 + 3) % TRK.length], TRK[(i * 11 + 7) % TRK.length]] };
   const card = 'E' + i, { p, pl } = planOne(entries, card, { subject: sub }), cuts = p.cuts, w = card + ' ';
   if (!firstPlan) firstPlan = pl;
   assert.equal(cuts.length, 10, w + '열 장');
   const ev = cuts.filter(x => x.event), fk = cuts.filter(x => x.evkind);
   assert(ev.length <= P.EVENT_N, w + '계획 장면 사건은 ' + P.EVENT_N + '장까지');
   assert(ev.filter(x => P.isRequired(tree, x)).length <= P.REQ_EVENT_MAX, w + '필수 갈래 컷의 사건은 ' + P.REQ_EVENT_MAX + '장까지');
-  assert(ev.filter(x => (row(x.event) || {}).types).length <= P.TYPE_EVENT_MAX, w + '타입 사건은 ' + P.TYPE_EVENT_MAX + '장까지');
+  assert(ev.filter(x => P.isCharEvent(row(x.event))).length <= P.TYPE_EVENT_MAX, w + '캐릭터 사건(타입 · 특징)은 ' + P.TYPE_EVENT_MAX + '장까지');
+  assert(ev.filter(x => (row(x.event) || {}).traits).length <= P.TRAIT_EVENT_MAX, w + '종 특징 사건은 ' + P.TRAIT_EVENT_MAX + '장까지');
+  charSets.push(ev.filter(x => P.isCharEvent(row(x.event))).map(x => x.event).sort().join('+'));
   totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
   for (const x of ev) {
     const r = row(x.event);
@@ -102,7 +135,8 @@ for (let i = 0; i < N; i++) {
     assert(P.EVENT_FRAMES.includes(x.frame), w + x.cut + '번 사건 컷은 넓은 프레이밍 — ' + x.frame);
     assert(!x.situ && !x.moment && !x.sfree && !x.xfree && !x.cosplay && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 코스튬과 안 겹친다');
     assert(!r.types || r.types.some(ty => sub.types.includes(ty)), w + x.cut + '번 타입 사건은 그 타입 캐릭터에게만 — ' + x.event + ' ' + sub.types);
-    if (r.types) tyN++;
+    assert(!r.traits || r.traits.some(k => sub.traits.includes(k)), w + x.cut + '번 종 특징 사건은 그 특징이 있는 캐릭터에게만 — ' + x.event + ' ' + sub.traits);
+    if (r.types) tyN++; if (r.traits) trN++;
     assert(P.eventOk(t, x, r, sub), w + x.cut + '번 그 장소 · 날씨 · 시간대에 되는 사건 — ' + x.event + ' @ ' + x.place + ' ' + (x.weather || '-') + ' ' + (x.time || '-'));
     assert(!x.expr || r.exprs.includes(x.expr), w + x.cut + '번 표정은 사건의 exprs 에서(없으면 빈 칸) — ' + x.expr);
     assert.equal(x.axes.action_level, 'mostly active', w + x.cut + '번 사건 컷은 움직이는 컷');
@@ -122,6 +156,8 @@ for (let i = 0; i < N; i++) {
 assert(planned.reduce((a, b) => a + b, 0) / N >= 2.5 && Math.max(...planned) <= 4, '계획 장면 사건이 캐릭터마다 평균 2.5장 이상 · 넷까지 — ' + planned);
 assert(totals.every(n => n <= 6) && totals.filter(n => n >= 4).length >= N - 2, '사건 컷(자유 장면 종류 포함)은 4 ~ 6장 — ' + totals);
 assert(tyN >= N / 2, '캐릭터 타입 사건이 캐릭터 둘에 하나는 — ' + tyN);
+assert(trN >= N / 3, '종 특징 사건이 캐릭터 셋에 하나는 — ' + trN);
+assert(new Set(charSets.filter(Boolean)).size >= charSets.filter(Boolean).length - 1, '캐릭터 사건이 묶음마다 다르다 — ' + charSets.join(' · '));
 assert(reqN >= N && tplN >= 3 && ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
 assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
 /* 피할 값 — 사건 · 종류 */
@@ -175,4 +211,4 @@ assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건�
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ') · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문)');
