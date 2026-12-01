@@ -401,7 +401,7 @@
      "base": "pw_town",
      "place": "a quiet residential street — a delivery bicycle with a front basket, mailboxes, a stack of boxes at a doorstep and a stone wall",
      "activity": "she is a courier checking the address label on a small parcel in her hand",
-     "preset": "pocket_look",
+     "preset": "raise_chest",
      "outfit": {
       "bold": "a parcel courier look fitted to her body — a fitted short-sleeved courier jacket zipped low over a short skort with sneakers, bare legs, a feather-shaped pin on her cap",
       "moderate": "a parcel courier look — a short-sleeved courier polo and knee-length culottes with sneakers, a feather-shaped pin on her cap",
