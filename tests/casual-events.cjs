@@ -102,6 +102,11 @@ let TRN = {};
     assert(!r.frames.includes('face_close') || r.frames.includes('chest_up'), w + ' — 얼굴 클로즈업은 가까운 줄에만');
     assert(r.not_cosplay === undefined || r.not_cosplay === true, '사건 ' + r.key + ' not_cosplay');
   }
+  /* 표정(2026-12-01 사용자 「눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」) — 사건 · 틀 글에 웃음 터뜨리기 · 비명 · 입 벌림 · 눈 감기 없음, exprs 에 laughing 없음 */
+  const LOUD = /laugh|giggl|shriek|scream|squeal|gasp|yell|mouth (wide|open)|eyes (squeezed|shut|closed)|jaw drop/i;
+  for (const r of ROWS) assert(!LOUD.test(r.en + ' ' + (r.world || '')) && !(r.exprs || []).includes('laughing'), '사건 ' + r.key + ' — 과한 표정 글 · laughing');
+  /* 포켓몬 코스튬 사건(act_pokecos — 계열 기본값) */
+  assert(tree2.outfit_features.defaults.pokemon_costume.includes('act_pokecos') && EV.filter(r => [].concat(r.outfit || []).includes('act_pokecos')).length >= 5, '포켓몬 코스튬 사건 다섯');
   const closeRows = ROWS.filter(r => r.frames.includes('chest_up'));
   assert(closeRows.length / ROWS.length >= 0.3 && closeRows.length / ROWS.length <= 0.5, '가까운 사건 30 ~ 50% — ' + closeRows.length + ' / ' + ROWS.length);
   assert(new RegExp(tree2.cosplay_event_prop_skip, 'i').test('a masquerade mask on a stick') && !new RegExp(tree2.cosplay_event_prop_skip, 'i').test('a cup'), '코스프레 컷에 안 쓰는 소품 꼴');
@@ -131,8 +136,12 @@ function planOne(entries, card, opts = {}) {
 }
 const kindOf = x => P.eventKind(t, x), row = k => P.eventRowOf(tree2, k);
 const entries = [], N = 12, seen = [], planned = [], totals = [];
-let repeats = 0, reqN = 0, tplN = 0, ofN = 0, tyN = 0, trN = 0; const charSets = [];
-let closeN = 0, sets2 = 0, mixN = 0, cosN = 0, cosEv = 0, situN = 0, situMo = 0;   /* 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30) */
+let repeats = 0, reqN = 0, tplN = 0, ofN = 0, tyN = 0, trN = 0, cosEvN = 0; const charSets = [];
+let closeN = 0, sets2 = 0, mixN = 0, cosN = 0, cosEv = 0, situN = 0, situMo = 0;
+/* 옷 활동 특징 사건(2026-12-01 — 사용자의 큰 주문 「세부 의상별 사건과 행동」): 옷에 맞는 특징 사건(act_*, 코스튬 · 캐릭터 사건 빼고)이 되는 사건 컷 가운데 그 사건을 고른 몫 */
+const TAGGED = EV.filter(r => [].concat(r.outfit || []).some(y => /^act_/.test(y)) && !(r.outfit || []).includes('act_pokecos') && !P.isCharEvent(r));
+const tagCan = (x, sub) => TAGGED.some(r => P.EVENT_FRAMES.concat([x.frame]).some(f => P.eventOk(t, Object.assign({}, x, { frame: f, weather: '', time: '' }), r, sub)));
+let tagN = 0, tagHit = 0;   /* 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30) */
 let firstPlan = null;
 for (let i = 0; i < N; i++) {
   const TRK = tree2.event_traits.map(x => x.key), sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]], traits: [TRK[i % TRK.length], TRK[(i * 5 + 3) % TRK.length], TRK[(i * 11 + 7) % TRK.length]] };
@@ -153,6 +162,7 @@ for (let i = 0; i < N; i++) {
   assert(ev.some(x => P.isCharEvent(row(x.event))) && p.why.charEvent === true, w + '캐릭터 사건은 묶음마다 한 장 이상(2026-11-30 인물 사건 필수)');
   assert(ev.filter(x => (row(x.event) || {}).traits).length <= P.TRAIT_EVENT_MAX, w + '종 특징 사건은 ' + P.TRAIT_EVENT_MAX + '장까지');
   charSets.push(ev.filter(x => P.isCharEvent(row(x.event))).map(x => x.event).sort().join('+'));
+  for (const x of ev) if (x.ofam !== 'pokemon_costume' && tagCan(x, sub)) { tagN++; if ([].concat((row(x.event) || {}).outfit || []).some(y => /^act_/.test(y))) tagHit++; }
   totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
   for (const x of ev) {
     const r = row(x.event);
@@ -160,7 +170,10 @@ for (let i = 0; i < N; i++) {
     if (x.ofam !== GC || !x.cosplay) assert(x.ofam !== GC, w + x.cut + '번 코스프레 컷의 cosplay 칸');
     assert(!r.ofams || r.ofams.includes(x.ofam), w + x.cut + '번 필수 갈래 사건은 그 옷 갈래 컷에만');
     assert(r.frames.includes(x.frame), w + x.cut + '번 사건 컷의 프레이밍은 그 사건의 frames 안 — ' + x.frame + ' ' + x.event);
-    assert(!x.situ && !x.moment && !x.sfree && !x.xfree && x.ofam !== 'pokemon_costume' && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면 · 포켓몬 코스튬과 안 겹친다');
+    assert(!x.situ && !x.moment && !x.sfree && !x.xfree && !x.evkind, w + x.cut + '번 사건은 상황 노출 · 순간 · 자유 장면과 안 겹친다');
+    /* 포켓몬 코스튬 컷(2026-12-01)엔 코스튬 특징(act_pokecos) 사건만, 그 사건은 코스튬 컷에만 */
+    assert((x.ofam === 'pokemon_costume') === [].concat(r.outfit || []).includes('act_pokecos'), w + x.cut + '번 포켓몬 코스튬 컷엔 코스튬 특징 사건만 — ' + x.event);
+    if (x.ofam === 'pokemon_costume') cosEvN++;
     if (x.ofam === GC) assert(!r.not_cosplay && !(r.prop && new RegExp(tree2.cosplay_event_prop_skip, 'i').test((tree2.props.find(q => q.key === r.prop) || {}).en || '')), w + x.cut + '번 게임 코스프레 컷엔 옷을 덮거나 바꾸는 사건 · 다른 게임 물건 소품 없음 — ' + x.event);
     assert(!r.types || r.types.some(ty => sub.types.includes(ty)), w + x.cut + '번 타입 사건은 그 타입 캐릭터에게만 — ' + x.event + ' ' + sub.types);
     assert(!r.traits || r.traits.some(k => sub.traits.includes(k)), w + x.cut + '번 종 특징 사건은 그 특징이 있는 캐릭터에게만 — ' + x.event + ' ' + sub.traits);
@@ -188,6 +201,7 @@ assert(trN >= N / 3, '종 특징 사건이 캐릭터 셋에 하나는 — ' + tr
 assert(new Set(charSets.filter(Boolean)).size >= charSets.filter(Boolean).length - 1, '캐릭터 사건이 묶음마다 다르다 — ' + charSets.join(' · '));
 assert(reqN >= N && tplN >= 3 && ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
 assert(closeN >= N / 2 && mixN >= sets2 * 0.7, '거리 섞기 — 가까운 사건 ' + closeN + ' · 사건 둘 이상 ' + sets2 + ' 묶음 중 섞임 ' + mixN);
+assert(tagN >= 5 && tagHit / tagN >= 1 / 3, '옷 활동 특징 사건 — 맞는 특징 사건이 있는 사건 컷 ' + tagN + ' 가운데 ' + tagHit + '(셋에 하나 이상)');
 assert(cosEv >= 2 && cosEv < cosN, '게임 코스프레 컷 사건 ' + cosEv + ' / ' + cosN);
 assert(new Set(seen).size >= Math.min(seen.length, 20) && repeats <= 3, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length + ' · 바로 다시 나온 것 ' + repeats);
 /* 피할 값 — 사건 · 종류 */
@@ -333,4 +347,4 @@ const realMax = { situ: 0, situN: 0, free: 0 };
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN + ' · 실제 묶음 낱말(상황 + 순간 ' + realMax.situ + ' — ' + realMax.situN + '장 · 자유 장면 ' + realMax.free + ')');
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ' · 포켓몬 코스튬 ' + cosEvN + ' · 옷 특징 ' + tagHit + ' / ' + tagN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN + ' · 실제 묶음 낱말(상황 + 순간 ' + realMax.situ + ' — ' + realMax.situN + '장 · 자유 장면 ' + realMax.free + ')');

@@ -11,6 +11,17 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-01 · claude · 일상컷 사건 넓히기 — 의상 · 장소 · 표정
+- 사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」 → 「위에 적어준 추가 안에 다가 세부 의상별 사건과 행동 등도 추가해줘」 → 「이대로 진행해주고」
+- data/casual-tree-v2.json — 공통 몫(네 공방 같은 글): 공통 사건 · 틀 82줄 표정 다듬기, 새 사건 166(의상 계열 28 · 사건 적던 장소 15 · 고요 · 설렘 · 발견 · 얼굴 클로즈업 15 · 옷마다 109 — vending_alley 가 없어 pl_vending_two 하나 건너뜀), 옷 활동 특징 act_* 55가지(outfit_features defaults · add, 옷 418벌)
+- data/casual-tree-v2.json — pkm 자기 사건 59줄 다듬기(글 13칸 — 웃음 · 헉 · 눈 감기 → 입꼬리 · 눈이 조금 커짐, exprs 에서 laughing 빼고 laughing_open 은 작은 반응으로), 새 사건 16: 포켓몬 코스튬 다섯(act_pokecos — 꼬리 장식 문에 낌 · 귀 머리띠 · 거울 뒤태 · 진짜 같다는 말 · 장식 꿰매기), 첫 등장 무렵 다섯(인화 사진 · 스티커 사진 띠 · 종이 지도 · 손편지 우표 · 엉킨 이어폰 줄), 포켓몬 세계 안 여섯(회복 기계 소리 · 리본 훈장 · 풀숲 · 수족관 유리 · 가격표 · 배지)
+- lib/casual-plan.js — 4e: 포켓몬 코스튬 컷도 사건을 받는다(코스튬 특징 act_pokecos 사건만 — cosRow), 옷 활동 특징 사건 먼저(맞는 옷마다 특징 사건이 있으면 85% · 계열 특징만이면 60% — 묶음에 타입 사건이 없으면 타입 사건은 같이 후보, 고를 컷도 그런 컷을 먼저 · 첫 캐릭터 사건은 그런 컷이 아닌 컷부터 — 다른 공방 계획에서 옷마다 사건이 145장 중 1장뿐이라, 견본 36명: 맞는 컷 28 가운데 19). 묶음 규칙은 그대로
+- tests/casual-events.cjs — 사건 · 틀 글에 과한 표정 낱말 없음 · exprs 에 laughing 없음, 포켓몬 코스튬 컷엔 act_pokecos 사건만(그 사건은 코스튬 컷에만) · 다섯 줄, 옷 특징 사건이 되는 사건 컷의 셋에 하나 이상
+- tools/casual-tree-v2.py · tests/casual-expand.cjs — 옷 특징의 act_*(사건 전용)는 FEATURES 검사에서 뺀다
+- prompt.html — lib/casual-plan.js ?v=evx1
+- IMAGE_RULES.md · AGENTS.md — 옷마다 사건 · 옷 활동 특징 · 코스튬 컷 사건 · 표정 규칙
+- data/game-cosplay.json — 게임 코스프레 목록 sync — 페이트/그랜드 오더
+
 ## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
 - 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
 - lib/prompt-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈
