@@ -518,7 +518,7 @@ function build(o) {
 /* 실제로 넘긴 글 — 묶음 지시문과 글자 그대로인지(2026-11-03). 넘긴 글이 묶음과 다르면 그 그림은 묶음 지시문의 결과가 아니다 */
 function submitted(o) {
   /* light2 — 우리 2안(light-prompt2.txt, 2026-11-29 세계컷 여섯 장) */
-  if (!o.dir || !(SLOTS[o.slot] || SLOTS7[o.slot] || NINE[o.slot] || o.slot === 'light2') || !o.file) throw new Error('submitted --dir <작업 폴더> --slot <자리 | light2> --file <넘긴 글>');   /* SLOTS 가 SLOTS9 를 품는다 */
+  if (!o.dir || !(SLOTS11[o.slot] || SLOTS[o.slot] || SLOTS7[o.slot] || NINE[o.slot] || o.slot === 'light2') || !o.file) throw new Error('submitted --dir <작업 폴더> --slot <자리 | light2> --file <넘긴 글>');   /* SLOTS 가 SLOTS9 를 품는다 */
   const want = fs.readFileSync(path.join(o.dir, o.slot === 'light2' ? 'light-prompt2.txt' : o.slot + '-prompt.txt'), 'utf8'), got = fs.readFileSync(o.file, 'utf8');
   const out = path.join(o.dir, o.slot + '-submitted.txt');
   if (path.resolve(o.file) !== path.resolve(out)) fs.writeFileSync(out, got);

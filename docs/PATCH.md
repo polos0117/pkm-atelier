@@ -14,6 +14,8 @@
 ## 2026-12-01 · gpt · 피죤 직업컷 자세 수정
 - data/casual-own.json — 주머니가 없는 직업 의상에서 pocket_look 자세가 검사를 통과하지 못해, 계열 내 다른 자세와 겹치지 않는 raise_chest로 소포 확인 동작을 유지한다.
 
+- tools/prompt-pack.cjs — 열한 번째 일상컷도 submitted 원문·해시 기록을 남길 수 있도록 SLOTS11을 허용한다.
+
 ## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
 - 사용자 「A안으로 해줘」 · 「성인케릭터는 더 풀어줘」 · 「원작 그대로 재단을 모두에게 … 가끔」 · 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘.」 · 「그래 그렇게 해줘」(마이 · 블루 메리를 못 알아봄) — 코스프레 한 칸을 게임 / 애니 · 만화가 번갈아, 재단 스물넷, 수위 낮춤 캐릭터, 상징 소품 줄
 - data/game-cosplay.json · data/anime-cosplay.json — game-atelier 에서 sync 한 두 목록(게임: FGO 토오사카 린 modest · 에미야(아처) aka · 재단 스물넷 · text.modest · modest_text · 덮는 재단 en_adult / 애니 · 만화: 작품 35 · 캐릭터 203 · modest 27) — 여기서 고치지 않는다
