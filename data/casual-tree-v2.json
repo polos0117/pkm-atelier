@@ -22198,17 +22198,120 @@
    "pc_bodysuit": [
     "legwear"
    ],
+   "gc_mini_dress": [
+    "allure"
+   ],
    "gc_bodysuit": [
-    "legwear"
+    "legwear",
+    "allure",
+    "cleavage"
+   ],
+   "gc_crop_set": [
+    "allure"
+   ],
+   "gc_corset": [
+    "allure",
+    "cleavage"
+   ],
+   "gc_bikini": [
+    "allure",
+    "swimsuit",
+    "cleavage",
+    "strap"
+   ],
+   "gc_one_piece": [
+    "allure",
+    "swimsuit",
+    "cleavage"
    ],
    "gc_lingerie": [
-    "legwear"
+    "legwear",
+    "allure",
+    "cleavage",
+    "strap",
+    "undies"
    ],
    "gc_leotard": [
-    "legwear"
+    "legwear",
+    "allure"
    ],
    "gc_slit_gown": [
-    "legwear"
+    "legwear",
+    "allure",
+    "heels"
+   ],
+   "gc_idol": [
+    "allure"
+   ],
+   "gc_knit": [
+    "allure"
+   ],
+   "gc_micro_bikini": [
+    "allure",
+    "swimsuit",
+    "cleavage",
+    "strap"
+   ],
+   "gc_sheer_robe": [
+    "allure",
+    "cleavage",
+    "undies",
+    "strap"
+   ],
+   "gc_cutout_dress": [
+    "allure"
+   ],
+   "gc_backless": [
+    "allure",
+    "heels"
+   ],
+   "gc_latex": [
+    "allure",
+    "cleavage",
+    "heels"
+   ],
+   "gc_bunny": [
+    "allure",
+    "legwear",
+    "heels",
+    "cleavage"
+   ],
+   "gc_faithful": [
+    "allure"
+   ],
+   "gc_street": [
+    "allure",
+    "pocket"
+   ],
+   "gc_winter": [
+    "allure"
+   ],
+   "gc_festival": [
+    "allure"
+   ],
+   "gc_formal": [
+    "allure",
+    "heels",
+    "cleavage"
+   ],
+   "gc_sporty": [
+    "allure",
+    "sportswear"
+   ],
+   "gc_swim": [
+    "allure",
+    "swimsuit",
+    "cleavage",
+    "strap"
+   ],
+   "gc_modest_sporty": [
+    "sportswear"
+   ],
+   "gc_modest_swim": [
+    "swimsuit"
+   ],
+   "gc_modest_street": [
+    "pocket"
    ],
    "aerobics_80s": [
     "legwear",

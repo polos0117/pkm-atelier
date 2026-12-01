@@ -149,7 +149,23 @@ assert.equal(r.status, 0, r.stderr);
 const text = fs.readFileSync(out, 'utf8');
 assert.equal(text.trim().split('\n').length, 1, '한 줄');
 assert.equal(JSON.parse(text).rows.length, 14);
+/* 애니 · 만화 코스프레(2026-12-01) — 실제 표(X.tables — 게임 + 애니 목록)로: 작품 · 캐릭터 한글은 애니 목록에서, 수위 낮춤 옷(gc_modest_<재단>)도 재단 한글, 옛 게임 기록(source 없음)은 그대로 */
+{
+  const T0 = X.tables(ROOT), AN = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'anime-cosplay.json'), 'utf8'));
+  const w = AN.games.find((g) => g.characters.some((c) => c.modest)), mc = w.characters.find((c) => c.modest), ac = AN.games[0].characters.find((c) => !c.modest);
+  const C = path.join(tmp, 'img-c'), D = 'pikachu-20261201/';
+  put(C, D + 'casual4-ui.json', rec(BU, ST, { ofam: 'game_cosplay', item: 'gc_modest_faithful', cosplay: { game: w.key, character: mc.name, cut: 'faithful', round: 1, source: 'anime' } }));
+  put(C, D + 'casual5-ui.json', rec(BU, ST, { ofam: 'game_cosplay', item: 'gc_bunny', cosplay: { game: AN.games[0].key, character: '', cut: 'bunny', round: 1 } },
+    { generation: { cosplay: { game: AN.games[0].key, character: ac.name.toUpperCase(), cut: 'bunny' } } }));
+  put(C, D + 'casual6-ui.json', rec(BU, ST, { ofam: 'game_cosplay', item: 'gc_knit', cosplay: { game: 'overwatch', character: 'Mercy', cut: 'knit', round: 1 } }));
+  const fs3 = files(BU, ST, [4, 5, 6]), img3 = { img: { [BU]: { byStyle: { [ST]: { casual: { f: fs3 } } } } }, where: Object.fromEntries(fs3.map((f) => [f, 0])), added: {} };
+  const R3 = X.build({ T: T0, repos: [{ name: X.REPOS[0], shard: 0, dir: C }], img: img3, now: '2026-12-01T00:00:00Z' }).doc.rows, at = (n) => R3.find((r) => r.n === n).cosplay;
+  assert.deepEqual(at(4), { game: w.key, gameKo: w.ko, character: mc.name, characterKo: mc.ko, cut: 'faithful', cutKo: '원작 그대로', by: 'planner', round: 1 }, '애니 · 수위 낮춤 줄 ' + JSON.stringify(at(4)));
+  assert.equal(at(5).characterKo, ac.ko, '애니 — GPT 가 적은 이름도 한글(대소문자 무시)');
+  assert.equal(at(5).cutKo, '바니 레오타드');
+  assert.equal(at(6).gameKo, '오버워치', '옛 게임 기록 그대로');
+}
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 일상컷 색인 — 꼴 · 한글 · 곁가지 합치기 · 필수 표시 · 코스프레 by · 자유 설계 Outfit 줄 · built 그대로 · 명령줄 (' + R.length + '줄)');
+console.log('PASS 일상컷 색인 — 꼴 · 한글 · 곁가지 합치기 · 필수 표시 · 코스프레 by · 자유 설계 Outfit 줄 · 애니 · 만화 코스프레 · built 그대로 · 명령줄 (' + R.length + '줄)');
 /* 실루엣 갈래(2026-11-25) — cls 가 있으면 한글 clsKo 도 있다, 수영복 · 란제리 줄 가운데 얼마는 cls 를 가진다 */
 { const R = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'casual-index.json'), 'utf8')).rows; for (const r of R) if (r.cls) require('assert').ok(r.clsKo, 'clsKo ' + r.path); require('assert').ok(R.some((r) => r.cls), '실루엣 갈래 줄이 하나도 없다'); }

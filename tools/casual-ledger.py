@@ -204,9 +204,41 @@ def spec():
             "cosplay_water": set((tree.get("cosplay_required") or {}).get("water_places") or []),
             "cosplay_water_cuts": set((tree.get("cosplay_required") or {}).get("water_cuts") or []),
             "cosplay_not_frames": (tree.get("cosplay_required") or {}).get("not_frames") or [],
+            # 수영복 버전 — 물가에서만(2026-12-01)
+            "cosplay_water_only": set((tree.get("cosplay_required") or {}).get("water_only") or []),
+            # 수위 낮춤 캐릭터(2026-12-01 — 게임 · 애니 목록의 modest: true)와 덮는 재단(modest_ok) — 수위 낮춤은 덮는 재단만 · 상황 노출 없음
+            **cosplay_lists(),
             # 캐릭터 사건(2026-11-30 인물 사건 필수) — 타입 사건(types) · 종 특징 사건(traits)의 열쇠. 틀 사건(<틀>.<소품>)은 캐릭터 사건이 아니다
             "char_events": {r["key"] for r in tree2.get("events") or [] if r.get("types") or r.get("traits")},
             "trait_events": {r["key"] for r in tree2.get("events") or [] if r.get("traits")}}
+
+
+def cosplay_lists():
+    """게임 · 애니 · 만화 코스프레 목록 — 수위 낮춤 캐릭터 (게임 · 작품 열쇠, 이름 열쇠) 와 덮는 재단(lib/game-cosplay.js isModest · cutsFor 와 같다)"""
+    modest, cov = set(), set()
+    for name in ("game-cosplay.json", "anime-cosplay.json"):
+        try:
+            with open(os.path.join(ROOT, "data", name), encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        cov |= {c["key"] for c in d.get("cuts") or [] if c.get("modest_ok") is True}
+        for g in d.get("games") or []:
+            for ch in g.get("characters") or []:
+                if ch.get("modest") is True:
+                    for n in [ch.get("name")] + list(ch.get("aka") or []):
+                        modest.add((g["key"], name_key(n)))
+    return {"cosplay_modest": modest, "cosplay_covered": cov}
+
+
+def name_key(x):
+    """캐릭터 이름 견주기 — 대소문자 · 띄어쓰기 · 부호를 빼고(lib/game-cosplay.js nameKey)"""
+    return re.sub(r"[^a-z0-9\u00c0-\uffff]+", "", str(x or "").strip().lower())
+
+
+def cos_modest(c, sp):
+    x = (c or {}).get("cosplay") or {}
+    return (x.get("game"), name_key(x.get("character"))) in sp.get("cosplay_modest", set())
 
 
 SP = None
@@ -816,9 +848,14 @@ def check_plan(doc, plan, sp, ledger=None):
             if not x.get("game") or not x.get("cut"):
                 bad("컷 %s: 게임 코스프레 컷에 게임 · 재단(cosplay)이 없다" % c.get("cut"))
                 continue
-            if c.get("item") and c.get("item") != "gc_" + x.get("cut"):
+            want = ("gc_modest_" if cos_modest(c, sp) and x.get("cut") in sp.get("cosplay_covered", set()) else "gc_") + x.get("cut")
+            if cos_modest(c, sp) and x.get("cut") not in sp.get("cosplay_covered", set()):
+                bad("컷 %s: 수위 낮춤 캐릭터 %s 의 재단 %s — 덮는 재단(modest_ok)만" % (c.get("cut"), x.get("character"), x.get("cut")))
+            if cos_modest(c, sp) and (c.get("situ") or c.get("expose")):
+                bad("컷 %s: 수위 낮춤 캐릭터의 코스프레 컷에 상황 노출 · 드러내기" % c.get("cut"))
+            if c.get("item") and c.get("item") != want:
                 bad("컷 %s: 게임 코스프레의 옷 %s 이 재단 %s 와 다르다" % (c.get("cut"), c.get("item"), x.get("cut")))
-            ok_places = sp.get("cosplay_places", set()) | (sp.get("cosplay_water", set()) if x.get("cut") in sp.get("cosplay_water_cuts", set()) else set())
+            ok_places = (set() if x.get("cut") in sp.get("cosplay_water_only", set()) else sp.get("cosplay_places", set())) | (sp.get("cosplay_water", set()) if x.get("cut") in sp.get("cosplay_water_cuts", set()) else set())
             if c.get("place") not in ok_places:
                 bad("컷 %s: 게임 코스프레 컷의 장소 %s — 표 cosplay_required 의 장소(%s 재단)가 아니다" % (c.get("cut"), c.get("place"), x.get("cut")))
             if c.get("frame") in sp.get("cosplay_not_frames", []):
@@ -830,8 +867,10 @@ def check_plan(doc, plan, sp, ledger=None):
         for c in si:
             if c.get("situ") not in sp.get("situ_keys", set()):
                 bad("컷 %s: 상황 %s 은 표에 없다" % (c.get("cut"), c.get("situ")))
-            if is_required(c, sp) or c.get("ofam") in (sp.get("costume"), sp.get("cosplay")):
-                bad("컷 %s: 상황 노출은 필수 갈래 · 코스튬 컷이 아닌 컷에" % c.get("cut"))
+            # 어른 캐릭터의 게임 · 애니 코스프레 컷은 상황 노출을 받는다(2026-12-01 「성인케릭터는 더 풀어줘」) — 수위 낮춤 캐릭터 · 포켓몬 코스튬 · 필수 갈래는 안 받는다
+            adult_gc = sp.get("cosplay") and c.get("ofam") == sp["cosplay"] and (c.get("cosplay") or {}).get("game") and not cos_modest(c, sp)
+            if is_required(c, sp) or (c.get("ofam") in (sp.get("costume"), sp.get("cosplay")) and not adult_gc):
+                bad("컷 %s: 상황 노출은 필수 갈래 · 코스튬 컷이 아닌 컷에(어른 캐릭터 코스프레 컷은 된다 — 수위 낮춤은 안 된다)" % c.get("cut"))
             if c.get("frame") in sp.get("situ_not_frames", []):
                 bad("컷 %s: 상황 노출 컷의 프레이밍 %s — 얼굴 클로즈업엔 안 쓴다" % (c.get("cut"), c.get("frame")))
         # 옷 자유 컷(2026-11-09 「포켓몬은 지금 일상9장이니까 2장정도 분배」) — 아홉 장이면 두 장, 필수 · 코스튬 · 상황 컷이 아니고 얼굴 클로즈업 아님

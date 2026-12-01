@@ -50,8 +50,8 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), cp = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 /* 게임 코스프레 사본이 원본(옆 game-atelier)과 다르면 알린다 — 게임을 더하고 sync 를 깜빡한 때(2026-11-16 사용자 「게임공방에 게임 자료를 늘리면 … 게임코스튬 갈래도 더 추가되게」) */
-if (require.main === module) { try { const gcSrc = path.join(ROOT, '..', 'game-atelier', 'data', 'game-cosplay.json'), gcMine = path.join(ROOT, 'data', 'game-cosplay.json');
-  if (fs.existsSync(gcSrc) && fs.existsSync(gcMine) && fs.readFileSync(gcSrc, 'utf8') !== fs.readFileSync(gcMine, 'utf8')) console.warn('경고: data/game-cosplay.json 이 게임공방 원본과 다르다(사본이 옛것) — 게임공방에서 node tools/game-cosplay.cjs sync 하고 이 저장소에서 커밋한다'); } catch (e) { /* 읽기 실패는 계획을 막지 않는다 */ } }
+if (require.main === module) for (const [nm, tool] of [['game-cosplay.json', 'game-cosplay.cjs'], ['anime-cosplay.json', 'anime-cosplay.cjs']]) { try { const gcSrc = path.join(ROOT, '..', 'game-atelier', 'data', nm), gcMine = path.join(ROOT, 'data', nm);
+  if (fs.existsSync(gcSrc) && fs.existsSync(gcMine) && fs.readFileSync(gcSrc, 'utf8') !== fs.readFileSync(gcMine, 'utf8')) console.warn('경고: data/' + nm + ' 이 게임공방 원본과 다르다(사본이 옛것) — 게임공방에서 node tools/' + tool + ' sync 하고 이 저장소에서 커밋한다'); } catch (e) { /* 읽기 실패는 계획을 막지 않는다 */ } }
 const P = require(path.join(ROOT, 'lib', 'casual-plan.js'));
 const GENERATOR = 'https://polos0117.github.io/pkm-atelier/prompt.html';
 /* 허브 통합 생성기도 같은 주소 꼴(?a=pkm&mech=&casual=)을 받는다 — 값을 채우고 계획 칸은 랜덤이 안 바꾼다(2026-10-29) */
@@ -150,8 +150,8 @@ const PKM = 'pkm-atelier';
 const myKey = (card, no) => GCM.cutKeyOf({ family: PKM, card, world: '', no });
 function cosplayOf(o, entries) {
   if (o._cosplay === undefined) {
-    const f = path.join(ROOT, 'data', 'game-cosplay.json');
-    const list = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+    const f = path.join(ROOT, 'data', 'game-cosplay.json'), fa = path.join(ROOT, 'data', 'anime-cosplay.json');   /* 애니 · 만화 목록(2026-12-01 — 게임과 번갈아) */
+    const list = fs.existsSync(f) ? GCM.withAnime(JSON.parse(fs.readFileSync(f, 'utf8')), fs.existsSync(fa) ? JSON.parse(fs.readFileSync(fa, 'utf8')) : null) : null;
     const mine = new Set(o.repos.map(r => path.resolve(r)));
     const repos = [...new Set((o.cosplayRepos || GCM.COSPLAY_REPOS).map(r => path.resolve(path.isAbsolute(r) ? r : path.join(ROOT, '..', r))).concat([...mine]))];
     /* 이 공방 그림 저장소가 하나도 없으면 멈춘다 — 쓴 캐릭터를 몰라 겹친다(2026-11-16 「공방별로 따로」). 일부만 없으면 알린다. --cosplay-repos 를 주면(검사 · 일부러 비우기) 믿는다 */
@@ -306,11 +306,15 @@ function whyText(why) {
   return req + (why.cosplay ? ' · 게임 코스프레 ' + why.cosplay.cut + '번' : why.situ ? ' · 상황 노출 ' + why.situ.cut + '번(옛 구성)' : '') + (why.low && why.low.length ? ' · 덜 쓴 장소 묶음 ' + why.low.join('·') : '');
 }
 /* 게임 코스프레 컷을 말로 — 게임 · 캐릭터(1회차 등장인물 많음은 「그리는 쪽이 고른다」) · 재단 · 회차 */
+function cosplayLists() {
+  const rd = f => fs.existsSync(path.join(ROOT, 'data', f)) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')) : null;
+  return cosplayLists.L !== undefined ? cosplayLists.L : (cosplayLists.L = rd('game-cosplay.json') ? GCM.withAnime(rd('game-cosplay.json'), rd('anime-cosplay.json')) : null);
+}
 function cosplayText(c) {
-  const x = c.cosplay, L = GCM && fs.existsSync(path.join(ROOT, 'data', 'game-cosplay.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'game-cosplay.json'), 'utf8')) : null;
+  const x = c.cosplay, L = cosplayLists();
   if (!x || !L) return '';
-  const g = GCM.game(L, x.game) || {}, k = GCM.cut(L, x.cut) || {};
-  return '       게임 코스프레 ' + (g.ko || x.game) + ' · ' + (x.character ? x.character + (g.character_ko ? '(' + g.character_ko + ')' : '') : '캐릭터는 그리는 쪽이 고른다(이미 쓴 ' + ((x.used || []).length || '없음') + (x.used && x.used.length ? '명' : '') + ')') + ' · 재단 ' + (k.ko || x.cut) + ' · ' + (x.round || 1) + '회차' + (x.again ? ' · 2회차 몫 ' + x.again.character + ' · ' + ((GCM.cut(L, x.again.cut) || {}).ko || x.again.cut) : '');
+  const g = GCM.game(L, x.game) || {}, k = GCM.cut(L, x.cut) || {}, ch = GCM.charOf(L, x.game, x.character);
+  return '       ' + (GCM.sourceOf(L, x) === 'anime' ? '애니 · 만화 코스프레 ' : '게임 코스프레 ') + (g.ko || x.game) + (GCM.isModest(L, x) ? ' · 수위 낮춤' : '') + (ch && ch.ko && x.character ? ' · ' + ch.ko : '') + ' · ' + (x.character ? x.character + (g.character_ko ? '(' + g.character_ko + ')' : '') : '캐릭터는 그리는 쪽이 고른다(이미 쓴 ' + ((x.used || []).length || '없음') + (x.used && x.used.length ? '명' : '') + ')') + ' · 재단 ' + (k.ko || x.cut) + ' · ' + (x.round || 1) + '회차' + (x.again ? ' · 2회차 몫 ' + x.again.character + ' · ' + ((GCM.cut(L, x.again.cut) || {}).ko || x.again.cut) : '');
 }
 
 /* 옷 색을 말로 — 묶음 · 구체 색(2026-11-16, 색 고정 옷은 묶음만) */
@@ -405,7 +409,7 @@ function recosplay(o) {
   for (const ch of chars) batchCosplay(gc, ch.card, ch.cuts.filter(c => c.cosplay && !target(ch.card, c) && String(c.cosplay.character || '').trim()));
   const changed = [];
   for (const ch of chars) {
-    const r = P.recosplayCuts({ tree: TREE, cosplay: gc, cuts: ch.cuts, done: c => !target(ch.card, c), seed: [o.seed || o.session || plan.session || 'recosplay', ch.card].join('|') });
+    const r = P.recosplayCuts({ tree: TREE, cosplay: gc, card: ch.card, cuts: ch.cuts, done: c => !target(ch.card, c), seed: [o.seed || o.session || plan.session || 'recosplay', ch.card].join('|') });
     ch.cuts = r.cuts;
     for (const x of r.changed) { changed.push(Object.assign({ card: ch.card }, x)); gc.used.push(Object.assign({}, x.now, { family: PKM, card: ch.card, world: '', no: x.cut })); }
   }

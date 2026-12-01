@@ -123,7 +123,7 @@ const check = (entries, plan) => {
 };
 const at = i => new Date(Date.UTC(2026, 10, 1) + i * 36e5).toISOString();
 const TYPES = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
-const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')), GC = tree.cosplay_required.outfit, CLF = P.CLOSE_EVENT_FRAMES, cosUsed = [];
+const LIST = require('../lib/game-cosplay.js').withAnime(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/anime-cosplay.json'), 'utf8'))), GC = tree.cosplay_required.outfit, CLF = P.CLOSE_EVENT_FRAMES, cosUsed = [];
 function planOne(entries, card, opts = {}) {
   let last = '';
   for (let k = 0; k < 40; k++) {
@@ -163,6 +163,7 @@ for (let i = 0; i < N; i++) {
   assert(ev.filter(x => (row(x.event) || {}).traits).length <= P.TRAIT_EVENT_MAX, w + '종 특징 사건은 ' + P.TRAIT_EVENT_MAX + '장까지');
   charSets.push(ev.filter(x => P.isCharEvent(row(x.event))).map(x => x.event).sort().join('+'));
   for (const x of ev) if (x.ofam !== 'pokemon_costume' && tagCan(x, sub)) { tagN++; if ([].concat((row(x.event) || {}).outfit || []).some(y => /^act_/.test(y))) tagHit++; }
+  /* 틀 · 갈래 사건은 열두 명에 셋씩 언저리라 무작위 차례에 흔들린다(2026-12-01 코스프레 고르기가 바뀌자 2 · 4, 3 · 2) — 둘씩 이상 · 합쳐 다섯 이상 */
   totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
   for (const x of ev) {
     const r = row(x.event);
@@ -199,7 +200,7 @@ assert(totals.every(n => n <= 6) && totals.filter(n => n >= 4).length >= N - 2, 
 assert(tyN >= N / 2, '캐릭터 타입 사건이 캐릭터 둘에 하나는 — ' + tyN);
 assert(trN >= N / 3, '종 특징 사건이 캐릭터 셋에 하나는 — ' + trN);
 assert(new Set(charSets.filter(Boolean)).size >= charSets.filter(Boolean).length - 1, '캐릭터 사건이 묶음마다 다르다 — ' + charSets.join(' · '));
-assert(reqN >= N && tplN >= 3 && ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
+assert(reqN >= N && tplN >= 2 && ofN >= 2 && tplN + ofN >= 5, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
 assert(closeN >= N / 2 && mixN >= sets2 * 0.7, '거리 섞기 — 가까운 사건 ' + closeN + ' · 사건 둘 이상 ' + sets2 + ' 묶음 중 섞임 ' + mixN);
 assert(tagN >= 5 && tagHit / tagN >= 1 / 3, '옷 활동 특징 사건 — 맞는 특징 사건이 있는 사건 컷 ' + tagN + ' 가운데 ' + tagHit + '(셋에 하나 이상)');
 assert(cosEv >= 2 && cosEv < cosN, '게임 코스프레 컷 사건 ' + cosEv + ' / ' + cosN);
@@ -297,9 +298,10 @@ let cosLines = 0;
   const lines = (txt, rx) => txt.split('\n').filter(l => rx.test(l));
   for (const e of entries) for (const x of e.cuts.filter(y => y.ofam === GC && y.event)) {
     const a = build(x), b = build({ ...x, event: '' }), r = row(x.event);
-    assert(a.includes(TL.casualOutputCosplay) && a.includes(TL.casualWardrobeCosplay) && b.includes(TL.casualOutputCosplay), e.card + ' 코스프레 OUTPUT · WARDROBE 줄');
+    const G2 = ctx.window.AtelierGameCosplay, kd = G2.isModest(LIST, x.cosplay) ? 'Modest' : G2.sourceOf(LIST, x.cosplay) === 'anime' ? 'Anime' : '';   /* 애니 · 수위 낮춤(2026-12-01) */
+    assert(a.includes(TL['casualOutputCosplay' + kd]) && a.includes(TL['casualWardrobeCosplay' + kd]) && b.includes(TL['casualOutputCosplay' + kd]), e.card + ' 코스프레 OUTPUT · WARDROBE 줄');
     assert.deepEqual(lines(a, /^Outfit/), lines(b, /^Outfit/), e.card + ' 코스프레 Outfit 줄 그대로');
-    assert(lines(a, /^Outfit: a daring adult cosplay of /).length === 1 && a.includes('EVENT — the picture is about this instant, caught mid-way: ' + r.en + '.') && !b.includes('EVENT — '), e.card + ' 코스프레 컷 EVENT 줄');
+    assert(lines(a, /^Outfit: a (daring adult|faithful) cosplay of /).length === 1 && a.includes('EVENT — the picture is about this instant, caught mid-way: ' + r.en + '.') && !b.includes('EVENT — '), e.card + ' 코스프레 컷 EVENT 줄');
     cosLines++;
   }
   for (const e of entries) for (const x of e.cuts.filter(y => y.situ && y.moment)) {

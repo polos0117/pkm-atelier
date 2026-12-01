@@ -18,6 +18,7 @@
      필수 갈래(required.outfits — 역할극 · 수영복 · 란제리풍, 옛 칸 갈래 adult_roleplay · swimwear · lingerie · retro_glamour, 세 장 시절 레트로) ·
      포켓몬 코스튬(costume_required) · 게임 코스프레(cosplay_required) · 캐릭터만의 컷(90번 — own). 자유 설계 칸(ofree · sfree · xfree)은 맡은 쪽이 옷을 지으니 필수 · 의상 칸을 비운다.
    한글: 의상 계열 · 옷은 트리 ko, 옷 색은 lib/prompt-spec.js OUTFIT_COLORS(shade ko — shade 가 없는 옛 컷은 묶음 ko), 게임 · 재단은 data/game-cosplay.json ko,
+     애니 · 만화 코스프레(2026-12-01 — data/anime-cosplay.json, 열쇠가 안 겹친다)도 같은 칸 — 작품 이름 · 캐릭터 한글을 그 목록에서.
      캐릭터는 그 게임 characters[].ko(이름은 대소문자 · 빈칸 · 부호 빼고 견준다 — lib/game-cosplay.js nameKey) → 주인공 하나 게임의 character_ko → 없으면 null.
      GPT 가 지은 것(자유 설계의 Outfit 줄 · GPT 가 골랐던 옛 코스프레 캐릭터)은 기록 그대로 영어 */
 'use strict';
@@ -43,7 +44,8 @@ function spec(root) {
 function tables(root) {
   root = root || ROOT;
   const S = spec(root), tree = readJson(path.join(root, 'data', 'casual-tree.json'));
-  const gc = readJson(path.join(root, 'data', 'game-cosplay.json'));
+  let anime = null; try { anime = readJson(path.join(root, 'data', 'anime-cosplay.json')); } catch (e) { anime = null; }
+  const gc = GC.withAnime(readJson(path.join(root, 'data', 'game-cosplay.json')), anime);   /* 애니 · 만화 작품(2026-12-01)도 — 게임 · 작품 · 캐릭터 한글을 같은 길로 */
   let own = {}; try { own = readJson(path.join(root, 'data', 'casual-own.json')).cards || {}; } catch (e) { own = {}; }
   let cards = []; try { cards = (readJson(path.join(root, 'data', 'card.json')).cards || {}).character || []; } catch (e) { cards = []; }
   const fams = {}, items = {};
@@ -139,7 +141,7 @@ function cosplayOf(T, sc, rec, item) {
   if (!game) return null;
   const sChar = str(s && s.character), gChar = str(gen && gen.character), g = GC.game(T.gc, game);
   const character = sChar || gChar || (g && !g.many ? str(g.character) : '') || null;
-  const cut = str(s && s.cut) || str(gen && gen.cut) || (str(item).indexOf('gc_') === 0 ? str(item).slice(3) : '') || null, c = cut && GC.cut(T.gc, cut);
+  const cut = str(s && s.cut) || str(gen && gen.cut) || GC.cutOfItem(item) || null, c = cut && GC.cut(T.gc, cut);
   return { game, gameKo: (g && str(g.ko)) || null, character, characterKo: character ? characterKo(T.gc, game, character) : null,
     cut, cutKo: (c && str(c.ko)) || null, by: sChar || (g && !g.many) ? 'planner' : 'gpt', round: (s && s.round === 2) ? 2 : 1 };
 }

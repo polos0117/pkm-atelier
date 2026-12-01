@@ -138,6 +138,35 @@ assert(/Activity: /.test(v1) && !/POSTURE: /.test(v1) && v1.includes(T.handsCasu
   assert.equal(G.cosplayText(list, { game: 'super_mario_bros', cut: 'idol' }), 'a daring adult cosplay of Mario from Super Mario Bros. — ' + list.games[0].outfit + ', cut as a stage idol outfit — a cropped jacket and a pleated mini skirt');
   n += 6;
 }
+/* 애니 · 만화 코스프레 · 수위 낮춤 · 덮는 재단 어른 글 · 상징 소품(2026-12-01) — 목록 둘(withAnime). 어른: en_adult · 상황 줄 받음 · 애니 OUTPUT,
+   수위 낮춤: text.modest(modest_text) · en · Cut · 상황 · 노출 · 강도 줄 없음 · Modest OUTPUT · WARDROBE. 모든 코스프레 컷에 Signature item 줄 */
+{
+  const G = ctx.window.AtelierGameCosplay, gl = JSON.parse(fs.readFileSync('data/game-cosplay.json', 'utf8')), al = JSON.parse(fs.readFileSync('data/anime-cosplay.json', 'utf8'));
+  const list = G.withAnime(gl, al), street = G.cut(list, 'street');
+  const sc = { era: 'now', place: 'arcade_hall', ofam: 'game_cosplay', posture: 'stand', support: 'none', frame: 'three_quarter', body: 'front_3q', head: 'with_body', camera: 'eye', right: 'hip', left: 'natural', aspect: '2:3',
+    expose: ['deep V neckline', 'side cutouts'], axes: { overall_intensity: 'strong', skin_exposure: 'bold', source_influence: 'subtle' } };
+  const run = (cos, extra) => { const text = L.buildSingle(Object.assign({}, base, { cosplayList: list }, sc, { cosplay: cos, item: G.itemOf(list, cos) }, extra || {})); return { text, sb: block(text, 'SCENE') }; };
+  const modestChar = al.games.flatMap(w => w.characters.map(c => ({ w, c }))).find(x => x.c.modest), adultAnime = al.games.flatMap(w => w.characters.map(c => ({ w, c }))).find(x => !x.c.modest && x.c.female);
+  assert(street.en_adult && street.en_adult !== street.en, '덮는 재단 street 의 en_adult');
+  const ad = run({ game: adultAnime.w.key, character: adultAnime.c.name, cut: 'street', round: 1, source: 'anime' });
+  assert(ad.sb.includes(street.en_adult) && !ad.sb.includes(street.en) && ad.text.includes(T.casualOutputCosplayAnime) && ad.text.includes(T.casualWardrobeCosplayAnime) && !ad.text.includes(T.casualOutputCosplay), '어른 + street → en_adult · 애니 OUTPUT ' + ad.sb);
+  const md = run({ game: modestChar.w.key, character: modestChar.c.name, cut: 'street', round: 1, source: 'anime' });
+  assert(md.sb.includes(street.en) && !md.sb.includes(street.en_adult) && md.sb.includes(al.modest_text) && md.sb.includes('a faithful cosplay of ' + modestChar.c.name), '수위 낮춤 + street → en · modest_text ' + md.sb);
+  assert(md.text.includes(T.casualOutputCosplayModest) && md.text.includes(T.casualWardrobeCosplayModest) && !/^(Cut|Situation|skin_exposure|overall_intensity):/m.test(md.sb), '수위 낮춤 — Modest OUTPUT · 노출 줄 없음 ' + md.sb);
+  assert(/^Cut: /m.test(ad.sb) && /^skin_exposure: bold/m.test(ad.sb), '어른 — Cut · 노출 줄 그대로');
+  /* 상황 — 어른 코스프레 컷은 받고, 수위 낮춤은 안 받는다(옷 글에 맞는 상황 — strap 은 crop · top · bralette) */
+  assert(/^Situation: right now/m.test(run({ game: adultAnime.w.key, character: adultAnime.c.name, cut: 'street', round: 1 }, { situ: 'strap' }).sb), '어른 코스프레 — 상황 줄');
+  assert(!/^Situation:/m.test(run({ game: modestChar.w.key, character: modestChar.c.name, cut: 'street', round: 1 }, { situ: 'strap' }).sb), '수위 낮춤 — 상황 줄 없음');
+  /* 상징 소품 — 게임 · 애니 · 수위 낮춤 · 주인공 하나 게임 모두, Outfit 줄 바로 뒤 */
+  const fx = run({ game: 'legend_of_zelda', character: 'Link', cut: 'bikini', round: 1 });
+  for (const [x, nm] of [[ad, adultAnime.c.name], [md, modestChar.c.name], [fx, 'Link']]) {
+    const ls = x.sb.split('\n'), i = ls.findIndex(l => /^Outfit: /.test(l));
+    assert(i >= 0 && ls[i + 1] === T.casualCosplaySignature.replace('{character}', nm), '상징 소품 줄 ' + ls[i + 1]);
+  }
+  assert(fx.text.includes(T.casualOutputCosplay) && !G.isModest(list, { game: 'fate_grand_order', character: 'Scathach' }) && G.isModest(list, { game: 'fate_grand_order', character: 'Tohsaka Rin' }), '게임 목록 modest(토오사카 린)');
+  for (const x of [ad, md, fx]) assert(!/[가-힣]/.test(x.text) && P.words(x.text) <= LIMIT, '한글 · 낱말 ' + P.words(x.text));
+  n += 3;
+}
 /* 옷 색 구체 색(shade, 2026-11-16) — Outfit colours 줄은 묶음 글(「… and …」) 대신 shade 의 en 하나. shade 없는 옛 장면은 카드 · 묶음으로 결정적(머리 hue 피함),
    색 고정 옷(옷 문장이 그 묶음 색을 정함)은 묶음 글 그대로, 코스튬 · 게임 코스프레 · 옷 자유엔 줄 없음 */
 {

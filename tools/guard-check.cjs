@@ -51,7 +51,7 @@ const SEGMENTED = {
           'figure', 'face', 'impression', 'hair', 'hairMix', 'hairColor', 'anatomy', 'body', 'hands', 'handsDefault', 'handsArmor', 'handsWear', 'handsKeep'],
         open: ['casualCharacter', 'casualOutput', 'casualWardrobe', 'casualWardrobeClose', 'casualPose', 'casualLookBack', 'figureCasual', 'figurePokemon', 'figureCompanion', 'abs',
           'handsCasual', 'casualFrame', 'casualCrop', 'casualEra', 'casualWorld', 'casualWorldPokemon', 'casualFantasy', 'casualScreens', 'casualOutputV2', 'casualOutputCostume',
-          'casualWardrobeCostume', 'casualOutputCosplay', 'casualWardrobeCosplay', 'casualFrameV2', 'casualCropV2', 'casualEventV2', 'casualEventAction', 'casualEventActionClose', 'casualEventGaze', 'casualEventWide',
+          'casualWardrobeCostume', 'casualOutputCosplay', 'casualWardrobeCosplay', 'casualOutputCosplayAnime', 'casualWardrobeCosplayAnime', 'casualOutputCosplayModest', 'casualWardrobeCosplayModest', 'casualCosplaySignature', 'casualFrameV2', 'casualCropV2', 'casualEventV2', 'casualEventAction', 'casualEventActionClose', 'casualEventGaze', 'casualEventWide',
           'figureEvent', 'casualLookBackV2', 'bodyV2', 'handsV2', 'handBusyV2', 'propOneV2', 'propBothV2', 'casualRoleV2', 'casualCompanionV2', '<open>', '<close>']
       }
     }

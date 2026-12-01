@@ -11,6 +11,22 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
+- 사용자 「A안으로 해줘」 · 「성인케릭터는 더 풀어줘」 · 「원작 그대로 재단을 모두에게 … 가끔」 · 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘.」 · 「그래 그렇게 해줘」(마이 · 블루 메리를 못 알아봄) — 코스프레 한 칸을 게임 / 애니 · 만화가 번갈아, 재단 스물넷, 수위 낮춤 캐릭터, 상징 소품 줄
+- data/game-cosplay.json · data/anime-cosplay.json — game-atelier 에서 sync 한 두 목록(게임: FGO 토오사카 린 modest · 에미야(아처) aka · 재단 스물넷 · text.modest · modest_text · 덮는 재단 en_adult / 애니 · 만화: 작품 35 · 캐릭터 203 · modest 27) — 여기서 고치지 않는다
+- lib/game-cosplay.js — withAnime(두 목록 한 값) · sourceOf · cosplaySource(그 카드가 덜 쓴 출처 → 출처 적힌 새 칸 전체 → 카드 이름 해시) · pickCosplayAny(칸에 source) · cutsFor(modest 는 덮는 재단만) · 재단 무게(덮는 재단 COVER_P 0.25 · 원작 그대로 세 배 · 덜 쓴 것) · isModest · itemOf(gc_ · gc_modest_) · 글은 modest → text.modest, 어른 → en_adult. 옛 칸 · 기록(source 없음)은 게임
+- lib/casual-plan.js — 코스프레 고르기를 장소 고를 때로(그 재단이 설 장소가 남은 것만) · pickCosplayAny · 수영복 버전은 물가에서만(water_only) · 어른 코스프레 컷도 상황 노출 후보 · SEDUCE 표정, 수위 낮춤은 WARM 표정 · 드러내기 없음
+- data/casual-tree.json — game_cosplay 옷 열셋 더함(gc_<새 재단> — 덮는 재단은 en_adult 글) + 수위 낮춤 옷 일곱(gc_modest_<덮는 재단> — en 글) · cosplay_required water_cuts 에 마이크로 비키니 · 수영복 버전, water_only 수영복 버전
+- data/casual-tree-v2.json — outfit_features.add: 어른 gc_ 옷 스물넷에 allure(+ 수영복 · 목선 · 끈 · 속옷 · 하이힐 · 스타킹 · 운동복 맞는 대로), 수위 낮춤 옷은 유혹 특징 없이(운동복 · 수영복 · 주머니만)
+- lib/prompt-spec.js · tools/guard-check.cjs — PROMPT_LINES casualOutputCosplayAnime · casualWardrobeCosplayAnime · casualOutputCosplayModest · casualWardrobeCosplayModest · casualCosplaySignature(open 칸)
+- lib/prompt-anthro.js — 코스프레 Outfit 줄 뒤 Signature item 줄 · 애니 / 수위 낮춤 OUTPUT · WARDROBE · 어른 코스프레 컷은 Situation 줄, 수위 낮춤은 Cut · 노출 · 강도 줄 없음
+- lib/prompt-ui.js · lib/words.js · prompt.html · *.html — 생성기 코스프레 고르개에 애니 · 만화 작품 · 캐릭터 「수위 낮춤」 표시, 어른 캐릭터 코스프레 컷은 상황 고르개가 열린다, anime-cosplay.json 을 읽는다(?v=cos2 — words.js 는 화면 일곱 다)
+- tools/casual-plan.cjs · tools/prompt-pack.cjs · tools/casual-index.cjs — 두 목록(withAnime), 계획 · 묶음 안내에 출처 · 수위 낮춤 · 캐릭터 한글, 색인은 애니 작품 · 캐릭터 한글
+- tools/casual-ledger.py — 수위 낮춤 캐릭터의 노출 재단 · 상황 노출 · 드러내기, 수영복 버전 물가 밖, 옷 ≠ itemOf 를 건다. 어른 코스프레 컷의 상황 노출은 통과
+- tests/casual-plan-v2.cjs · tests/prompt-casual-v2.cjs · tests/casual-index.cjs · tests/prompt-casual-dom.cjs — 번갈아(카드 × 묶음 표본 고르게 · 둘째 묶음 다른 출처) · 어른 덮는 재단 비율 · 원작 그대로 가장 많음 · 수위 낮춤 덮는 재단만 · 수영복 버전 장소 · 어른 + street → en_adult / 수위 낮춤 + street → en · 상징 소품 줄 · 애니 색인 한글 · 옛 기록 그대로
+- tests/casual-events.cjs · tests/prompt-pack.cjs — 두 목록 · 애니 / 수위 낮춤 OUTPUT 줄 · 어른 재단 글(en_adult) · 차례표 캐릭터 한글, 틀 · 갈래 사건 수는 둘씩 이상 · 합쳐 다섯(열두 명 표본이 무작위 차례에 흔들림)
+- IMAGE_RULES.md · AGENTS.md — 게임 코스프레 절에 애니 · 만화 · 수위 낮춤 · 재단 스물넷 · 상징 소품
+
 ## 2026-12-01 · claude · 일상컷 사건 넓히기 — 의상 · 장소 · 표정
 - 사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」 → 「위에 적어준 추가 안에 다가 세부 의상별 사건과 행동 등도 추가해줘」 → 「이대로 진행해주고」
 - data/casual-tree-v2.json — 공통 몫(네 공방 같은 글): 공통 사건 · 틀 82줄 표정 다듬기, 새 사건 166(의상 계열 28 · 사건 적던 장소 15 · 고요 · 설렘 · 발견 · 얼굴 클로즈업 15 · 옷마다 109 — vending_alley 가 없어 pl_vending_two 하나 건너뜀), 옷 활동 특징 act_* 55가지(outfit_features defaults · add, 옷 418벌)

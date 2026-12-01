@@ -453,7 +453,7 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     r = run('build', '--dir', dg); assert.equal(r.status, 0, r.stderr);
     const tg = fs.readFileSync(path.join(dg, slot + '-prompt.txt'), 'utf8'), ag = fs.readFileSync(path.join(dg, slot + '-again-prompt.txt'), 'utf8');
     assert(/\nOutfit: … \(a daring adult cosplay of one character of your choice from Overwatch — not any of these already used: Tracer;/.test(tg) && tg.includes(S.PROMPT_LINES.casualOutputCosplay), '1회차 지시문');
-    assert(ag.includes('\nOutfit: a daring adult cosplay of Tracer from Overwatch — the costume') && ag.includes(G.cut(LIST, gcut.cosplay.again.cut).en), '2회차 몫 지시문');
+    assert(ag.includes('\nOutfit: a daring adult cosplay of Tracer from Overwatch — the costume') && ag.includes(G.cutText(G.cut(LIST, gcut.cosplay.again.cut), false)), '2회차 몫 지시문');
     assert.equal(fs.readdirSync(dg).filter(f => /-again-prompt\.txt$/.test(f)).length, 1, '2회차 몫은 그 자리만');
     const ug = JSON.parse(fs.readFileSync(path.join(dg, slot + '-ui.json'), 'utf8'));
     assert.deepEqual(ug.storage.cards['피카츄'].scenes.casual.cosplay, G.cosplayClean(LIST, gcut.cosplay), '저장값 scene.cosplay');
@@ -471,7 +471,8 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert.equal(JSON.parse(fs.readFileSync(path.join(da, 'settings.json'), 'utf8')).slots[aslot].guide.cosplay.kind, 'assigned', '안내 kind assigned');
     r = run('build', '--dir', da); assert.equal(r.status, 0, r.stderr);
     assert(fs.readFileSync(path.join(da, aslot + '-prompt.txt'), 'utf8').includes('\nOutfit: a daring adult cosplay of ' + aname + ' from Overwatch — the costume') && !fs.readdirSync(da).some(f => /-again-prompt\.txt$/.test(f)), 'assigned 지시문 · again 없음');
-    assert(fs.readFileSync(path.join(da, 'INDEX.md'), 'utf8').includes(aname + '(계획기가 정함)'), '차례표 — 계획기가 정함');
+    { const ako = (G.charOf(ow, 'overwatch', aname) || {}).ko;   /* 등장인물 많은 게임도 캐릭터 한글(2026-12-01) */
+      assert(fs.readFileSync(path.join(da, 'INDEX.md'), 'utf8').includes(aname + (ako ? '(' + ako + ')' : '') + '(계획기가 정함)'), '차례표 — 계획기가 정함'); }
     /* 옛 pick 묶음을 다시 짜기 — --recosplay --plan --dir: 계획 파일 · 그 자리 지시문을 다시 쓰고 옛 again 파일을 지운다 */
     const beforeG = Object.fromEntries(fs.readdirSync(dg).filter(f => /^casual\d+-prompt\.txt$/.test(f) && f !== slot + '-prompt.txt').map(f => [f, fs.readFileSync(path.join(dg, f), 'utf8')]));
     const rc = cp.spawnSync('node', [path.join(ROOT, 'tools/casual-plan.cjs'), '피카츄', '--recosplay', '--plan', planG, '--dir', dg, '--repos', repoG, '--cosplay-repos', '--no-pull'], { encoding: 'utf8' });
