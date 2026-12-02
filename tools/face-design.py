@@ -1490,6 +1490,7 @@ def check(data=None, quiet=False):
     bad += check_look(faces, cards, img, quiet)
     bad += check_alt(faces, cards, img, keys, opts, quiet)
     bad += check_detail(faces, cards, img, quiet)
+    bad += check_eyes(faces, cards, img, hair_spec(), quiet)
     if not quiet:
         print(f'[검사] {len(faces)}종 · 서로 다른 얼굴 {len(set(G.values()))} · 넷 이상 같은 쌍 {near} · 문제 {len(bad)}')
         for b in bad[:30]: print('  ' + b)
@@ -1543,10 +1544,43 @@ IMP_TEXT = [  # 도감 글(한글) 낱말 — (정규식, 단서 이름, {분위
     (r'도발|덤벼|싸움을 걸|시비', '도발', {'provocative': 1.5}), (r'자신감|당당|겁없|용감', '당당함', {'confident': 1.3}),
     (r'어둠|밤에|한밤|썩|더러운|쓰레기|진흙', '어둠 · 썩음', {'decadent': 1}), (r'기세|기운이 넘|성격이 급|화끈', '기세', {'sassy': 1.2}),
 ]
+# 눈 색 — 노란 계열 줄이기(2026-12-02 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「눈 색 작업해줘」): 갈색 종의 첫 칸이던 warm hazel 을
+# 자연 갈색 넷(종 이름 해시로 하나 — core v13 eye_color dark_brown · soft_brown · grey_brown · black_brown 과 같은 뜻)으로. 칸이 목록이면 그 안에서 eye_word 가 고른다.
+# 노란 눈(amber gold · honey-gold)은 원작 색이 노랑인 종(1안 · 2안)과 전기 타입(2안 — 번개)에만 남긴다(eye_keep). 2안의 노랑 hue 는 갈색으로 옮긴다(alt_eyes).
+NAT_BROWN = ['dark brown', 'soft medium-brown', 'taupe grey-brown', 'deep black-brown']
 IMP_EYES = {'red': ['crimson red', 'garnet red'], 'blue': ['sapphire blue', 'deep navy-blue'], 'yellow': ['amber gold', 'honey-gold'],
-            'green': ['emerald green', 'jade green'], 'black': ['charcoal grey', 'dark violet-grey'], 'brown': ['warm hazel', 'chestnut brown'],
+            'green': ['emerald green', 'jade green'], 'black': ['charcoal grey', 'dark violet-grey'], 'brown': [NAT_BROWN, 'chestnut brown'],
             'purple': ['violet', 'amethyst purple'], 'gray': ['silver grey', 'steel blue'], 'white': ['pale ice-blue', 'silver'],
             'pink': ['rose pink', 'soft magenta']}
+IMP_EYES_DEFAULT = [NAT_BROWN, 'chestnut brown']   # 색이 없는 종(2026-12-02 — warm hazel · amber gold 에서)
+YELLOW_EYE = re.compile(r'amber|gold|honey|hazel|citrine|chartreuse|sodium|yellow')   # 노란 계열 눈 낱말
+YELLOW_KEEP = ('amber gold', 'honey-gold')
+EYE_YELLOW_CAP = .12   # 한 안에서 노란 계열 눈 몫 상한 — 넘으면 경고(그린 종 포함), 새 설계만 세어 넘으면 문제(check_eyes)
+EYES_DATE = '2026-12-02'
+
+
+def is_yellow_eye(e):
+    return bool(YELLOW_EYE.search(e or ''))
+
+
+def eye_keep(c, e):
+    """노란 눈을 남기는 종 — 원작 색이 노랑이거나 전기 타입(번개)이고 낱말이 amber gold · honey-gold(hazel 은 남기지 않는다)"""
+    return e in YELLOW_KEEP and (c.get('color') == 'yellow' or 'electric' in (c.get('element'), c.get('element2')))
+
+
+def eye_word(slot, seed):
+    return slot if isinstance(slot, str) else slot[int(h01(seed + '|eyes brown') * len(slot)) % len(slot)]
+
+
+def imp_eyes(c, avoid=''):
+    """1안 눈 색 — 그 종의 색(IMP_EYES)의 두 칸 가운데 이름 해시로 하나(목록 칸은 eye_word). avoid(2안 눈)와 같으면 같은 색의 다음 낱말"""
+    cols = IMP_EYES.get(c.get('color') or '', IMP_EYES_DEFAULT)
+    i = 0 if h01(c['name'] + '|eyes') < .5 else 1
+    e = eye_word(cols[i], c['name'])
+    if e != avoid: return e
+    words = lambda x: [x] if isinstance(x, str) else list(x)
+    flat = words(cols[i]) + words(cols[1 - i]); k = flat.index(e)
+    return next((w for w in flat[k:] + flat[:k] if w != avoid), e)
 IMP_CAP = 0.045   # 한 분위기는 1,025종의 4.5% 까지(2026-11-23 분위기가 열넷 → 스물여섯이 되어 12% 에서 낮춤 — 고르게 46종 안팎)
 IMP_KEEP = 0.8   # 다시 돌릴 때 있던 분위기에 주는 점수(2026-11-23 — 열둘을 더하며 바뀌는 종을 줄이려고)
 IMP_CAP_VIBE = {'fierce': 0.04}   # 사나움은 4% 까지(2026-11-09 사용자 「사나움을 많이 줄여줘」 — 12% 에서)
@@ -1628,9 +1662,7 @@ def assign_impression(cards, pre, vibes, caps, used, out):
         # 2026-11-27 사용자 「포켓몬공방은 케릭터들이 좀 귀염귀염 해야되는데, 키크고 성숙한 인상들이 많이 나오는거 같아」 → 「나이 20대 초반 위주」 — 20대 후반을 뺐다.
         # 진화 전 · 중간은 초반, 최종 진화는 중반 / 진화 없는 종은 희귀 · 능력치 합 500 이상만 중반, 나머지 초반(전엔 basic 초반 · middle 중반 · final 후반, 희귀 · 500 이상 후반)
         age = {'basic': 'early', 'middle': 'early', 'final': 'mid'}.get(stage) or ('mid' if c.get('rare') or total >= 500 else 'early')
-        cols = IMP_EYES.get(c.get('color') or '', ['warm hazel', 'amber gold'])
-        eyes = cols[0] if h01(c['name'] + '|eyes') < .5 else cols[1]
-        out[str(c['no'])] = {'age': age, 'vibe': vibe, 'eyes': eyes, 'cues': cues}
+        out[str(c['no'])] = {'age': age, 'vibe': vibe, 'eyes': imp_eyes(c), 'cues': cues}
     return out
 
 
@@ -1639,7 +1671,10 @@ def impression():
     cards, app, img = load_inputs()
     data = json.load(open(DATA))
     imp = design_impression(cards, J, {no: (f.get('impression') or {}).get('vibe') for no, f in data['faces'].items()})
-    for no, m in imp.items(): data['faces'][no]['impression'] = m
+    for no, m in imp.items():
+        old = data['faces'][no].get('impression') or {}
+        if data['faces'][no]['name'] in img and old.get('eyes'): m['eyes'] = old['eyes']   # 그림 있는 종의 눈 색은 그대로(2026-12-02 — 1안 잠금)
+        data['faces'][no]['impression'] = m
     with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
         json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
     cnt = {}
@@ -1910,11 +1945,85 @@ def check_look(faces, cards, img, quiet=False):
 # 고른 안은 pick {light: 2}(python3 tools/face-design.py pick <이름> 2) — 생성기 · 지시문 묶음 · 일상컷이 그 안을 쓴다(lib/prompt-state.js designOf).
 ALT_DATE = '2026-11-29'
 ALT_WORLD = 'light'
-ALT_EYES = dict(IMP_EYES, orange=['tangerine orange', 'copper'], teal=['teal', 'aqua blue'])
+ALT_EYES = dict({k: [w for x in v for w in ([x] if isinstance(x, str) else x)] for k, v in IMP_EYES.items()}, orange=['tangerine orange', 'copper'], teal=['teal', 'aqua blue'])
 HUE_EYES = {'pink': 'pink', 'red': 'red', 'orange': 'orange', 'yellow': 'yellow', 'green': 'green', 'teal': 'teal', 'blue': 'blue', 'purple': 'purple',
             'brown': 'brown', 'black': 'black', 'white': 'white', 'grey': 'gray'}
 ALT_FACE_CAP = {'face shape': .2, 'jaw & chin': .22, 'eye shape': .17}
 BODY_BAL2 = .8   # 2안 체형을 고르게 나누는 무게(2026-11-29 — 열여덟)
+
+
+def alt_eyes(c, col, e1, hce, seed):
+    """2안 눈색 — 그 종의 색 hue 의 눈 낱말(IMP_EYES 와 같은 표 + 주황 · 청록), 1안 눈색 · 1안 눈 hue 는 피하고 2안 머리 hue 와도 되도록 다르게.
+    노란 계열(2026-12-02)은 원작 색이 노랑이거나 전기 타입인 종만 — 다른 종의 노랑 hue 는 자연 갈색 하나(eye_word)로 바꿔 갈색 hue 로 센다"""
+    hue1 = c.get('color') or ''
+    ok = c.get('color') == 'yellow' or 'electric' in (c.get('element'), c.get('element2'))
+    brown = eye_word(NAT_BROWN, seed)
+    def words(key):
+        if key == 'yellow' and not ok: return [brown], 'brown'
+        return [w for w in (ALT_EYES.get(key, []) if key else []) if ok or not is_yellow_eye(w)], key
+    tiers = [[], [], []]
+    for x in col['pool']:
+        ws, key = words(HUE_EYES.get(x['hue']))
+        xh = x['hue'] if key == HUE_EYES.get(x['hue']) else 'brown'
+        for e in ws:
+            if e == e1: continue
+            t = 0 if key != hue1 and xh != hce['hue'] else 1 if key != hue1 else 2
+            if e not in tiers[t]: tiers[t].append(e)
+    for e in words(hue1)[0]:
+        if e != e1 and all(e not in tt for tt in tiers): tiers[2].append(e)
+    pool_e = next(tt for tt in tiers + [[w for w in NAT_BROWN if w != e1]] if tt)
+    return pool_e[int(h01(seed + '|eyes') * len(pool_e)) % len(pool_e)]
+
+
+def eyes(dry=False):
+    """눈 색 — 노란 계열 줄이기(2026-12-02). 고치는 것은 노란 계열 눈 가운데 eye_keep 이 아닌 것만, 그리고 그림 없는 설계만:
+    1안은 data/img.json 에 없는 종(그림 있는 종의 1안은 글자 하나 안 바뀐다), 2안은 새 판 기본 화풍에 그림이 없는 종(drawn_new). 새 값은 imp_eyes · alt_eyes(다시 돌려도 같은 값)."""
+    cards, app, img = load_inputs()
+    H = hair_spec()
+    data = json.load(open(DATA)); faces = data['faces']
+    drawn = drawn_new(img, H)
+    COL = colour_spec(cards, app)
+    n1 = n2 = 0; kept = []
+    for c in sorted(cards, key=lambda c: c['no']):
+        f = faces[str(c['no'])]; a = f.get('alt') or {}
+        im = f.get('impression') or {}; ai = a.get('impression') or {}
+        e = im.get('eyes', '')
+        if c['name'] not in img and is_yellow_eye(e):
+            if eye_keep(c, e): kept.append(f"{c['name']} 1안 {e}")
+            else:
+                new = imp_eyes(c, ai.get('eyes', ''))
+                if new != e: im['eyes'] = new; n1 += 1
+        e2 = ai.get('eyes', '')
+        if a and c['name'] not in drawn and is_yellow_eye(e2):
+            if eye_keep(c, e2): kept.append(f"{c['name']} 2안 {e2}")
+            else:
+                col = COL[str(c['no'])]
+                hce = next((x for x in col['pool'] if x['en'] == a.get('hair_color')), {'hue': ''})
+                new = alt_eyes(c, col, im.get('eyes', ''), hce, c['name'] + '|alt')
+                if new != e2:
+                    ai['eyes'] = new; n2 += 1
+                    if a.get('why'): a['why'] = a['why'].replace(f'눈 {e2} ', f'눈 {new} ')
+    if not dry:
+        with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
+            json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[눈 색] 1안 다시 고름 {n1} · 2안 다시 고름 {n2} · 노랑 남김 {len(kept)}' + (' (--dry — 적지 않음)' if dry else ''))
+    for k in kept: print('  남김 ' + k)
+
+
+def check_eyes(faces, cards, img, H, quiet=False):
+    """노란 계열 눈 몫(2026-12-02) — 안마다 EYE_YELLOW_CAP(12%)을 넘으면 경고(그린 종 포함 — 잠근 1안은 못 바꾼다),
+    새 설계(1안: 그림 없는 종 · 2안: 새 판에 안 그린 종)만 세어 넘으면 문제"""
+    bad = []; drawn = drawn_new(img, H); by = {c['name']: c for c in cards}
+    for v, get, locked in ((1, lambda f: (f.get('impression') or {}).get('eyes'), lambda n: n in img),
+                           (2, lambda f: ((f.get('alt') or {}).get('impression') or {}).get('eyes'), lambda n: n in drawn)):
+        es = [(f['name'], get(f)) for f in faces.values() if get(f)]
+        new = [(n, e) for n, e in es if not locked(n)]
+        y_all = sum(1 for _, e in es if is_yellow_eye(e)); y_new = sum(1 for _, e in new if is_yellow_eye(e))
+        if es and y_all / len(es) > EYE_YELLOW_CAP and not quiet:
+            print(f'  [경고] {v}안 노란 계열 눈 {y_all}/{len(es)} = {y_all / len(es):.1%} > {EYE_YELLOW_CAP:.0%} (그린 종 포함 — 새 설계만 {y_new}/{len(new)})')
+        if new and y_new / len(new) > EYE_YELLOW_CAP: bad.append(f'{v}안 새 설계의 노란 계열 눈 {y_new}/{len(new)} = {y_new / len(new):.1%} > {EYE_YELLOW_CAP:.0%}')
+        bad += [f'{n} {v}안 눈 {e} — 노란 계열은 원작 색 노랑 · 전기 타입만(eye_keep)' for n, e in new if is_yellow_eye(e) and not eye_keep(by[n], e)]
+    return bad
 
 
 def colour_spec(cards, app):
@@ -2128,19 +2237,7 @@ def alt(names=None, redo=False):
         pool = [x for x in col['pool'] if x['hue'] != col['main']]
         if not pool: pool = [x for x in col['pool'] if x['en'] != col['main']]
         hce = pool[int(h01(seed + '|hair colour') * len(pool)) % len(pool)]; hc = hce['en']
-        # 눈색 — 그 종의 색 hue 의 눈 낱말(IMP_EYES 와 같은 표 + 주황 · 청록), 1안 눈색 · 1안 눈 hue 는 피하고 2안 머리 hue 와도 되도록 다르게
-        e1 = imp1.get('eyes', ''); hue1 = c.get('color') or ''
-        tiers = [[], [], []]
-        for x in col['pool']:
-            key = HUE_EYES.get(x['hue'])
-            for e in ALT_EYES.get(key, []) if key else []:
-                if e == e1: continue
-                t = 0 if key != hue1 and x['hue'] != hce['hue'] else 1 if key != hue1 else 2
-                if e not in tiers[t]: tiers[t].append(e)
-        for e in ALT_EYES.get(hue1, []):
-            if e != e1 and all(e not in tt for tt in tiers): tiers[2].append(e)
-        pool_e = next(tt for tt in tiers + [['warm hazel']] if tt)
-        eyes = pool_e[int(h01(seed + '|eyes') * len(pool_e)) % len(pool_e)]
+        eyes = alt_eyes(c, col, imp1.get('eyes', ''), hce, seed)
         body, skin = fam_pick(c)
         # 의상 디테일(2026-11-29) — 1안 디테일과 하나도 안 겹치게, 같은 계열(1안 · 2안)과 같은 둘 없이
         davg = max(1.0, (sum(1 for x in faces.values() if x.get(DETAIL_KEY)) + sum(1 for x in faces.values() if (x.get('alt') or {}).get(DETAIL_KEY)) + 1) * 2 / n_items)
@@ -2759,7 +2856,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'v11'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'v11', 'eyes'])
     ap.add_argument('--repos')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('rest', nargs='*')
@@ -2780,6 +2877,7 @@ if __name__ == '__main__':
     elif a.cmd == 'parting': parting(a.card, a.redo)
     elif a.cmd == 'detail': detail(a.card, a.redo)
     elif a.cmd == 'v11': v11()
+    elif a.cmd == 'eyes': eyes(a.dry)
     elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)
     elif a.cmd == 'pick':
         if len(a.rest) != 2 or a.rest[1] not in ('1', '2'): sys.exit('python3 tools/face-design.py pick <카드> <1|2>')

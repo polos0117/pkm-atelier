@@ -36,6 +36,7 @@ node tools/prompt-snapshot.cjs save /tmp/before.json      # 화풍 여덟 · wor
 ## 4. 설계표(data/face-design.json) — 누가 바뀌어도 되나
 - **1안은 그림 없는 종(288종)만.** `python3 tools/face-design.py v11`(새 값을 가족 해시 · 종 해시 몫만큼, 규칙을 다 지킬 때만) · `reface`(비슷한 옛 값 → 새 값) · `parting` · `detail` · `spread`. 새 값 판마다 `v11` 같은 명령을 새로 둔다(옛 판 명령은 두고).
 - **2안은 새 판에 안 그린 종 전부(지금 1,025종).** `alt --redo`(2안 다시 — `pick` 이 2 인 종이 있으면 먼저 사용자에게), `parting --redo` · `detail --redo`. 한 종만은 `--card <이름>`(그린 종도 `--card` 로 부를 때만 2안).
+- 눈 색(2026-12-02): 1안은 `imp_eyes` · 2안은 `alt_eyes` — 노란 계열은 원작 색 노랑 · 전기만(`eye_keep`). 노란 눈이 늘었으면 `python3 tools/face-design.py eyes`(그린 종은 안 건드린다), `--check` 의 노란 계열 12% 규칙.
 - 그린 종의 머리는 `hair_locked`(그림 기록값) — 도구가 손대지 않는다. `build` 를 다시 돌리면 alt · pick 이 지워지지 않는지 본다(3e7dbf3 에서 고침).
 - 고른 안 `pick` 은 등록 워크플로가 `picks` 로 적는다 — 손으로는 `pick <이름> 2` 만.
 - 다 되면 `python3 tools/face-design.py --check` 문제 0 → `python3 tools/face-design.py render`(**문서 = 엔진** — `docs/CHARACTER_FACE_DESIGNS.md` 는 손으로 안 고친다, `tests/face-design.cjs` 가 렌더와 견준다).

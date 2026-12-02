@@ -11,6 +11,13 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
+- tools/face-design.py — 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「눈 색 작업해줘」. 갈색 종 눈의 첫 칸 warm hazel → 자연 갈색 넷(`NAT_BROWN` dark brown · soft medium-brown · taupe grey-brown · deep black-brown — core v13 eye_color 갈색 열쇠와 같은 뜻, 이름 해시 `eye_word`), 색 없는 종 기본도 갈색. 노란 눈(amber gold · honey-gold)은 원작 색 노랑(1안 · 2안)과 전기 타입(2안)만 남긴다(`eye_keep`), 2안의 노랑 hue 는 갈색으로(`alt_eyes` — alt 가 같이 쓴다). 새 명령 `eyes`(`--dry`) — 노란 계열 눈 가운데 남길 것이 아닌 것만, 1안은 그림 없는 종 · 2안은 새 판에 안 그린 종만 다시 고른다(다시 돌리면 0). `impression` 은 그림 있는 종의 눈 색을 그대로 둔다. 검사 `check_eyes` — 안마다 노란 계열 12% 넘으면 경고, 새 설계만 세어 넘거나 남길 것이 아닌 노란 눈이면 문제.
+- data/face-design.json — 1안 17종(그림 없는 갈색 종의 warm hazel) · 2안 129종(새 판에 안 그린 종 — 옛 판 그림만 있는 90 · 그림 없는 39)을 다시 골랐다 — 갈색 120 · 그 밖 26. 노란 계열 1안 158 → 141(15.4% → 13.8% — 그림 있는 737종의 잠근 118 이 남아 경고, 새 설계 288종은 40 → 23 = 8.0%) · 2안 150 → 21(14.6% → 2.0%). 노랑 남김 42(원작 색 노랑 · 전기 — 도구 `eyes` 가 이름을 찍는다).
+- docs/CHARACTER_FACE_DESIGNS.md — render(문서 = 엔진).
+- lib/prompt-spec.js — 눈동자 색 · 둘째 눈 색 선택지에 짙은 갈색 · 밤색 · 흑갈색 · 부드러운 중간 갈색 · 회갈색(GPT 주문 EYE COLOUR 목록 17 → 22, 노랑 amber · gold 둘 = 9%), `COLOR_HEX` 견본 색. prompt.html `?v=eyes1`.
+- 대조 — 그림 있는 737종 × 화풍 여덟 1안 글자 그대로(`--drawn --variant 1` 0) · 새 판에 그린 45종 2안 0. 바뀐 것 — 안 그린 1안 world 17종 · 2안 world 129종 · GPT 주문 전 종(눈색 목록). 검사 — face-design --check 문제 0(1안 경고 하나) · face-design · prompt-appearance · prompt-sections · words · guard 통과, prompt-pack 은 눈색 단언까지 통과 후 360줄 「옷 색 줄 = shade 글」 에서 멈춤(이 작업 전에도 같다 — 일상 옷 색 쪽).
+
 ## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
 - 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
 - lib/prompt-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)

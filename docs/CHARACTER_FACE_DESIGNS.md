@@ -2726,7 +2726,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: pixie cut.
 ```
 
-**2안**: 분위기 밝음 · 머리 해파리컷(곧은 결) · 머리색 leaf green · 눈 honey-gold · 체형 curvy_athletic · 피부 olive · 디테일 흉부 겹판 흉갑 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 밝음 · 머리 해파리컷(곧은 결) · 머리색 leaf green · 눈 dark brown · 체형 curvy_athletic · 피부 olive · 디테일 흉부 겹판 흉갑 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -2734,7 +2734,7 @@ HAIR: pixie cut.
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 보통 |
 | 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 leaf green |
-| 인상 | 20대 초반 · 밝음 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 초반 · 밝음 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 이마 위로 올린 기계 고글 |
 
@@ -2781,7 +2781,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: long wavy.
 ```
 
-**2안**: 분위기 새침 · 애교 · 머리 버블 포니테일(묶은 꼬리) · 머리색 lime green · 눈 honey-gold · 체형 curvy_athletic · 피부 olive · 디테일 허리·골반 종아리까지 긴 판 · 머리 관자 센서
+**2안**: 분위기 새침 · 애교 · 머리 버블 포니테일(묶은 꼬리) · 머리색 lime green · 눈 pale ice-blue · 체형 curvy_athletic · 피부 olive · 디테일 허리·골반 종아리까지 긴 판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -2789,7 +2789,7 @@ HAIR: long wavy.
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 보통 |
 | 머리 | 헤어스타일 버블 포니테일 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 lime green |
-| 인상 | 20대 중반 · 새침 · 애교 · 눈 honey-gold · a soft flick of eyeliner |
+| 인상 | 20대 중반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 관자 센서 |
 
@@ -4004,7 +4004,7 @@ FACE (her own structure, not the style's default face): oval face, wide width; s
 HAIR: long braid.
 ```
 
-**2안**: 분위기 당당 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 deep crimson · 눈 honey-gold · 체형 curvy_athletic · 피부 tan · 디테일 팔 두꺼운 건틀릿 · 머리 관자 센서
+**2안**: 분위기 당당 · 머리 정수리에 묶어 올린 번(올림머리) · 머리색 deep crimson · 눈 soft medium-brown · 체형 curvy_athletic · 피부 tan · 디테일 팔 두꺼운 건틀릿 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -4012,7 +4012,7 @@ HAIR: long braid.
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 길고 코끝이 내려온 · 얇은 입술 |
 | 머리 | 헤어스타일 정수리에 묶어 올린 번 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 deep crimson |
-| 인상 | 20대 중반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 soft medium-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 관자 센서 |
 
@@ -4354,7 +4354,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: pixie cut.
 ```
 
-**2안**: 분위기 당당 · 머리 바위 단층 머리(층 낸 컷) · 머리색 sandy ochre · 눈 warm hazel · 체형 pear_curvy · 피부 bronze · 디테일 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 당당 · 머리 바위 단층 머리(층 낸 컷) · 머리색 sandy ochre · 눈 dark brown · 체형 pear_curvy · 피부 bronze · 디테일 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -4362,7 +4362,7 @@ HAIR: pixie cut.
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 sandy ochre |
-| 인상 | 20대 초반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -4881,7 +4881,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: long straight.
 ```
 
-**2안**: 분위기 밝음 · 머리 날개 옆머리(층 낸 컷) · 머리색 white · 눈 amber gold · 체형 muscular_curvy · 피부 pale · 디테일 어깨 풍선형 큰 어깨판 · 팔 겹친 고리 팔찌 장갑
+**2안**: 분위기 밝음 · 머리 날개 옆머리(층 낸 컷) · 머리색 white · 눈 charcoal grey · 체형 muscular_curvy · 피부 pale · 디테일 어깨 풍선형 큰 어깨판 · 팔 겹친 고리 팔찌 장갑
 
 | 2안 | 설계 |
 |---|---|
@@ -4889,7 +4889,7 @@ HAIR: long straight.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 입이 작은 |
 | 머리 | 헤어스타일 날개 옆머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 white |
-| 인상 | 20대 초반 · 밝음 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 초반 · 밝음 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 pale |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 팔 겹친 고리 팔찌 장갑 |
 
@@ -6340,7 +6340,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: wavy.
 ```
 
-**2안**: 분위기 온화 · 머리 버블 포니테일(묶은 꼬리) · 머리색 warm cream · 눈 amber gold · 체형 curvy · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 온화 · 머리 버블 포니테일(묶은 꼬리) · 머리색 warm cream · 눈 dark brown · 체형 curvy · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -6348,7 +6348,7 @@ HAIR: wavy.
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 보통 · 보통 |
 | 머리 | 헤어스타일 버블 포니테일 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 warm cream |
-| 인상 | 20대 초반 · 온화 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 초반 · 온화 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -7386,7 +7386,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: long wild flare (wild, untamed hair flaring out in every direction).
 ```
 
-**2안**: 분위기 당찬 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 yellow · 눈 honey-gold · 체형 busty_slender · 피부 tan · 디테일 흉부 쌍 통풍구 흉갑 · 팔 두꺼운 건틀릿
+**2안**: 분위기 당찬 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 yellow · 눈 taupe grey-brown · 체형 busty_slender · 피부 tan · 디테일 흉부 쌍 통풍구 흉갑 · 팔 두꺼운 건틀릿
 
 | 2안 | 설계 |
 |---|---|
@@ -7394,7 +7394,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction).
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 입이 작은 |
 | 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 yellow |
-| 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
+| 인상 | 20대 초반 · 당찬 · 눈 taupe grey-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 두꺼운 건틀릿 |
 
@@ -7620,7 +7620,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long high ponytail.
 ```
 
-**2안**: 분위기 쿨함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 white · 눈 honey-gold · 체형 willowy_curvy · 피부 light · 디테일 어깨 겹친 어깨판 · 흉부 V자 능선 흉갑
+**2안**: 분위기 쿨함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 white · 눈 soft medium-brown · 체형 willowy_curvy · 피부 light · 디테일 어깨 겹친 어깨판 · 흉부 V자 능선 흉갑
 
 | 2안 | 설계 |
 |---|---|
@@ -7628,7 +7628,7 @@ HAIR: long high ponytail.
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 보통 |
 | 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 · 머리색 white |
-| 인상 | 20대 중반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
+| 인상 | 20대 중반 · 쿨함 · 눈 soft medium-brown · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 흉부 V자 능선 흉갑 |
 
@@ -8324,7 +8324,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: long braid.
 ```
 
-**2안**: 분위기 당당 · 머리 바람 날개 머리(층 낸 컷) · 머리색 light blue-gray · 눈 warm hazel · 체형 lean_toned · 피부 light · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안**: 분위기 당당 · 머리 바람 날개 머리(층 낸 컷) · 머리색 light blue-gray · 눈 soft medium-brown · 체형 lean_toned · 피부 light · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
@@ -8332,7 +8332,7 @@ HAIR: long braid.
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 light blue-gray |
-| 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 soft medium-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -9850,7 +9850,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: very long straight.
 ```
 
-**2안**: 분위기 장난기 · 머리 버블 포니테일(묶은 꼬리) · 머리색 purple · 눈 honey-gold · 체형 wasp_waist · 피부 olive · 디테일 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 장난기 · 머리 버블 포니테일(묶은 꼬리) · 머리색 purple · 눈 emerald green · 체형 wasp_waist · 피부 olive · 디테일 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -9858,7 +9858,7 @@ HAIR: very long straight.
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 버블 포니테일 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 purple |
-| 인상 | 20대 중반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
+| 인상 | 20대 중반 · 장난기 · 눈 emerald green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -10381,7 +10381,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: pixie cut.
 ```
 
-**2안**: 분위기 신비 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 magenta pink · 눈 amber gold · 체형 willowy_curvy · 피부 light · 디테일 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿
+**2안**: 분위기 신비 · 머리 끝을 가볍게 친 페더컷(층 낸 컷) · 머리색 magenta pink · 눈 taupe grey-brown · 체형 willowy_curvy · 피부 light · 디테일 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿
 
 | 2안 | 설계 |
 |---|---|
@@ -10389,7 +10389,7 @@ HAIR: pixie cut.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 도톰한 입술 |
 | 머리 | 헤어스타일 끝을 가볍게 친 페더컷 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 magenta pink |
-| 인상 | 20대 초반 · 신비 · 눈 amber gold · a dark smoky liner |
+| 인상 | 20대 초반 · 신비 · 눈 taupe grey-brown · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿 |
 
@@ -10676,7 +10676,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: wavy.
 ```
 
-**2안**: 분위기 온화 · 머리 반묶음(묶은 꼬리) · 머리색 red · 눈 amber gold · 체형 curvy · 피부 olive · 디테일 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판
+**2안**: 분위기 온화 · 머리 반묶음(묶은 꼬리) · 머리색 red · 눈 soft medium-brown · 체형 curvy · 피부 olive · 디테일 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판
 
 | 2안 | 설계 |
 |---|---|
@@ -10684,7 +10684,7 @@ HAIR: wavy.
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 짧고 뭉툭한 들창코 · 보통 |
 | 머리 | 헤어스타일 반묶음 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 · 머리색 red |
-| 인상 | 20대 중반 · 온화 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 중반 · 온화 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
 
@@ -10906,7 +10906,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: wavy.
 ```
 
-**2안**: 분위기 온화 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 ocean blue · 눈 honey-gold · 체형 curvy_athletic · 피부 light · 디테일 흉부 겹판 흉갑 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 온화 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 ocean blue · 눈 soft medium-brown · 체형 curvy_athletic · 피부 light · 디테일 흉부 겹판 흉갑 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -10914,7 +10914,7 @@ HAIR: wavy.
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 보통 · 보통 |
 | 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 ocean blue |
-| 인상 | 20대 중반 · 온화 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 중반 · 온화 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -11024,7 +11024,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium layered.
 ```
 
-**2안**: 분위기 온화 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 white · 눈 amber gold · 체형 long_legged_curvy · 피부 light · 디테일 팔 겹친 고리 팔찌 장갑 · 등 유닛 작은 추진기
+**2안**: 분위기 온화 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 white · 눈 deep black-brown · 체형 long_legged_curvy · 피부 light · 디테일 팔 겹친 고리 팔찌 장갑 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -11032,7 +11032,7 @@ HAIR: medium layered.
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 코끝이 들린 · 입이 작은 |
 | 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 white |
-| 인상 | 20대 초반 · 온화 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 초반 · 온화 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 작은 추진기 |
 
@@ -11553,7 +11553,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: bob.
 ```
 
-**2안**: 분위기 도발 · 머리 동물귀 번(올림머리) · 머리색 yellow · 눈 amber gold · 체형 petite_voluptuous · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿
+**2안**: 분위기 도발 · 머리 동물귀 번(올림머리) · 머리색 yellow · 눈 dark brown · 체형 petite_voluptuous · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿
 
 | 2안 | 설계 |
 |---|---|
@@ -11561,7 +11561,7 @@ HAIR: bob.
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 코끝이 들린 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 yellow |
-| 인상 | 20대 중반 · 도발 · 눈 amber gold · a sharp winged eyeliner |
+| 인상 | 20대 중반 · 도발 · 눈 dark brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿 |
 
@@ -11612,7 +11612,7 @@ FACE (her own structure, not the style's default face): sharp face; narrow taper
 HAIR: short wolf cut.
 ```
 
-**2안**: 분위기 장난기 · 머리 파우호크(짧은 컷) · 머리색 red · 눈 amber gold · 체형 lean_toned · 피부 deep · 디테일 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 관자 센서
+**2안**: 분위기 장난기 · 머리 파우호크(짧은 컷) · 머리색 red · 눈 soft medium-brown · 체형 lean_toned · 피부 deep · 디테일 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -11620,7 +11620,7 @@ HAIR: short wolf cut.
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 파우호크 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 머리색 red |
-| 인상 | 20대 초반 · 장난기 · 눈 amber gold · a small flick of eyeliner |
+| 인상 | 20대 초반 · 장난기 · 눈 soft medium-brown · a small flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 deep |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 관자 센서 |
 
@@ -12858,7 +12858,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), swept-back fringe.
 ```
 
-**2안**: 분위기 사나움 · 머리 프렌치 브레이드(땋은 머리) · 머리색 yellow · 눈 amber gold · 체형 pear_curvy · 피부 golden beige · 디테일 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판
+**2안**: 분위기 사나움 · 머리 프렌치 브레이드(땋은 머리) · 머리색 yellow · 눈 deep black-brown · 체형 pear_curvy · 피부 golden beige · 디테일 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판
 
 | 2안 | 설계 |
 |---|---|
@@ -12866,7 +12866,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 가늘고 코끝이 뾰족한 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 프렌치 브레이드 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 yellow |
-| 인상 | 20대 초반 · 사나움 · 눈 amber gold · a crisp winged eyeliner |
+| 인상 | 20대 초반 · 사나움 · 눈 deep black-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 golden beige |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
 
@@ -12919,7 +12919,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: long flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), wispy see-through bangs.
 ```
 
-**2안**: 분위기 열정 · 머리 거대 한 갈래 땋기(땋은 머리) · 머리색 khaki brown · 눈 warm hazel · 체형 pear_curvy · 피부 golden beige · 디테일 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기
+**2안**: 분위기 열정 · 머리 거대 한 갈래 땋기(땋은 머리) · 머리색 khaki brown · 눈 soft medium-brown · 체형 pear_curvy · 피부 golden beige · 디테일 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -12927,7 +12927,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 보통 |
 | 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 khaki brown |
-| 인상 | 20대 중반 · 열정 · 눈 warm hazel · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 soft medium-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기 |
 
@@ -13234,7 +13234,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: long box braids, curtain bangs.
 ```
 
-**2안**: 분위기 온화 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 ocean blue · 눈 honey-gold · 체형 hourglass · 피부 golden beige · 디테일 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀
+**2안**: 분위기 온화 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 ocean blue · 눈 dark brown · 체형 hourglass · 피부 golden beige · 디테일 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀
 
 | 2안 | 설계 |
 |---|---|
@@ -13242,7 +13242,7 @@ HAIR: long box braids, curtain bangs.
 | 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입이 작은 |
 | 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 ocean blue |
-| 인상 | 20대 중반 · 온화 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 중반 · 온화 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
 
@@ -13921,7 +13921,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: bob.
 ```
 
-**2안**: 분위기 장난기 · 머리 버블 포니테일(묶은 꼬리) · 머리색 brown · 눈 warm hazel · 체형 soft_plush · 피부 pale · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 둥근 발끝 장갑 부츠
+**2안**: 분위기 장난기 · 머리 버블 포니테일(묶은 꼬리) · 머리색 brown · 눈 taupe grey-brown · 체형 soft_plush · 피부 pale · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 둥근 발끝 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -13929,7 +13929,7 @@ HAIR: bob.
 | 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 보통 · 보통 |
 | 머리 | 헤어스타일 버블 포니테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 brown |
-| 인상 | 20대 초반 · 장난기 · 눈 warm hazel · a small flick of eyeliner |
+| 인상 | 20대 초반 · 장난기 · 눈 taupe grey-brown · a small flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
 
@@ -14222,7 +14222,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: medium windswept, short baby bangs.
 ```
 
-**2안**: 분위기 열정 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 black · 눈 amber gold · 체형 busty_slender · 피부 tan · 디테일 허리·골반 허리 뒤 부채꼴 판 · 머리 관자 센서
+**2안**: 분위기 열정 · 머리 꽃잎 컬(웨이브·곱슬) · 머리색 black · 눈 dark brown · 체형 busty_slender · 피부 tan · 디테일 허리·골반 허리 뒤 부채꼴 판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -14230,7 +14230,7 @@ HAIR: medium windswept, short baby bangs.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입이 작은 |
 | 머리 | 헤어스타일 꽃잎 컬 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
-| 인상 | 20대 초반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 인상 | 20대 초반 · 열정 · 눈 dark brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 관자 센서 |
 
@@ -14594,7 +14594,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off ends), face-framing side locks.
 ```
 
-**2안**: 분위기 나른함 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 sandy ochre · 눈 warm hazel · 체형 pear_curvy · 피부 deep · 디테일 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 나른함 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 sandy ochre · 눈 deep black-brown · 체형 pear_curvy · 피부 deep · 디테일 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -14602,7 +14602,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 sandy ochre |
-| 인상 | 20대 초반 · 나른함 · 눈 warm hazel · a soft smudged liner |
+| 인상 | 20대 초반 · 나른함 · 눈 deep black-brown · a soft smudged liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -16450,7 +16450,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 HAIR: short feathered, side-swept bangs.
 ```
 
-**2안**: 분위기 밝음 · 머리 웨이브 보브(짧은 컷) · 머리색 warm cream · 눈 warm hazel · 체형 lean_toned · 피부 medium · 디테일 다리·부츠 둥근 발끝 장갑 부츠 · 머리 귀를 덮는 지느러미판
+**2안**: 분위기 밝음 · 머리 웨이브 보브(짧은 컷) · 머리색 warm cream · 눈 deep black-brown · 체형 lean_toned · 피부 medium · 디테일 다리·부츠 둥근 발끝 장갑 부츠 · 머리 귀를 덮는 지느러미판
 
 | 2안 | 설계 |
 |---|---|
@@ -16458,7 +16458,7 @@ HAIR: short feathered, side-swept bangs.
 | 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
 | 머리 | 헤어스타일 웨이브 보브 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 warm cream |
-| 인상 | 20대 초반 · 밝음 · 눈 warm hazel · no eyeliner |
+| 인상 | 20대 초반 · 밝음 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 다리·부츠 둥근 발끝 장갑 부츠 · 머리 귀를 덮는 지느러미판 |
 
@@ -16513,7 +16513,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), side-swept bangs.
 ```
 
-**2안**: 분위기 밝음 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 white · 눈 honey-gold · 체형 lean_toned · 피부 medium · 디테일 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠
+**2안**: 분위기 밝음 · 머리 짝짝이 트윈테일(묶은 꼬리) · 머리색 white · 눈 crimson red · 체형 lean_toned · 피부 medium · 디테일 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -16521,7 +16521,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 눈 | 크고 둥근 사슴눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 크고 또렷한 코 · 입이 작은 |
 | 머리 | 헤어스타일 짝짝이 트윈테일 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 white |
-| 인상 | 20대 중반 · 밝음 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 중반 · 밝음 · 눈 crimson red · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
 
@@ -17564,7 +17564,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 HAIR: medium looped twin tails (twin tails looped back up into two rings).
 ```
 
-**2안**: 분위기 밝음 · 머리 프렌치 브레이드(땋은 머리) · 머리색 black · 눈 amber gold · 체형 soft_plush · 피부 medium · 디테일 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 밝음 · 머리 프렌치 브레이드(땋은 머리) · 머리색 black · 눈 taupe grey-brown · 체형 soft_plush · 피부 medium · 디테일 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -17572,7 +17572,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings).
 | 눈 | 살짝 처진 부드러운 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 보통 |
 | 머리 | 헤어스타일 프렌치 브레이드 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 black |
-| 인상 | 20대 초반 · 밝음 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 초반 · 밝음 · 눈 taupe grey-brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글 |
 
@@ -17625,7 +17625,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long triple ponytails (three high ponytails fanning out), straight bangs.
 ```
 
-**2안**: 분위기 밝음 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 warm cream · 눈 honey-gold · 체형 soft_plush · 피부 medium · 디테일 어깨 작은 둥근 어깨판 · 머리 얇은 머리띠
+**2안**: 분위기 밝음 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 warm cream · 눈 taupe grey-brown · 체형 soft_plush · 피부 medium · 디테일 어깨 작은 둥근 어깨판 · 머리 얇은 머리띠
 
 | 2안 | 설계 |
 |---|---|
@@ -17633,7 +17633,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), straight ba
 | 눈 | 크고 둥근 사슴눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
 | 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 warm cream |
-| 인상 | 20대 중반 · 밝음 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 중반 · 밝음 · 눈 taupe grey-brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 머리 얇은 머리띠 |
 
@@ -17875,7 +17875,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: pixie cut.
 ```
 
-**2안**: 분위기 당당 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 warm hazel · 체형 hourglass · 피부 bronze · 디테일 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판
+**2안**: 분위기 당당 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 dark brown · 체형 hourglass · 피부 bronze · 디테일 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판
 
 | 2안 | 설계 |
 |---|---|
@@ -17883,7 +17883,7 @@ HAIR: pixie cut.
 | 눈 | 아몬드형 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 보통 · 보통 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 khaki brown |
-| 인상 | 20대 초반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
 
@@ -18125,7 +18125,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
 ```
 
-**2안**: 분위기 도도 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 silver · 눈 amber gold · 체형 petite_voluptuous · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리
+**2안**: 분위기 도도 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 silver · 눈 deep black-brown · 체형 petite_voluptuous · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리
 
 | 2안 | 설계 |
 |---|---|
@@ -18133,7 +18133,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 silver |
-| 인상 | 20대 초반 · 도도 · 눈 amber gold · a fine, sharp eyeliner |
+| 인상 | 20대 초반 · 도도 · 눈 deep black-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
 
@@ -18247,7 +18247,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: medium blunt cut, straight bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 warm hazel · 체형 pear_curvy · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠
+**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 dark brown · 체형 pear_curvy · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -18255,7 +18255,7 @@ HAIR: medium blunt cut, straight bangs.
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 중간 길이 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 살짝 비낀 가르마 · 머리색 khaki brown |
-| 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 dark brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
 
@@ -18745,7 +18745,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 HAIR: medium winged sidelocks (side locks swept out like small wings), parted bangs.
 ```
 
-**2안**: 분위기 장난기 · 머리 레트로 웨이브(짧은 컷) · 머리색 blue · 눈 honey-gold · 체형 petite_voluptuous · 피부 medium · 디테일 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판
+**2안**: 분위기 장난기 · 머리 레트로 웨이브(짧은 컷) · 머리색 blue · 눈 emerald green · 체형 petite_voluptuous · 피부 medium · 디테일 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -18753,7 +18753,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), parted ba
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 blue |
-| 인상 | 20대 초반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
+| 인상 | 20대 초반 · 장난기 · 눈 emerald green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 medium |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
 
@@ -19308,7 +19308,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 사나움 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 flame red-orange · 눈 warm hazel · 체형 tall_curvy · 피부 bronze · 디테일 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 사나움 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 flame red-orange · 눈 taupe grey-brown · 체형 tall_curvy · 피부 bronze · 디테일 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -19316,7 +19316,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 도톰한 입술 |
 | 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 flame red-orange |
-| 인상 | 20대 초반 · 사나움 · 눈 warm hazel · a crisp winged eyeliner |
+| 인상 | 20대 초반 · 사나움 · 눈 taupe grey-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -19743,7 +19743,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-swept bangs.
 ```
 
-**2안**: 분위기 사나움 · 머리 날개 옆머리(층 낸 컷) · 머리색 white · 눈 amber gold · 체형 tall_curvy · 피부 bronze · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 발목 핀 부츠
+**2안**: 분위기 사나움 · 머리 날개 옆머리(층 낸 컷) · 머리색 white · 눈 deep black-brown · 체형 tall_curvy · 피부 bronze · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 발목 핀 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -19751,7 +19751,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-sw
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 날개 옆머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 white |
-| 인상 | 20대 초반 · 사나움 · 눈 amber gold · a crisp winged eyeliner |
+| 인상 | 20대 초반 · 사나움 · 눈 deep black-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 발목 핀 부츠 |
 
@@ -19865,7 +19865,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: short petal curls (soft curls opening like petals around her face), face-framing side locks.
 ```
 
-**2안**: 분위기 섹시 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 yellow · 눈 honey-gold · 체형 curvy · 피부 light · 디테일 허리·골반 종아리까지 긴 판 · 머리 관자 센서
+**2안**: 분위기 섹시 · 머리 끝이 퍼진 보브(짧은 컷) · 머리색 yellow · 눈 deep black-brown · 체형 curvy · 피부 light · 디테일 허리·골반 종아리까지 긴 판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -19873,7 +19873,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), face-f
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 코끝이 들린 · 얇은 입술 |
 | 머리 | 헤어스타일 끝이 퍼진 보브 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 yellow |
-| 인상 | 20대 초반 · 섹시 · 눈 honey-gold · a smoky winged eyeliner |
+| 인상 | 20대 초반 · 섹시 · 눈 deep black-brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 관자 센서 |
 
@@ -20172,7 +20172,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long braid, asymmetric bangs.
 ```
 
-**2안**: 분위기 퇴폐 · 머리 크림프 웨이브(웨이브·곱슬) · 머리색 red · 눈 amber gold · 체형 tall_curvy · 피부 bronze · 디테일 허리·골반 짧은 분절 옆 치마판 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 퇴폐 · 머리 크림프 웨이브(웨이브·곱슬) · 머리색 red · 눈 dark brown · 체형 tall_curvy · 피부 bronze · 디테일 허리·골반 짧은 분절 옆 치마판 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -20180,7 +20180,7 @@ HAIR: very long braid, asymmetric bangs.
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 크고 또렷한 코 · 보통 |
 | 머리 | 헤어스타일 크림프 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 red |
-| 인상 | 20대 초반 · 퇴폐 · 눈 amber gold · a smudged dark liner |
+| 인상 | 20대 초반 · 퇴폐 · 눈 dark brown · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 이마 위로 올린 기계 고글 |
 
@@ -20294,7 +20294,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: long blunt cut, wispy see-through bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 honey-gold · 체형 pear_curvy · 피부 bronze · 디테일 흉부 V자 능선 흉갑 · 허리·골반 허리 뒤 부채꼴 판
+**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 soft medium-brown · 체형 pear_curvy · 피부 bronze · 디테일 흉부 V자 능선 흉갑 · 허리·골반 허리 뒤 부채꼴 판
 
 | 2안 | 설계 |
 |---|---|
@@ -20302,7 +20302,7 @@ HAIR: long blunt cut, wispy see-through bangs.
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
-| 인상 | 20대 초반 · 과묵 · 눈 honey-gold · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
 
@@ -20418,7 +20418,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 ```
 
-**2안**: 분위기 사나움 · 머리 목덜미 낮은 번(올림머리) · 머리색 sandy ochre · 눈 honey-gold · 체형 voluptuous · 피부 medium · 디테일 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀
+**2안**: 분위기 사나움 · 머리 목덜미 낮은 번(올림머리) · 머리색 sandy ochre · 눈 taupe grey-brown · 체형 voluptuous · 피부 medium · 디테일 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀
 
 | 2안 | 설계 |
 |---|---|
@@ -20426,7 +20426,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 콧대가 낮고 넓은 · 윗입술이 M자인 |
 | 머리 | 헤어스타일 목덜미 낮은 번 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 sandy ochre |
-| 인상 | 20대 중반 · 사나움 · 눈 honey-gold · a crisp winged eyeliner |
+| 인상 | 20대 중반 · 사나움 · 눈 taupe grey-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
 
@@ -20664,7 +20664,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: long afro puffs, straight bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 굵은 곱슬(웨이브·곱슬) · 머리색 pink · 눈 amber gold · 체형 hourglass · 피부 deep · 디테일 다리·부츠 긴 정강이판 · 머리 얇은 머리띠
+**2안**: 분위기 과묵 · 머리 굵은 곱슬(웨이브·곱슬) · 머리색 pink · 눈 silver · 체형 hourglass · 피부 deep · 디테일 다리·부츠 긴 정강이판 · 머리 얇은 머리띠
 
 | 2안 | 설계 |
 |---|---|
@@ -20672,7 +20672,7 @@ HAIR: long afro puffs, straight bangs.
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 짧고 코끝이 들린 · 도톰한 입술 |
 | 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 pink |
-| 인상 | 20대 중반 · 과묵 · 눈 amber gold · no eyeliner, natural strong brows |
+| 인상 | 20대 중반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 얇은 머리띠 |
 
@@ -20727,7 +20727,7 @@ FACE (her own structure, not the style's default face): oval face; receding soft
 HAIR: long side braid (a single thick braid draped over one shoulder), straight bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 흐트러진 번(올림머리) · 머리색 leaf green · 눈 warm hazel · 체형 voluptuous · 피부 bronze · 디테일 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 관자 센서
+**2안**: 분위기 과묵 · 머리 흐트러진 번(올림머리) · 머리색 leaf green · 눈 soft medium-brown · 체형 voluptuous · 피부 bronze · 디테일 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -20735,7 +20735,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder), straight 
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 흐트러진 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 leaf green |
-| 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 관자 센서 |
 
@@ -20790,7 +20790,7 @@ FACE (her own structure, not the style's default face): oval face, wide width; r
 HAIR: long box braids, straight bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 khaki brown · 눈 amber gold · 체형 voluptuous · 피부 bronze · 디테일 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 얇은 머리띠
+**2안**: 분위기 과묵 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 khaki brown · 눈 rose pink · 체형 voluptuous · 피부 bronze · 디테일 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 얇은 머리띠
 
 | 2안 | 설계 |
 |---|---|
@@ -20798,7 +20798,7 @@ HAIR: long box braids, straight bangs.
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 khaki brown |
-| 인상 | 20대 중반 · 과묵 · 눈 amber gold · no eyeliner, natural strong brows |
+| 인상 | 20대 중반 · 과묵 · 눈 rose pink · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 얇은 머리띠 |
 
@@ -21162,7 +21162,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: long ponytail, asymmetric bangs.
 ```
 
-**2안**: 분위기 당찬 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 warm cream · 눈 honey-gold · 체형 hourglass · 피부 light · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 당찬 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 warm cream · 눈 crimson red · 체형 hourglass · 피부 light · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -21170,7 +21170,7 @@ HAIR: long ponytail, asymmetric bangs.
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 warm cream |
-| 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
+| 인상 | 20대 초반 · 당찬 · 눈 crimson red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 이마 위로 올린 기계 고글 |
 
@@ -22339,7 +22339,7 @@ FACE (her own structure, not the style's default face): oval face, wide width; w
 HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), long side bangs.
 ```
 
-**2안**: 분위기 사나움 · 머리 프렌치 브레이드(땋은 머리) · 머리색 gray · 눈 honey-gold · 체형 athletic_hourglass · 피부 light · 디테일 흉부 V자 능선 흉갑 · 다리·부츠 허벅지까지 장갑 부츠
+**2안**: 분위기 사나움 · 머리 프렌치 브레이드(땋은 머리) · 머리색 gray · 눈 soft medium-brown · 체형 athletic_hourglass · 피부 light · 디테일 흉부 V자 능선 흉갑 · 다리·부츠 허벅지까지 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -22347,7 +22347,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), long
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
 | 머리 | 헤어스타일 프렌치 브레이드 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 gray |
-| 인상 | 20대 초반 · 사나움 · 눈 honey-gold · a crisp winged eyeliner |
+| 인상 | 20대 초반 · 사나움 · 눈 soft medium-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
 
@@ -22770,7 +22770,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), choppy bangs.
 ```
 
-**2안**: 분위기 도도 · 머리 거대 한 갈래 땋기(땋은 머리) · 머리색 yellow · 눈 amber gold · 체형 long_legged_curvy · 피부 light · 디테일 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑
+**2안**: 분위기 도도 · 머리 거대 한 갈래 땋기(땋은 머리) · 머리색 yellow · 눈 deep black-brown · 체형 long_legged_curvy · 피부 light · 디테일 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑
 
 | 2안 | 설계 |
 |---|---|
@@ -22778,7 +22778,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
 | 머리 | 헤어스타일 거대 한 갈래 땋기 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 yellow |
-| 인상 | 20대 중반 · 도도 · 눈 amber gold · a fine, sharp eyeliner |
+| 인상 | 20대 중반 · 도도 · 눈 deep black-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
 
@@ -23333,7 +23333,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short cornrows, no bangs.
 ```
 
-**2안**: 분위기 밝음 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 black · 눈 honey-gold · 체형 soft_plush · 피부 bronze · 디테일 허리·골반 허리에서 퍼지는 치마판 · 머리 관자 센서
+**2안**: 분위기 밝음 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 black · 눈 chestnut brown · 체형 soft_plush · 피부 bronze · 디테일 허리·골반 허리에서 퍼지는 치마판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -23341,7 +23341,7 @@ HAIR: short cornrows, no bangs.
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 덥수룩하게 흐트러진 컷 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 black |
-| 인상 | 20대 초반 · 밝음 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 초반 · 밝음 · 눈 chestnut brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 관자 센서 |
 
@@ -23709,7 +23709,7 @@ FACE (her own structure, not the style's default face): oval face, short length,
 HAIR: short feathered, curtain bangs.
 ```
 
-**2안**: 분위기 위엄 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 white · 눈 amber gold · 체형 wasp_waist · 피부 medium · 디테일 팔 날 달린 팔뚝 판 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 위엄 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 white · 눈 dark brown · 체형 wasp_waist · 피부 medium · 디테일 팔 날 달린 팔뚝 판 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -23717,7 +23717,7 @@ HAIR: short feathered, curtain bangs.
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 얇은 입술 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 white |
-| 인상 | 20대 초반 · 위엄 · 눈 amber gold · a bold, defined eyeliner |
+| 인상 | 20대 초반 · 위엄 · 눈 dark brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 이마 위로 올린 기계 고글 |
 
@@ -23772,7 +23772,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium feathered, curtain bangs.
 ```
 
-**2안**: 분위기 몽환 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 white · 눈 amber gold · 체형 wasp_waist · 피부 medium · 디테일 어깨 겹친 어깨판 · 머리 관자 센서
+**2안**: 분위기 몽환 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 white · 눈 taupe grey-brown · 체형 wasp_waist · 피부 medium · 디테일 어깨 겹친 어깨판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -23780,7 +23780,7 @@ HAIR: medium feathered, curtain bangs.
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 짧고 곧은 · 크고 또렷한 코 · 입이 작은 |
 | 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 white |
-| 인상 | 20대 초반 · 몽환 · 눈 amber gold · a soft shimmer liner |
+| 인상 | 20대 초반 · 몽환 · 눈 taupe grey-brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 관자 센서 |
 
@@ -24522,7 +24522,7 @@ FACE (her own structure, not the style's default face): heart-shaped face, short
 HAIR: short petal curls (soft curls opening like petals around her face), asymmetric bangs.
 ```
 
-**2안**: 분위기 수줍음 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 violet · 눈 amber gold · 체형 hourglass · 피부 medium · 디테일 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 긴 정강이판
+**2안**: 분위기 수줍음 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 violet · 눈 deep black-brown · 체형 hourglass · 피부 medium · 디테일 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -24530,7 +24530,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), asymme
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 violet |
-| 인상 | 20대 초반 · 수줍음 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 초반 · 수줍음 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 긴 정강이판 |
 
@@ -24831,7 +24831,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 HAIR: long blunt cut, straight bangs.
 ```
 
-**2안**: 분위기 도도 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 amber gold · 체형 voluptuous · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 등 유닛 작은 탱크·코어 한 쌍
+**2안**: 분위기 도도 · 머리 바위 단층 머리(층 낸 컷) · 머리색 khaki brown · 눈 dark brown · 체형 voluptuous · 피부 light · 디테일 흉부 높은 칼라 흉갑 · 등 유닛 작은 탱크·코어 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -24839,7 +24839,7 @@ HAIR: long blunt cut, straight bangs.
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 khaki brown |
-| 인상 | 20대 중반 · 도도 · 눈 amber gold · a fine, sharp eyeliner |
+| 인상 | 20대 중반 · 도도 · 눈 dark brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
 
@@ -25256,7 +25256,7 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 HAIR: medium triple ponytails (three high ponytails fanning out), curtain bangs.
 ```
 
-**2안**: 분위기 쿨함 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 ocean blue · 눈 honey-gold · 체형 lean_toned · 피부 bronze · 디테일 어깨 겹친 어깨판 · 머리 관자 센서
+**2안**: 분위기 쿨함 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 ocean blue · 눈 pale ice-blue · 체형 lean_toned · 피부 bronze · 디테일 어깨 겹친 어깨판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -25264,7 +25264,7 @@ HAIR: medium triple ponytails (three high ponytails fanning out), curtain bangs.
 | 눈 | 살짝 처진 부드러운 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 ocean blue |
-| 인상 | 20대 초반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
+| 인상 | 20대 초반 · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 bronze |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 관자 센서 |
 
@@ -25315,7 +25315,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: very long triple ponytails (three high ponytails fanning out), curtain bangs.
 ```
 
-**2안**: 분위기 우아함 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 blue · 눈 amber gold · 체형 lean_toned · 피부 bronze · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안**: 분위기 우아함 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 blue · 눈 sapphire blue · 체형 lean_toned · 피부 bronze · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
@@ -25323,7 +25323,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), curtain ban
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 blue |
-| 인상 | 20대 중반 · 우아함 · 눈 amber gold · a fine winged eyeliner |
+| 인상 | 20대 중반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -25988,7 +25988,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), side-swept bangs.
 ```
 
-**2안**: 분위기 퇴폐 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 red · 눈 amber gold · 체형 lean_toned · 피부 deep · 디테일 흉부 쌍 통풍구 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 퇴폐 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 red · 눈 dark brown · 체형 lean_toned · 피부 deep · 디테일 흉부 쌍 통풍구 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -25996,7 +25996,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 크고 또렷한 코 · 입이 작은 |
 | 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 red |
-| 인상 | 20대 중반 · 퇴폐 · 눈 amber gold · a smudged dark liner |
+| 인상 | 20대 중반 · 퇴폐 · 눈 dark brown · a smudged dark liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 deep |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -26848,7 +26848,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: long braid, long side bangs.
 ```
 
-**2안**: 분위기 위엄 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 sandy ochre · 눈 honey-gold · 체형 long_legged_curvy · 피부 light · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 긴 정강이판
+**2안**: 분위기 위엄 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 sandy ochre · 눈 dark brown · 체형 long_legged_curvy · 피부 light · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -26856,7 +26856,7 @@ HAIR: long braid, long side bangs.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
 | 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 sandy ochre |
-| 인상 | 20대 초반 · 위엄 · 눈 honey-gold · a bold, defined eyeliner |
+| 인상 | 20대 초반 · 위엄 · 눈 dark brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 긴 정강이판 |
 
@@ -26911,7 +26911,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: giant braid (one enormous, thick braid hanging down to her knees), long side bangs.
 ```
 
-**2안**: 분위기 당당 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 white · 눈 honey-gold · 체형 long_legged_curvy · 피부 light · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 당당 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 white · 눈 taupe grey-brown · 체형 long_legged_curvy · 피부 light · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -26919,7 +26919,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 보통 |
 | 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 white |
-| 인상 | 20대 중반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 taupe grey-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -27031,7 +27031,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: medium high ponytail, no bangs.
 ```
 
-**2안**: 분위기 당당 · 머리 세로로 말린 드릴 컬(웨이브·곱슬) · 머리색 deep crimson · 눈 amber gold · 체형 muscular_curvy · 피부 light · 디테일 팔 두꺼운 건틀릿 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안**: 분위기 당당 · 머리 세로로 말린 드릴 컬(웨이브·곱슬) · 머리색 deep crimson · 눈 dark brown · 체형 muscular_curvy · 피부 light · 디테일 팔 두꺼운 건틀릿 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
@@ -27039,7 +27039,7 @@ HAIR: medium high ponytail, no bangs.
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 코끝이 둥근 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 세로로 말린 드릴 컬 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 deep crimson |
-| 인상 | 20대 초반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 light |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -27407,7 +27407,7 @@ FACE (her own structure, not the style's default face): oval face, wide width; s
 HAIR: medium cornrows, no bangs.
 ```
 
-**2안**: 분위기 당당 · 머리 물방울 끝 머리(곧은 결) · 머리색 black · 눈 amber gold · 체형 hourglass · 피부 light · 디테일 흉부 겹판 흉갑 · 등 유닛 작은 추진기
+**2안**: 분위기 당당 · 머리 물방울 끝 머리(곧은 결) · 머리색 black · 눈 silver · 체형 hourglass · 피부 light · 디테일 흉부 겹판 흉갑 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -27415,7 +27415,7 @@ HAIR: medium cornrows, no bangs.
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 윗입술이 M자인 |
 | 머리 | 헤어스타일 물방울 끝 머리 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 black |
-| 인상 | 20대 초반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 작은 추진기 |
 
@@ -27895,7 +27895,7 @@ FACE (her own structure, not the style's default face): sharp face; narrow taper
 HAIR: floor-length hair (loose hair so long it reaches the floor and trails behind her), asymmetric bangs.
 ```
 
-**2안**: 분위기 여우 · 머리 드릴 롤(웨이브·곱슬) · 머리색 icy pale blue · 눈 honey-gold · 체형 muscular_curvy · 피부 olive · 디테일 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 뾰족한 하이힐 장갑 부츠
+**2안**: 분위기 여우 · 머리 드릴 롤(웨이브·곱슬) · 머리색 icy pale blue · 눈 deep black-brown · 체형 muscular_curvy · 피부 olive · 디테일 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 뾰족한 하이힐 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -27903,7 +27903,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 이마가 비치는 시스루 앞머리 · 머리색 icy pale blue |
-| 인상 | 20대 중반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
+| 인상 | 20대 중반 · 여우 · 눈 deep black-brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
 
@@ -28013,7 +28013,7 @@ FACE (her own structure, not the style's default face): oval face, wide width; w
 HAIR: long drill curls (glossy spiral drill curls hanging like springs), short baby bangs.
 ```
 
-**2안**: 분위기 우아함 · 머리 꼬리 달린 번(올림머리) · 머리색 warm cream · 눈 amber gold · 체형 curvy · 피부 light · 디테일 어깨 작은 둥근 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리
+**2안**: 분위기 우아함 · 머리 꼬리 달린 번(올림머리) · 머리색 warm cream · 눈 dark brown · 체형 curvy · 피부 light · 디테일 어깨 작은 둥근 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리
 
 | 2안 | 설계 |
 |---|---|
@@ -28021,7 +28021,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), short b
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 보통 |
 | 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 warm cream |
-| 인상 | 20대 중반 · 우아함 · 눈 amber gold · a fine winged eyeliner |
+| 인상 | 20대 중반 · 우아함 · 눈 dark brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
 
@@ -29851,7 +29851,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long drill curls (glossy spiral drill curls hanging like springs), curtain bangs.
 ```
 
-**2안**: 분위기 도도 · 머리 바닥까지 긴 머리(곧은 결) · 머리색 gray · 눈 amber gold · 체형 soft_plush · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 다리·부츠 허벅지까지 장갑 부츠
+**2안**: 분위기 도도 · 머리 바닥까지 긴 머리(곧은 결) · 머리색 gray · 눈 deep black-brown · 체형 soft_plush · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 다리·부츠 허벅지까지 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -29859,7 +29859,7 @@ HAIR: very long drill curls (glossy spiral drill curls hanging like springs), cu
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 옅고 흐린 · 보통 · 보통 |
 | 머리 | 헤어스타일 바닥까지 긴 머리 · 머리 길이 매우 긴 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 gray |
-| 인상 | 20대 중반 · 도도 · 눈 amber gold · a fine, sharp eyeliner |
+| 인상 | 20대 중반 · 도도 · 눈 deep black-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
 
@@ -29979,7 +29979,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), side-swept bangs.
 ```
 
-**2안**: 분위기 수줍음 · 머리 반묶음(묶은 꼬리) · 머리색 cream · 눈 amber gold · 체형 lean_toned · 피부 light · 디테일 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 종아리까지 긴 판
+**2안**: 분위기 수줍음 · 머리 반묶음(묶은 꼬리) · 머리색 cream · 눈 deep black-brown · 체형 lean_toned · 피부 light · 디테일 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 종아리까지 긴 판
 
 | 2안 | 설계 |
 |---|---|
@@ -29987,7 +29987,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 볼록한 매부리코 · 보통 |
 | 머리 | 헤어스타일 반묶음 · 머리 길이 중간 길이 · 앞머리 커튼뱅 · 머리색 cream |
-| 인상 | 20대 초반 · 수줍음 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 초반 · 수줍음 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 종아리까지 긴 판 |
 
@@ -30040,7 +30040,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), curtain bangs.
 ```
 
-**2안**: 분위기 장난기 · 머리 반묶음(묶은 꼬리) · 머리색 red · 눈 honey-gold · 체형 lean_toned · 피부 light · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 종아리까지 긴 판
+**2안**: 분위기 장난기 · 머리 반묶음(묶은 꼬리) · 머리색 red · 눈 dark brown · 체형 lean_toned · 피부 light · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 종아리까지 긴 판
 
 | 2안 | 설계 |
 |---|---|
@@ -30048,7 +30048,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 입이 넓은 |
 | 머리 | 헤어스타일 반묶음 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 red |
-| 인상 | 20대 초반 · 장난기 · 눈 honey-gold · a small flick of eyeliner |
+| 인상 | 20대 초반 · 장난기 · 눈 dark brown · a small flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 종아리까지 긴 판 |
 
@@ -30103,7 +30103,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — real hair, not foliage), curtain bangs.
 ```
 
-**2안**: 분위기 나른함 · 머리 반묶음(묶은 꼬리) · 머리색 white · 눈 amber gold · 체형 lean_toned · 피부 light · 디테일 팔 얇은 팔뚝 판 · 허리·골반 종아리까지 긴 판
+**2안**: 분위기 나른함 · 머리 반묶음(묶은 꼬리) · 머리색 white · 눈 dark brown · 체형 lean_toned · 피부 light · 디테일 팔 얇은 팔뚝 판 · 허리·골반 종아리까지 긴 판
 
 | 2안 | 설계 |
 |---|---|
@@ -30111,7 +30111,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 볼록한 매부리코 · 입이 넓은 |
 | 머리 | 헤어스타일 반묶음 · 머리 길이 매우 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 white |
-| 인상 | 20대 중반 · 나른함 · 눈 amber gold · a soft smudged liner |
+| 인상 | 20대 중반 · 나른함 · 눈 dark brown · a soft smudged liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 종아리까지 긴 판 |
 
@@ -30166,7 +30166,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: short flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 도발 · 머리 두피에 붙여 땋은 콘로(땋은 머리) · 머리색 yellow · 눈 warm hazel · 체형 curvy_athletic · 피부 golden beige · 디테일 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 도발 · 머리 두피에 붙여 땋은 콘로(땋은 머리) · 머리색 yellow · 눈 dark brown · 체형 curvy_athletic · 피부 golden beige · 디테일 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -30174,7 +30174,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 두피에 붙여 땋은 콘로 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 머리색 yellow |
-| 인상 | 20대 초반 · 도발 · 눈 warm hazel · a sharp winged eyeliner |
+| 인상 | 20대 초반 · 도발 · 눈 dark brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 이마 위로 올린 기계 고글 |
 
@@ -30229,7 +30229,7 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 열정 · 머리 높이 묶은 포니테일(묶은 꼬리) · 머리색 brown · 눈 warm hazel · 체형 curvy_athletic · 피부 golden beige · 디테일 흉부 쌍 통풍구 흉갑 · 등 유닛 작은 추진기
+**2안**: 분위기 열정 · 머리 높이 묶은 포니테일(묶은 꼬리) · 머리색 brown · 눈 dark brown · 체형 curvy_athletic · 피부 golden beige · 디테일 흉부 쌍 통풍구 흉갑 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -30237,7 +30237,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 코끝이 들린 · 입이 작은 |
 | 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 · 머리색 brown |
-| 인상 | 20대 초반 · 열정 · 눈 warm hazel · a short flick of eyeliner |
+| 인상 | 20대 초반 · 열정 · 눈 dark brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 작은 추진기 |
 
@@ -30292,7 +30292,7 @@ FACE (her own structure, not the style's default face): oval face, wide width; w
 HAIR: long flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 열정 · 머리 높이 묶은 포니테일(묶은 꼬리) · 머리색 black · 눈 amber gold · 체형 curvy_athletic · 피부 golden beige · 디테일 팔 겹친 고리 팔찌 장갑 · 머리 얇은 머리띠
+**2안**: 분위기 열정 · 머리 높이 묶은 포니테일(묶은 꼬리) · 머리색 black · 눈 deep black-brown · 체형 curvy_athletic · 피부 golden beige · 디테일 팔 겹친 고리 팔찌 장갑 · 머리 얇은 머리띠
 
 | 2안 | 설계 |
 |---|---|
@@ -30300,7 +30300,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 콧대가 낮고 넓은 · 윗입술이 M자인 |
 | 머리 | 헤어스타일 높이 묶은 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
-| 인상 | 20대 중반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 deep black-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 얇은 머리띠 |
 
@@ -31593,7 +31593,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; soft 
 HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings), side-swept bangs.
 ```
 
-**2안**: 분위기 우아함 · 머리 반묶음 양쪽 번(올림머리) · 머리색 white · 눈 honey-gold · 체형 lean_toned · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 우아함 · 머리 반묶음 양쪽 번(올림머리) · 머리색 white · 눈 dark brown · 체형 lean_toned · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -31601,7 +31601,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 눈 | 큰 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 반묶음 양쪽 번 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 white |
-| 인상 | 20대 중반 · 우아함 · 눈 honey-gold · a fine winged eyeliner |
+| 인상 | 20대 중반 · 우아함 · 눈 dark brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -31778,7 +31778,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off ends), straight bangs.
 ```
 
-**2안**: 분위기 당당 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 brown · 눈 honey-gold · 체형 pear_curvy · 피부 light · 디테일 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 작은 탱크·코어 한 쌍
+**2안**: 분위기 당당 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 brown · 눈 chestnut brown · 체형 pear_curvy · 피부 light · 디테일 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 작은 탱크·코어 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -31786,7 +31786,7 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 깊은 옆 가르마 · 머리색 brown |
-| 인상 | 20대 초반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 chestnut brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
 
@@ -31839,7 +31839,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 orange · 눈 amber gold · 체형 pear_curvy · 피부 light · 디테일 다리·부츠 발목 핀 부츠 · 등 유닛 작은 탱크·코어 한 쌍
+**2안**: 분위기 과묵 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 orange · 눈 taupe grey-brown · 체형 pear_curvy · 피부 light · 디테일 다리·부츠 발목 핀 부츠 · 등 유닛 작은 탱크·코어 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -31847,7 +31847,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 orange |
-| 인상 | 20대 초반 · 과묵 · 눈 amber gold · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 taupe grey-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
 
@@ -31900,7 +31900,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), straight bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 red-orange · 눈 warm hazel · 체형 pear_curvy · 피부 light · 디테일 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 작은 탱크·코어 한 쌍
+**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 red-orange · 눈 soft medium-brown · 체형 pear_curvy · 피부 light · 디테일 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 작은 탱크·코어 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -31908,7 +31908,7 @@ HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), 
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 입이 작은 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 red-orange |
-| 인상 | 20대 중반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 중반 · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
 
@@ -32146,7 +32146,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: medium asymmetric cut, long side bangs.
 ```
 
-**2안**: 분위기 과묵 · 머리 칼날 직선 머리(곧은 결) · 머리색 white · 눈 warm hazel · 체형 petite_curvy · 피부 bronze · 디테일 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기
+**2안**: 분위기 과묵 · 머리 칼날 직선 머리(곧은 결) · 머리색 white · 눈 dark brown · 체형 petite_curvy · 피부 bronze · 디테일 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -32154,7 +32154,7 @@ HAIR: medium asymmetric cut, long side bangs.
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
-| 인상 | 20대 중반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 중반 · 과묵 · 눈 dark brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기 |
 
@@ -33309,7 +33309,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: long messy bun, curtain bangs.
 ```
 
-**2안**: 분위기 수줍음 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 scarlet · 눈 amber gold · 체형 top_heavy_slim · 피부 light · 디테일 흉부 겹판 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패
+**2안**: 분위기 수줍음 · 머리 잎사귀 층 머리(층 낸 컷) · 머리색 scarlet · 눈 silver · 체형 top_heavy_slim · 피부 light · 디테일 흉부 겹판 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패
 
 | 2안 | 설계 |
 |---|---|
@@ -33317,7 +33317,7 @@ HAIR: long messy bun, curtain bangs.
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 수평 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 볼록한 매부리코 · 도톰한 입술 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 scarlet |
-| 인상 | 20대 중반 · 수줍음 · 눈 amber gold · no eyeliner |
+| 인상 | 20대 중반 · 수줍음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
 
@@ -33990,7 +33990,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: long top knot, long side bangs covering one eye.
 ```
 
-**2안**: 분위기 퇴폐 · 머리 높은 퐁파두르(짧은 컷) · 머리색 black · 눈 honey-gold · 체형 top_heavy_slim · 피부 bronze · 디테일 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠
+**2안**: 분위기 퇴폐 · 머리 높은 퐁파두르(짧은 컷) · 머리색 black · 눈 silver grey · 체형 top_heavy_slim · 피부 bronze · 디테일 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -33998,7 +33998,7 @@ HAIR: long top knot, long side bangs covering one eye.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 길고 코끝이 내려온 · 보통 |
 | 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 black |
-| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 인상 | 20대 중반 · 퇴폐 · 눈 silver grey · a smudged dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
 
@@ -34726,7 +34726,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 HAIR: short twin tail, long side bangs.
 ```
 
-**2안**: 분위기 새침 · 애교 · 머리 앞 가닥 보브(짧은 컷) · 머리색 white · 눈 warm hazel · 체형 petite_voluptuous · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠
+**2안**: 분위기 새침 · 애교 · 머리 앞 가닥 보브(짧은 컷) · 머리색 white · 눈 dark brown · 체형 petite_voluptuous · 피부 light · 디테일 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -34734,7 +34734,7 @@ HAIR: short twin tail, long side bangs.
 | 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 앞 가닥 보브 · 머리 길이 짧은 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 white |
-| 인상 | 20대 초반 · 새침 · 애교 · 눈 warm hazel · a soft flick of eyeliner |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 dark brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
 
@@ -35523,7 +35523,7 @@ FACE (her own structure, not the style's default face): oval face; soft rounded 
 HAIR: medium half-up, curtain bangs.
 ```
 
-**2안**: 분위기 새침 · 애교 · 머리 층을 살린 레이어드(층 낸 컷) · 머리색 warm cream · 눈 honey-gold · 체형 curvy · 피부 medium · 디테일 어깨 풍선형 큰 어깨판 · 허리·골반 종아리까지 긴 판
+**2안**: 분위기 새침 · 애교 · 머리 층을 살린 레이어드(층 낸 컷) · 머리색 warm cream · 눈 soft medium-brown · 체형 curvy · 피부 medium · 디테일 어깨 풍선형 큰 어깨판 · 허리·골반 종아리까지 긴 판
 
 | 2안 | 설계 |
 |---|---|
@@ -35531,7 +35531,7 @@ HAIR: medium half-up, curtain bangs.
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 가늘고 코끝이 뾰족한 · 보통 |
 | 머리 | 헤어스타일 층을 살린 레이어드 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 warm cream |
-| 인상 | 20대 초반 · 새침 · 애교 · 눈 honey-gold · a soft flick of eyeliner |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 soft medium-brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 종아리까지 긴 판 |
 
@@ -36255,7 +36255,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: medium asymmetric cut, face-framing side locks.
 ```
 
-**2안**: 분위기 새침 · 애교 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 amber gold · 체형 soft_plush · 피부 olive · 디테일 허리·골반 종아리까지 긴 판 · 머리 얇은 머리띠
+**2안**: 분위기 새침 · 애교 · 머리 옆/뒤를 밀어낸 언더컷(짧은 컷) · 머리색 black · 눈 jade green · 체형 soft_plush · 피부 olive · 디테일 허리·골반 종아리까지 긴 판 · 머리 얇은 머리띠
 
 | 2안 | 설계 |
 |---|---|
@@ -36263,7 +36263,7 @@ HAIR: medium asymmetric cut, face-framing side locks.
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 옆/뒤를 밀어낸 언더컷 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
-| 인상 | 20대 초반 · 새침 · 애교 · 눈 amber gold · a soft flick of eyeliner |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 jade green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 얇은 머리띠 |
 
@@ -37676,7 +37676,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 ```
 
-**2안**: 분위기 열정 · 머리 프렌치 브레이드(땋은 머리) · 머리색 deep crimson · 눈 amber gold · 체형 muscular_curvy · 피부 bronze · 디테일 흉부 V자 능선 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패
+**2안**: 분위기 열정 · 머리 프렌치 브레이드(땋은 머리) · 머리색 deep crimson · 눈 soft medium-brown · 체형 muscular_curvy · 피부 bronze · 디테일 흉부 V자 능선 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패
 
 | 2안 | 설계 |
 |---|---|
@@ -37684,7 +37684,7 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 윗입술이 M자인 |
 | 머리 | 헤어스타일 프렌치 브레이드 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 deep crimson |
-| 인상 | 20대 중반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 soft medium-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
 
@@ -37737,7 +37737,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), face-framing side locks.
 ```
 
-**2안**: 분위기 위엄 · 머리 버터플라이 레이어드(층 낸 컷) · 머리색 indigo blue · 눈 honey-gold · 체형 muscular_curvy · 피부 tan · 디테일 팔 얇은 팔뚝 판 · 머리 관자 센서
+**2안**: 분위기 위엄 · 머리 버터플라이 레이어드(층 낸 컷) · 머리색 indigo blue · 눈 dark brown · 체형 muscular_curvy · 피부 tan · 디테일 팔 얇은 팔뚝 판 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -37745,7 +37745,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), face
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 버터플라이 레이어드 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
-| 인상 | 20대 초반 · 위엄 · 눈 honey-gold · a bold, defined eyeliner |
+| 인상 | 20대 초반 · 위엄 · 눈 dark brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 관자 센서 |
 
@@ -38105,7 +38105,7 @@ FACE (her own structure, not the style's default face): v-line face; soft rounde
 HAIR: short feathered, side-swept bangs.
 ```
 
-**2안**: 분위기 새침 · 애교 · 머리 사자 갈기(웨이브·곱슬) · 머리색 black · 눈 honey-gold · 체형 curvy_athletic · 피부 tan · 디테일 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠
+**2안**: 분위기 새침 · 애교 · 머리 사자 갈기(웨이브·곱슬) · 머리색 black · 눈 dark brown · 체형 curvy_athletic · 피부 tan · 디테일 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -38113,7 +38113,7 @@ HAIR: short feathered, side-swept bangs.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 보통 |
 | 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 머리색 black |
-| 인상 | 20대 초반 · 새침 · 애교 · 눈 honey-gold · a soft flick of eyeliner |
+| 인상 | 20대 초반 · 새침 · 애교 · 눈 dark brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
 
@@ -38349,7 +38349,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: segmented tail (a single very long tail bound at intervals by several hair ties), side-swept bangs.
 ```
 
-**2안**: 분위기 당찬 · 머리 불꽃처럼 솟은 머리(층 낸 컷) · 머리색 yellow · 눈 amber gold · 체형 athletic_hourglass · 피부 golden beige · 디테일 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판
+**2안**: 분위기 당찬 · 머리 불꽃처럼 솟은 머리(층 낸 컷) · 머리색 yellow · 눈 taupe grey-brown · 체형 athletic_hourglass · 피부 golden beige · 디테일 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판
 
 | 2안 | 설계 |
 |---|---|
@@ -38357,7 +38357,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 짧고 뭉툭한 들창코 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 yellow |
-| 인상 | 20대 초반 · 당찬 · 눈 amber gold · a short, crisp flick of eyeliner |
+| 인상 | 20대 초반 · 당찬 · 눈 taupe grey-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
 
@@ -38784,7 +38784,7 @@ FACE (her own structure, not the style's default face): softly elongated face, s
 HAIR: very long razor-cut points (razor-straight hair cut into sharp angled points), long side bangs.
 ```
 
-**2안**: 분위기 위엄 · 머리 한쪽 민 땋은 머리(땋은 머리) · 머리색 aqua-blue · 눈 amber gold · 체형 tall_curvy · 피부 medium · 디테일 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿
+**2안**: 분위기 위엄 · 머리 한쪽 민 땋은 머리(땋은 머리) · 머리색 aqua-blue · 눈 silver · 체형 tall_curvy · 피부 medium · 디테일 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿
 
 | 2안 | 설계 |
 |---|---|
@@ -38792,7 +38792,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 콧대가 낮고 넓은 · 보통 |
 | 머리 | 헤어스타일 한쪽 민 땋은 머리 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 aqua-blue |
-| 인상 | 20대 중반 · 위엄 · 눈 amber gold · a bold, defined eyeliner |
+| 인상 | 20대 중반 · 위엄 · 눈 silver · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿 |
 
@@ -38847,7 +38847,7 @@ FACE (her own structure, not the style's default face): angular face, wide width
 HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points), no bangs.
 ```
 
-**2안**: 분위기 당당 · 머리 한쪽 민 땋은 머리(땋은 머리) · 머리색 orange · 눈 warm hazel · 체형 pear_curvy · 피부 bronze · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안**: 분위기 당당 · 머리 한쪽 민 땋은 머리(땋은 머리) · 머리색 orange · 눈 dark brown · 체형 pear_curvy · 피부 bronze · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
@@ -38855,7 +38855,7 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 한쪽 민 땋은 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 orange |
-| 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -39202,7 +39202,7 @@ Costume details: a chest plate with twin cooling vents; pointed high-heel armore
 | 코 | 코끝이 둥근 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 프렌치 브레이드 · 머리 길이 매우 긴 머리 · 앞머리 짧은 베이비 뱅 |
-| 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 쌍 통풍구 흉갑 |
 
@@ -40378,7 +40378,7 @@ FACE (her own structure, not the style's default face): inverted triangle face; 
 HAIR: long windswept, side-swept bangs.
 ```
 
-**2안**: 분위기 당찬 · 머리 드릴 롤(웨이브·곱슬) · 머리색 black · 눈 amber gold · 체형 curvy_athletic · 피부 golden beige · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 긴 정강이판
+**2안**: 분위기 당찬 · 머리 드릴 롤(웨이브·곱슬) · 머리색 black · 눈 deep black-brown · 체형 curvy_athletic · 피부 golden beige · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -40386,7 +40386,7 @@ HAIR: long windswept, side-swept bangs.
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 black |
-| 인상 | 20대 중반 · 당찬 · 눈 amber gold · a short, crisp flick of eyeliner |
+| 인상 | 20대 중반 · 당찬 · 눈 deep black-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 긴 정강이판 |
 
@@ -41828,7 +41828,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 Costume details: armored boots with large pointed knee guards; a thin visor ring floating above her head.
 ```
 
-**2안**: 분위기 도발 · 머리 가는 박스 브레이드(땋은 머리) · 머리색 magenta pink · 눈 amber gold · 체형 top_heavy_slim · 피부 pale · 디테일 흉부 쌍 통풍구 흉갑 · 다리·부츠 허벅지까지 장갑 부츠
+**2안**: 분위기 도발 · 머리 가는 박스 브레이드(땋은 머리) · 머리색 magenta pink · 눈 taupe grey-brown · 체형 top_heavy_slim · 피부 pale · 디테일 흉부 쌍 통풍구 흉갑 · 다리·부츠 허벅지까지 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -41836,7 +41836,7 @@ Costume details: armored boots with large pointed knee guards; a thin visor ring
 | 눈 | 큰 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 코끝이 둥근 · 도톰한 입술 |
 | 머리 | 헤어스타일 가는 박스 브레이드 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 magenta pink |
-| 인상 | 20대 초반 · 도발 · 눈 amber gold · a sharp winged eyeliner |
+| 인상 | 20대 초반 · 도발 · 눈 taupe grey-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 pale |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
 
@@ -41936,7 +41936,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; a
 | 코 | 작고 여린 코 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 웨이브 보브 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 살짝 비낀 가르마 |
-| 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 taupe grey-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
 
@@ -42072,7 +42072,7 @@ Costume details: sharp shoulder plates swept up and back; forearm bracers with s
 | 코 | 길고 코끝이 내려온 |
 | 입 | 윗입술이 M자인 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 |
-| 인상 | 20대 초반 · 수줍음 · 눈 warm hazel · no eyeliner |
+| 인상 | 20대 초반 · 수줍음 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 이마 위로 올린 기계 고글 |
 
@@ -43304,7 +43304,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a small rou
 | 코 | 짧고 뭉툭한 들창코 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 잎사귀 층 머리 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
-| 인상 | 20대 초반 · 우수 · 눈 warm hazel · a soft dark liner |
+| 인상 | 20대 초반 · 우수 · 눈 dark brown · a soft dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -43440,7 +43440,7 @@ Costume details: segmented arm armor from shoulder to wrist; a pair of small fol
 | 코 | 가늘고 코끝이 뾰족한 |
 | 입 | 입이 작은 |
 | 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
-| 인상 | 20대 초반 · 우수 · 눈 warm hazel · a soft dark liner |
+| 인상 | 20대 초반 · 우수 · 눈 deep black-brown · a soft dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 머리 얇은 머리띠 |
 
@@ -43678,7 +43678,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), wispy s
 Costume details: layered overlapping shoulder plates; a pair of tall, slim antennae rising from her back.
 ```
 
-**2안**: 분위기 쿨함 · 머리 꼬리 달린 번(올림머리) · 머리색 yellow · 눈 honey-gold · 체형 willowy_curvy · 피부 medium · 디테일 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안**: 분위기 쿨함 · 머리 꼬리 달린 번(올림머리) · 머리색 yellow · 눈 taupe grey-brown · 체형 willowy_curvy · 피부 medium · 디테일 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
@@ -43686,7 +43686,7 @@ Costume details: layered overlapping shoulder plates; a pair of tall, slim anten
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 꼬리 달린 번 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 yellow |
-| 인상 | 20대 중반 · 쿨함 · 눈 honey-gold · a thin, sharp eyeliner |
+| 인상 | 20대 중반 · 쿨함 · 눈 taupe grey-brown · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -44202,7 +44202,7 @@ Costume details: small upswept winglet plates on the shoulders; a chest plate wi
 | 코 | 코끝이 둥근 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 커튼뱅 |
-| 인상 | 20대 중반 · 열정 · 눈 warm hazel · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 soft medium-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 관자 센서 |
 
@@ -44230,7 +44230,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 Costume details: forearm bracers with short fin blades; slim temple sensors.
 ```
 
-**2안**: 분위기 위엄 · 머리 불꽃처럼 솟은 머리(층 낸 컷) · 머리색 ocean blue · 눈 amber gold · 체형 voluptuous · 피부 bronze · 디테일 어깨 겹친 어깨판 · 머리 귀를 덮는 지느러미판
+**2안**: 분위기 위엄 · 머리 불꽃처럼 솟은 머리(층 낸 컷) · 머리색 ocean blue · 눈 crimson red · 체형 voluptuous · 피부 bronze · 디테일 어깨 겹친 어깨판 · 머리 귀를 덮는 지느러미판
 
 | 2안 | 설계 |
 |---|---|
@@ -44238,7 +44238,7 @@ Costume details: forearm bracers with short fin blades; slim temple sensors.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 보통 · 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 불꽃처럼 솟은 머리 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 머리색 ocean blue |
-| 인상 | 20대 중반 · 위엄 · 눈 amber gold · a bold, defined eyeliner |
+| 인상 | 20대 중반 · 위엄 · 눈 crimson red · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 귀를 덮는 지느러미판 |
 
@@ -45167,7 +45167,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 ```
 
-**2안**: 분위기 여우 · 머리 트윈테일(묶은 꼬리) · 머리색 orange · 눈 honey-gold · 체형 petite_curvy · 피부 pale · 디테일 흉부 겹판 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑
+**2안**: 분위기 여우 · 머리 트윈테일(묶은 꼬리) · 머리색 orange · 눈 soft medium-brown · 체형 petite_curvy · 피부 pale · 디테일 흉부 겹판 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑
 
 | 2안 | 설계 |
 |---|---|
@@ -45175,7 +45175,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 가늘고 코끝이 뾰족한 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 orange |
-| 인상 | 20대 초반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
+| 인상 | 20대 초반 · 여우 · 눈 soft medium-brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
 
@@ -45703,7 +45703,7 @@ Costume details: short articulated side skirt plates; armored thigh-high boots w
 | 코 | 보통 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 사자 갈기 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 |
-| 인상 | 20대 중반 · 사나움 · 눈 warm hazel · a crisp winged eyeliner |
+| 인상 | 20대 중반 · 사나움 · 눈 soft medium-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 귀를 덮는 지느러미판 |
 
@@ -45867,7 +45867,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 Costume details: a chest plate with twin cooling vents; a small ring-shaped frame floating behind her shoulders.
 ```
 
-**2안**: 분위기 섹시 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 purple · 눈 honey-gold · 체형 petite_voluptuous · 피부 pale · 디테일 팔 날 달린 팔뚝 판 · 다리·부츠 긴 정강이판
+**2안**: 분위기 섹시 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 purple · 눈 dark brown · 체형 petite_voluptuous · 피부 pale · 디테일 팔 날 달린 팔뚝 판 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -45875,7 +45875,7 @@ Costume details: a chest plate with twin cooling vents; a small ring-shaped fram
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 길고 코끝이 내려온 · 도톰한 입술 |
 | 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 purple |
-| 인상 | 20대 초반 · 섹시 · 눈 honey-gold · a smoky winged eyeliner |
+| 인상 | 20대 초반 · 섹시 · 눈 dark brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 긴 정강이판 |
 
@@ -46043,7 +46043,7 @@ Costume details: small upswept winglet plates on the shoulders; a fan of short p
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 동물귀 번 · 머리 길이 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
-| 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 deep black-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
 
@@ -47093,7 +47093,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 Costume details: compact rounded shoulder plates; round-toed armored boots.
 ```
 
-**2안**: 분위기 우아함 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 magenta pink · 눈 amber gold · 체형 curvy · 피부 medium · 디테일 어깨 풍선형 큰 어깨판 · 다리·부츠 긴 정강이판
+**2안**: 분위기 우아함 · 머리 단정하게 말아 올린 시뇽(올림머리) · 머리색 magenta pink · 눈 steel blue · 체형 curvy · 피부 medium · 디테일 어깨 풍선형 큰 어깨판 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -47101,7 +47101,7 @@ Costume details: compact rounded shoulder plates; round-toed armored boots.
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 보통 |
 | 머리 | 헤어스타일 단정하게 말아 올린 시뇽 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 magenta pink |
-| 인상 | 20대 초반 · 우아함 · 눈 amber gold · a fine winged eyeliner |
+| 인상 | 20대 초반 · 우아함 · 눈 steel blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 긴 정강이판 |
 
@@ -47685,7 +47685,7 @@ Costume details: compact rounded shoulder plates; round-toed armored boots.
 | 코 | 크고 또렷한 코 |
 | 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가운데 가르마 |
-| 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 taupe grey-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 높은 칼라 흉갑 |
 
@@ -48057,7 +48057,7 @@ HAIR: medium wavy, curtain bangs.
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
 ```
 
-**2안**: 분위기 몽환 · 머리 레트로 웨이브(짧은 컷) · 머리색 dark purple · 눈 amber gold · 체형 wasp_waist · 피부 pale · 디테일 팔 날 달린 팔뚝 판 · 머리 귀를 덮는 지느러미판
+**2안**: 분위기 몽환 · 머리 레트로 웨이브(짧은 컷) · 머리색 dark purple · 눈 soft medium-brown · 체형 wasp_waist · 피부 pale · 디테일 팔 날 달린 팔뚝 판 · 머리 귀를 덮는 지느러미판
 
 | 2안 | 설계 |
 |---|---|
@@ -48065,7 +48065,7 @@ Costume details: layered overlapping shoulder plates; slim fin plates rising fro
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 콧대가 낮고 넓은 · 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 레트로 웨이브 · 머리 길이 짧은 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 dark purple |
-| 인상 | 20대 초반 · 몽환 · 눈 amber gold · a soft shimmer liner |
+| 인상 | 20대 초반 · 몽환 · 눈 soft medium-brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 귀를 덮는 지느러미판 |
 
@@ -48125,7 +48125,7 @@ HAIR: long low bun, curtain bangs.
 Costume details: large rounded balloon-like pauldrons; long shin plates over slim boots.
 ```
 
-**2안**: 분위기 당찬 · 머리 한 갈래 땋은 머리(땋은 머리) · 머리색 indigo blue · 눈 amber gold · 체형 tall_curvy · 피부 medium · 디테일 어깨 작은 둥근 어깨판 · 팔 겹친 고리 팔찌 장갑
+**2안**: 분위기 당찬 · 머리 한 갈래 땋은 머리(땋은 머리) · 머리색 indigo blue · 눈 deep black-brown · 체형 tall_curvy · 피부 medium · 디테일 어깨 작은 둥근 어깨판 · 팔 겹친 고리 팔찌 장갑
 
 | 2안 | 설계 |
 |---|---|
@@ -48133,7 +48133,7 @@ Costume details: large rounded balloon-like pauldrons; long shin plates over sli
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 보통 · 얇은 입술 |
 | 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
-| 인상 | 20대 초반 · 당찬 · 눈 amber gold · a short, crisp flick of eyeliner |
+| 인상 | 20대 초반 · 당찬 · 눈 deep black-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 겹친 고리 팔찌 장갑 |
 
@@ -48193,7 +48193,7 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 Costume details: pointed high-heel armored boots with round ankle joints; a thin visor ring floating above her head.
 ```
 
-**2안**: 분위기 아련함 · 머리 프렌치 브레이드(땋은 머리) · 머리색 dusky purple · 눈 amber gold · 체형 busty_slender · 피부 pale · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 작은 추진기
+**2안**: 분위기 아련함 · 머리 프렌치 브레이드(땋은 머리) · 머리색 dusky purple · 눈 taupe grey-brown · 체형 busty_slender · 피부 pale · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -48201,7 +48201,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; a thin
 | 눈 | 살짝 처진 부드러운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 프렌치 브레이드 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 dusky purple |
-| 인상 | 20대 중반 · 아련함 · 눈 amber gold · a soft liner |
+| 인상 | 20대 중반 · 아련함 · 눈 taupe grey-brown · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 작은 추진기 |
 
@@ -48261,7 +48261,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 Costume details: two hanging tasset plates at the front of the hips; crest- or ear-shaped head ornaments.
 ```
 
-**2안**: 분위기 당당 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 amber gold · 체형 tall_curvy · 피부 olive · 디테일 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판
+**2안**: 분위기 당당 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 deep black-brown · 체형 tall_curvy · 피부 olive · 디테일 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판
 
 | 2안 | 설계 |
 |---|---|
@@ -48269,7 +48269,7 @@ Costume details: two hanging tasset plates at the front of the hips; crest- or e
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 얇은 입술 |
 | 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 중간 길이 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 indigo blue |
-| 인상 | 20대 초반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 deep black-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
 
@@ -48397,7 +48397,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), shor
 Costume details: thick mechanical gauntlets ending at the wrist; crest- or ear-shaped head ornaments.
 ```
 
-**2안**: 분위기 도도 · 머리 한 갈래 땋은 머리(땋은 머리) · 머리색 indigo blue · 눈 honey-gold · 체형 tall_curvy · 피부 olive · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 발목 핀 부츠
+**2안**: 분위기 도도 · 머리 한 갈래 땋은 머리(땋은 머리) · 머리색 indigo blue · 눈 crimson red · 체형 tall_curvy · 피부 olive · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 발목 핀 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -48405,7 +48405,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; crest- or ear-s
 | 눈 | 가늘고 날카로운 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 한 갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
-| 인상 | 20대 중반 · 도도 · 눈 honey-gold · a fine, sharp eyeliner |
+| 인상 | 20대 중반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 발목 핀 부츠 |
 
@@ -49367,7 +49367,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 Costume details: a high mechanical collar over a fitted chest plate; several jointed skirt plates flaring from the waist.
 ```
 
-**2안**: 분위기 당당 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 silver · 눈 honey-gold · 체형 petite_curvy · 피부 olive · 디테일 허리·골반 종아리까지 긴 판 · 등 유닛 작은 탱크·코어 한 쌍
+**2안**: 분위기 당당 · 머리 좌우 길이가 다른 비대칭컷(층 낸 컷) · 머리색 silver · 눈 emerald green · 체형 petite_curvy · 피부 olive · 디테일 허리·골반 종아리까지 긴 판 · 등 유닛 작은 탱크·코어 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -49375,7 +49375,7 @@ Costume details: a high mechanical collar over a fitted chest plate; several joi
 | 눈 | 아몬드형 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 좌우 길이가 다른 비대칭컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 silver |
-| 인상 | 20대 중반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 emerald green · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 작은 탱크·코어 한 쌍 |
 
@@ -49435,7 +49435,7 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 Costume details: small upswept winglet plates on the shoulders; a fan of short plates spreading from the back of the waist.
 ```
 
-**2안**: 분위기 팜파탈 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 indigo blue · 눈 amber gold · 체형 tall_curvy · 피부 bronze · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안**: 분위기 팜파탈 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 indigo blue · 눈 soft medium-brown · 체형 tall_curvy · 피부 bronze · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
@@ -49443,7 +49443,7 @@ Costume details: small upswept winglet plates on the shoulders; a fan of short p
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 크고 또렷한 코 · 얇은 입술 |
 | 머리 | 헤어스타일 뿔 모양 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 indigo blue |
-| 인상 | 20대 중반 · 팜파탈 · 눈 amber gold · a long winged eyeliner |
+| 인상 | 20대 중반 · 팜파탈 · 눈 soft medium-brown · a long winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -49851,7 +49851,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 Costume details: a small round buckler plate on one forearm; a small ring-shaped frame floating behind her shoulders.
 ```
 
-**2안**: 분위기 신비 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 warm hazel · 체형 tall_curvy · 피부 bronze · 디테일 흉부 높은 칼라 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑
+**2안**: 분위기 신비 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 black · 눈 dark brown · 체형 tall_curvy · 피부 bronze · 디테일 흉부 높은 칼라 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑
 
 | 2안 | 설계 |
 |---|---|
@@ -49859,7 +49859,7 @@ Costume details: a small round buckler plate on one forearm; a small ring-shaped
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 black |
-| 인상 | 20대 중반 · 신비 · 눈 warm hazel · a dark smoky liner |
+| 인상 | 20대 중반 · 신비 · 눈 dark brown · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
 
@@ -50196,7 +50196,7 @@ FACE (her own structure, not the style's default face): compact face, short leng
 HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), no bangs.
 ```
 
-**2안**: 분위기 수줍음 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 orange · 눈 warm hazel · 체형 long_legged_curvy · 피부 medium · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 허리에서 퍼지는 치마판
+**2안**: 분위기 수줍음 · 머리 덥수룩하게 흐트러진 컷(층 낸 컷) · 머리색 orange · 눈 dark brown · 체형 long_legged_curvy · 피부 medium · 디테일 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 허리에서 퍼지는 치마판
 
 | 2안 | 설계 |
 |---|---|
@@ -50204,7 +50204,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), no bangs.
 | 눈 | 크고 둥근 사슴눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 콧대가 낮고 넓은 · 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 덥수룩하게 흐트러진 컷 · 머리 길이 짧은 머리 · 앞머리 커튼뱅 · 머리색 orange |
-| 인상 | 20대 초반 · 수줍음 · 눈 warm hazel · no eyeliner |
+| 인상 | 20대 초반 · 수줍음 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 허리에서 퍼지는 치마판 |
 
@@ -50379,7 +50379,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: short flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 도발 · 머리 짧고 가벼운 픽시컷(짧은 컷) · 머리색 flame red-orange · 눈 honey-gold · 체형 curvy_athletic · 피부 tan · 디테일 흉부 V자 능선 흉갑 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 도발 · 머리 짧고 가벼운 픽시컷(짧은 컷) · 머리색 flame red-orange · 눈 soft medium-brown · 체형 curvy_athletic · 피부 tan · 디테일 흉부 V자 능선 흉갑 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -50387,7 +50387,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 가늘고 코끝이 뾰족한 · 보통 |
 | 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 flame red-orange |
-| 인상 | 20대 초반 · 도발 · 눈 honey-gold · a sharp winged eyeliner |
+| 인상 | 20대 초반 · 도발 · 눈 soft medium-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -50503,7 +50503,7 @@ FACE (her own structure, not the style's default face): angular face, narrow wid
 HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past the knees), choppy bangs.
 ```
 
-**2안**: 분위기 열정 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 flame red-orange · 눈 amber gold · 체형 curvy_athletic · 피부 tan · 디테일 허리·골반 종아리까지 긴 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리
+**2안**: 분위기 열정 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 flame red-orange · 눈 taupe grey-brown · 체형 curvy_athletic · 피부 tan · 디테일 허리·골반 종아리까지 긴 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리
 
 | 2안 | 설계 |
 |---|---|
@@ -50511,7 +50511,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 눈 | 아몬드형 눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 콧대가 낮고 넓은 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 flame red-orange |
-| 인상 | 20대 중반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 taupe grey-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
 
@@ -50566,7 +50566,7 @@ FACE (her own structure, not the style's default face): heart-shaped face; narro
 HAIR: short finger waves, long side bangs.
 ```
 
-**2안**: 분위기 영리함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 yellow · 눈 honey-gold · 체형 busty_slender · 피부 medium · 디테일 다리·부츠 허벅지까지 장갑 부츠 · 머리 얇은 머리띠
+**2안**: 분위기 영리함 · 머리 파도 끝 머리(웨이브·곱슬) · 머리색 yellow · 눈 soft medium-brown · 체형 busty_slender · 피부 medium · 디테일 다리·부츠 허벅지까지 장갑 부츠 · 머리 얇은 머리띠
 
 | 2안 | 설계 |
 |---|---|
@@ -50574,7 +50574,7 @@ HAIR: short finger waves, long side bangs.
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 보통 · 아랫입술이 더 도톰한 |
 | 머리 | 헤어스타일 파도 끝 머리 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 yellow |
-| 인상 | 20대 초반 · 영리함 · 눈 honey-gold · a thin, neat eyeliner |
+| 인상 | 20대 초반 · 영리함 · 눈 soft medium-brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 얇은 머리띠 |
 
@@ -50690,7 +50690,7 @@ FACE (her own structure, not the style's default face): angular face, slightly l
 HAIR: long wave-crest hair (long hair curling at the ends like breaking waves — real hair, not water), long side bangs.
 ```
 
-**2안**: 분위기 몽환 · 머리 높은 퐁파두르(짧은 컷) · 머리색 black · 눈 honey-gold · 체형 busty_slender · 피부 medium · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 핀
+**2안**: 분위기 몽환 · 머리 높은 퐁파두르(짧은 컷) · 머리색 black · 눈 taupe grey-brown · 체형 busty_slender · 피부 medium · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 핀
 
 | 2안 | 설계 |
 |---|---|
@@ -50698,7 +50698,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 입이 넓은 |
 | 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 black |
-| 인상 | 20대 중반 · 몽환 · 눈 honey-gold · a soft shimmer liner |
+| 인상 | 20대 중반 · 몽환 · 눈 taupe grey-brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 핀 |
 
@@ -51707,7 +51707,7 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), no bang
 Costume details: a small round buckler plate on one forearm; a pair of tall, slim antennae rising from her back.
 ```
 
-**2안**: 분위기 당당 · 머리 포니테일(묶은 꼬리) · 머리색 khaki brown · 눈 amber gold · 체형 pear_curvy · 피부 medium · 디테일 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀
+**2안**: 분위기 당당 · 머리 포니테일(묶은 꼬리) · 머리색 khaki brown · 눈 sapphire blue · 체형 pear_curvy · 피부 medium · 디테일 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀
 
 | 2안 | 설계 |
 |---|---|
@@ -51715,7 +51715,7 @@ Costume details: a small round buckler plate on one forearm; a pair of tall, sli
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 khaki brown |
-| 인상 | 20대 중반 · 당당 · 눈 amber gold · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 sapphire blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
 
@@ -51775,7 +51775,7 @@ HAIR: short undercut, no bangs, a deep side part.
 Costume details: a chest of overlapping layered plates; a fan of short plates spreading from the back of the waist.
 ```
 
-**2안**: 분위기 여우 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 brown · 눈 warm hazel · 체형 athletic_hourglass · 피부 medium · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식
+**2안**: 분위기 여우 · 머리 번개 지그재그 머리(층 낸 컷) · 머리색 brown · 눈 taupe grey-brown · 체형 athletic_hourglass · 피부 medium · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식
 
 | 2안 | 설계 |
 |---|---|
@@ -51783,7 +51783,7 @@ Costume details: a chest of overlapping layered plates; a fan of short plates sp
 | 눈 | 크고 둥근 사슴눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 번개 지그재그 머리 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 brown |
-| 인상 | 20대 초반 · 여우 · 눈 warm hazel · a small upturned flick of eyeliner |
+| 인상 | 20대 초반 · 여우 · 눈 taupe grey-brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
 
@@ -51911,7 +51911,7 @@ HAIR: bob with front locks (a chin-length bob with two thin locks falling in fro
 Costume details: two hanging tasset plates at the front of the hips; pointed high-heel armored boots with round ankle joints.
 ```
 
-**2안**: 분위기 당당 · 머리 굵은 곱슬(웨이브·곱슬) · 머리색 orange-red · 눈 warm hazel · 체형 tall_curvy · 피부 bronze · 디테일 흉부 V자 능선 흉갑 · 머리 관자 센서
+**2안**: 분위기 당당 · 머리 굵은 곱슬(웨이브·곱슬) · 머리색 orange-red · 눈 soft medium-brown · 체형 tall_curvy · 피부 bronze · 디테일 흉부 V자 능선 흉갑 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -51919,7 +51919,7 @@ Costume details: two hanging tasset plates at the front of the hips; pointed hig
 | 눈 | 아몬드형 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 짧고 곧은 · 보통 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 굵은 곱슬 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 · 머리색 orange-red |
-| 인상 | 20대 초반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 초반 · 당당 · 눈 soft medium-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 관자 센서 |
 
@@ -52183,7 +52183,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), curtain
 Costume details: several jointed skirt plates flaring from the waist; a pair of small tanks or cores on her back.
 ```
 
-**2안**: 분위기 도도 · 머리 버터플라이 레이어드(층 낸 컷) · 머리색 indigo blue · 눈 honey-gold · 체형 willowy_curvy · 피부 medium · 디테일 허리·골반 종아리까지 긴 판 · 등 유닛 접힌 작은 날개판
+**2안**: 분위기 도도 · 머리 버터플라이 레이어드(층 낸 컷) · 머리색 indigo blue · 눈 soft medium-brown · 체형 willowy_curvy · 피부 medium · 디테일 허리·골반 종아리까지 긴 판 · 등 유닛 접힌 작은 날개판
 
 | 2안 | 설계 |
 |---|---|
@@ -52191,7 +52191,7 @@ Costume details: several jointed skirt plates flaring from the waist; a pair of 
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 곧고 가는 콧대 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 버터플라이 레이어드 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가운데 가르마 · 머리색 indigo blue |
-| 인상 | 20대 중반 · 도도 · 눈 honey-gold · a fine, sharp eyeliner |
+| 인상 | 20대 중반 · 도도 · 눈 soft medium-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 접힌 작은 날개판 |
 
@@ -52385,7 +52385,7 @@ HAIR: very long braid, long side bangs, a deep side part.
 Costume details: a chest plate with twin cooling vents; pointed high-heel armored boots with round ankle joints.
 ```
 
-**2안**: 분위기 도도 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 sandy ochre · 눈 warm hazel · 체형 pear_curvy · 피부 olive · 디테일 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리
+**2안**: 분위기 도도 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 sandy ochre · 눈 soft medium-brown · 체형 pear_curvy · 피부 olive · 디테일 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리
 
 | 2안 | 설계 |
 |---|---|
@@ -52393,7 +52393,7 @@ Costume details: a chest plate with twin cooling vents; pointed high-heel armore
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 보통 · 올라간 눈꼬리 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 보통 · 보통 |
 | 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 sandy ochre |
-| 인상 | 20대 중반 · 도도 · 눈 warm hazel · a fine, sharp eyeliner |
+| 인상 | 20대 중반 · 도도 · 눈 soft medium-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
 
@@ -52799,7 +52799,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 Costume details: a chest of overlapping layered plates; compact thrusters on her back.
 ```
 
-**2안**: 분위기 도발 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 lime green · 눈 amber gold · 체형 willowy_curvy · 피부 golden beige · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 어깨 뒤 떠 있는 작은 고리
+**2안**: 분위기 도발 · 머리 로크스 / 드레드풍(웨이브·곱슬) · 머리색 lime green · 눈 taupe grey-brown · 체형 willowy_curvy · 피부 golden beige · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 어깨 뒤 떠 있는 작은 고리
 
 | 2안 | 설계 |
 |---|---|
@@ -52807,7 +52807,7 @@ Costume details: a chest of overlapping layered plates; compact thrusters on her
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 길고 바깥 아치가 선명한 · 곧고 가는 콧대 · 보통 |
 | 머리 | 헤어스타일 로크스 / 드레드풍 · 머리 길이 중간 길이 · 앞머리 일자 앞머리 · 머리색 lime green |
-| 인상 | 20대 초반 · 도발 · 눈 amber gold · a sharp winged eyeliner |
+| 인상 | 20대 초반 · 도발 · 눈 taupe grey-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
 
@@ -53079,7 +53079,7 @@ HAIR: bob with front locks (a chin-length bob with two thin locks falling in fro
 Costume details: two hanging tasset plates at the front of the hips; slim temple sensors.
 ```
 
-**2안**: 분위기 신비 · 머리 떠 있는 머리(곧은 결) · 머리색 green · 눈 honey-gold · 체형 busty_slender · 피부 olive · 디테일 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 신비 · 머리 떠 있는 머리(곧은 결) · 머리색 green · 눈 dark brown · 체형 busty_slender · 피부 olive · 디테일 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -53087,7 +53087,7 @@ Costume details: two hanging tasset plates at the front of the hips; slim temple
 | 눈 | 눈두덩이 살짝 덮인 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 짧고 뭉툭한 들창코 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 떠 있는 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 green |
-| 인상 | 20대 초반 · 신비 · 눈 honey-gold · a dark smoky liner |
+| 인상 | 20대 초반 · 신비 · 눈 dark brown · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -53149,7 +53149,7 @@ HAIR: long crimped waves (long crimped hair in tight zigzag waves), long side ba
 Costume details: pointed high-heel armored boots with round ankle joints; mechanical goggles pushed up on her forehead.
 ```
 
-**2안**: 분위기 퇴폐 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 light blue · 눈 honey-gold · 체형 busty_slender · 피부 olive · 디테일 흉부 V자 능선 흉갑 · 등 유닛 작은 탱크·코어 한 쌍
+**2안**: 분위기 퇴폐 · 머리 고리 트윈테일(묶은 꼬리) · 머리색 light blue · 눈 soft medium-brown · 체형 busty_slender · 피부 olive · 디테일 흉부 V자 능선 흉갑 · 등 유닛 작은 탱크·코어 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -53157,7 +53157,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; mechan
 | 눈 | 쌍꺼풀이 또렷한 눈 · 크기 큰 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 작고 여린 코 · 입이 넓은 |
 | 머리 | 헤어스타일 고리 트윈테일 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 light blue |
-| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 인상 | 20대 중반 · 퇴폐 · 눈 soft medium-brown · a smudged dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
 
@@ -53833,7 +53833,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 Costume details: thick mechanical gauntlets ending at the wrist; a fan of short plates spreading from the back of the waist.
 ```
 
-**2안**: 분위기 열정 · 머리 바람 날개 머리(층 낸 컷) · 머리색 deep crimson · 눈 amber gold · 체형 muscular_curvy · 피부 pale · 디테일 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 접힌 작은 날개판
+**2안**: 분위기 열정 · 머리 바람 날개 머리(층 낸 컷) · 머리색 deep crimson · 눈 deep black-brown · 체형 muscular_curvy · 피부 pale · 디테일 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 접힌 작은 날개판
 
 | 2안 | 설계 |
 |---|---|
@@ -53841,7 +53841,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; a fan of short 
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 곧고 가는 콧대 · 입이 넓은 |
 | 머리 | 헤어스타일 바람 날개 머리 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 deep crimson |
-| 인상 | 20대 중반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 deep black-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 접힌 작은 날개판 |
 
@@ -54517,7 +54517,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 Costume details: large rounded balloon-like pauldrons; slim temple sensors.
 ```
 
-**2안**: 분위기 우수 · 머리 거대 트윈테일(묶은 꼬리) · 머리색 white · 눈 amber gold · 체형 soft_plush · 피부 medium · 디테일 등 유닛 작은 탱크·코어 한 쌍 · 머리 머리 위 떠 있는 바이저 링
+**2안**: 분위기 우수 · 머리 거대 트윈테일(묶은 꼬리) · 머리색 white · 눈 deep black-brown · 체형 soft_plush · 피부 medium · 디테일 등 유닛 작은 탱크·코어 한 쌍 · 머리 머리 위 떠 있는 바이저 링
 
 | 2안 | 설계 |
 |---|---|
@@ -54525,7 +54525,7 @@ Costume details: large rounded balloon-like pauldrons; slim temple sensors.
 | 눈 | 반쯤 감긴 나른한 눈 · 크기 작은 눈 · 수평 · 눈 사이가 가까운 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 곧고 가는 콧대 · 입이 작은 |
 | 머리 | 헤어스타일 거대 트윈테일 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 white |
-| 인상 | 20대 초반 · 우수 · 눈 amber gold · a soft dark liner |
+| 인상 | 20대 초반 · 우수 · 눈 deep black-brown · a soft dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 머리 위 떠 있는 바이저 링 |
 
@@ -55403,7 +55403,7 @@ HAIR: very long ringlet curls, curtain bangs.
 Costume details: small upswept winglet plates on the shoulders; a chest plate with twin cooling vents.
 ```
 
-**2안**: 분위기 위엄 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 pastel pink · 눈 honey-gold · 체형 long_legged_curvy · 피부 pale · 디테일 흉부 가운데 발광 코어 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패
+**2안**: 분위기 위엄 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 pastel pink · 눈 taupe grey-brown · 체형 long_legged_curvy · 피부 pale · 디테일 흉부 가운데 발광 코어 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패
 
 | 2안 | 설계 |
 |---|---|
@@ -55411,7 +55411,7 @@ Costume details: small upswept winglet plates on the shoulders; a chest plate wi
 | 눈 | 살짝 처진 부드러운 눈 · 크기 큰 눈 · 처진 눈꼬리 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 콧대가 볼록한 매부리코 · 윗입술이 활 모양인 |
 | 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 매우 긴 머리 · 앞머리 일자 앞머리 · 머리색 pastel pink |
-| 인상 | 20대 중반 · 위엄 · 눈 honey-gold · a bold, defined eyeliner |
+| 인상 | 20대 중반 · 위엄 · 눈 taupe grey-brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
 
@@ -55613,7 +55613,7 @@ HAIR: long bubble ponytail (a long bubble ponytail tied off into rounded section
 Costume details: thick mechanical gauntlets ending at the wrist; slim temple sensors.
 ```
 
-**2안**: 분위기 위엄 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 white · 눈 honey-gold · 체형 curvy_athletic · 피부 tan · 디테일 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 위엄 · 머리 양갈래 땋은 머리(땋은 머리) · 머리색 white · 눈 charcoal grey · 체형 curvy_athletic · 피부 tan · 디테일 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -55621,7 +55621,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; slim temple sen
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 중간 두께의 직선 · 보통 · 보통 |
 | 머리 | 헤어스타일 양갈래 땋은 머리 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 white |
-| 인상 | 20대 초반 · 위엄 · 눈 honey-gold · a bold, defined eyeliner |
+| 인상 | 20대 초반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 이마 위로 올린 기계 고글 |
 
@@ -56269,7 +56269,7 @@ Costume details: a chest plate with twin cooling vents; a pair of small tanks or
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 포니테일 · 머리 길이 긴 머리 · 앞머리 앞머리 없이 얼굴을 감싸는 긴 옆머리 · 가르마 가르마 없음 |
-| 인상 | 20대 중반 · 당당 · 눈 warm hazel · a clean, defined eyeliner |
+| 인상 | 20대 중반 · 당당 · 눈 soft medium-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -56499,7 +56499,7 @@ HAIR: long wet-look slick, no bangs, no visible part.
 Costume details: a small round buckler plate on one forearm; compact thrusters on her back.
 ```
 
-**2안**: 분위기 퇴폐 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 purple · 눈 honey-gold · 체형 tall_curvy · 피부 bronze · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 퇴폐 · 머리 인어 웨이브(웨이브·곱슬) · 머리색 purple · 눈 dark brown · 체형 tall_curvy · 피부 bronze · 디테일 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -56507,7 +56507,7 @@ Costume details: a small round buckler plate on one forearm; compact thrusters o
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 크고 또렷한 코 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 인어 웨이브 · 머리 길이 매우 긴 머리 · 앞머리 긴 사이드뱅 · 가르마 깊은 옆 가르마 · 머리색 purple |
-| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 인상 | 20대 중반 · 퇴폐 · 눈 dark brown · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -56823,7 +56823,7 @@ FACE (her own structure, not the style's default face): softly rounded face, wid
 HAIR: short flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 도발 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 bright yellow · 눈 honey-gold · 체형 curvy_athletic · 피부 golden beige · 디테일 허리·골반 허리 뒤 부채꼴 판 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 도발 · 머리 잔곱슬 / 아프로(웨이브·곱슬) · 머리색 bright yellow · 눈 taupe grey-brown · 체형 curvy_athletic · 피부 golden beige · 디테일 허리·골반 허리 뒤 부채꼴 판 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -56831,7 +56831,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 숱 많고 결이 보이는 · 가늘고 코끝이 뾰족한 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 잔곱슬 / 아프로 · 머리 길이 짧은 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 bright yellow |
-| 인상 | 20대 초반 · 도발 · 눈 honey-gold · a sharp winged eyeliner |
+| 인상 | 20대 초반 · 도발 · 눈 taupe grey-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 이마 위로 올린 기계 고글 |
 
@@ -56949,7 +56949,7 @@ FACE (her own structure, not the style's default face): sharp face; angular defi
 HAIR: long flame-tipped hair (hair fanning upward in points like rising flames — real hair, not fire), side-swept bangs.
 ```
 
-**2안**: 분위기 도발 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 orange-yellow · 눈 amber gold · 체형 curvy_athletic · 피부 golden beige · 디테일 팔 두꺼운 건틀릿 · 등 유닛 작은 추진기
+**2안**: 분위기 도발 · 머리 끝을 일자로 자른 컷(곧은 결) · 머리색 orange-yellow · 눈 dark violet-grey · 체형 curvy_athletic · 피부 golden beige · 디테일 팔 두꺼운 건틀릿 · 등 유닛 작은 추진기
 
 | 2안 | 설계 |
 |---|---|
@@ -56957,7 +56957,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 보통 |
 | 머리 | 헤어스타일 끝을 일자로 자른 컷 · 머리 길이 긴 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 · 머리색 orange-yellow |
-| 인상 | 20대 중반 · 도발 · 눈 amber gold · a sharp winged eyeliner |
+| 인상 | 20대 중반 · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 작은 추진기 |
 
@@ -57075,7 +57075,7 @@ FACE (her own structure, not the style's default face): oval face, slightly long
 HAIR: very long beach waves, side-swept bangs.
 ```
 
-**2안**: 분위기 섹시 · 머리 높은 퐁파두르(짧은 컷) · 머리색 teal · 눈 honey-gold · 체형 athletic_hourglass · 피부 medium · 디테일 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판
+**2안**: 분위기 섹시 · 머리 높은 퐁파두르(짧은 컷) · 머리색 teal · 눈 soft medium-brown · 체형 athletic_hourglass · 피부 medium · 디테일 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판
 
 | 2안 | 설계 |
 |---|---|
@@ -57083,7 +57083,7 @@ HAIR: very long beach waves, side-swept bangs.
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 넓은 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 크고 또렷한 코 · 입이 작은 |
 | 머리 | 헤어스타일 높은 퐁파두르 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 teal |
-| 인상 | 20대 초반 · 섹시 · 눈 honey-gold · a smoky winged eyeliner |
+| 인상 | 20대 초반 · 섹시 · 눈 soft medium-brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
 
@@ -57443,7 +57443,7 @@ FACE (her own structure, not the style's default face): v-line face; narrow tape
 HAIR: short cornrows, no bangs.
 ```
 
-**2안**: 분위기 수줍음 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 lime green · 눈 honey-gold · 체형 athletic_hourglass · 피부 medium · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 짧은 분절 옆 치마판
+**2안**: 분위기 수줍음 · 머리 마디 묶음 꼬리(묶은 꼬리) · 머리색 lime green · 눈 soft medium-brown · 체형 athletic_hourglass · 피부 medium · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 짧은 분절 옆 치마판
 
 | 2안 | 설계 |
 |---|---|
@@ -57451,7 +57451,7 @@ HAIR: short cornrows, no bangs.
 | 눈 | 앞머리가 뾰족하고 눈꼬리가 들린 고양이 눈 · 크기 보통 · 수평 · 눈 사이가 가까운 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 짧고 코끝이 들린 · 얇은 입술 |
 | 머리 | 헤어스타일 마디 묶음 꼬리 · 머리 길이 매우 긴 머리 · 앞머리 가운데를 가른 앞머리 · 머리색 lime green |
-| 인상 | 20대 초반 · 수줍음 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 초반 · 수줍음 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 짧은 분절 옆 치마판 |
 
@@ -58265,7 +58265,7 @@ Costume details: compact rounded shoulder plates; round-toed armored boots.
 | 코 | 보통 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 짧은 머리 · 앞머리 일자 앞머리 |
-| 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 dark brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
 
@@ -58333,7 +58333,7 @@ Costume details: a pair of small folded wing plates on her back; a slim headband
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 버터플라이 레이어드 · 머리 길이 긴 머리 · 앞머리 이마를 드러내며 뒤로 넘긴 앞머리 · 가르마 가운데 가르마 |
-| 인상 | 20대 초반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 초반 · 과묵 · 눈 deep black-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
 
@@ -58401,7 +58401,7 @@ Costume details: armored thigh-high boots with precise knee and ankle joints; a 
 | 코 | 보통 |
 | 입 | 보통 |
 | 머리 | 헤어스타일 바위 단층 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 |
-| 인상 | 20대 중반 · 과묵 · 눈 warm hazel · no eyeliner, natural strong brows |
+| 인상 | 20대 중반 · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 이마 위로 올린 기계 고글 |
 
@@ -58569,7 +58569,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 Costume details: armored boots with small fin plates at the ankles; compact thrusters on her back.
 ```
 
-**2안**: 분위기 영리함 · 머리 드릴 롤(웨이브·곱슬) · 머리색 magenta pink · 눈 amber gold · 체형 curvy_athletic · 피부 tan · 디테일 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠
+**2안**: 분위기 영리함 · 머리 드릴 롤(웨이브·곱슬) · 머리색 magenta pink · 눈 soft medium-brown · 체형 curvy_athletic · 피부 tan · 디테일 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -58577,7 +58577,7 @@ Costume details: armored boots with small fin plates at the ankles; compact thru
 | 눈 | 눈꼬리가 길게 올라간 봉황눈 · 크기 작은 눈 · 올라간 눈꼬리 · 눈 사이가 가까운 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 드릴 롤 · 머리 길이 긴 머리 · 앞머리 앞머리 없음 · 가르마 가운데 가르마 · 머리색 magenta pink |
-| 인상 | 20대 중반 · 영리함 · 눈 amber gold · a thin, neat eyeliner |
+| 인상 | 20대 중반 · 영리함 · 눈 soft medium-brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
 
@@ -58947,7 +58947,7 @@ Costume details: a small ring-shaped frame floating behind her shoulders; crest-
 | 코 | 곧고 가는 콧대 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 사방 뻗친 머리 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 |
-| 인상 | 20대 초반 · 도발 · 눈 warm hazel · a sharp winged eyeliner |
+| 인상 | 20대 초반 · 도발 · 눈 deep black-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
 
@@ -58977,7 +58977,7 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), long
 Costume details: a chest plate with a raised V-shaped chevron ridge; a fan of short plates spreading from the back of the waist.
 ```
 
-**2안**: 분위기 여우 · 머리 짧고 가벼운 픽시컷(짧은 컷) · 머리색 black · 눈 honey-gold · 체형 athletic_hourglass · 피부 deep · 디테일 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 관자 센서
+**2안**: 분위기 여우 · 머리 짧고 가벼운 픽시컷(짧은 컷) · 머리색 black · 눈 tangerine orange · 체형 athletic_hourglass · 피부 deep · 디테일 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -58985,7 +58985,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; a fan of sh
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 보통 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 짧고 가벼운 픽시컷 · 머리 길이 짧은 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 살짝 비낀 가르마 · 머리색 black |
-| 인상 | 20대 초반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
+| 인상 | 20대 초반 · 여우 · 눈 tangerine orange · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 deep |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 관자 센서 |
 
@@ -59115,7 +59115,7 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 Costume details: compact rounded shoulder plates; a fan of short plates spreading from the back of the waist.
 ```
 
-**2안**: 분위기 신비 · 머리 웨이브 보브(짧은 컷) · 머리색 violet · 눈 honey-gold · 체형 petite_curvy · 피부 olive · 디테일 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글
+**2안**: 분위기 신비 · 머리 웨이브 보브(짧은 컷) · 머리색 violet · 눈 deep black-brown · 체형 petite_curvy · 피부 olive · 디테일 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글
 
 | 2안 | 설계 |
 |---|---|
@@ -59123,7 +59123,7 @@ Costume details: compact rounded shoulder plates; a fan of short plates spreadin
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 가늘고 코끝이 뾰족한 · 도톰한 입술 |
 | 머리 | 헤어스타일 웨이브 보브 · 머리 길이 짧은 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 violet |
-| 인상 | 20대 초반 · 신비 · 눈 honey-gold · a dark smoky liner |
+| 인상 | 20대 초반 · 신비 · 눈 deep black-brown · a dark smoky liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글 |
 
@@ -59251,7 +59251,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 Costume details: slim forearm bracers; several jointed skirt plates flaring from the waist.
 ```
 
-**2안**: 분위기 수줍음 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 dusky purple · 눈 honey-gold · 체형 petite_voluptuous · 피부 golden beige · 디테일 허리·골반 종아리까지 긴 판 · 다리·부츠 발목 핀 부츠
+**2안**: 분위기 수줍음 · 머리 어깨로 넘긴 땋은 머리(땋은 머리) · 머리색 dusky purple · 눈 dark violet-grey · 체형 petite_voluptuous · 피부 golden beige · 디테일 허리·골반 종아리까지 긴 판 · 다리·부츠 발목 핀 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -59259,7 +59259,7 @@ Costume details: slim forearm bracers; several jointed skirt plates flaring from
 | 눈 | 가늘고 날카로운 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 곧고 가는 콧대 · 보통 |
 | 머리 | 헤어스타일 어깨로 넘긴 땋은 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 dusky purple |
-| 인상 | 20대 초반 · 수줍음 · 눈 honey-gold · no eyeliner |
+| 인상 | 20대 초반 · 수줍음 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 발목 핀 부츠 |
 
@@ -59453,7 +59453,7 @@ HAIR: long messy bun, curtain bangs.
 Costume details: a high mechanical collar over a fitted chest plate; a small round buckler plate on one forearm.
 ```
 
-**2안**: 분위기 우아함 · 머리 해파리컷(곧은 결) · 머리색 leaf green · 눈 honey-gold · 체형 willowy_curvy · 피부 bronze · 디테일 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 접힌 작은 날개판
+**2안**: 분위기 우아함 · 머리 해파리컷(곧은 결) · 머리색 leaf green · 눈 taupe grey-brown · 체형 willowy_curvy · 피부 bronze · 디테일 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 접힌 작은 날개판
 
 | 2안 | 설계 |
 |---|---|
@@ -59461,7 +59461,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a small rou
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 작은 눈 · 처진 눈꼬리 · 눈 사이가 가까운 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 완만한 곡선 · 보통 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 해파리컷 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 leaf green |
-| 인상 | 20대 중반 · 우아함 · 눈 honey-gold · a fine winged eyeliner |
+| 인상 | 20대 중반 · 우아함 · 눈 taupe grey-brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 접힌 작은 날개판 |
 
@@ -59725,7 +59725,7 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 Costume details: layered overlapping shoulder plates; short articulated side skirt plates.
 ```
 
-**2안**: 분위기 여우 · 머리 뒤로 넘긴 스타일(곧은 결) · 머리색 black · 눈 amber gold · 체형 petite_voluptuous · 피부 golden beige · 디테일 흉부 겹판 흉갑 · 팔 두꺼운 건틀릿
+**2안**: 분위기 여우 · 머리 뒤로 넘긴 스타일(곧은 결) · 머리색 black · 눈 emerald green · 체형 petite_voluptuous · 피부 golden beige · 디테일 흉부 겹판 흉갑 · 팔 두꺼운 건틀릿
 
 | 2안 | 설계 |
 |---|---|
@@ -59733,7 +59733,7 @@ Costume details: layered overlapping shoulder plates; short articulated side ski
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 사이가 넓은 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 뒤로 넘긴 스타일 · 머리 길이 짧은 머리 · 앞머리 앞머리 없음 · 가르마 가르마 없음 · 머리색 black |
-| 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
+| 인상 | 20대 초반 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 두꺼운 건틀릿 |
 
@@ -60615,7 +60615,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 Costume details: a small round buckler plate on one forearm; a small ring-shaped frame floating behind her shoulders.
 ```
 
-**2안**: 분위기 퇴폐 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 violet · 눈 honey-gold · 체형 tall_curvy · 피부 olive · 디테일 흉부 높은 칼라 흉갑 · 머리 관자 센서
+**2안**: 분위기 퇴폐 · 머리 한쪽만 밀고 나머지는 긴 머리(층 낸 컷) · 머리색 violet · 눈 taupe grey-brown · 체형 tall_curvy · 피부 olive · 디테일 흉부 높은 칼라 흉갑 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -60623,7 +60623,7 @@ Costume details: a small round buckler plate on one forearm; a small ring-shaped
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 올라간 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 곧고 가는 콧대 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 한쪽만 밀고 나머지는 긴 머리 · 머리 길이 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 · 머리색 violet |
-| 인상 | 20대 중반 · 퇴폐 · 눈 honey-gold · a smudged dark liner |
+| 인상 | 20대 중반 · 퇴폐 · 눈 taupe grey-brown · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 관자 센서 |
 
@@ -60889,7 +60889,7 @@ HAIR: long petal curls (soft curls opening like petals around her face), no bang
 Costume details: a chest plate with a raised V-shaped chevron ridge; a slim headband.
 ```
 
-**2안**: 분위기 섹시 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 violet · 눈 amber gold · 체형 voluptuous · 피부 tan · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
+**2안**: 분위기 섹시 · 머리 머리를 둘러 땋은 왕관형(땋은 머리) · 머리색 violet · 눈 soft medium-brown · 체형 voluptuous · 피부 tan · 디테일 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍
 
 | 2안 | 설계 |
 |---|---|
@@ -60897,7 +60897,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; a slim head
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 굵고 시원하게 휜 · 콧대가 낮고 넓은 · 입꼬리가 살짝 내려간 |
 | 머리 | 헤어스타일 머리를 둘러 땋은 왕관형 · 머리 길이 긴 머리 · 앞머리 옆으로 넘긴 앞머리 · 가르마 깊은 옆 가르마 · 머리색 violet |
-| 인상 | 20대 중반 · 섹시 · 눈 amber gold · a smoky winged eyeliner |
+| 인상 | 20대 중반 · 섹시 · 눈 soft medium-brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -61915,7 +61915,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), strai
 Costume details: a chest plate with a softly glowing round core at its centre; fin-shaped plates over her ears.
 ```
 
-**2안**: 분위기 영리함 · 머리 구름 머리(웨이브·곱슬) · 머리색 yellow · 눈 honey-gold · 체형 top_heavy_slim · 피부 golden beige · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 머리 관자 센서
+**2안**: 분위기 영리함 · 머리 구름 머리(웨이브·곱슬) · 머리색 yellow · 눈 dark brown · 체형 top_heavy_slim · 피부 golden beige · 디테일 팔 한쪽 팔뚝 작은 원형 방패 · 머리 관자 센서
 
 | 2안 | 설계 |
 |---|---|
@@ -61923,7 +61923,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; f
 | 눈 | 아래 눈꺼풀이 부드럽게 휜 도화눈 · 크기 보통 · 처진 눈꼬리 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 짧고 코끝이 들린 · 도톰한 입술 |
 | 머리 | 헤어스타일 구름 머리 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 yellow |
-| 인상 | 20대 중반 · 영리함 · 눈 honey-gold · a thin, neat eyeliner |
+| 인상 | 20대 중반 · 영리함 · 눈 dark brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 관자 센서 |
 
@@ -61985,7 +61985,7 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 Costume details: several jointed skirt plates flaring from the waist; pointed high-heel armored boots with round ankle joints.
 ```
 
-**2안**: 분위기 수줍음 · 머리 뾰족 솟은 머리(층 낸 컷) · 머리색 leaf green · 눈 warm hazel · 체형 top_heavy_slim · 피부 medium · 디테일 팔 겹친 고리 팔찌 장갑 · 허리·골반 종아리까지 긴 판
+**2안**: 분위기 수줍음 · 머리 뾰족 솟은 머리(층 낸 컷) · 머리색 leaf green · 눈 soft medium-brown · 체형 top_heavy_slim · 피부 medium · 디테일 팔 겹친 고리 팔찌 장갑 · 허리·골반 종아리까지 긴 판
 
 | 2안 | 설계 |
 |---|---|
@@ -61993,7 +61993,7 @@ Costume details: several jointed skirt plates flaring from the waist; pointed hi
 | 눈 | 강하게 치켜올라간 눈 · 크기 보통 · 올라간 눈꼬리 · 눈 하나 너비 안팎 |
 | 눈썹 · 코 · 입 | 짧고 둥근 · 코끝이 둥근 · 입이 작은 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 leaf green |
-| 인상 | 20대 중반 · 수줍음 · 눈 warm hazel · no eyeliner |
+| 인상 | 20대 중반 · 수줍음 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 종아리까지 긴 판 |
 
@@ -62857,7 +62857,7 @@ Costume details: armored boots with small fin plates at the ankles; a thin visor
 | 코 | 작고 여린 코 |
 | 입 | 도톰한 입술 |
 | 머리 | 헤어스타일 트윈테일 · 머리 길이 짧은 머리 · 앞머리 한쪽 눈을 덮는 긴 사이드뱅 · 가르마 살짝 비낀 가르마 |
-| 인상 | 20대 초반 · 신비 · 눈 warm hazel · a dark smoky liner |
+| 인상 | 20대 초반 · 신비 · 눈 soft medium-brown · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
 
@@ -63129,7 +63129,7 @@ Costume details: segmented arm armor from shoulder to wrist; armored boots with 
 | 코 | 콧대가 낮고 넓은 |
 | 입 | 얇은 입술 |
 | 머리 | 헤어스타일 버터플라이 레이어드 · 머리 길이 매우 긴 머리 · 앞머리 좌우 길이가 다른 앞머리 · 가르마 깊은 옆 가르마 |
-| 인상 | 20대 중반 · 퇴폐 · 눈 warm hazel · a smudged dark liner |
+| 인상 | 20대 중반 · 퇴폐 · 눈 soft medium-brown · a smudged dark liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
 
@@ -63295,7 +63295,7 @@ HAIR: long butterfly layers (long butterfly-layered hair with feathered face-fra
 Costume details: a chest plate with twin cooling vents; fin-shaped plates over her ears.
 ```
 
-**2안**: 분위기 열정 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 blue · 눈 amber gold · 체형 curvy_athletic · 피부 medium · 디테일 다리·부츠 긴 정강이판 · 머리 볏·귀 모양 머리 장식
+**2안**: 분위기 열정 · 머리 뾰족 끝 포니테일(묶은 꼬리) · 머리색 blue · 눈 garnet red · 체형 curvy_athletic · 피부 medium · 디테일 다리·부츠 긴 정강이판 · 머리 볏·귀 모양 머리 장식
 
 | 2안 | 설계 |
 |---|---|
@@ -63303,7 +63303,7 @@ Costume details: a chest plate with twin cooling vents; fin-shaped plates over h
 | 눈 | 강하게 치켜올라간 눈 · 크기 큰 눈 · 수평 · 눈 하나 너비 안팎 · 눈 밑 도톰한 애교살 |
 | 눈썹 · 코 · 입 | 굵고 눈 가까이 낮은 · 콧대가 낮고 넓은 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 뾰족 끝 포니테일 · 머리 길이 긴 머리 · 앞머리 끝을 불규칙하게 친 앞머리 · 머리색 blue |
-| 인상 | 20대 중반 · 열정 · 눈 amber gold · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 볏·귀 모양 머리 장식 |
 
@@ -64271,7 +64271,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 Costume details: several jointed skirt plates flaring from the waist; a pair of small folded wing plates on her back.
 ```
 
-**2안**: 분위기 영리함 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 honey-gold · 체형 willowy_curvy · 피부 medium · 디테일 흉부 높은 칼라 흉갑 · 머리 볏·귀 모양 머리 장식
+**2안**: 분위기 영리함 · 머리 세 갈래 포니테일(묶은 꼬리) · 머리색 indigo blue · 눈 deep black-brown · 체형 willowy_curvy · 피부 medium · 디테일 흉부 높은 칼라 흉갑 · 머리 볏·귀 모양 머리 장식
 
 | 2안 | 설계 |
 |---|---|
@@ -64279,7 +64279,7 @@ Costume details: several jointed skirt plates flaring from the waist; a pair of 
 | 눈 | 길고 가늘게 치켜올라간 여우눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 길고 짙은 속눈썹 |
 | 눈썹 · 코 · 입 | 가늘고 곧은 · 곧고 가는 콧대 · 입꼬리가 올라간 고양이 입 |
 | 머리 | 헤어스타일 세 갈래 포니테일 · 머리 길이 긴 머리 · 앞머리 커튼뱅 · 머리색 indigo blue |
-| 인상 | 20대 중반 · 영리함 · 눈 honey-gold · a thin, neat eyeliner |
+| 인상 | 20대 중반 · 영리함 · 눈 deep black-brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 볏·귀 모양 머리 장식 |
 
@@ -64311,7 +64311,7 @@ Costume details: a high mechanical collar over a fitted chest plate; crest- or e
 | 코 | 보통 |
 | 입 | 입이 넓은 |
 | 머리 | 헤어스타일 뾰족 솟은 머리 · 머리 길이 중간 길이 · 앞머리 끝을 불규칙하게 친 앞머리 |
-| 인상 | 20대 중반 · 열정 · 눈 warm hazel · a short flick of eyeliner |
+| 인상 | 20대 중반 · 열정 · 눈 dark brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 tan |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 작은 추진기 |
 
@@ -64551,7 +64551,7 @@ HAIR: medium undercut, no bangs, no visible part.
 Costume details: sharp shoulder plates swept up and back; a high mechanical collar over a fitted chest plate.
 ```
 
-**2안**: 분위기 냉미녀 · 머리 칼날 직선 머리(곧은 결) · 머리색 magenta pink · 눈 honey-gold · 체형 strong_curvy · 피부 medium · 디테일 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠
+**2안**: 분위기 냉미녀 · 머리 칼날 직선 머리(곧은 결) · 머리색 magenta pink · 눈 soft medium-brown · 체형 strong_curvy · 피부 medium · 디테일 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠
 
 | 2안 | 설계 |
 |---|---|
@@ -64559,7 +64559,7 @@ Costume details: sharp shoulder plates swept up and back; a high mechanical coll
 | 눈 | 강하게 치켜올라간 눈 · 크기 작은 눈 · 수평 · 눈 하나 너비 안팎 · 무거운 윗눈꺼풀 |
 | 눈썹 · 코 · 입 | 바깥에서 꺾이는 사선 · 크고 또렷한 코 · 굴곡 없이 곧은 |
 | 머리 | 헤어스타일 칼날 직선 머리 · 머리 길이 긴 머리 · 앞머리 일자 앞머리 · 머리색 magenta pink |
-| 인상 | 20대 중반 · 냉미녀 · 눈 honey-gold · a thin, cold eyeliner |
+| 인상 | 20대 중반 · 냉미녀 · 눈 soft medium-brown · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 medium |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
 
