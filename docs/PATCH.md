@@ -11,6 +11,9 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-02 · claude · 그린 설계 겹침 고치기 · 스킬 정리
+- .claude/skills/design-expand/SKILL.md — 눈 색 줄 「그린 종은 안 건드린다」 가 오늘 `eyes --unlock-drawn`(사용자 「응 그 칸만 풀어서 바꿔줘」 — 그린 종 1안 눈 색 칸만)과 어긋나 고침: 그린 종 1안은 사용자가 부탁할 때만 `--unlock-drawn`. 사용자 「그리고 이거 skills 에도 정의되어 있지 않았나? 거기도 수정해야지?」
+
 ## 2026-12-02 · gpt · 고른 GPT 경장 체형 이어가기
 - tools/prompt-pack.cjs — settings.reference_body에 표의 체형 문장과 선택 근거를 적으면 일상컷 생성기 상태의 체형으로 전달한다. GPT 설계를 골랐을 때 설계표 기본 체형으로 되돌아가지 않게 한다.
 - tests/prompt-pack-reference-body.cjs — 기본값 유지 · 선택 체형 전달 · 다른 줄 불변 · 잘못된 체형/근거 누락 거부를 확인한다.
