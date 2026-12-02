@@ -1975,9 +1975,10 @@ def alt_eyes(c, col, e1, hce, seed):
     return pool_e[int(h01(seed + '|eyes') * len(pool_e)) % len(pool_e)]
 
 
-def eyes(dry=False):
+def eyes(dry=False, unlock_drawn=False):
     """눈 색 — 노란 계열 줄이기(2026-12-02). 고치는 것은 노란 계열 눈 가운데 eye_keep 이 아닌 것만, 그리고 그림 없는 설계만:
-    1안은 data/img.json 에 없는 종(그림 있는 종의 1안은 글자 하나 안 바뀐다), 2안은 새 판 기본 화풍에 그림이 없는 종(drawn_new). 새 값은 imp_eyes · alt_eyes(다시 돌려도 같은 값)."""
+    1안은 data/img.json 에 없는 종(그림 있는 종의 1안은 글자 하나 안 바뀐다), 2안은 새 판 기본 화풍에 그림이 없는 종(drawn_new). 새 값은 imp_eyes · alt_eyes(다시 돌려도 같은 값).
+    --unlock-drawn(2026-12-02 사용자 「응 그 칸만 풀어서 바꿔줘」) — 그림 있는 종의 1안도 눈 색 칸 하나만 다시 고른다(다른 칸은 그대로)."""
     cards, app, img = load_inputs()
     H = hair_spec()
     data = json.load(open(DATA)); faces = data['faces']
@@ -1988,7 +1989,7 @@ def eyes(dry=False):
         f = faces[str(c['no'])]; a = f.get('alt') or {}
         im = f.get('impression') or {}; ai = a.get('impression') or {}
         e = im.get('eyes', '')
-        if c['name'] not in img and is_yellow_eye(e):
+        if (unlock_drawn or c['name'] not in img) and is_yellow_eye(e):
             if eye_keep(c, e): kept.append(f"{c['name']} 1안 {e}")
             else:
                 new = imp_eyes(c, ai.get('eyes', ''))
@@ -2865,6 +2866,7 @@ if __name__ == '__main__':
     ap.add_argument('--seed-doc')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--fresh-hair', action='store_true')
+    ap.add_argument('--unlock-drawn', action='store_true')   # eyes — 그림 있는 종 1안의 눈 색 칸만 풀기(2026-12-02)
     a = ap.parse_args()
     FRESH_HAIR = a.fresh_hair
     if a.cmd == 'build': build(a.seed_doc)
@@ -2877,7 +2879,7 @@ if __name__ == '__main__':
     elif a.cmd == 'parting': parting(a.card, a.redo)
     elif a.cmd == 'detail': detail(a.card, a.redo)
     elif a.cmd == 'v11': v11()
-    elif a.cmd == 'eyes': eyes(a.dry)
+    elif a.cmd == 'eyes': eyes(a.dry, a.unlock_drawn)
     elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)
     elif a.cmd == 'pick':
         if len(a.rest) != 2 or a.rest[1] not in ('1', '2'): sys.exit('python3 tools/face-design.py pick <카드> <1|2>')

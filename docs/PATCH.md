@@ -11,6 +11,11 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-02 · claude · 눈 색 — 그림 있는 종 1안 눈 색 칸만 풀기
+- tools/face-design.py — 사용자 「응 그 칸만 풀어서 바꿔줘」(원소 공방에서 허락 — 같은 것을 pkm 에도): `eyes --unlock-drawn` — 그림 있는 종의 1안도 **눈 색 칸 하나만** 같은 규칙(`imp_eyes` · 노랑 남김 `eye_keep` — 원작 색 노랑 · 전기)으로 다시 고른다. 다른 칸 · 2안은 그대로.
+- data/face-design.json — 그림 있는 종 1안 53종(갈색 종 warm hazel → dark brown 19 · soft medium-brown 12 · deep black-brown 12 · taupe grey-brown 10). 원작 색 노랑 65종의 amber gold · honey-gold 는 남김. 1안 노란 계열 141 → 88(13.8% → 8.6%, 경고 없어짐). docs/CHARACTER_FACE_DESIGNS.md render.
+- 대조 — 바뀐 53종 글을 견본으로 떠서(`--texts`) 견줌: 그린 종 1안 world 1,272 열쇠 · GPT 주문 424 열쇠가 바뀌었고 줄마다 눈 색 낱말(Impression 줄 「… eyes」 · GPT EYE COLOUR 목록 첫 항목)만 다르다(다른 차이 0). 2안 0. face-design --check 문제 0 · tests/face-design.cjs 통과.
+
 ## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
 - tools/face-design.py — 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「눈 색 작업해줘」. 갈색 종 눈의 첫 칸 warm hazel → 자연 갈색 넷(`NAT_BROWN` dark brown · soft medium-brown · taupe grey-brown · deep black-brown — core v13 eye_color 갈색 열쇠와 같은 뜻, 이름 해시 `eye_word`), 색 없는 종 기본도 갈색. 노란 눈(amber gold · honey-gold)은 원작 색 노랑(1안 · 2안)과 전기 타입(2안)만 남긴다(`eye_keep`), 2안의 노랑 hue 는 갈색으로(`alt_eyes` — alt 가 같이 쓴다). 새 명령 `eyes`(`--dry`) — 노란 계열 눈 가운데 남길 것이 아닌 것만, 1안은 그림 없는 종 · 2안은 새 판에 안 그린 종만 다시 고른다(다시 돌리면 0). `impression` 은 그림 있는 종의 눈 색을 그대로 둔다. 검사 `check_eyes` — 안마다 노란 계열 12% 넘으면 경고, 새 설계만 세어 넘거나 남길 것이 아닌 노란 눈이면 문제.
 - data/face-design.json — 1안 17종(그림 없는 갈색 종의 warm hazel) · 2안 129종(새 판에 안 그린 종 — 옛 판 그림만 있는 90 · 그림 없는 39)을 다시 골랐다 — 갈색 120 · 그 밖 26. 노란 계열 1안 158 → 141(15.4% → 13.8% — 그림 있는 737종의 잠근 118 이 남아 경고, 새 설계 288종은 40 → 23 = 8.0%) · 2안 150 → 21(14.6% → 2.0%). 노랑 남김 42(원작 색 노랑 · 전기 — 도구 `eyes` 가 이름을 찍는다).
