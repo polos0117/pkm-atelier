@@ -81,7 +81,7 @@
 - 서로 다른 얼굴 1025 / 1025 · 넷 이상 같은 쌍 0 · 규칙 위반 0
 - 직접 쓴 설계 651종, 원작 단서 규칙으로 고른 것 372종 · 겹침을 풀며 옮긴 종 903 · 머리를 옮긴 종 444
 - 그림이 이미 있는 종(①이 정본) 737
-- 2안 1025종 · 2안을 고른 종 6
+- 2안 1025종 · 2안을 고른 종 7
 - 의상 디테일: 1안 288종(그림 없는 종) · 2안 1025종
 - 체형 분포(1안 설계 · 2안): hourglass 67/52 · voluptuous 72/77 · curvy_athletic 74/78 · busty_slender 62/74 · curvy 38/48 · tall_curvy 69/83 · strong_curvy 6/1 · petite_curvy 42/57 · pear_curvy 68/67 · willowy_curvy 77/87 · lean_toned 69/47 · petite_voluptuous 12/36 · athletic_hourglass 11/57 · soft_plush 10/59 · long_legged_curvy 20/89 · muscular_curvy 4/30 · wasp_waist 4/46 · top_heavy_slim 3/37
 - 항목별로 쓰인 값의 수: 얼굴형 10/10 · 얼굴 길이 3/3 · 얼굴 폭 3/3 · 턱선 · 턱끝 8/8 · 광대 · 볼 4/4 · 눈매 14/14 · 눈 크기 3/3 · 눈꼬리 각도 3/3 · 눈 간격 3/3 · 눈매 디테일 4/4 · 눈썹 11/11 · 코 11/11 · 입술 11/11
@@ -3186,7 +3186,7 @@ FACE (her own structure, not the style's default face): softly rounded face, sho
 HAIR: very long wavy.
 ```
 
-**2안**: 분위기 온화 · 머리 웨이브 보브(짧은 컷) · 머리색 black · 눈 silver · 체형 busty_slender · 피부 light · 디테일 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀
+**2안** — **고른 안**(pick): 분위기 온화 · 머리 웨이브 보브(짧은 컷) · 머리색 black · 눈 silver · 체형 busty_slender · 피부 light · 디테일 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀
 
 | 2안 | 설계 |
 |---|---|
