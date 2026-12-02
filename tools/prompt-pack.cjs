@@ -412,6 +412,14 @@ function build(o) {
   const file = path.join(o.dir, 'settings.json');
   const set = JSON.parse(fs.readFileSync(file, 'utf8'));
   const d = data(), c = cardOf(d, set.card), bad = [];
+  // A selected GPT design may use a different build from either design table.
+  // Carry its explicit body type through the normal generator state for casuals.
+  const refBody = set.reference_body;
+  if (refBody) {
+    const allowed = [S.CARD_FIGURE, ...Object.values((S.VOCAB_EN || {}).body || {})];
+    if (!allowed.includes(refBody.value) || !String(refBody.why || '').trim())
+      bad.push('reference_body — 표의 체형 문장과 기준 이미지 선택 사유가 필요하다');
+  }
   if (o.ownTable) d.v2.own = o.ownTable;   /* tests/casual-own.cjs */
   if (!c) throw new Error('카드가 없다: ' + set.card);
   if (c.no !== set.no) bad.push('no — 카드 번호가 다르다(' + set.no + ' ≠ ' + c.no + ')');
@@ -427,6 +435,9 @@ function build(o) {
   for (const slot of want) {
     const r = stateOf(set, slot, d, c, plan, bad);
     if (!r) continue;
+    if (refBody && SL[slot].mode === 'casual') {
+      r.st.params = Object.assign({}, r.st.params, { 'body type': refBody.value });
+    }
     const x = extras(d, c), text = ST.prompt(P, L, r.st, c, x.appearance, x.face, d.tree, d.tree2, d.concept, d.cosplay);
     const ui = { storage: { last: c.name, cards: { [c.name]: r.st } }, prompt: text };
     /* 게임 코스프레 1회차 칸의 2회차 몫(2026-11-15 — 원소와 같은 꼴) — 그리는 쪽이 더 고를 캐릭터가 없으면 이 글을 그린다 */

@@ -11,6 +11,10 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-02 · gpt · 고른 GPT 경장 체형 이어가기
+- tools/prompt-pack.cjs — settings.reference_body에 표의 체형 문장과 선택 근거를 적으면 일상컷 생성기 상태의 체형으로 전달한다. GPT 설계를 골랐을 때 설계표 기본 체형으로 되돌아가지 않게 한다.
+- tests/prompt-pack-reference-body.cjs — 기본값 유지 · 선택 체형 전달 · 다른 줄 불변 · 잘못된 체형/근거 누락 거부를 확인한다.
+
 ## 2026-12-02 · claude · 눈 색 — 그림 있는 종 1안 눈 색 칸만 풀기
 - tools/face-design.py — 사용자 「응 그 칸만 풀어서 바꿔줘」(원소 공방에서 허락 — 같은 것을 pkm 에도): `eyes --unlock-drawn` — 그림 있는 종의 1안도 **눈 색 칸 하나만** 같은 규칙(`imp_eyes` · 노랑 남김 `eye_keep` — 원작 색 노랑 · 전기)으로 다시 고른다. 다른 칸 · 2안은 그대로.
 - data/face-design.json — 그림 있는 종 1안 53종(갈색 종 warm hazel → dark brown 19 · soft medium-brown 12 · deep black-brown 12 · taupe grey-brown 10). 원작 색 노랑 65종의 amber gold · honey-gold 는 남김. 1안 노란 계열 141 → 88(13.8% → 8.6%, 경고 없어짐). docs/CHARACTER_FACE_DESIGNS.md render.
