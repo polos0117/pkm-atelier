@@ -2,7 +2,7 @@
 /* 일상컷 계획기 — 생성 전에 일상컷(새 캐릭터 열한 장 — 2026-11-30 필수 셋 · 포켓몬 코스튬 · 게임 코스프레 · 옷 자유 둘 · 갈래 · 상황 자유 · 자유 셋 · 캐릭터 사건 한 장 이상, 열 장 · 일곱 장 · 아홉 장 · 세 장으로 등록된 캐릭터 다시 채우기는 그때 규칙)의 생성기 선택값을 도구가 정한다(lib/casual-plan.js). IMAGE_RULES.md 3절 "일상컷 장면 설정 순서" 0.
 
    node tools/casual-plan.cjs <카드> [<카드> …] --session <이름> [--reserve] [--push] [--v1]
-       [--refill <카드> [--count <카드>=<장 수>]] [--avoid <카드>:<컷>:<칸>=<값>] [--keep <카드>:<컷,컷>] [--seed <씨앗>] [--out PLAN.json] [--no-pull] [--repos <img> <img-2> <img-3> <img-4> <img-5>]
+       [--refill <카드> [--count <카드>=<장 수>]] [--avoid <카드>:<컷>:<칸>=<값>] [--keep <카드>:<컷,컷>] [--seed <씨앗>] [--out PLAN.json] [--no-pull] [--repos <img> <img-2> <img-3> <img-4> <img-5> <img-6>]
        [--cosplay-full <게임 열쇠>] [--cosplay-repos <그림 저장소 …>]
    구체 색(shade, 2026-11-16 — IMAGE_RULES 3절 「옷 색」): 옷 색 묶음(ocolor) 안의 구체 색 하나를 정한다 — 이 공방 그림 저장소(--repos)가 그린 기록 + 계획 · 예약에서 덜 쓴 것 먼저,
    머리 hue(카드 도감 색) 피함, 한 계획 안 겹침 없음. --avoid 칸 shade=<열쇠>
@@ -10,7 +10,7 @@
    node tools/casual-plan.cjs --recosplay-list [--cosplay-repos <그림 저장소 …>]
 
    게임 코스프레(2026-11-15, IMAGE_RULES 3절 「게임 코스프레 컷」) — 새로 정하는 캐릭터마다 한 장(필수 — 상황 노출 자리). 게임 · 캐릭터 · 재단은 목록 data/game-cosplay.json 과
-   세 공방(pkm · 원소 · 삼국지)이 쓴 것(lib/game-cosplay.js cosplayUsed — 옆 그림 저장소 sam-atelier-img · -2 · element-atelier-img · pkm-atelier-img ~ -5 가운데 있는 것 + --repos)에서 고른다.
+   세 공방(pkm · 원소 · 삼국지)이 쓴 것(lib/game-cosplay.js cosplayUsed — 옆 그림 저장소 sam-atelier-img · -2 · element-atelier-img · pkm-atelier-img ~ -6 가운데 있는 것 + --repos)에서 고른다.
    쓴 것 = 그린 기록(generation.cosplay) + 아직 안 그린 계획의 예약(2026-11-16 — 계획 파일 · 세션 예약 records/casual-reservations · 장부 reserved 칸의 cosplay 가운데 character 가 찬 것,
    24시간 지난 예약도) + 같은 배치. 같은 컷(카드 · 세계 · 번호)은 한 번 — 그린 기록이 있으면 기록만.
    등장인물 많은 게임도 계획기가 캐릭터를 정한다(2026-11-16 — 목록 characters 가운데 안 쓰고 안 예약한 것, 여자 무게 2 · 남자 1). 목록을 다 쓰면 2회차(쓴 캐릭터 · 안 입은 재단).
@@ -70,7 +70,7 @@ function hairOf(cardRow, faces) {   /* faces — 설계표 faces(검사가 고�
 const subjectOf = (cardRow, faces) => Object.assign({ gen: cardRow.gen, color: cardRow.color, types: [cardRow.element, cardRow.element2].filter(Boolean), traits: P.traitsOf(TREE2, cardRow) }, hairOf(cardRow, faces) ? { hair: hairOf(cardRow, faces) } : {});
 
 function args(argv) {
-  const o = { v2: true, cards: [], avoid: [], refill: [], keep: {}, repos: ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'].map(n => path.join(ROOT, '..', n)) };   // [1] 이 장부·예약 자리
+  const o = { v2: true, cards: [], avoid: [], refill: [], keep: {}, repos: ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5', 'pkm-atelier-img-6'].map(n => path.join(ROOT, '..', n)) };   // [1] 이 장부·예약 자리
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--session') o.session = argv[++i];

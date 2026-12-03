@@ -550,7 +550,7 @@ def hair_spec():
 
 
 # ── 확정한 그림의 머리 — 그림 저장소의 기록(records)에서 읽는다(읽기만) ─────────────────────────
-RECORD_DIRS = [os.path.join(ROOT, '..', d) for d in ('pkm-atelier-img/records', 'pkm-atelier-img/generation', 'pkm-atelier-img-2/records', 'pkm-atelier-img-3/records', 'pkm-atelier-img-4/records', 'pkm-atelier-img-5/records')]
+RECORD_DIRS = [os.path.join(ROOT, '..', d) for d in ('pkm-atelier-img/records', 'pkm-atelier-img/generation', 'pkm-atelier-img-2/records', 'pkm-atelier-img-3/records', 'pkm-atelier-img-4/records', 'pkm-atelier-img-5/records', 'pkm-atelier-img-6/records')]
 RECORD_SKIP = re.compile(r'reject|before|initial|attempt|not-selected|original|previous|retry|repair|kept-|targeted|revised|framing', re.I)
 CANON_LEN = {'pixie cut': 'short', 'bob': 'short', 'side-shaved long hair': 'long', 'buzz cut': 'very short', 'crew cut': 'very short'}
 FAM_EXTRA = {'swept back': 'sleek', 'side part': 'crop', 'mullet': 'layer', 'buzz cut': 'crop', 'crew cut': 'crop', 'fade': 'crop', 'man bun': 'bun'}
@@ -2529,7 +2529,7 @@ def v11():
           ' · 머리 ' + ' '.join(f'{s} {hcnt.get(s, 0)}' for s in V11_HAIR))
 
 
-IMG_REPOS = ('pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5')
+IMG_REPOS = ('pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5', 'pkm-atelier-img-6')
 
 
 def record_pick(r, name):

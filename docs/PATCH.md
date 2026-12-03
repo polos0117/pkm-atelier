@@ -11,6 +11,17 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-03 · claude · 그림 저장소 여섯째 pkm-atelier-img-6 연결
+- 사용자 「응 둘 다 옮겨줘」 — 다섯째(pkm-atelier-img-5)가 거의 차서 새 그림 · 새 기록 · 새 도트는 이제 `pkm-atelier-img-6`(where 5)에 올린다. 다섯째는 닫혀 교체만 받는다. 여섯째 저장소엔 README · .nojekyll · 썸네일 워크플로 · img/.gitkeep 뼈대(img-5 와 같은 꼴)를 올렸다
+- lib/img.js — BASES 여섯째 주소. html 여덟의 `lib/img.js?v=img6`
+- tools/register-images.py — SHARDS · EXTRA_DIRS 에 pkm-atelier-img-6 · img-6(5 번, 열림)
+- .github/workflows/register-images.yml — 여섯째 받기(img-repo-6 · img-6 잇기), 일상컷 색인 · 고른 안 --repos 에 img-repo-6
+- .gitignore — /img-6 · /img-repo-5 · /img-repo-6
+- tools/image-runner.py(IMAGE_REPOS — 끝이 열린 저장소) · tools/casual-plan.cjs · tools/casual-ledger.py · tools/casual-index.cjs · tools/prompt-pack.cjs · tools/face-design.py(RECORD_DIRS · IMG_REPOS) · tools/design-near.cjs — 저장소 목록 끝에 여섯째
+- lib/game-cosplay.js — COSPLAY_REPOS 에 여섯째. prompt.html `game-cosplay.js?v=img6`
+- README.md · AGENTS.md · IMAGE_RULES.md(표에 5 번 줄 · 올리는 자리 · 저장소 더할 때 고칠 곳) · docs/IMAGE_AUTOMATION.md · rust/README.md — 열린 저장소 표기를 img-6 으로
+- tests/image-runner-external.py · tests/casual-plan-v2.cjs — 여섯째
+
 ## 2026-12-02 · claude · 그린 설계 겹침 고치기 · 스킬 정리
 - .claude/skills/design-expand/SKILL.md — 눈 색 줄 「그린 종은 안 건드린다」 가 오늘 `eyes --unlock-drawn`(사용자 「응 그 칸만 풀어서 바꿔줘」 — 그린 종 1안 눈 색 칸만)과 어긋나 고침: 그린 종 1안은 사용자가 부탁할 때만 `--unlock-drawn`. 사용자 「그리고 이거 skills 에도 정의되어 있지 않았나? 거기도 수정해야지?」
 

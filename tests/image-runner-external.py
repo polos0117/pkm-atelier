@@ -126,7 +126,8 @@ with tempfile.TemporaryDirectory() as tmp:
     second=repo('pkm-atelier-img-2',{'README.md':b'preserve'})
     third=repo('pkm-atelier-img-3',{'README.md':b'preserve'})   # closed since 2026-10-31
     fourth=repo('pkm-atelier-img-4',{'README.md':b'preserve'})   # closed since 2026-11-14
-    fifth=repo('pkm-atelier-img-5',{'README.md':b'preserve'})   # open image repository (2026-11-14)
+    fifth=repo('pkm-atelier-img-5',{'README.md':b'preserve'})   # closed since 2026-12-03
+    sixth=repo('pkm-atelier-img-6',{'README.md':b'preserve'})   # open image repository (2026-12-03)
     oldroot,oldargv=R.ROOT,sys.argv
     def cli(*args):
         sys.argv=['image-runner.py',*args,'--repo',str(second),'--owner','worker','--execution-id','cli-test']

@@ -12,7 +12,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.join(__dirname, '..'), read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
 const ST = require(path.join(ROOT, 'lib', 'prompt-state.js'));   /* 고른 안(2026-11-29 — 설계표 pick · alt, designOf) */
-const REPOS = ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'].map(n => path.join(ROOT, '..', n, 'records'));
+const REPOS = ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5', 'pkm-atelier-img-6'].map(n => path.join(ROOT, '..', n, 'records'));
 const KEYS = ['face shape', 'jaw & chin', 'eye shape', 'eyebrows', 'hairstyle', 'sil'];
 const words = t => new Set(String(t || '').toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !/^(and|the|with|her|face|eyes|brows|expression|hair|armor|silhouette|outline|shape)$/.test(w)));
 const jac = (a, b) => { const A = words(a), B = words(b); if (!A.size || !B.size) return 0; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / (A.size + B.size - n); };

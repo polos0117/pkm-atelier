@@ -4,9 +4,9 @@
    「응 그렇게 진행해줘. 우리쪽에서 고르는건 한글로 표시되게 해줘. gpt 쪽은 영어로 설계하니까 그건 어쩔 수 없이 놔두고」). 허브 「일상컷 목록」(casual.html)이 읽는다.
    세 공방(삼국지 · 원소 · pkm)이 같은 꼴을 쓴다 — { version: 1, atelier: 'pkm', built, source: [그림 저장소], rows: [한 컷 한 줄] }. 그림은 읽지 않는다.
 
-   node tools/casual-index.cjs [--repos <img> <img-2> <img-3> <img-4> <img-5>] [--img data/img.json] [--out data/casual-index.json] [--check]
-     --repos  그림 저장소 폴더(차례는 lib/img.js BASES · tools/register-images.py SHARDS 와 같다 — 이름은 차례로 정한다). 기본은 옆 폴더 ../pkm-atelier-img ~ -5.
-              없는 폴더는 건너뛴다(source 에 안 적힌다). 등록 워크플로는 img-repo ~ img-repo-5 를 준다.
+   node tools/casual-index.cjs [--repos <img> <img-2> <img-3> <img-4> <img-5> <img-6>] [--img data/img.json] [--out data/casual-index.json] [--check]
+     --repos  그림 저장소 폴더(차례는 lib/img.js BASES · tools/register-images.py SHARDS 와 같다 — 이름은 차례로 정한다). 기본은 옆 폴더 ../pkm-atelier-img ~ -6.
+              없는 폴더는 건너뛴다(source 에 안 적힌다). 등록 워크플로는 img-repo ~ img-repo-6 를 준다.
      --img    등록부 — 여기 적힌 일상컷(<카드>_<화풍>_f_casualN.webp)만 줄로 낸다(막혀서 못 그린 · 등록 전 컷은 뺀다). 파일이 없으면 거르지 않는다.
      --check  쓰지 않고 몇 줄인지만 찍는다
 
@@ -24,7 +24,7 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
-const REPOS = ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'];
+const REPOS = ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5', 'pkm-atelier-img-6'];
 const GC = require(path.join(ROOT, 'lib', 'game-cosplay.js'));
 const makeDetail = require('./casual-detail.cjs');   /* 장면 풀이 s(2026-11-25 — 크게 보기 둘째 줄 · 더 보기) */
 const CAT_FAM = { adult_roleplay: 'roleplay', swimwear: 'swimwear', lingerie: 'lingerie', retro_glamour: 'retro' };   /* 장부 옛 칸의 필수 갈래 → 트리 의상 계열 */

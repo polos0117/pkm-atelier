@@ -68,8 +68,9 @@ IMG_DIR = "img"
 # 새 그림은 "열린 저장소" 에만 받는다: 체크아웃에 있는 저장소 가운데 번호가 가장 큰 것.
 # 닫힌 저장소에는 이미 있는 이름의 교체만 받는다 — 새 이름이 오면 등록 전체를 멈춘다.
 # 2026-11-14 다섯째(pkm-atelier-img-5)가 열림 — 사용자 「pkm 이미지 저장소 5번으로 바꿔줘」
-SHARDS = ["pkm-atelier-img", "pkm-atelier-img-2", "pkm-atelier-img-3", "pkm-atelier-img-4", "pkm-atelier-img-5"]
-EXTRA_DIRS = ["img-2", "img-3", "img-4", "img-5"]
+# 2026-12-03 여섯째(pkm-atelier-img-6)가 열림 — 다섯째가 거의 차서, 사용자 「응 둘 다 옮겨줘」. 다섯째는 닫힘(교체만)
+SHARDS = ["pkm-atelier-img", "pkm-atelier-img-2", "pkm-atelier-img-3", "pkm-atelier-img-4", "pkm-atelier-img-5", "pkm-atelier-img-6"]
+EXTRA_DIRS = ["img-2", "img-3", "img-4", "img-5", "img-6"]
 
 PAT = re.compile(r"^(.+?)_(m|f|casual(\d+)|extra(\d+)|action(\d+))\.webp$", re.I)
 # 툴킷 화풍 견본. 카드 초상이 아니다

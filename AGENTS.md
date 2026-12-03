@@ -48,13 +48,14 @@
 그림 저장소에 올리고 Pages 를 켠다. Pages 사이트 하나는 1 GB 까지라 저장소가 여럿이다
 (2026-10-13) — `pkm-atelier-img`(0 번, 닫힘: 교체만) · `pkm-atelier-img-2`(1 번, 닫힘 2026-10-23: 교체만 · 장부·예약·자동화 상태는 여기)
 · `pkm-atelier-img-3`(2 번, 닫힘 2026-10-31: 교체만) · `pkm-atelier-img-4`(3 번, 닫힘 2026-11-14: 교체만 · 지역 그림 `regions/` 는 그대로 여기)
-· `pkm-atelier-img-5`(4 번, 열림 2026-11-14: 새 그림·새 기록·새 도트). 생성 원본 PNG 는 어느 그림 저장소에도 올리지 않는다 — 기록에는 sha256 만(IMAGE_RULES.md "원본 PNG").
+· `pkm-atelier-img-5`(4 번, 닫힘 2026-12-03: 교체만)
+· `pkm-atelier-img-6`(5 번, 열림 2026-12-03: 새 그림·새 기록·새 도트). 생성 원본 PNG 는 어느 그림 저장소에도 올리지 않는다 — 기록에는 sha256 만(IMAGE_RULES.md "원본 PNG").
 등록기가 0 번이 아닌 파일의 저장소 번호를 `data/img.json` 의 `where` 에 적고, `lib/img.js` 의
 `BASES[번호]` 가 주소를 만든다. 0 번은 적지 않으니 옛 주소는 안 바뀐다. 저장소를 더하거나 고칠 때는
 `BASES`·`tools/register-images.py` 의 `SHARDS`·`EXTRA_DIRS`·등록 워크플로·`.gitignore` 를 같이
 고친다 — `node tests/img-shards.cjs` 가 맞춰 본다. 자세한 것은 IMAGE_RULES.md 4절.
 
-`img/`·`img-2/`·`img-3/`·`img-4/`·`img-5/` 는 `.gitignore` 에 있다. 브라우저 검사를 돌릴 때만 쓰는 임시 자리다 —
+`img/`·`img-2/`·`img-3/`·`img-4/`·`img-5/`·`img-6/` 는 `.gitignore` 에 있다. 브라우저 검사를 돌릴 때만 쓰는 임시 자리다 —
 `tests/browser-harness.cjs` 가 배포 주소를 이 폴더로 돌려준다. 여기 둔 파일은
 올라가지 않으므로, 실제로 화면에 띄우려면 그림 저장소에 같은 이름으로 올려야 한다.
 
@@ -184,7 +185,7 @@ node tests/styles.cjs            # 화풍 19가지(지금 쓰는 여덟 — 2026
 
 게임 코스프레(2026-11-15 — 일상컷 필수, 상황 노출 자리) 모듈 `lib/game-cosplay.js` 는 원소 · 삼국지 공방과 같은 이름(`cosplayUsage` · `pickCosplay` · `cosplayAgain`)과 같은 칸(`scene.cosplay` · `generation.cosplay = { game, character, cut }`)으로 세 공방의 쓴 기록을 합쳐 센다 — 2026-11-16 부터 쓴 것 = 그린 기록 + 아직 안 그린 계획의 예약(`cosplayPlanned` · `cosplayUsed`), 등장인물 많은 게임도 계획기가 목록 `characters` 에서 캐릭터를 정한다(옛 pick 칸 다시 짜기 `tools/casual-plan.cjs --recosplay` · 대상 보기 `--recosplay-list`). 목록 `data/game-cosplay.json` 은 game-atelier 가 원본(`tools/game-cosplay.cjs sync`) — 여기서 고치지 않는다. 2026-12-01 부터 애니 · 만화 목록 `data/anime-cosplay.json`(원본 game-atelier `tools/anime-cosplay.cjs sync`)과 번갈아(`withAnime` · `cosplaySource` · `pickCosplayAny` — 칸에 `source`), 재단 스물넷(수위 낮춤 캐릭터는 덮는 재단 일곱만 · 옷 `gc_modest_<재단>`, 어른은 덮는 재단도 `en_adult` · 유혹 자세 · 상황 노출), 모든 코스프레 컷에 상징 소품 줄. 규칙은 IMAGE_RULES.md 3절 「게임 코스프레 컷」.
 
-일상컷 색인(2026-11-17 — 허브 `casual.html` 「일상컷 목록」 이 읽는다) `data/casual-index.json` 은 `node tools/casual-index.cjs`(그림 저장소 다섯 records 의 일상 기록 → 한 컷 한 줄: 필수 표시 · 의상 갈래 · 옷 · 옷 색 · 게임 코스프레 · 자유 설계 Outfit 줄, 우리 값은 한글 · GPT 가 지은 것은 영어)가 쓴다 — 등록 워크플로가 등록 뒤 다시 쓰고 같이 커밋한다(손으로 돌릴 때는 `--repos <img> … <img-5>`, 등록부에 없는 컷은 뺀다). 손으로 고치지 않는다.
+일상컷 색인(2026-11-17 — 허브 `casual.html` 「일상컷 목록」 이 읽는다) `data/casual-index.json` 은 `node tools/casual-index.cjs`(그림 저장소 여섯 records 의 일상 기록 → 한 컷 한 줄: 필수 표시 · 의상 갈래 · 옷 · 옷 색 · 게임 코스프레 · 자유 설계 Outfit 줄, 우리 값은 한글 · GPT 가 지은 것은 영어)가 쓴다 — 등록 워크플로가 등록 뒤 다시 쓰고 같이 커밋한다(손으로 돌릴 때는 `--repos <img> … <img-5>`, 등록부에 없는 컷은 뺀다). 손으로 고치지 않는다.
 
 공용 파일(`lib/casual-tree.js` · `lib/casual-tree-v2.js` · `lib/fill-view.js` · `lib/fill-core.js` · `lib/favorites.js`)은 **style-atelier `shared/` 에서만 고치고** `node shared/sync.cjs` 로 옮긴다 — 여기서 고친 것은 다음 sync 가 덮는다(2026-11-25, 대조는 style-atelier `node tests/shared.cjs`). pkm 만의 「가슴 위 · 얼굴 클로즈업엔 두 손을 다 올리지 않기」 는 모듈 코드가 아니라 버전2 표 `raise_one` 이다. 검사기 `tools/casual-tree.py` 는 game-atelier 가 원본이고 book·myth·pkm 이 같은 파일을 복사해 쓴다(2026-10-29). 공방마다 다른 것은 트리 표 `data/casual-tree.json` 뿐 — pkm 만의 규칙(안 쓰는 값·얼굴 클로즈업 조건·코스튬 컷에 안 쓰는 프레이밍 `costume_required.not_frames`·동료 묶음·세대의 해)도 표의 칸이다. 모듈을 고치면 style-atelier `shared/` 에서 고쳐 옮기고 쓰는 공방의 시험을 돌린다. 장면 고르기 규칙은 IMAGE_RULES.md 3절.
 버전2 검사기 `tools/casual-tree-v2.py` 는 game 이 원본이다(2026-10-30 — 옮기는 계획과 단계는 `docs/CASUAL_TREE_V2.md`). pkm 몫(안 쓰는 몸 방향 · 동료 · 직업 역할 동작의 현장)은 버전2 표 `data/casual-tree-v2.json` 의 칸이다. 계획기 · 생성기 · 지시문 묶음 · 자동화의 기본은 버전2 다(2026-10-30, 시범 이상해씨 · 파이리 뒤). 장부는 두 버전을 섞어 읽고, 옛 계획은 `--v1` 로만 낸다. 허브 통합 생성기는 버전2 계획 주소를 pkm 생성기로 넘긴다.
@@ -206,8 +207,8 @@ node tests/styles.cjs            # 화풍 19가지(지금 쓰는 여덟 — 2026
 mkdir -p img/figure-previews
 cp <atelier>/assets/figures/*.png img/figure-previews/    # 체형·머리 미리보기 65장
 #    카드 그림은 pkm-atelier-img 의 img/ 를 img/ 로, pkm-atelier-img-2 의 img/ 를 img-2/ 로, pkm-atelier-img-3 의 img/ 를 img-3/ 으로,
-#    pkm-atelier-img-4 의 img/ 를 img-4/ 로, pkm-atelier-img-5 의 img/ 를 img-5/ 로
-#    (옆에 받아 ln -s ../pkm-atelier-img/img img · ln -s ../pkm-atelier-img-2/img img-2 · ln -s ../pkm-atelier-img-3/img img-3 · ln -s ../pkm-atelier-img-4/img img-4 · ln -s ../pkm-atelier-img-5/img img-5 가 쉽다)
+#    pkm-atelier-img-4 의 img/ 를 img-4/ 로, pkm-atelier-img-5 의 img/ 를 img-5/ 로, pkm-atelier-img-6 의 img/ 를 img-6/ 으로
+#    (옆에 받아 ln -s ../pkm-atelier-img/img img · ln -s ../pkm-atelier-img-2/img img-2 · ln -s ../pkm-atelier-img-3/img img-3 · ln -s ../pkm-atelier-img-4/img img-4 · ln -s ../pkm-atelier-img-5/img img-5 · ln -s ../pkm-atelier-img-6/img img-6 가 쉽다)
 
 # 2) CDN — esm.sh 가 막힌 곳에서만
 ESM_DIR=<preact·htm 이 든 node_modules>

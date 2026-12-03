@@ -249,7 +249,7 @@ let gcn = 0;
   { const ow3 = Object.assign({}, LIST, { games: [Object.assign({}, LIST.games.find(g => g.key === 'overwatch'), { characters: ['Ana', 'Kiriko', 'Tracer'].map(n => ({ name: n, female: true })) })] });
     const got = new Set(); for (let i = 0; i < 200; i++) got.add(G.pickCosplay(ow3, all.used, Math.random).character);
     assert.deepEqual([...got], ['Tracer'], '예약한 캐릭터는 빠진다 ' + [...got]); }
-  assert.deepEqual(G.COSPLAY_REPOS, ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5'], '이 공방 그림 저장소만(2026-11-16 「공방별로 따로」)');
+  assert.deepEqual(G.COSPLAY_REPOS, ['pkm-atelier-img', 'pkm-atelier-img-2', 'pkm-atelier-img-3', 'pkm-atelier-img-4', 'pkm-atelier-img-5', 'pkm-atelier-img-6'], '이 공방 그림 저장소만(2026-11-16 「공방별로 따로」)');
   fs.rmSync(base2, { recursive: true, force: true });
   gcn += 6;
 }
