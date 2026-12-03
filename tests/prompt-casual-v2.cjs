@@ -228,7 +228,7 @@ let tmN = 0;
   assert(TB.hands.v.concat(TB.hands.idle).every(h => tree2.hands.some(x => x.key === h)), '손 열쇠');
   assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(tree2.places).some(l => l.includes(k))), '장소 종류 열쇠');
   TB.strip.forEach(x => new RegExp(x, 'gi'));
-  const ids = new Set(), TAGS = ['stand', 'sit', 'lie', 'float', 'upright', 'rest', 'surface', 'lean', 'close', 'profile', 'back', 'both', 'v', 'event', 'busy', 'mouth', 'quiet', 'perp', 'person', 'crowd'];
+  const ids = new Set(), TAGS = ['stand', 'sit', 'lie', 'float', 'upright', 'rest', 'surface', 'lean', 'close', 'profile', 'back', 'both', 'v', 'event', 'busy', 'mouth', 'quiet', 'perp', 'person', 'crowd', 'work', 'hold'];
   assert(TB.rate && TB.rate.casual === 0.7 && !Object.keys(TB.rate.by_situation || {}).length, '반응 몫 0.7 · 자리마다 따로 없음(사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」)');
   for (const k of ['strip', 'strip_scene', 'strip_gaze']) TB[k].forEach(x => new RegExp(x, 'gi')); new RegExp(TB.strip_gaze_when); TB.event_rules.forEach(x => new RegExp(x.rx));
   for (const r of TB.rows) {
@@ -304,7 +304,7 @@ let tmN = 0;
     if (D.drop.length === 2) both++;
     tmN++;
   }
-  assert(camN >= 10 && free >= 5 && both >= 3, '기질 견본 — camera ' + camN + ' · 두 손 ' + both + ' · 자유 ' + free);
+  assert(camN >= 10 && free >= 5 && both >= 2, '기질 견본(3판 — 무언가 하는 중인 가까운 사이 행이 needs work 라 두 손 대신은 둘로) — camera ' + camN + ' · 두 손 ' + both + ' · 자유 ' + free);
   /* 2판 — 몫(rate 0.7): 열 컷이면 세 컷은 반응 없이(reaction null · 'rate', 표정 · 시선 그대로), 씨앗이 같으면 같은 컷. 묶음 안 되풀이 없음 · 꼴에 맞는 행만 */
   { let s3 = 5; const rnd3 = () => (s3 = (s3 * 1103515245 + 12345) % 2147483648) / 2147483648;
     const mk = () => { s3 = 5; return Array.from({ length: 10 }, (_, i) => Object.assign(C.random(t, {}, { gen: cards[0].gen }, rnd3), { expr: exprs[i % exprs.length], gaze: 'horizon' })).filter(c => !c.sfree && !c.xfree); };
@@ -328,7 +328,7 @@ let tmN = 0;
     assert(seam.includes('quiet') && seam.includes('mouth') && TB.rows.filter(r => /\blaugh/.test(r.en) && /^(ev|any)/.test(r.sit)).every(r => !TM.fits(r, seam)), '바느질(조용 · 입에 실) — 크게 웃는 행 없음 ' + seam);
     assert.equal(TM.stripScene('she sits on the counter, swinging her legs happily among the toys'), 'she sits on the counter, swinging her legs among the toys', '장면 메모 기분 말');
     assert(!/corner of her mouth|ducking back|blinking/.test(TM.stripEvent('the spray soaks her — ducking back, blinking, the corner of her mouth lifting')), '사건 글 기분 말');
-    const shut = { en: 'her eyelids droop shut' }; assert(!/staring at/.test(TM.stripEvent('she is staring at the lantern', shut)) && /staring at/.test(TM.stripEvent('she is staring at the lantern', { en: 'she grins' })), '눈 감은 반응이면 응시 말 빼기');
+    const shut = { en: 'her eyelids droop shut' }; const lan = 'the lantern has just flickered on — she is staring at the lantern'; assert(TM.stripEvent(lan, shut) === 'the lantern has just flickered on' && /staring at/.test(TM.stripEvent(lan, { en: 'she grins' })), '눈 감은 반응이면 응시 말 빼기'); assert(/staring at/.test(TM.stripEvent('she is staring at the lantern', shut)), '응시가 사건 글 거의 전부면 남긴다(3판)');
     assert(!TM.stripAction(T.casualEventAction).includes('Her face shows'), 'ACTION 줄 사건 표정 말 빼기');
     assert.deepEqual(['a white feather fan', 'a cup of tea', 'a glass sphere', 'a long spear', ''].map(h => TM.heldKind(h, x => /spear/.test(x)).kind), ['item', 'vessel', 'tool', 'weapon', 'empty'], '든 것 가르기'); }
   TM.use({ table: null, cast: null });

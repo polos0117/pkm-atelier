@@ -249,7 +249,15 @@ function temperCuts(card, cuts, seed, avoid, before) {
   const prior = (before || []).filter(c => c.reaction && c.reaction.id).map(c => ({ kept: true, reaction: c.reaction, expr: c.expr }));
   const all = prior.concat(cuts);
   TM.assignCuts({ cast, cuts: all, seed, tree2: TREE2, eventRowOf: k => P.eventRowOf(TREE2, k), isCharEvent: P.isCharEvent,
-    avoid: (c, f, v) => (avoid || []).some(a => a.field === f && a.value === v && (a.cut == null || a.cut === c.cut)) });
+    avoid: (c, f, v) => (avoid || []).some(a => a.field === f && a.value === v && (a.cut == null || a.cut === c.cut)) || (f === 'expr' && !evExprOk(c, v)) });
+}
+/* 사건 컷 표정은 그 사건의 exprs 안에서(2026-12-03 기질 3판 — 세 공방 계획기와 같게, planV2 의 사건 표정 규칙 그대로: 눈 감은 웃음 laughing 빼고 · 표정 목록에 있는 것) */
+let EXPR_KEYS = null;
+function evExprOk(c, v) {
+  if (!c.event) return true;
+  const r = P.eventRowOf(TREE2, c.event);
+  if (!EXPR_KEYS) EXPR_KEYS = (spec().EXPRESSION_OPTIONS || []).map(x => x[0]);
+  return !!r && (r.exprs || []).includes(v) && v !== 'laughing' && EXPR_KEYS.includes(v);
 }
 function planBatch(o, S, entries, look, cards, attempt) {
   const batch = [], owns = {}, only = [];
