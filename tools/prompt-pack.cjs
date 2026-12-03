@@ -38,7 +38,7 @@
 const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'), crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
 global.window = global;
-for (const f of ['prompt-spec', 'casual-tree', 'casual-tree-v2', 'prompt-anthro', 'prompt-lifestyle', 'game-cosplay', 'casual-plan', 'prompt-state', 'concept-mecha']) require(path.join(ROOT, 'lib', f + '.js'));
+for (const f of ['prompt-spec', 'casual-tree', 'casual-tree-v2', 'temper', 'prompt-anthro', 'prompt-lifestyle', 'game-cosplay', 'casual-plan', 'prompt-state', 'concept-mecha']) require(path.join(ROOT, 'lib', f + '.js'));
 const CML = window.AtelierConceptMecha;
 const S = window.AtelierSpec, CT = window.AtelierCasualTree, C2 = window.AtelierCasualTreeV2, P = window.AtelierPrompt, L = window.AtelierLifestyle, CP = window.AtelierCasualPlan, ST = window.AtelierPromptState, GCM = window.AtelierGameCosplay;
 const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));

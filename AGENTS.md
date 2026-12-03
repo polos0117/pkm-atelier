@@ -287,3 +287,18 @@ PokéAPI 가 제 저장소에 올려 둔 CSV 아홉 장을 받는다. REST API �
 **카드 이름(`name`)은 그림 파일 이름이다.** `<카드>_<폼>_<화풍>_<성별>.webp` 가
 여기서 만들어지므로 한 번 정하면 못 바꾼다 — 바꾸면 이미 올린 그림이 미아가 된다.
 그래서 이 도구는 한국어 이름이 비거나 이름이 겹치면 파일을 안 쓰고 선다.
+
+### 기질(2026-12-03) — 네 공방 같은 사본
+
+`data/temper.json`(표) 과 `lib/temper.js`(고르기 · 줄 만들기) 는 **pkm · sam · element · city 네 공방이
+글자 하나 다르지 않은 사본**이다. 한 곳에서 고치면 넷 다 같은 글로 덮는다(표는 손으로 고치지 말고
+`python3 tools/temper-table.py data/temper.json` 으로 다시 쓴다 — 행은 한 줄씩, 이 도구도 네 공방 같은 사본). 공방마다 다른 것은 캐릭터 기질 `data/temper-cast.json`
+(`{ <카드 이름>: { base, second, src } }` — 따로 만든다)과 부르는 자리뿐이다.
+
+- 계획기 `tools/casual-plan.cjs` 의 `temperCuts` 가 컷마다 `temper`(쌍) · `reaction`(행 id · ko · en · lead · gap)을 적고,
+  반응의 표정을 `expr` 로 쓴다(장부 「표정은 서로 다르게」 그대로). 기질이 없는 카드는 아무것도 안 적는다.
+- 조립부 `lib/prompt-anthro.js` 는 계획의 행 id 를 표에서 다시 지어(주소로 글이 들어오지 않게), 지금 카드 기질과
+  맞을 때만 그 행이 대신하는 손 · 시선 · 표정 줄을 빼고 `REACTION:` 한 줄을 넣는다. 사건 컷은 몸만 된 행(손은 사건 줄 몫)이고
+  사건 글의 기질 말(표 `strip`)을 뺀다. 자유 장면(sfree · xfree)은 `Temperament:` 한 줄. 세계컷(새 인물)은 base 의 `world.empty`
+  행이 기본 자세 줄을 대신하고 턱 줄(「chin neither raised nor tucked」)을 뺀다 — 기질이 있는 카드면 계획 없이도 바뀐다.
+- 기질이 없거나 계획에 반응이 없으면 지시문은 글자 하나 안 바뀐다.

@@ -239,6 +239,18 @@ function oftenMotifs(texts, motifs = (spec().FREE_SCENE || {}).oftenMotifs || []
   return motifs.map((m, i) => ({ key: m.key, n: got.get(m.key) || 0, i })).filter(x => x.n >= OFTEN_MIN).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, OFTEN_MAX).map(x => x.key);
 }
 const freeOften = file => oftenMotifs(freeScenes(file));
+/* 기질(2026-12-03 — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」, lib/temper.js · data/temper.json 은 네 공방 같은 사본) — 계획을 다 정한 뒤
+   data/temper-cast.json 에 그 카드가 있으면 컷마다 기질(temper)과 반응(reaction — id · 자리 · 이끄는 쪽 · 기분 반전 · 한글 · 영어)을 적는다. 얼굴이 보이는 컷의 표정은 반응의 표정으로
+   (묶음 안 겹침 없이 — 장부 「표정은 서로 다르게」). 자유 장면은 기질만(GPT 칸 한 줄). 없으면 아무것도 안 바꾼다(계획 그대로) */
+const TM = require(path.join(ROOT, 'lib', 'temper.js'));
+function temperCuts(card, cuts, seed, avoid, before) {
+  const cast = TM.castOf(card);
+  if (!cast) return;
+  const prior = (before || []).filter(c => c.reaction && c.reaction.id).map(c => ({ kept: true, reaction: c.reaction, expr: c.expr }));
+  const all = prior.concat(cuts);
+  TM.assignCuts({ cast, cuts: all, seed, tree2: TREE2, eventRowOf: k => P.eventRowOf(TREE2, k), isCharEvent: P.isCharEvent,
+    avoid: (c, f, v) => (avoid || []).some(a => a.field === f && a.value === v && (a.cut == null || a.cut === c.cut)) });
+}
 function planBatch(o, S, entries, look, cards, attempt) {
   const batch = [], owns = {}, only = [];
   for (const card of o.cards) {
@@ -289,11 +301,13 @@ function planBatch(o, S, entries, look, cards, attempt) {
     if (gc) for (const b of batch) batchCosplay(gc, b.card, b.cuts);
     const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
     if (o.often && o.often.length) for (const c of p.cuts) if ((c.sfree || c.xfree) && !c.kept) c.often = [...o.often];   /* 공방 안 자주 쓴 것(2026-12-03) */
+    if (o.v2) temperCuts(card, p.cuts, [o.seed || o.session || 'plan', card, attempt, 'temper'].join('|'), avoid);   /* 기질 반응(2026-12-03 — data/temper-cast.json 에 있는 캐릭터만) */
     batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, count, ...(o.v2 ? { freeEvents: 1 } : {}), cuts: p.cuts, why: p.why, claims: p.claims });   /* freeEvents — 자유 장면 사건은 한 칸(2026-12-03, 장부 check 가 이 표시가 있는 계획만 본다 — 옛 계획은 둘이어도 통과) */   /* count — 묶음 장 수(2026-11-30, 장부 check 가 본다 — 없는 옛 계획은 컷 수로) */
   }
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
   return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', characters: batch.concat(only).map(ch => {
     const own = owns[ch.card];
+    if (own.cut && o.v2) temperCuts(ch.card, [own.cut], [o.seed || o.session || 'plan', ch.card, 'own', 'temper'].join('|'), [], ch.cuts);   /* 캐릭터만의 컷도 기질 반응(익숙한 일 — familiar) */
     return own.cut ? { ...ch, cuts: ch.cuts.concat([own.cut]) } : { ...ch, own_note: own.note };
   }) };
 }
@@ -376,6 +390,7 @@ function show(o, res) {
       if (c.treeV === 2) lines.push('  ' + c.cut + '번 ' + (P.isRequired(TREE, c) ? '★ ' : '') + pathText(c) + ' · 표정 ' + (c.expr || '—') + evText + ' [버전2]');
       else lines.push('  ' + c.cut + '번 ' + (P.isRequired(TREE, c) ? '★ ' : '') + pathText(c) + ' · 표정 ' + (c.expr || '—') + ' · 자세 ' + (c.pose || '하는 일대로') + ' · 방향 ' + c.orient + ' · 프레이밍 ' + c.frame + ' · 화각 ' + c.lens);
       if (c.cosplay) lines.push(cosplayText(c));
+      if (c.reaction) lines.push('       기질 ' + c.reaction.sit + ' · ' + (c.reaction.lead === 'second' ? '둘째' : '기본') + ' — ' + c.reaction.ko);
       lines.push('       세부 강도 ' + ['overall_intensity', 'skin_exposure', 'action_level', 'source_influence', 'separates_preference'].map(k => c.axes[k]).join(' / ') +
         ' · 옷 ' + c.garments.join('+') + (c.ocolor ? ' · 옷 색 ' + shadeText(c) : '') + ' · 드러내기 ' + c.expose.join(', ') + ' · 장면 칸 첫머리 ' + c.lead);
       lines.push('       ' + GENERATOR + '?' + P.generatorQuery(ch.card, c));

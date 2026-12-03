@@ -11,6 +11,15 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-03 · claude · 기질 엔진 — 반응 표 · 분배기 · 일상 · 세계컷 줄
+- data/temper.json · lib/temper.js · tools/temper-table.py(표를 짓는 도구) — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」: 기질 낱말(base 12 · second 15)과 반응 248행(camera 30 · stranger 24 · familiar 27 · 사건 다섯 갈래 60 + 둘째 8 · 두루 24 · 세계컷 36 · 기분 반전 12 · 덧손 27), 고르기(base 0.7 · camera 반반 · 남들 앞 · 만남 · 실수 base +0.2 · familiar · 그 캐릭터 사건 둘째 +0.3 · 열두에 하나쯤 기분 반전 · 씨앗 · 묶음 안 되풀이 없음). pkm · sam · element · city 네 공방 같은 사본
+- tools/casual-plan.cjs — 계획 끝에 컷마다 temper · reaction(행 id · ko · en · lead · gap), 반응의 표정을 expr 로(장부 check 그대로). 보여 주기에 「기질」 줄
+- lib/prompt-anthro.js — 반응이 있으면 대신하는 손 · GAZE · EXPRESSION 줄을 빼고 REACTION 한 줄(팔 줄 · 얼굴 지킴), 사건 글의 기질 말 빼기, 자유 장면 Temperament 한 줄, 세계컷 기본 자세 · 턱 줄을 base 의 world.empty 행으로
+- lib/prompt-state.js · lib/casual-plan.js — temper · reaction 칸(생성기 주소 · 지시문 묶음으로 넘긴다, 잠그지 않는다)
+- lib/prompt-ui.js · prompt.html · tools/prompt-pack.cjs — 표 · 기질 읽기(없으면 지금 그대로), `?v=temper1`
+- tests/prompt-casual-v2.cjs · tests/casual-events.cjs · tests/prompt-engine.cjs — 표 모양, 무게, 반응이 줄을 대신(덧붙이지 않음), 기질 없으면 글자 그대로, 낱말 상한
+- AGENTS.md — 「기질」 네 공방 같은 사본
+
 ## 2026-12-03 · claude · 기질 쌍 배역 — 카드 1025장에 기질 둘
 - data/temper-cast.json — 새 기질 체계(사용자 허락)의 배역표: 카드 이름(일상 · 세계컷이 카드를 부르는 그 열쇠) → {base, second, src}. base 12(수줍음 · 대담 · 침착 · 명랑 · 도도 · 다정 · 장난 · 호기심 · 나른 · 다혈질 · 시크 · 성실), second 15(먹보 · 우아 · 맞받아침 · 삐침 · 날렵 · 경계 · 허세 · 절제 · 애교 · 집념 · 덜렁 · 깔끔 · 수집욕 · 겁 · 보살핌) 또는 제 base 아닌 base. src 는 판단이 나온 도감 글 한 문장(글 없는 899~1025 번 127장은 분류 + 「도감 글 없음」). 엔진(data/temper.json · lib/temper.js)은 따로 만든다
 - tools/temper-cast.py — 낱말 규칙이 먼저 고르고(base 100장 · second 127장에 걸림), 카드 1025장을 다 읽고 정한 판단 표(JUDGE)가 위에 얹힌다 — 몸짓 · 소품으로 보이는 기질을 앞에 두고 진화 줄은 base 를 나누되 second 를 글 따라 갈랐다. 분포: base 가장 많은 침착 11.2% · 가장 적은 호기심 3.7%, 가장 많은 쌍 다정+보살핌 2.2%. `--check` 가 적힌 파일의 낱말 · base≠second · 빠진 카드 · 쏠림(base 15% · 쌍 3%) · 표와 같은지를 본다

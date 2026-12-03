@@ -361,6 +361,45 @@ const realMax = { situ: 0, situN: 0, free: 0 };
     }
   }  assert(realMax.situN >= 3, '상황 + 순간 컷 묶음 ' + realMax.situN);
 }
+/* 3d. 기질(2026-12-03, lib/temper.js — 네 공방 같은 사본) — 계획에 반응을 적으면(tools/casual-plan.cjs temperCuts 와 같은 길) 장부 check 를 지나고, 사건 컷은 시선 · 표정 줄 대신
+   REACTION 한 줄(몸만 — 손은 사건 줄 몫), 사건 글의 기질 말(「with a squeak」 · 「in surprise」 …)은 빠진다. 보통 컷은 고정 손 · 시선 · 표정 줄 대신. 낱말 상한 그대로 */
+let tmEv = 0, tmPlain = 0;
+{
+  const TM = require('../lib/temper.js'), cast = TM.castOf('팬텀');
+  assert(cast, '팬텀 기질(data/temper-cast.json)');
+  const { pl } = planOne(entries, '팬텀'), dir = path.join(tmp, 'pack-temper'), pf = path.join(tmp, 'PLAN-temper.json');
+  const cuts = pl.characters[0].cuts;
+  TM.assignCuts({ cast, cuts, seed: 'ev-temper', tree2, eventRowOf: k => P.eventRowOf(tree2, k), isCharEvent: P.isCharEvent });
+  assert.equal(check(entries, pl), '', '반응을 적은 계획도 장부 check(표정 서로 다르게)');
+  pl.characters[0].species = 'gengar';
+  fs.writeFileSync(pf, JSON.stringify({ session: 't', planner: 'test', characters: pl.characters }));
+  const run = a => cp.execFileSync('node', ['tools/prompt-pack.cjs', ...a], { cwd: ROOT, stdio: 'pipe' }).toString();
+  run(['init', '팬텀', '--dir', dir, '--plan', pf, '--repos', tmp]); run(['build', '--dir', dir]);
+  const text = n => fs.readFileSync(path.join(dir, 'casual' + n + '-prompt.txt'), 'utf8');
+  const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK): /m;
+  for (const x of cuts) {
+    const p = text(x.cut), w = x.cut + '번 기질';
+    assert(p.split(/\s+/).filter(Boolean).length <= 1550, w + ' 낱말');
+    if (x.sfree || x.xfree) { assert(/^Temperament: mischievous, with a streak of bold — /m.test(p), w + ' 자유 장면 기질 한 줄'); continue; }
+    if (!x.reaction) continue;
+    assert(x.temper && x.temper.base === cast.base && x.reaction.id && x.reaction.ko && x.reaction.en, w + ' 계획에 기질 · 반응(ko · en · lead · gap)');
+    const rx = p.match(/^REACTION: .*$/gm) || [];
+    assert(rx.length === 1 && rx[0].endsWith('Her face shape and features stay exactly as in the attached image.'), w + ' REACTION 한 줄\n' + p);
+    assert(!/^GAZE: /m.test(p) && !/^EXPRESSION: /m.test(p), w + ' 시선 · 표정 줄은 반응이 대신');
+    if (x.event) {
+      const r = row(x.event);
+      assert(p.includes('EVENT — the picture is about this instant, caught mid-way: ' + TM.stripEvent(r.en) + '.') && /^ACTION: she is caught/m.test(p) && !BODY.test(p), w + ' 사건 줄 · 몸 줄 없음');
+      assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), w + ' 사건 반응은 몸만 — ' + rx[0]);
+      assert(p.indexOf('REACTION: ') > p.indexOf('ACTION: she is caught'), w + ' 반응은 ACTION 뒤(사건 시선 자리)');
+      tmEv++;
+    } else tmPlain++;
+  }
+  assert(tmEv >= 1 && tmPlain >= 3, '기질 견본 — 사건 ' + tmEv + ' · 보통 ' + tmPlain);
+  /* 기질 말 빼기 — 사건 글이 끊기지 않는다(쉼표 · 줄표 · 접속사로 끝나거나 겹치지 않는다) */
+  for (const r of EV) { const x = TM.stripEvent(r.en); assert(x.split(' ').length >= 6 && !/(,\s*,|—\s*$|,\s*$|\bwith\s*[,.]|\band\s*$|\ba\s*$)/.test(x), '기질 말 빼기 ' + r.key + ' — ' + x); }
+  assert.equal(TM.stripEvent('she yelps — she is blinking hard behind one raised hand, with a squeak'), 'she yelps', '빼기 견본');
+  assert.equal(TM.stripEvent('she spins round in surprise, cheeks pink, with a startled grin'), 'she spins round', '빼기 견본 2');
+}
 /* 4. 도감 장면 풀이(tools/casual-detail.cjs, 2026-11-29 사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어」) — 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다 */
 {
   const detail = require('../tools/casual-detail.cjs')(ROOT), base = { treeV: 2, era: 'now', place: 'street_rooftop', ofam: 'swimwear', posture: 'sit_floor', preset: 'floor_horizon', frame: 'environmental', body: 'side', gaze: 'horizon', camera: 'high', expr: 'surprised' };
@@ -371,4 +410,5 @@ const realMax = { situ: 0, situN: 0, free: 0 };
 fs.rmSync(tmp, { recursive: true, force: true });
 assert(FREE_EV.sfree && FREE_EV.xfree, '사건 종류 칸은 장면 자유 · 갈래 · 상황 자유 둘 다 — ' + JSON.stringify(FREE_EV));
 console.log('  자유 장면 사건 — 장면 자유 ' + FREE_EV.sfree + ' · 갈래 · 상황 자유 ' + FREE_EV.xfree + '(묶음마다 한 칸)');
+console.log('  기질 — 사건 컷 반응 ' + tmEv + ' · 보통 컷 반응 ' + tmPlain);
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ' · 포켓몬 코스튬 ' + cosEvN + ' · 옷 특징 ' + tagHit + ' / ' + tagN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN + ' · 실제 묶음 낱말(상황 + 순간 ' + realMax.situ + ' — ' + realMax.situN + '장 · 자유 장면 ' + realMax.free + ')');

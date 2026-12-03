@@ -280,4 +280,35 @@ const SEC=10, CF=S.CORE_FRAME;
   const g=S.OUTFIT_COLORS.find(x=>x.key==='blue'), r2=P.outfitShade({ocolor:'blue',cut:3},{mech:'x',world:'',cardColor:'yellow',faceDesign:{hair_color:'deep blue',variant:2}},'');
   assert(r2&&g.shades.some(x=>x.key===r2.key),'2안 머리색이 있어도 옷 색 하나');
 }
-console.log(`PASS 프롬프트: 꼬부기 앵커 ${words(sq)}낱말 · 이어가기 ${words(ref)} · 일상 ${words(cas)} · 1025종 최대 ${most[0]}(${most[1]}) · 입는 법 없는 종 ${none} · 행렬 ${matrix} · 뒤돌아보기 줄`);
+/* 기질(2026-12-03, lib/temper.js · data/temper.json — 네 공방 같은 사본) — 세계컷(새 인물)은 그 캐릭터 base 의 world.empty 행이 기본 자세 줄을 대신하고
+   「chin neither raised nor tucked」 를 뺀다. 구도 · 옷 · 색 줄은 그대로, 이어가기 · 개방(첨부)은 그대로, 기질이 없으면 글자 하나 안 바뀐다 */
+let tmW=0;
+{
+ vm.runInContext(fs.readFileSync('lib/temper.js','utf8'),ctx);
+ const TM=ctx.window.AtelierTemper, TB=JSON.parse(fs.readFileSync('data/temper.json','utf8')), T=S.PROMPT_LINES;
+ const CHIN='her head level with her chin neither raised nor tucked, ', STANCE=T.createOutput.split('{card} ')[1];
+ assert(T.card.includes(CHIN)&&STANCE.startsWith('Default stance'),'세계컷 고정 줄(턱 · 기본 자세)');
+ TM.use({table:TB,cast:{}});
+ const names=['꼬부기','피카츄','팬텀','망나뇽'], before={};
+ for(const n of names) before[n]=[buildSec(n),build(n),buildSec(n,{identityMode:'reference'})];
+ for(const [i,n] of names.entries()){
+  const base=TB.rows.filter(r=>r.sit==='world.empty')[i*3%12].trait;
+  TM.use({cast:{[n]:{base,second:'tidy'}}});
+  const r=TM.worldFor(n,'empty'), pose=TM.worldPose(r,'empty',false), Pose=pose.charAt(0).toUpperCase()+pose.slice(1);
+  assert.deepEqual(TM.worldFor(n,'empty'),r,n+' 세계컷 반응은 캐릭터마다 늘 같다');
+  assert.equal(r.row.trait,base,n+' 세계컷은 base');
+  const a=buildSec(n), b=build(n), w=n+' 세계컷 기질';
+  assert(!a.includes(CHIN)&&!b.includes(CHIN)&&!a.includes(STANCE)&&a.includes(Pose),w+' 턱 · 기본 자세 줄 대신\n'+a);
+  assert(pose.includes(r.row.grip)&&!/\{held\}/.test(a),w+' 쥐는 법');
+  assert(!a.includes(T.handsDefault)&&!b.includes(T.handsDefault),w+' 기본 손 줄은 반응이 대신');
+  assert.equal(a,before[n][0].replace(CHIN,'').replace(STANCE,Pose).replace(' '+T.handsDefault,'').replace(T.handsDefault,''),w+' 나머지는 글자 그대로');
+  assert(words(a)<=words(before[n][0])+30,w+' 낱말 '+words(a)+' / '+words(before[n][0]));
+  assert.equal(buildSec(n,{identityMode:'reference'}),before[n][2],w+' — 이어가기(첨부)는 그대로');
+  TM.use({cast:{'없는카드':{base,second:'tidy'}}});
+  assert.equal(buildSec(n),before[n][0],n+' 기질 없는 캐릭터는 그대로');
+  tmW++;
+ }
+ assert(TM.worldPose(TM.worldFor('꼬부기','empty')||{en:'standing, {held}',grip:'x'},'empty',true).includes('casting the type effect below'),'타입 효과 줄이 손을 맡으면 자세 줄은 그 줄을 가리킨다');
+ TM.use({table:null,cast:null});
+}
+console.log(`PASS 프롬프트(기질 세계컷 ${tmW}): 꼬부기 앵커 ${words(sq)}낱말 · 이어가기 ${words(ref)} · 일상 ${words(cas)} · 1025종 최대 ${most[0]}(${most[1]}) · 입는 법 없는 종 ${none} · 행렬 ${matrix} · 뒤돌아보기 줄`);

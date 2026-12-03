@@ -213,4 +213,89 @@ for (const era of ['now', 'release']) {
   assert(!/most revealing|natural cleavage|more scene-appropriate shoulder|skin clearly showing|Situation: right now/i.test(txt), era + ' 놀이터 노출 글\n' + txt);
 }
 
-console.log(`PASS 일상컷 버전2 지시문: ${n}개 · 가장 긴 것 ${most[0]}낱말(${most[1]}) · 상한 ${LIMIT} · 역할 · 동료 · 첫 등장의 해 · 자유 장면 ${xf} · 버전1 기록 · 게임 코스프레`);
+/* 기질(2026-12-03, lib/temper.js · data/temper.json — 네 공방 같은 사본) — 표가 맞고, 반응이 손 · 시선 · 표정 줄을 대신하고(덧붙이지 않는다), 기질이 없거나 다른 캐릭터면 글자 하나 안 바뀐다 */
+let tmN = 0;
+{
+  vm.runInContext(fs.readFileSync('lib/temper.js', 'utf8'), ctx);
+  const TM = ctx.window.AtelierTemper, TB = JSON.parse(fs.readFileSync('data/temper.json', 'utf8'));
+  /* 표 */
+  const B = Object.keys(TB.base), SE = Object.keys(TB.second), FAM = Object.keys(TB.families), EXS = Object.keys(tree2.expressions);
+  assert.equal(B.length, 12, 'base 열두'); assert.equal(SE.length, 15, 'second 열다섯');
+  assert.deepEqual(B, ['shy', 'bold', 'calm', 'cheerful', 'haughty', 'gentle', 'mischievous', 'curious', 'drowsy', 'fiery', 'aloof', 'earnest'], 'base 열쇠');
+  assert.deepEqual(SE, ['glutton', 'elegant', 'defiant', 'sulky', 'nimble', 'wary', 'bravado', 'frugal', 'charming', 'tenacious', 'clumsy', 'tidy', 'collector', 'timid', 'caring'], 'second 열쇠');
+  for (const k of B.concat(SE)) { const v = TB.base[k] || TB.second[k]; assert(/[가-힣]/.test(v.ko) && v.word && !/[가-힣]/.test(v.word + v.photo), '낱말 ' + k); }
+  assert.deepEqual(FAM.filter(f => TB.families[f].kinds).flatMap(f => TB.families[f].kinds).sort(), tree2.event_kinds.map(k => k.key).sort(), '사건 종류 열다섯이 다섯 갈래에 하나씩');
+  assert(TB.hands.v.concat(TB.hands.idle).every(h => tree2.hands.some(x => x.key === h)), '손 열쇠');
+  assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(tree2.places).some(l => l.includes(k))), '장소 종류 열쇠');
+  TB.strip.forEach(x => new RegExp(x, 'gi'));
+  const ids = new Set();
+  for (const r of TB.rows) {
+    const w = '기질 행 ' + r.id;
+    assert(!ids.has(r.id), w + ' 겹침'); ids.add(r.id);
+    assert(TB.base[r.trait] || TB.second[r.trait], w + ' 기질');
+    assert(FAM.includes(r.sit) || ['accent', 'gap', 'ev', 'any'].includes(r.sit), w + ' 자리');
+    assert(!r.expr || EXS.includes(r.expr), w + ' 표정 ' + r.expr);
+    assert(/[가-힣]/.test(r.ko) && !/[가-힣]/.test(r.en) && !/\b(but|yet)\b/i.test(r.en) && !/[.]$/.test(r.en), w + ' 글(but · yet 없음)');
+    if (/^world\./.test(r.sit)) { assert(r.en.includes('{held}') && r.grip && r.replaces.includes('pose'), w + ' 세계컷'); continue; }
+    const ph = (r.en.includes('{hand}') ? 1 : 0) + (r.en.includes('{other}') ? 1 : 0);
+    assert(ph === r.hands || (r.hands === 2 && ph === 0 && /\bboth (hands|arms)\b/.test(r.en)), w + ' 손 수 ' + r.hands);
+    if (!r.hands) assert(!/\b(hands?|arms?|fists?|fingers?|fingertips?|palms?|wrists?|thumbs?|forearms?|knuckles|elbows?)\b/.test(r.en), w + ' 몸만 된 행에 손 말');
+    if (r.sit === 'camera') assert(r.keepV && /V sign/.test(r.en) && r.en.includes('two fingers clearly up'), w + ' 브이');
+    if (/^ev(\.|$)/.test(r.sit)) assert.equal(r.hands, 0, w + ' 사건 행은 몸만(손은 사건 줄 몫)');
+  }
+  for (const b of B) for (const f of FAM) assert(TB.rows.some(r => r.trait === b && r.sit === f), 'base × 자리 ' + b + ' ' + f);
+  for (const b of B) for (const f of ['stranger', 'familiar']) assert(TB.rows.some(r => r.trait === b && r.sit === f && !r.hands) && TB.rows.some(r => r.trait === b && r.sit === f && r.hands), '몸 행 · 손 행 ' + b + ' ' + f);
+  for (const k of SE) assert(TB.rows.some(r => r.trait === k && r.sit === 'accent'), '덧손 ' + k);
+  /* 고르기 — 씨앗이면 같다, 이끄는 쪽 무게, 기분 반전 열두에 하나쯤 */
+  TM.use({ table: TB, cast: {} });
+  const cast = { base: 'cheerful', second: 'glutton' };
+  const once = seed => TM.pickReaction({ cast, situation: 'familiar', rng: TM.rng(seed) });
+  assert.deepEqual(once('a'), once('a'), '씨앗이 같으면 같은 반응');
+  const share = (sit, k) => { let sec = 0, gap = 0; for (let i = 0; i < 4000; i++) { const r = TM.pickReaction({ cast: { base: 'calm', second: k }, situation: sit, rng: TM.rng(sit + i) }); if (r.lead === 'second') sec++; if (r.gap) gap++; } return [sec / 4000, gap / 4000]; };
+  const [sc0, g0] = share('camera', 'shy'), [sf0] = share('familiar', 'shy'), [ss0] = share('stranger', 'shy');
+  assert(Math.abs(sc0 - 0.5) < 0.04, 'camera 반반 ' + sc0); assert(Math.abs(sf0 - 0.6 * (1 - 1 / 12)) < 0.05, 'familiar 둘째 0.6 ' + sf0); assert(Math.abs(ss0 - 0.1 * (1 - 1 / 12)) < 0.03, 'stranger 둘째 0.1 ' + ss0);
+  const [, gf] = share('familiar', 'shy'); assert(gf > 0.05 && gf < 0.12, '기분 반전 열두에 하나쯤 ' + gf); assert.equal(g0, 0, 'camera 는 기분 반전 없음');
+  assert(!TM.pickReaction({ cast, situation: 'event:mishap', rng: TM.rng('e'), free: 0 }).hands, '사건 컷은 손 없는 행');
+  const used = [], got = []; for (let i = 0; i < 3; i++) { const r = TM.pickReaction({ cast: { base: 'calm', second: '' }, situation: 'stranger', rng: TM.rng('u' + i), used }); used.push(...r.ids); got.push(r.row.id); }
+  assert.equal(new Set(got).size, 3, '한 묶음 안 되풀이 없음 ' + got);
+  /* 지시문 — 기질 없으면 그대로 · 있으면 REACTION 이 손 · 시선 · 표정을 대신 */
+  let s2 = 21; const rnd2 = () => (s2 = (s2 * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const castAll = {}; cards.forEach((c, i) => { castAll[c.en] = { base: B[i % 12], second: i % 3 ? SE[i % 15] : B[(i + 5) % 12] }; });
+  let camN = 0, both = 0, free = 0;
+  for (let i = 0; i < 160; i++) {
+    const card = cards[(i * 7) % cards.length], sc = C.random(t, {}, { gen: card.gen }, rnd2);
+    if (i % 4 === 0) Object.assign(sc, C.repair(t, Object.assign({}, sc, { right: 'v_sign' })));
+    if (i % 9 === 0 && !(tree.outfits.find(f => f.key === sc.ofam) || {}).costume) Object.assign(sc, i % 2 ? { xfree: true } : { sfree: true, ofree: true });   /* 코스튬 컷은 자유 장면이 안 된다 */
+    sc.expr = exprs[i % exprs.length];
+    const st0 = Object.assign({}, base, { mech: card.en, gen: card.gen }, sc);
+    TM.use({ cast: {} });
+    const before = L.buildSingle(st0);
+    TM.use({ cast: castAll });
+    const cut = Object.assign({}, sc); TM.assignCuts({ cast: TM.castOf(card.en), cuts: [cut], seed: 'v2|' + i, tree2 });
+    const st1 = Object.assign({}, st0, { temper: cut.temper, reaction: cut.reaction, expr: cut.expr });
+    const after = L.buildSingle(st1), where = '기질 ' + i + ' ' + card.en;
+    assert(!/[가-힣]/.test(after) && P.words(after) <= LIMIT, where + ' 낱말 ' + P.words(after));
+    if (P.words(after) > most[0]) most = [P.words(after), where];
+    TM.use({ cast: {} });
+    assert.equal(L.buildSingle(st1), L.buildSingle(Object.assign({}, st0, { expr: cut.expr })), where + ' — 기질이 없으면 계획에 반응이 있어도 그대로');
+    TM.use({ cast: { [card.en]: { base: cut.temper ? (cut.temper.base === 'shy' ? 'bold' : 'shy') : 'shy', second: 'tidy' } } });
+    assert.equal(L.buildSingle(st1), L.buildSingle(Object.assign({}, st0, { expr: cut.expr })), where + ' — 기질이 바뀌면(다른 캐릭터 · 옛 계획) 그대로');
+    TM.use({ cast: castAll });
+    if (sc.sfree || sc.xfree) { assert(after.includes('\nTemperament: ') && !after.includes('REACTION:'), where + ' 자유 장면 기질 한 줄'); free++; continue; }
+    const sb = block(after, 'SCENE');
+    if (!cut.reaction) { assert.equal(after, L.buildSingle(Object.assign({}, st0, { expr: cut.expr })), where + ' 반응 없는 컷(뒷모습)'); continue; }
+    assert(/^REACTION: .+\. Her face shape and features stay exactly as in the attached image\.$/m.test(sb), where + ' REACTION 줄\n' + sb);
+    assert(!/^GAZE: /m.test(sb) && !/^EXPRESSION: /m.test(sb) && !after.includes('\nTemperament: '), where + ' 시선 · 표정 줄은 반응이 대신');
+    assert(!/\{hand\}|\{other\}/.test(after), where + ' 손 자리');
+    const R = TM.forScene(cut, card.en), D = TM.dropSides(R, sc, false);
+    for (const side of D.drop) assert(!sb.includes(side.toUpperCase() + ' HAND: '), where + ' 대신한 손 줄 ' + side);
+    for (const side of ['right', 'left']) if (!D.drop.includes(side) && sc[side] && sc[side] !== sc[side === 'right' ? 'left' : 'right']) assert(sb.includes(side.toUpperCase() + ' HAND: ') || sb.includes('BOTH HANDS: '), where + ' 남은 손 줄 ' + side);
+    if (D.drop.length) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
+    if (cut.reaction.sit === 'camera') { camN++; assert(/V sign[^.]*two fingers clearly up/.test(sb), where + ' 브이 그대로'); }
+    if (D.drop.length === 2) both++;
+    tmN++;
+  }
+  assert(camN >= 10 && free >= 5 && both >= 3, '기질 견본 — camera ' + camN + ' · 두 손 ' + both + ' · 자유 ' + free);
+  TM.use({ table: null, cast: null });
+}
+console.log(`PASS 일상컷 버전2 지시문: ${n}개 · 가장 긴 것 ${most[0]}낱말(${most[1]}) · 상한 ${LIMIT} · 역할 · 동료 · 첫 등장의 해 · 자유 장면 ${xf} · 버전1 기록 · 게임 코스프레 · 기질 ${tmN}`);
