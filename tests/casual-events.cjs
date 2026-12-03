@@ -350,10 +350,10 @@ const realMax = { situ: 0, situN: 0, free: 0 };
     run(['init', cr.name, '--dir', dir, '--plan', pf, '--repos', tmp]); run(['build', '--dir', dir]);
     for (const x of p.cuts) {
       const txt = fs.readFileSync(path.join(dir, 'casual' + x.cut + '-prompt.txt'), 'utf8'), w = words(txt);
-      if (x.situ && x.moment) { realMax.situN++; realMax.situ = Math.max(realMax.situ, w); assert(w <= 1450, cr.name + ' ' + x.cut + '번 상황 + 순간 ' + w + ' 낱말'); }
+      if (x.situ && x.moment) { realMax.situN++; realMax.situ = Math.max(realMax.situ, w); assert(w <= 1550, cr.name + ' ' + x.cut + '번 상황 + 순간 ' + w + ' 낱말'); }
       const l = (txt.match(/^Used often lately in this atelier — .*$/m) || [''])[0];
-      /* 묶음 자유 장면은 전부터 1474 낱말까지 나왔다(2026-12-03 잼) — 자주 쓴 것 줄을 빼고 1450 안(새 글이 상한을 넘기지 않는다) */
-      if (x.evkind) { realMax.free = Math.max(realMax.free, w); assert(txt.includes('\n' + S.FREE_SCENE.eventDistance + '\n') && w - words(l) <= 1450, cr.name + ' ' + x.cut + '번 거리 줄 · 길이 ' + w); }
+      /* 묶음 자유 장면은 1474 낱말까지 나온다 — 상한 1550(2026-12-03 사용자 「포켓몬은 글자 상한을 높이기로 하고」) */
+      if (x.evkind) { realMax.free = Math.max(realMax.free, w); assert(txt.includes('\n' + S.FREE_SCENE.eventDistance + '\n') && w <= 1550, cr.name + ' ' + x.cut + '번 거리 줄 · 길이 ' + w); }
       if (x.sfree || x.xfree) { realMax.often = Math.max(realMax.often || 0, words(l));
         assert(l && words(l) <= 25 && txt.includes(S.FREE_SCENE.avoid + '\n' + l + '\n'), cr.name + ' ' + x.cut + '번 자주 쓴 것 줄(avoid 바로 뒤 · 스물다섯 낱말까지) — ' + l);
         assert(!x.evkind === !/^Event \(required/m.test(txt), cr.name + ' ' + x.cut + '번 사건 종류 없는 자유 장면엔 사건 줄이 없다'); }

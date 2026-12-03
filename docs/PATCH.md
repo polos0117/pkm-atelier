@@ -11,6 +11,9 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-03 · claude · 일상컷 낱말 상한 1450 → 1550
+- tests/prompt-casual-v2.cjs · tests/casual-events.cjs — 사용자 「포켓몬은 글자 상한을 높이기로 하고」: 일상컷 지시문 상한 1550(묶음 자유 장면이 1472 까지 나와 1450 을 넘었다). 글은 줄이지 않는다
+
 ## 2026-12-03 · claude · 자유 칸 사건 — 거리 · 공방 안 겹침 피하기
 - lib/prompt-spec.js — 자유 장면 사건 줄에서 「삼분의 일」 문장을 뺐다, 「born from her own species, type or personality」 → 「born from her species' own Pokédex traits and abilities, her type or her personality」(사용자 「너무 많아서 종마다 사건은 gpt 설계 컷에서 지금처럼 만들게 시킬까?」 · 「응 진행해줘」) · 자주 쓴 것 줄 틀 · 표
 - lib/prompt-anthro.js · lib/prompt-state.js — avoid 줄 바로 뒤에 「Used often lately in this atelier — …」(사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) · 장면 칸 · 주소 열쇠 `often`
