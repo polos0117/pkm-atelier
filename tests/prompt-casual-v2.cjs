@@ -13,6 +13,7 @@ const t = C.make(tree2, tree), T = S.PROMPT_LINES;
 const cards = Object.values(JSON.parse(fs.readFileSync('data/card.json', 'utf8')).cards).flat();
 const base = { mech: 'Pikachu', series: 'Electric', style: S.DEFAULT_STYLE, tree, tree2, gen: 1, treeV: 2 };
 const block = (s, k) => (s.split(k + ' (chosen):\n')[1] || '').split('\n\n')[0];
+const OFTEN5 = S.FREE_SCENE.oftenMotifs.slice().sort((a, b) => b.en.split(' ').length - a.en.split(' ').length).slice(0, 5).map(m => m.key), KIND1 = tree2.event_kinds[0].key;
 const LIMIT = 1450;   /* 2026-11-26 1400 → 1450(배경 인물 · 팔 잇기 · 뒷모습 줄 — 글은 줄이지 않고 상한을 올린다) · 2026-11-11 1200 → 1400(사용자 「상한을 늘려서 지시문을 정확하게 써줘」 — 자유 장면 주문을 줄이지 않는다). 그 전엔 game 과 같은 1200(docs/CASUAL_TREE_V2.md 4절) */
 let n = 0, most = [0, ''];
 function look(sc, where, card) {
@@ -74,11 +75,12 @@ for (let i = 0; i < 150; i++) {
   look(Object.assign(sc, { expr: exprs[i % exprs.length], axes, scene: i % 4 ? '' : 'late afternoon light through the window', ofeat: i % 5 ? [] : ['glasses'] }), '랜덤 ' + i, card);
   /* 자유 장면(2026-11-11 — 갈래 · 상황 자유 · 장면 자유) — SCENE 이 주문, 우리 장소 · 자세 · 구도 · 손 · 크롭 · 시대 줄 없음, 얼굴 · 화풍 · 인체 칸 그대로 */
   if (!(tree.outfits.find(f => f.key === sc.ofam) || {}).costume) {   /* 코스튬 컷(포켓몬 코스튬 · 게임 코스프레)은 자유 장면이 안 된다 */
-    const fr = Object.assign({}, base, { mech: card.en, gen: card.gen }, sc, i % 2 ? { xfree: true } : { sfree: true, ofree: true }), tf = L.buildSingle(fr), F = S.FREE_SCENE;
+    const fr = Object.assign({}, base, { mech: card.en, gen: card.gen }, sc, i % 2 ? { xfree: true } : { sfree: true, ofree: true }, i % 3 ? {} : { often: OFTEN5, evkind: i % 6 ? '' : KIND1 }), tf = L.buildSingle(fr), F = S.FREE_SCENE;   /* 자주 쓴 것 줄 · 사건 종류(2026-12-03) — 가장 긴 다섯으로 상한 안 */
     assert(tf.includes(F.head) && tf.includes(F.avoid) && tf.includes(i % 2 ? F.xfree : F.sfree) && !tf.includes(i % 2 ? F.sfree : F.xfree) && tf.includes(F.keep) && tf.includes(F.end), '랜덤 ' + i + ' 자유 주문');
     assert(!/^(Place|POSTURE|COMPOSITION|Lens \/ perspective|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|GAZE|Outfit|Outfit colours|Cut|Situation|action_level|separates_preference): /m.test(tf) && !/\n\n(CROP|WORLD|LOOK-BACK): /.test(tf) && !tf.includes(S.OUTFIT_FREE), '랜덤 ' + i + ' 자유 — 우리 장면 줄 없음');
     assert(/\n\nFACE: /.test(tf) && /\n\nBODY TYPE: /.test(tf) && /\n\nSTYLE: /.test(tf) && tf.includes(T.anatomy) && tf.includes(T.bodyV2) && tf.includes(T.handsV2) && tf.includes(T.figureCasual) && !tf.includes(T.figure) && /^skin_exposure: /m.test(tf), '랜덤 ' + i + ' 자유 — 얼굴 · 화풍 · 인체 · 노출 강도 그대로(한 명 줄은 일상컷 figureCasual — 2026-11-23)');
     if (fr.expr) assert(/^EXPRESSION: /m.test(tf), '랜덤 ' + i + ' 자유 — 표정');
+    if (fr.often) assert(tf.includes(F.avoid + '\n' + 'Used often lately in this atelier — pick something else: '), '랜덤 ' + i + ' 자유 — 자주 쓴 것 줄은 avoid 바로 뒤');
     assert(!/[가-힣]/.test(tf) && P.words(tf) <= LIMIT, '랜덤 ' + i + ' 자유 ' + P.words(tf));
     xf++;
   }

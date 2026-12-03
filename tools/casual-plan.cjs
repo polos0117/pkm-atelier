@@ -89,7 +89,7 @@ function args(argv) {
     else if (a === '--count') { const m = /^(.+?)=(\d+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--count 는 카드=장수(11)'); (o.count = o.count || {})[m[1]] = Number(m[2]); }
     else if (a === '--avoid') o.avoid.push(argv[++i]);
     else if (a === '--keep') { const m = /^(.+?):([\d,]+)$/.exec(argv[++i] || ''); if (!m) throw new Error('--keep 은 카드:컷번호(1,3)'); o.keep[m[1]] = m[2].split(',').map(Number); }
-    else if (a === '--repos') { o.repos = []; while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) o.repos.push(argv[++i]); }
+    else if (a === '--repos') { o.reposGiven = true; o.repos = []; while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) o.repos.push(argv[++i]); }
     else if (a === '--cosplay-full') (o.cosplayFull = o.cosplayFull || []).push(argv[++i]);
     else if (a === '--cosplay-repos') { o.cosplayRepos = []; while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) o.cosplayRepos.push(argv[++i]); }
     else if (a === '--recosplay') o.recosplay = true;
@@ -222,6 +222,23 @@ function speciesOf(cards, card) {
   return (c ? c.en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : card) + '-' + d;
 }
 
+/* 공방 안 자주 쓴 소품 · 놀이(2026-12-03 — 사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) — 이 공방 일상컷 색인(data/casual-index.json — 그림 저장소 여섯의 기록,
+   GPT 자유 칸 글은 tools/casual-detail.cjs 가 읽는다)의 자유 장면(sfree · xfree) 가운데 장소 · 하는 일이 있는 것을 늦은 차례로 OFTEN_N 개 모아 표(S.FREE_SCENE.oftenMotifs)의 소품 · 놀이를
+   컷마다 한 번씩 센다. OFTEN_MIN 번 넘게 나온 것을 많은 차례(같으면 표 차례)로 OFTEN_MAX 까지 — 열쇠 목록. 새로 정하는 자유 장면 칸의 often 에 적고, 조립부(lib/prompt-anthro.js freeScene)가 한 줄로 싣는다.
+   다른 공방 기록은 안 읽는다. 색인이 없으면 빈 목록 */
+const OFTEN_N = 30, OFTEN_MIN = 3, OFTEN_MAX = 5;
+function freeScenes(file = path.join(ROOT, 'data', 'casual-index.json'), n = OFTEN_N) {
+  let rows = []; try { rows = JSON.parse(fs.readFileSync(file, 'utf8')).rows || []; } catch (e) { return []; }
+  return rows.filter(r => r && r.free && (r.free.kind === 'sfree' || r.free.kind === 'xfree') && r.s && (r.s.pl || r.s.act))
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.path || '').localeCompare(String(a.path || '')))
+    .slice(0, n).map(r => [r.s.pl, r.s.act].filter(Boolean).join(' — '));
+}
+function oftenMotifs(texts, motifs = (spec().FREE_SCENE || {}).oftenMotifs || []) {
+  const got = new Map();
+  for (const t of texts) for (const m of motifs) if (new RegExp(m.rx, 'i').test(t)) got.set(m.key, (got.get(m.key) || 0) + 1);
+  return motifs.map((m, i) => ({ key: m.key, n: got.get(m.key) || 0, i })).filter(x => x.n >= OFTEN_MIN).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, OFTEN_MAX).map(x => x.key);
+}
+const freeOften = file => oftenMotifs(freeScenes(file));
 function planBatch(o, S, entries, look, cards, attempt) {
   const batch = [], owns = {}, only = [];
   for (const card of o.cards) {
@@ -271,7 +288,8 @@ function planBatch(o, S, entries, look, cards, attempt) {
     const gc = cosplayOf(o, entries);
     if (gc) for (const b of batch) batchCosplay(gc, b.card, b.cuts);
     const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
-    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, count, cuts: p.cuts, why: p.why, claims: p.claims });   /* count — 묶음 장 수(2026-11-30, 장부 check 가 본다 — 없는 옛 계획은 컷 수로) */
+    if (o.often && o.often.length) for (const c of p.cuts) if ((c.sfree || c.xfree) && !c.kept) c.often = [...o.often];   /* 공방 안 자주 쓴 것(2026-12-03) */
+    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, count, ...(o.v2 ? { freeEvents: 1 } : {}), cuts: p.cuts, why: p.why, claims: p.claims });   /* freeEvents — 자유 장면 사건은 한 칸(2026-12-03, 장부 check 가 이 표시가 있는 계획만 본다 — 옛 계획은 둘이어도 통과) */   /* count — 묶음 장 수(2026-11-30, 장부 check 가 본다 — 없는 옛 계획은 컷 수로) */
   }
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
   return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', characters: batch.concat(only).map(ch => {
@@ -459,8 +477,9 @@ if (require.main === module) {
       git(r, 'pull', '-q', '--rebase', 'origin', 'main');
     }
     if (o.recosplay) { process.stdout.write(recosplayShow(o, recosplay(o)) + '\n'); process.exit(0); }
+    o.often = o.reposGiven ? [] : freeOften();   /* 공방 안 자주 쓴 것(2026-12-03) — 색인은 기본 그림 저장소 여섯의 것이라 --repos 를 바꾸면(검사) 안 읽는다 */
     const res = o.reserve ? reserve(o, S, cards) : solve(o, S, cards);
     process.stdout.write((o.json ? JSON.stringify(res.plan, null, 1) : show(o, res) + (o.reserve ? '\n예약 ' + (o.push ? '— push 했다. 이제 생성한다' : '— 그림 저장소에 그 파일만 commit·push 한 뒤 생성한다') : o.ownOnly ? '\n(캐릭터만의 컷은 예약이 없다 — 90번은 장부에 안 센다)' : '\n(예약 안 함 — --reserve --push 로 적는다)')) + '\n');
   } catch (e) { process.stderr.write('✗ ' + e.message + '\n'); process.exit(1); }
 }
-module.exports = { args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };
+module.exports = { freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };

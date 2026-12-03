@@ -11,6 +11,13 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-03 · claude · 자유 칸 사건 — 거리 · 공방 안 겹침 피하기
+- lib/prompt-spec.js — 자유 장면 사건 줄에서 「삼분의 일」 문장을 뺐다, 「born from her own species, type or personality」 → 「born from her species' own Pokédex traits and abilities, her type or her personality」(사용자 「너무 많아서 종마다 사건은 gpt 설계 컷에서 지금처럼 만들게 시킬까?」 · 「응 진행해줘」) · 자주 쓴 것 줄 틀 · 표
+- lib/prompt-anthro.js · lib/prompt-state.js — avoid 줄 바로 뒤에 「Used often lately in this atelier — …」(사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) · 장면 칸 · 주소 열쇠 `often`
+- lib/casual-plan.js — 자유 장면 둘(sfree · xfree) 가운데 한 장(따로 된 씨앗으로 반반)에만 사건 종류, 다른 장은 일상의 한 순간(사용자 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」) — 종류는 전처럼 두 칸 다 뽑아 씨앗 흐름이 그대로(다른 컷 안 바뀜)
+- tools/casual-plan.cjs · tools/casual-ledger.py — 도감 색인 `data/casual-index.json` 의 GPT 자유 장면 최근 30장에서 세 번 넘게 나온 소품(`freeOften` — `--repos` 땐 없음) · 새 묶음 `freeEvents: 1` 이면 check 가 사건 있는 자유 장면 둘을 잡는다(옛 묶음 그대로)
+- tests/casual-events.cjs · tests/prompt-casual-v2.cjs · tests/casual-plan-v2.cjs — 자유 사건 한 장 · 자주 쓴 것 줄 · 길이(묶음 자유 장면은 전부터 1474 — 새 줄을 빼고 1450 안) · 수위 낮춤 코스프레 컷 드러내기 없음 · prompt.html `?v=often1` · IMAGE_RULES.md · AGENTS.md
+
 ## 2026-12-03 · claude · 도감 색인 — GPT 자유 칸 설계 읽기
 - tools/casual-detail.cjs — 장면 자유 · 갈래 · 상황 자유 646 컷 가운데 440 컷(2026-11-30 ~ 12-02 는 114 컷 중 107)이 도감에서 하는 일이 비었다 — GPT 가 장면을 `Place:` · `Activity:` 줄이 아닌 꼴로 적어서. 하는 일이 비면 `proseDesign` 이 장면 글을 더 읽는다: 「Place and event」 · 「Event」 · 「Scene note」 · 「Activity and pose」 · 「Composition」 칸, 한 줄에 이은 칸, 칸 이름 없는 글 덩이(SCENE (chosen) 아래 · manual_inputs.scene). 장소 = Place 칸 첫 문장(글 첫머리 「At … on <장소>,」), 하는 일 = 사건 · 활동의 첫 한두 문장(팔 · 손 자리 · 옷 안전 · 구도 문장 · 마디는 뺀다), 구도 = Composition 칸 · 구도 낱말 문장. 우리 글(FREE_SCENE 주문 · 표의 장소 · 자세 · 구도 글)과 같은 줄, 괄호 붙은 우리 칸(「Outfit (yours)」 · 「Event (required — …)」), 대문자 우리 칸(POSTURE · SUPPORT · GAZE …)은 버린다. 예전 꼴로 하는 일이 나온 컷은 한 글자도 안 바뀐다 — 빈 칸 440 → 40(남은 것은 기록에 GPT 장면 글이 없는 컷)
 - tools/casual-index.cjs — 장면 풀이에 그 컷의 곁 파일 글(casualN-*.txt — free-submitted → final → filled → free-prompt → submitted → prompt 차례, 막힌 시도 blocked · bold 는 빼고)을 넘긴다

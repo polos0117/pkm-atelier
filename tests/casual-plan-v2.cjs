@@ -59,7 +59,8 @@ function validV2(x, where) {
   for (const k of C2.REQUIRED) assert(x[k], where + ' 빈 칸 ' + k);
   const r = C2.repair(t, x, subject);
   for (const k of C2.ORDER) assert.equal(r[k] || '', x[k] || '', where + ' 다시 검사가 고친다 ' + k);
-  assert(x.garments.length && x.expose.length === 2 && x.lead && x.axes.source_influence, where + ' 옷 종류 · 드러내기 · 첫머리 · 세 축');
+  /* 수위 낮춤 코스프레 컷(2026-12-01)은 드러내기가 없다 — 2026-12-03 자유 장면 사건이 한 장이 되자 G6 에 처음 나왔다 */
+  assert(x.garments.length && (x.expose.length === 2 || !x.expose.length && x.cosplay && G.isModest(BOTH, x.cosplay)) && x.lead && x.axes.source_influence, where + ' 옷 종류 · 드러내기 · 첫머리 · 세 축');
 }
 
 /* 1. 섞인 장부 — 버전1 열 명 뒤에 버전2 열여섯 명(2026-11-12 서른 → 열여섯 — 사람마다 python check 를 띄워 1분이 걸렸다) */

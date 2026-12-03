@@ -512,7 +512,7 @@ def fresh(e):
     return (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() < RESERVE_HOURS * 3600
 
 
-RESERVE_TAIL = ("ocolor", "shade", "situ", "ofree", "sfree", "xfree", "axes", "garments", "expose", "lead", "kept", "cosplay")   # ocolor — 옷 색(2026-11-07) · shade — 그 묶음의 구체 색(2026-11-16, lib/casual-plan.js chooseShades) · situ — 상황 노출(2026-11-09) · cosplay — 게임 코스프레(2026-11-15, 세 공방이 같이 센다)
+RESERVE_TAIL = ("ocolor", "shade", "situ", "ofree", "sfree", "xfree", "axes", "garments", "expose", "lead", "kept", "cosplay", "often")   # often — 자유 장면의 공방 안 자주 쓴 것(2026-12-03, 열쇠 목록 — 장부 비교엔 안 쓴다) · ocolor — 옷 색(2026-11-07) · shade — 그 묶음의 구체 색(2026-11-16, lib/casual-plan.js chooseShades) · situ — 상황 노출(2026-11-09) · cosplay — 게임 코스프레(2026-11-15, 세 공방이 같이 센다)
 
 
 def reserve_keys(c):
@@ -906,6 +906,11 @@ def check_plan(doc, plan, sp, ledger=None):
             ne = [c for c in cuts if c.get("event") and c.get("frame") in CLOSE_EVENT_FRAMES]
             if len(ne) > CLOSE_EVENT_MAX:
                 bad("가까운 프레이밍(얼굴 클로즈업 · 가슴 위 · 허리 위)의 사건이 %d장 — %d장까지" % (len(ne), CLOSE_EVENT_MAX))
+        # 자유 장면 사건은 한 칸(2026-12-03 사용자 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」) — 계획기가 freeEvents 를 적은 새 계획만. 옛 계획(둘 다 사건)은 그대로 통과
+        if ch.get("freeEvents"):
+            fe = [c for c in cuts if (c.get("sfree") or c.get("xfree")) and c.get("evkind")]
+            if len(fe) > 1:
+                bad("사건 종류가 있는 자유 장면이 %d장 — 한 장까지(다른 칸은 일상의 한 순간)" % len(fe))
         for c in xf:
             if is_required(c, sp) or c.get("ofam") in (sp.get("costume"), sp.get("cosplay")) or c.get("situ") or c.get("ofree") or c.get("frame") in sp.get("situ_not_frames", []):
                 bad("컷 %s: 갈래 · 상황 자유는 필수 갈래 · 코스튬 · 상황 · 옷 자유 · 얼굴 클로즈업이 아닌 컷에" % c.get("cut"))

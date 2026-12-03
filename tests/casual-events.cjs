@@ -143,6 +143,7 @@ const TAGGED = EV.filter(r => [].concat(r.outfit || []).some(y => /^act_/.test(y
 const tagCan = (x, sub) => TAGGED.some(r => P.EVENT_FRAMES.concat([x.frame]).some(f => P.eventOk(t, Object.assign({}, x, { frame: f, weather: '', time: '' }), r, sub)));
 let tagN = 0, tagHit = 0;   /* 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30) */
 let firstPlan = null;
+const FREE_EV = { sfree: 0, xfree: 0 };   /* 사건 종류를 받은 자유 장면(2026-12-03 — 묶음마다 한 칸, 씨앗으로 장면 자유 · 갈래 · 상황 자유 반반) */
 for (let i = 0; i < N; i++) {
   const TRK = tree2.event_traits.map(x => x.key), sub = { gen: 1, types: [TYPES[i % TYPES.length], TYPES[(i * 5 + 3) % TYPES.length]], traits: [TRK[i % TRK.length], TRK[(i * 5 + 3) % TRK.length], TRK[(i * 11 + 7) % TRK.length]] };
   const card = 'E' + i, { p, pl } = planOne(entries, card, { subject: sub, cosplay: { list: LIST, used: cosUsed.slice(), full: [] } }), cuts = p.cuts, w = card + ' ';   /* 게임 코스프레 구성(2026-11-30 — 코스프레 컷도 사건을 받는다) */
@@ -163,7 +164,7 @@ for (let i = 0; i < N; i++) {
   assert(ev.filter(x => (row(x.event) || {}).traits).length <= P.TRAIT_EVENT_MAX, w + '종 특징 사건은 ' + P.TRAIT_EVENT_MAX + '장까지');
   charSets.push(ev.filter(x => P.isCharEvent(row(x.event))).map(x => x.event).sort().join('+'));
   for (const x of ev) if (x.ofam !== 'pokemon_costume' && tagCan(x, sub)) { tagN++; if ([].concat((row(x.event) || {}).outfit || []).some(y => /^act_/.test(y))) tagHit++; }
-  /* 틀 · 갈래 사건은 열두 명에 셋씩 언저리라 무작위 차례에 흔들린다(2026-12-01 코스프레 고르기가 바뀌자 2 · 4, 3 · 2) — 둘씩 이상 · 합쳐 다섯 이상 */
+  /* 틀 · 갈래 사건은 열두 명에 셋씩 언저리라 무작위 차례에 흔들린다(2026-12-01 코스프레 고르기가 바뀌자 2 · 4, 3 · 2 · 2026-12-03 자유 장면 사건 한 장 1 · 2) — 아래 assert */
   totals.push(ev.length + cuts.filter(x => x.evkind).length); reqN += ev.filter(x => P.isRequired(tree, x)).length; tplN += ev.filter(x => x.event.includes('.')).length; ofN += ev.filter(x => (row(x.event) || {}).ofams).length;
   for (const x of ev) {
     const r = row(x.event);
@@ -185,7 +186,9 @@ for (let i = 0; i < N; i++) {
     assert.equal(C2.repair(t, x, subject).frame, x.frame, w + x.cut + '번 넓힌 프레이밍이 모듈 검사에 맞는다');
   }
   for (const x of fk) assert((x.sfree || x.xfree) && kinds.includes(x.evkind) && !x.event, w + x.cut + '번 사건 종류는 자유 장면에만');
-  for (const x of cuts.filter(y => y.sfree || y.xfree)) assert(x.evkind, w + x.cut + '번 자유 장면엔 사건 종류');
+  { const fr = cuts.filter(y => y.sfree || y.xfree), on = fr.filter(y => y.evkind);   /* 2026-12-03 — 자유 장면 둘 가운데 한 칸만 사건 종류(다른 칸은 일상의 한 순간) */
+    assert(fr.length === 2 && on.length === 1, w + '자유 장면 한 칸만 사건 종류 — ' + fr.map(y => y.cut + ':' + (y.evkind || '-')));
+    FREE_EV[on[0].xfree ? 'xfree' : 'sfree']++; }
   const ks = ev.concat(fk).map(kindOf);
   assert.equal(new Set(ks).size, ks.length, w + '한 캐릭터 안에서 사건 종류가 안 겹친다 — ' + ks);
   assert(cuts.filter(x => x.frame === 'environmental').length >= P.WIDE_MIN, w + '환경 컷 ' + P.WIDE_MIN + '장');
@@ -196,11 +199,13 @@ for (let i = 0; i < N; i++) {
   entries.push({ card, status: 'done', at: at(i), cuts });
 }
 assert(planned.reduce((a, b) => a + b, 0) / N >= 2.5 && Math.max(...planned) <= 4, '계획 장면 사건이 캐릭터마다 평균 2.5장 이상 · 넷까지 — ' + planned);
-assert(totals.every(n => n <= 6) && totals.filter(n => n >= 4).length >= N - 2, '사건 컷(자유 장면 종류 포함)은 4 ~ 6장 — ' + totals);
+/* 2026-12-03 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」 — 자유 장면 사건은 한 장 → 계획 장면 사건 + 1 */
+assert(totals.every((n, i) => n === planned[i] + 1 && n >= 3 && n <= 5) && totals.filter(n => n >= 4).length >= N / 3, '사건 컷(자유 장면 종류 포함)은 3 ~ 5장 — ' + totals);
 assert(tyN >= N / 2, '캐릭터 타입 사건이 캐릭터 둘에 하나는 — ' + tyN);
 assert(trN >= N / 3, '종 특징 사건이 캐릭터 셋에 하나는 — ' + trN);
 assert(new Set(charSets.filter(Boolean)).size >= charSets.filter(Boolean).length - 1, '캐릭터 사건이 묶음마다 다르다 — ' + charSets.join(' · '));
-assert(reqN >= N && tplN >= 2 && ofN >= 2 && tplN + ofN >= 5, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
+/* 2026-12-03 자유 장면 사건이 한 장이 되자 장부의 종류 쓰임이 바뀌어 3 · 2 → 1 · 2 — 하나씩 이상 · 합쳐 셋 이상 */
+assert(reqN >= N && tplN >= 1 && ofN >= 1 && tplN + ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
 assert(closeN >= N / 2 && mixN >= sets2 * 0.7, '거리 섞기 — 가까운 사건 ' + closeN + ' · 사건 둘 이상 ' + sets2 + ' 묶음 중 섞임 ' + mixN);
 assert(tagN >= 5 && tagHit / tagN >= 1 / 3, '옷 활동 특징 사건 — 맞는 특징 사건이 있는 사건 컷 ' + tagN + ' 가운데 ' + tagHit + '(셋에 하나 이상)');
 assert(cosEv >= 2 && cosEv < cosN, '게임 코스프레 컷 사건 ' + cosEv + ' / ' + cosN);
@@ -243,6 +248,10 @@ let realN = 0;
   const over = JSON.parse(JSON.stringify(base)); over.characters[0].cuts.filter(x => !x.event && !x.evkind).slice(0, 3).forEach((x, i) => { x.event = i < 2 ? trk[i] : tyk[0]; });
   assert.match(check([], over), /캐릭터 사건이 \d장 — 2장까지/, '캐릭터 사건 셋 이상'); assert.match(check([], over), /종 특징 사건이 \d장 — 1장까지/, '특징 사건 둘 이상');
   assert.match(check([], { ...base, characters: [{ ...ch, count: 12 }] }), /묶음 장 수 count 12/, '모르는 count');
+  /* 자유 장면 사건은 한 칸(2026-12-03) — 계획기 표시(freeEvents)가 있는 새 계획은 둘이면 걸리고, 표시 없는 옛 계획은 둘이어도 통과 */
+  { const two = JSON.parse(JSON.stringify(base)), cs = two.characters[0].cuts, kd = kinds.find(k => !cs.some(x => kindOf(x) === k)); cs.filter(x => (x.sfree || x.xfree) && !x.evkind).forEach(x => { x.evkind = kd; });
+    assert.match(check([], { ...two, characters: [{ ...two.characters[0], freeEvents: 1 }] }), /사건 종류가 있는 자유 장면이 2장 — 한 장까지/, '새 계획 자유 장면 사건 둘');
+    assert.equal(check([], two), '', '옛 계획(표시 없음) 자유 장면 사건 둘은 통과'); }
   /* 가까운 사건 한 장까지(2026-11-30 거리 섞기) — 둘이면 걸린다 */
   const near = JSON.parse(JSON.stringify(base)); near.characters[0].cuts.filter(x => x.event).slice(0, 2).forEach(x => { x.frame = 'chest_up'; });
   assert.match(check([], near), /가까운 프레이밍\(얼굴 클로즈업 · 가슴 위 · 허리 위\)의 사건이 2장 — 1장까지/, '가까운 사건 둘');
@@ -324,6 +333,11 @@ const realMax = { situ: 0, situN: 0, free: 0 };
 {
   const words = x => (String(x).match(/\S+/g) || []).length, T2 = require('../tools/casual-plan.cjs'), cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/card.json'), 'utf8')).cards.character;
   assert(words(S.FREE_SCENE.eventDistance) <= 20, '거리 줄 스무 낱말까지 — ' + words(S.FREE_SCENE.eventDistance));
+  /* 2026-12-03 — 사건 줄엔 거리 말이 없고(거리 줄이 정한다), 출발점은 그 종의 도감 특징 · 능력. 자주 쓴 것은 세 번 넘는 것만 · 많은 차례 · 다섯까지 */
+  assert(!/third of the frame|wide enough/.test(S.FREE_SCENE.event) && /species' own Pok\u00e9dex traits and abilities/.test(S.FREE_SCENE.event), '사건 줄 — 거리 말 없음 · 도감 특징');
+  assert.deepEqual([...T2.oftenMotifs(['a paper boat race', 'a relay with confetti', 'ring toss, a tiny boat', 'the boat race final', 'confetti again', 'tea'])], ['race', 'paper_boat'], '세 번 넘는 것만 · 많은 차례');
+  assert.equal(T2.oftenMotifs(Array(5).fill('race kite balloon lantern bubbles umbrella fireworks')).length, T2.OFTEN_MAX, '다섯까지');
+  var OFTEN_ALL = S.FREE_SCENE.oftenMotifs.slice().sort((a, b) => words(b.en) - words(a.en)).slice(0, T2.OFTEN_MAX).map(m => m.key);
   const run = a => cp.execFileSync('node', ['tools/prompt-pack.cjs', ...a], { cwd: ROOT, stdio: 'pipe' }).toString();
   for (let i = 0; i < 60 && realMax.situN < 3; i++) {   /* 묶음 둘은 늘 · 그다음은 상황 + 순간 컷이 있는 계획만, 세 장 볼 때까지 */
     const cr = cards[(i * 157 + 11) % cards.length], p = P.planV2({ S, tree, tree2, subject: T2.subjectOf(cr), entries: [], card: cr.name, batch: [], seed: 'words|' + i, cosplay: { list: LIST, used: [], full: [] } });
@@ -331,12 +345,18 @@ const realMax = { situ: 0, situN: 0, free: 0 };
     for (const x of p.cuts.filter(y => y.situ && !y.moment)) { const ms = C2.moments(t, x).map(k => tree2.moments.find(m => m.key === k)).filter(m => !m.not_situ).sort((m1, m2) => m2.en.length - m1.en.length); if (ms.length) x.moment = ms[0].key; }
     if (i >= 2 && !p.cuts.some(x => x.situ && x.moment)) continue;
     const dir = path.join(tmp, 'w' + i), pf = path.join(tmp, 'w' + i + '.json');
+    for (const x of p.cuts) if (x.sfree || x.xfree) x.often = OFTEN_ALL;   /* 공방 안 자주 쓴 것(2026-12-03) — 가장 긴 이름 다섯으로 잰다(계획 → 주소 · 묶음 → 자유 장면 줄) */
     fs.writeFileSync(pf, JSON.stringify({ session: 't', planner: 'test', characters: [{ card: cr.name, species: cr.en.toLowerCase(), cuts: p.cuts, claims: p.claims }] }));
     run(['init', cr.name, '--dir', dir, '--plan', pf, '--repos', tmp]); run(['build', '--dir', dir]);
     for (const x of p.cuts) {
       const txt = fs.readFileSync(path.join(dir, 'casual' + x.cut + '-prompt.txt'), 'utf8'), w = words(txt);
       if (x.situ && x.moment) { realMax.situN++; realMax.situ = Math.max(realMax.situ, w); assert(w <= 1450, cr.name + ' ' + x.cut + '번 상황 + 순간 ' + w + ' 낱말'); }
-      if (x.evkind) { realMax.free = Math.max(realMax.free, w); assert(txt.includes('\n' + S.FREE_SCENE.eventDistance + '\n'), cr.name + ' ' + x.cut + '번 거리 줄'); }
+      const l = (txt.match(/^Used often lately in this atelier — .*$/m) || [''])[0];
+      /* 묶음 자유 장면은 전부터 1474 낱말까지 나왔다(2026-12-03 잼) — 자주 쓴 것 줄을 빼고 1450 안(새 글이 상한을 넘기지 않는다) */
+      if (x.evkind) { realMax.free = Math.max(realMax.free, w); assert(txt.includes('\n' + S.FREE_SCENE.eventDistance + '\n') && w - words(l) <= 1450, cr.name + ' ' + x.cut + '번 거리 줄 · 길이 ' + w); }
+      if (x.sfree || x.xfree) { realMax.often = Math.max(realMax.often || 0, words(l));
+        assert(l && words(l) <= 25 && txt.includes(S.FREE_SCENE.avoid + '\n' + l + '\n'), cr.name + ' ' + x.cut + '번 자주 쓴 것 줄(avoid 바로 뒤 · 스물다섯 낱말까지) — ' + l);
+        assert(!x.evkind === !/^Event \(required/m.test(txt), cr.name + ' ' + x.cut + '번 사건 종류 없는 자유 장면엔 사건 줄이 없다'); }
       if (x.event) assert(txt.includes(CLF.includes(x.frame) ? S.PROMPT_LINES.casualEventActionClose : S.PROMPT_LINES.casualEventAction), cr.name + ' ' + x.cut + '번 ACTION 줄(묶음)');
     }
   }  assert(realMax.situN >= 3, '상황 + 순간 컷 묶음 ' + realMax.situN);
@@ -349,4 +369,6 @@ const realMax = { situ: 0, situN: 0, free: 0 };
   assert(ev.act === row('umbrella_flip').ko && !ev.gz && !ev.bd && !ev.mo && ev.pl === plain.pl && ev.fr === plain.fr && ev.ex === plain.ex, '사건 컷은 사건 이름, 시선 · 몸 방향 없음 ' + JSON.stringify(ev));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
+assert(FREE_EV.sfree && FREE_EV.xfree, '사건 종류 칸은 장면 자유 · 갈래 · 상황 자유 둘 다 — ' + JSON.stringify(FREE_EV));
+console.log('  자유 장면 사건 — 장면 자유 ' + FREE_EV.sfree + ' · 갈래 · 상황 자유 ' + FREE_EV.xfree + '(묶음마다 한 칸)');
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개 · 틀 ' + tree2.event_templates.length + ' · 종류 ' + kinds.length + ' · 캐릭터 ' + N + '명 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ' · 갈래 ' + ofN + ' · 타입 ' + tyN + ' · 특징 ' + trN + ' · 포켓몬 코스튬 ' + cosEvN + ' · 옷 특징 ' + tagHit + ' / ' + tagN + ') · 인물 사건 필수(실제 카드 ' + realN + '종 · 1,025종 받을 사건 · 장부 check 0 · 셋 · 특징 둘 · 열 장 묶음 그대로) · 종 특징 ' + TRN.traits + '가지 · 특징 사건 ' + TRN.events + ' · 타입 사건 ' + TRN.types + ' · 장부 check · 피할 값 · 지시문(EVENT · ACTION · 사건 종류 주문) · 거리(가까운 줄 ' + TRN.close + ' / ' + TRN.rows + ' · 얼굴 ' + TRN.face + ' · 계획 가까운 사건 ' + closeN + ' · 섞임 ' + mixN + ' / ' + sets2 + ') · 코스프레 컷 사건 ' + cosEv + ' / ' + cosN + '(뺀 줄 ' + TRN.notCos + ' · 지시문 ' + cosLines + ') · 상황 컷 순간 ' + situMo + ' / ' + situN + ' · 실제 묶음 낱말(상황 + 순간 ' + realMax.situ + ' — ' + realMax.situN + '장 · 자유 장면 ' + realMax.free + ')');
