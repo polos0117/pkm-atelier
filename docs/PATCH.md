@@ -11,6 +11,12 @@
 여기서부터 적기 시작했다. 그 전 것은 `git log` 에 있다.
 
 
+## 2026-12-03 · claude · 도감 색인 — GPT 자유 칸 설계 읽기
+- tools/casual-detail.cjs — 장면 자유 · 갈래 · 상황 자유 646 컷 가운데 440 컷(2026-11-30 ~ 12-02 는 114 컷 중 107)이 도감에서 하는 일이 비었다 — GPT 가 장면을 `Place:` · `Activity:` 줄이 아닌 꼴로 적어서. 하는 일이 비면 `proseDesign` 이 장면 글을 더 읽는다: 「Place and event」 · 「Event」 · 「Scene note」 · 「Activity and pose」 · 「Composition」 칸, 한 줄에 이은 칸, 칸 이름 없는 글 덩이(SCENE (chosen) 아래 · manual_inputs.scene). 장소 = Place 칸 첫 문장(글 첫머리 「At … on <장소>,」), 하는 일 = 사건 · 활동의 첫 한두 문장(팔 · 손 자리 · 옷 안전 · 구도 문장 · 마디는 뺀다), 구도 = Composition 칸 · 구도 낱말 문장. 우리 글(FREE_SCENE 주문 · 표의 장소 · 자세 · 구도 글)과 같은 줄, 괄호 붙은 우리 칸(「Outfit (yours)」 · 「Event (required — …)」), 대문자 우리 칸(POSTURE · SUPPORT · GAZE …)은 버린다. 예전 꼴로 하는 일이 나온 컷은 한 글자도 안 바뀐다 — 빈 칸 440 → 40(남은 것은 기록에 GPT 장면 글이 없는 컷)
+- tools/casual-index.cjs — 장면 풀이에 그 컷의 곁 파일 글(casualN-*.txt — free-submitted → final → filled → free-prompt → submitted → prompt 차례, 막힌 시도 blocked · bold 는 빼고)을 넘긴다
+- tests/casual-index.cjs — 곁 파일 글 · 막힌 시도 빼기, 다른 꼴 여섯(주문만 · Place and event · 글 덩이 · Place 줄 통째 · Scene note · manual_inputs.scene)과 예전 Place · Activity 꼴 그대로
+- data/casual-index.json — 다시 썼다(자유 칸 400 줄의 s 만 달라짐)
+
 ## 2026-12-03 · claude · 그림 저장소 여섯째 pkm-atelier-img-6 연결
 - 사용자 「응 둘 다 옮겨줘」 — 다섯째(pkm-atelier-img-5)가 거의 차서 새 그림 · 새 기록 · 새 도트는 이제 `pkm-atelier-img-6`(where 5)에 올린다. 다섯째는 닫혀 교체만 받는다. 여섯째 저장소엔 README · .nojekyll · 썸네일 워크플로 · img/.gitkeep 뼈대(img-5 와 같은 꼴)를 올렸다
 - lib/img.js — BASES 여섯째 주소. html 여덟의 `lib/img.js?v=img6`

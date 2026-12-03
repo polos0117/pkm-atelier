@@ -45,6 +45,8 @@ put(B, F + 'casual8-ui.json', rec(BU, ST, { ofam: 'everyday', ofree: true, sfree
 put(B, F + 'casual9-ui.json', rec(BU, ST, { ofam: 'everyday', xfree: true }, { prompt: 'Outfit and situation (yours): choose ONE of our required categories …' }));
 put(B, F + 'casual9-submitted.txt', 'SCENE:\nOutfit category: swimwear. A green lined suit with a waist bridge.\nSituation: …');
 put(B, F + 'casual10-ui.json', rec(BU, ST, { ofam: 'everyday', xfree: true }, { prompt: 'Outfit and situation (yours): choose …' }));
+put(B, F + 'casual10-free-submitted.txt', 'SCENE (chosen):\nPlace: a pier at dawn.\nEvent: a gull has stolen her sandwich.\nEXPRESSION: calm');   /* 곁 파일의 GPT 장면 글(2026-12-03) */
+put(B, F + 'casual10-blocked-submitted.txt', 'SCENE (chosen):\nPlace: a blocked attempt.\nEvent: she has been blocked.');   /* 막힌 시도 글은 읽지 않는다 */
 put(B, F + 'casual11-ui.json', rec(BU, ST, { ofam: 'roleplay', item: 'event_staff' }));   /* 등록 안 됨 — 막혀서 못 그린 컷 */
 put(B, F + 'casual90-ui.json', rec(BU, ST, { ofam: 'everyday', own: 'all', axes: { skin_exposure: 'bold' } }, { own: { job_ko: '꽃집 견습', level: 'bold' } }));
 put(B, 'squirtle-20261116/casual2-ui.json', rec(SQ, 'glossy_promo', { ofam: 'everyday', item: 'jeans_tee' }));   /* 이름을 바꿔 올린 컷 — 등록부엔 anime_25d_gloss 만 */
@@ -92,7 +94,29 @@ assert.equal(R[0].date, '2026-11-17', '등록 날짜가 먼저');
 
 /* 장면 풀이 — 둘째 줄(장소 · 하는 일 · 구도) + 더 보기(손 · 받침 · 고개는 싣지 않는다). 장면 자유 컷은 GPT 가 채운 Place 줄(한 줄에 이은 칸은 앞 칸만) */
 assert.deepEqual(row(BU, ST, 2).s, { pl: '주방', act: '잔을 든다', fr: '허리 위', ex: '차분함', gz: '카메라', bd: '정면', cam: '눈높이', ln: '50mm 표준', tm: '아침', wt: '비', era: '지금 현실', ar: '2:3' });
-assert.deepEqual(row(BU, ST, 8).s, { pl: 'a bath.', en: 1 });
+assert.deepEqual(row(BU, ST, 8).s, { pl: 'a bath.', act: 'wind lifts her hair.', fr: 'full body, vertical 2:3.', en: 1 }, '한 줄에 이은 칸 — Situation 은 하는 일, Composition 은 구도');
+assert.deepEqual(row(BU, ST, 10).s, { pl: 'a pier at dawn.', act: 'a gull has stolen her sandwich.', en: 1 }, '곁 파일(casualN-free-submitted.txt)의 장면 글 · 막힌 시도 글은 빼고');
+
+/* GPT 자유 칸의 다른 꼴(2026-12-03 — pkm 자유 칸 하는 일이 비던 꼴들) — 우리 주문 글은 안 뽑고, 하는 일은 사건 · 활동의 첫 한두 문장(팔 · 손 자리 문장은 빼고) */
+{
+  const D = (rec, more) => T.detail({ sfree: true }, rec, BU, more) || {};
+  const FS = T.S.FREE_SCENE, brief = 'SCENE (chosen):\n' + [FS.head, FS.avoid, FS.xfree, FS.event.replace('{kind}', 'a mishap — something has just gone wrong'), FS.eventDistance, FS.keep, FS.end].join('\n') + '\nEXPRESSION: calm';
+  const pick = (o) => ({ pl: o.pl, act: o.act, fr: o.fr });
+  assert.equal(D({ generation: { free_prompt: brief } }).act, undefined, '우리 주문(FREE_SCENE)만 있으면 하는 일 없음');
+  assert.deepEqual(pick(D({ generation: { free_prompt: brief } }, ['SCENE (chosen):\nPlace: a pier at dawn.\nEvent: a gull has stolen her sandwich.'])),
+    { pl: 'a pier at dawn.', act: 'a gull has stolen her sandwich.', fr: undefined }, '주문만 든 기록 + 곁 파일 글');
+  assert.deepEqual(pick(D({ generation: { free_prompt: 'SCENE (chosen):\nPlace and event: a riverside night fair at blue hour. Her strong strike has set the bells swinging. Distant visitors have paused.\nAction and hands: her right arm lowers the mallet.\nComposition: a wide environmental view, she is a third of the frame.\nOutfit: a fan bodice\nEXPRESSION: calm' } })),
+    { pl: 'a riverside night fair at blue hour.', act: 'Her strong strike has set the bells swinging. Distant visitors have paused.', fr: 'a wide environmental view, she is a third of the frame.' }, 'Place and event · Composition');
+  assert.deepEqual(pick(D({ generation: { free_prompt: 'SCENE (chosen):\nAt midday on a riverside promenade, her water trick has lifted a ribbon of lanterns. Her right arm extends forward. She has stopped mid-step. An environmental wide view makes the parade read first.\nOutfit: a playsuit\nEXPRESSION: calm' } })),
+    { pl: 'At midday on a riverside promenade', act: 'At midday on a riverside promenade, her water trick has lifted a ribbon of lanterns. She has stopped mid-step.', fr: 'An environmental wide view makes the parade read first.' }, '칸 이름 없는 글 덩이 — 첫머리 장소 · 팔 문장 빼기 · 구도 문장');
+  assert.deepEqual(pick(D({ generation: { free_prompt: 'SCENE (chosen):\nPlace: a ferry landing at early morning, quiet pale sea. A ticket turnstile has just jammed as her hearing picked up its cracked gear. She is stranded on the landward side; no wardrobe failure.\nComposition: a wide view; she takes up a third of the frame.\nEXPRESSION: calm' } })),
+    { pl: 'a ferry landing at early morning, quiet pale sea.', act: 'A ticket turnstile has just jammed as her hearing picked up its cracked gear. She is stranded on the landward side.', fr: 'a wide view; she takes up a third of the frame.' }, 'Place 줄 하나에 장면이 통째 — 장소는 첫 문장, 옷 안전 마디는 걷어 낸다');
+  const ref = D({ prompt: 'SCENE (chosen):\nPlace: a shaded lawn\nPOSTURE: standing.\nSUPPORT: she leans on a rail.\nScene note: On a quiet lawn at dawn, she is halfway through a jam trick. Her right arm reaches forward with a spoon.\noverall_intensity: strong' });
+  assert.deepEqual(pick(ref), { pl: 'a shaded lawn', act: 'On a quiet lawn at dawn, she is halfway through a jam trick.', fr: undefined }, 'Scene note — 대문자 우리 칸(POSTURE · SUPPORT)은 안 뽑는다');
+  assert.equal(D({ prompt: 'SCENE (chosen):\nPlace: a shaded lawn\nSUPPORT: she leans on a rail.', manual_inputs: { scene: 'Under a broad tree, she has just caught a falling pear.' } }).act, 'Under a broad tree, she has just caught a falling pear.', 'manual_inputs.scene');
+  assert.deepEqual(pick(D({ generation: { free_prompt: 'Place: a cafe\nActivity: she sips tea. Her right arm rests.' } })), { pl: 'a cafe', act: 'she sips tea. Her right arm rests.', fr: undefined }, 'Place · Activity 줄 꼴은 예전 그대로');
+  assert.equal(D({ generation: { free_prompt: 'casual8-prompt.txt' } }, []).act, undefined, '파일 이름만 적힌 칸');
+}
 
 /* 곁가지 · 겹침 · 등록 */
 const c1 = row(BU, ST, 1);

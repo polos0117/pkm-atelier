@@ -154,9 +154,17 @@ function legacyOutfit(T, sc) {
 }
 /* 한 컷 → 한 줄(장면 풀이 s 는 끝에 — 보일 것이 있을 때만) */
 function rowOf(T, c) {
-  const row = rowBase(T, c), det = T.detail && T.detail(c.scene, c.rec, c.card);
+  const row = rowBase(T, c), det = T.detail && T.detail(c.scene, c.rec, c.card, () => sideTexts(c));
   if (det) row.s = det;
   return row;
+}
+/* 곁 파일 글(2026-12-03 — 장면 풀이가 GPT 장면 글을 찾는 곳): 그 컷의 casualN-*.txt(다시 채운 컷은 casualN-refill-* 먼저), 맡은 쪽이 낸 글부터 —
+   free-submitted → final → filled → free-prompt → submitted → prompt → 나머지(brief · attempt …). 막힌 시도(blocked · bold)는 빼고, 관리기 교체로 바꿔 읽은 기록은 없다 */
+const SIDE_RANK = [/^(?!.*attempt).*free.*submitted/, /^(?!.*attempt).*final/, /^(?!.*attempt).*filled/, /^(?!.*attempt).*free.*prompt/, /^(?!.*attempt).*submitted/, /^(?!.*attempt).*prompt/];
+function sideTexts(c) {
+  if (!c.sides) return [];
+  const rank = (f) => { const i = SIDE_RANK.findIndex((rx) => rx.test(f)); return (/-refill-/.test(f) === c.refill ? 0 : 10) + (i < 0 ? SIDE_RANK.length : i); };
+  return c.sides.slice().sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1)).map((f) => { try { return fs.readFileSync(path.join(c.sideDir, f), 'utf8'); } catch (e) { return ''; } }).filter(Boolean);
 }
 function rowBase(T, c) {
   const sc = c.scene || {}, rec = c.rec || {};
@@ -241,7 +249,8 @@ function candidates(repos) {
         let rec; try { rec = readJson(path.join(dir, f)); } catch (e) { return; }
         let rel = 'records/' + d.name + '/' + f;
         const sub = path.join(dir, 'casual' + n + '-submitted.txt');
-        out.push({ repo: r.name, shard: r.shard, folder: d.name, n, rel, rec, submitted: fs.existsSync(sub) ? sub : null, repl, dir: r.dir });
+        const sides = names.filter((x) => x.startsWith('casual' + n + '-') && /\.txt$/.test(x) && !/blocked|bold/.test(x));   /* 막힌 시도 글은 빼고(attempt — 고쳐 그린 컷의 첫 장면 글은 맨 뒤 차례로 둔다) */
+        out.push({ repo: r.name, shard: r.shard, folder: d.name, n, rel, rec, submitted: fs.existsSync(sub) ? sub : null, repl, dir: r.dir, sides, sideDir: dir, refill: /-refill-ui\.json$/.test(f) });
       });
     });
   });
@@ -253,12 +262,12 @@ function build(o) {
   candidates(o.repos).forEach((c) => {
     let s = sceneOf(T, c.rec, c.folder);
     const rk = s.card && c.repl[s.card + '|' + c.n];
-    if (rk) { try { c.rec = readJson(path.join(c.dir, rk)); c.rel = rk; s = sceneOf(T, c.rec, c.folder); c.submitted = null; } catch (e) { /* 그대로 */ } }
+    if (rk) { try { c.rec = readJson(path.join(c.dir, rk)); c.rel = rk; s = sceneOf(T, c.rec, c.folder); c.submitted = null; c.sides = null; } catch (e) { /* 그대로 */ } }
     if (!s.card || !s.scene) { skipped.noscene++; return; }
     const style = reg ? styleOf(reg, s.card, s.style, c.n, c.folder) : s.style;
     const key = s.card + '|' + style + '|' + c.n, R = reg ? reg[key] : null;
     if (reg && !R) { skipped.unregistered++; return; }
-    const cand = { card: s.card, style, n: c.n, scene: s.scene, rec: c.rec, submitted: c.submitted, path: c.repo + '/' + c.rel,
+    const cand = { card: s.card, style, n: c.n, scene: s.scene, rec: c.rec, submitted: c.submitted, sides: c.sides, sideDir: c.sideDir, refill: c.refill, path: c.repo + '/' + c.rel,
       date: (R && R.added) || dateOf(c.folder), fdate: dateOf(c.folder), shard: c.shard, folder: c.folder, home: R ? R.shard === c.shard : true, exact: style === s.style };
     const old = best[key];
     const better = !old || (cand.exact !== old.exact ? cand.exact : cand.home !== old.home ? cand.home : cand.fdate !== old.fdate ? cand.fdate > old.fdate : cand.shard !== old.shard ? cand.shard > old.shard : cand.folder > old.folder);
