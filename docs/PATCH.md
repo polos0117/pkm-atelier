@@ -13,6 +13,7 @@
 
 ## 2026-12-03 · claude · 기질 공유 사본 맞춤 — 사건 글 끊김 고침(도시 판)
 - tools/temper-table.py · data/temper.json — 도시 공방이 고친 공유 사본을 그대로 받음: 기질 말 빼기(STRIP)가 「biting back a smile」 · 「into a … smile」 꼴에서 사건 글을 끊던 것 바로잡음. lib/temper.js 는 같음
+
 ## 2026-12-03 · claude · 기질 엔진 — 반응 표 · 분배기 · 일상 · 세계컷 줄
 - data/temper.json · lib/temper.js · tools/temper-table.py(표를 짓는 도구) — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」: 기질 낱말(base 12 · second 15)과 반응 248행(camera 30 · stranger 24 · familiar 27 · 사건 다섯 갈래 60 + 둘째 8 · 두루 24 · 세계컷 36 · 기분 반전 12 · 덧손 27), 고르기(base 0.7 · camera 반반 · 남들 앞 · 만남 · 실수 base +0.2 · familiar · 그 캐릭터 사건 둘째 +0.3 · 열두에 하나쯤 기분 반전 · 씨앗 · 묶음 안 되풀이 없음). pkm · sam · element · city 네 공방 같은 사본
 - tools/casual-plan.cjs — 계획 끝에 컷마다 temper · reaction(행 id · ko · en · lead · gap), 반응의 표정을 expr 로(장부 check 그대로). 보여 주기에 「기질」 줄
