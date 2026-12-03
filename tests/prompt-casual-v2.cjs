@@ -206,10 +206,10 @@ assert(/Activity: /.test(v1) && !/POSTURE: /.test(v1) && v1.includes(T.handsCasu
   assert(!/Outfit colours:/.test(L.buildSingle(Object.assign({}, base, { ...sc0, ofree: true, ocolor: 'red', shade: 'cherry' }))), '옷 자유 — 옷 색 줄 없음');
 }
 assert(xf > 100, '자유 장면 ' + xf);
-/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 배경 아이들 · 덮인 옷 줄이 실린다 */
+/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 빈 놀이터(2026-12-03 — 전엔 배경 아이들) · 덮인 옷 줄이 실린다 */
 for (const era of ['now', 'release']) {
   const txt = L.buildSingle(Object.assign({}, base, { era, place: 'playground', ofam: 'everyday', situ: 'wet', axes: { skin_exposure: 'bold' }, posture: 'swing_sit', frame: 'full_body' }));
-  assert(/children may appear only as small, soft-focus background figures/.test(txt) && /fully non-revealing/.test(txt), era + ' 놀이터 아이들 · 덮인 옷 줄');
+  assert(/the playground is empty around her; no children or other people anywhere/.test(txt) && /fully non-revealing/.test(txt), era + ' 놀이터 빈 곳(2026-12-03 — 배경 아이들 없음) · 덮인 옷 줄');
   assert(!/most revealing|natural cleavage|more scene-appropriate shoulder|skin clearly showing|Situation: right now/i.test(txt), era + ' 놀이터 노출 글\n' + txt);
 }
 

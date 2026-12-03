@@ -307,7 +307,7 @@ assert(new Set(gcUsed.map(x => x.game)).size >= 3, '여덟 명이 여러 게임 
   assert(/상황 노출 컷이 0장/.test(one(noGc)), '게임 코스프레가 없으면 옛 구성 — 상황 노출이 있어야');
   /* 2026-12-01 — 수위 낮춤 캐릭터: 노출 재단 · 상황 노출 · 드러내기를 건다, 어른 캐릭터 코스프레 컷의 상황 노출은 통과, 수영복 버전은 물가에서만 */
   const MOD = ANIME.games.flatMap(w => w.characters.map(c => ({ game: w.key, character: c.name, modest: c.modest }))).find(c => c.modest);
-  const modestAt = (cut, extra) => mod(x => Object.assign(x, { cosplay: { game: MOD.game, character: MOD.character, cut, round: 1, source: 'anime' }, item: G.itemOf(BOTH, { game: MOD.game, character: MOD.character, cut }), expose: [] }, extra || {}));
+  const modestAt = (cut, extra) => mod(x => Object.assign(x, { cosplay: { game: MOD.game, character: MOD.character, cut, round: 1, source: 'anime' }, item: G.itemOf(BOTH, { game: MOD.game, character: MOD.character, cut }), expose: [], situ: '' }, extra || {}));   /* 상황 노출도 뺀다 — 고정 씨앗 묶음이 바뀌어(2026-12-03 누운 몸 방향 규칙) 코스프레 컷에 상황이 붙었다 */
   assert(/덮는 재단\(modest_ok\)만/.test(one(modestAt('bikini'))), '수위 낮춤 + 노출 재단을 건다');
   assert(!/수위 낮춤|재단 .* 와 다르다/.test(one(modestAt('faithful'))) && G.itemOf(BOTH, { game: MOD.game, character: MOD.character, cut: 'faithful' }) === 'gc_modest_faithful', '수위 낮춤 + 원작 그대로(gc_modest_faithful)는 통과 ' + one(modestAt('faithful')));
   assert(/상황 노출 · 드러내기/.test(one(modestAt('faithful', { expose: ['deep V neckline', 'open back'] }))), '수위 낮춤 + 드러내기를 건다');
