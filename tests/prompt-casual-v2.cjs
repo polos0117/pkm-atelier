@@ -228,7 +228,7 @@ let tmN = 0;
   assert(TB.hands.v.concat(TB.hands.idle).every(h => tree2.hands.some(x => x.key === h)), '손 열쇠');
   assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(tree2.places).some(l => l.includes(k))), '장소 종류 열쇠');
   TB.strip.forEach(x => new RegExp(x, 'gi'));
-  const ids = new Set(), TAGS = ['stand', 'sit', 'lie', 'float', 'upright', 'rest', 'surface', 'lean', 'close', 'profile', 'back', 'both', 'v', 'event', 'busy', 'mouth', 'quiet', 'perp', 'person', 'crowd', 'work', 'hold'];
+  const ids = new Set(), TAGS = ['stand', 'sit', 'lie', 'float', 'upright', 'rest', 'surface', 'lean', 'close', 'profile', 'back', 'both', 'v', 'event', 'busy', 'mouth', 'quiet', 'perp', 'person', 'crowd', 'work', 'hold', 'face_hand'];
   assert(TB.rate && TB.rate.casual === 0.7 && !Object.keys(TB.rate.by_situation || {}).length, '반응 몫 0.7 · 자리마다 따로 없음(사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」)');
   for (const k of ['strip', 'strip_scene', 'strip_gaze']) TB[k].forEach(x => new RegExp(x, 'gi')); new RegExp(TB.strip_gaze_when); TB.event_rules.forEach(x => new RegExp(x.rx));
   for (const r of TB.rows) {
