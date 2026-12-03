@@ -49,7 +49,12 @@ async function call(url, body) {
 function shrinkRef(ref, out, w) {
   if (!w) return ref;
   const h = Math.round(w * 1.5), dst = path.join(out, '.ref-' + w + '-' + sha(ref).slice(0, 10) + '.png');
-  if (!fs.existsSync(dst)) py(`import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').resize((int(sys.argv[3]),int(sys.argv[4])),Image.LANCZOS).save(sys.argv[2])`, [ref, dst, String(w), String(h)]);
+  /* 여러 장을 한꺼번에 그리면(같은 첨부) 같은 이름에 동시에 써서 반쯤 쓴 파일을 보냈다(2026-12-03 기질 시험) — 저마다 따로 된 임시 이름에 다 쓴 뒤 옮긴다(rename 은 한 번에) */
+  if (!fs.existsSync(dst)) {
+    const tmp = dst + '.' + process.pid + '-' + crypto.randomBytes(4).toString('hex') + '.tmp';
+    py(`import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').resize((int(sys.argv[3]),int(sys.argv[4])),Image.LANCZOS).save(sys.argv[2], 'PNG')`, [ref, tmp, String(w), String(h)]);
+    fs.renameSync(tmp, dst);
+  }
   return dst;
 }
 

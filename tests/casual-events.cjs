@@ -388,7 +388,7 @@ let tmEv = 0, tmPlain = 0;
     assert(!/^GAZE: /m.test(p) && !/^EXPRESSION: /m.test(p), w + ' 시선 · 표정 줄은 반응이 대신');
     if (x.event) {
       const r = row(x.event);
-      assert(p.includes('EVENT — the picture is about this instant, caught mid-way: ' + TM.stripEvent(r.en) + '.') && /^ACTION: she is caught/m.test(p) && !BODY.test(p), w + ' 사건 줄 · 몸 줄 없음');
+      assert(p.includes('EVENT — the picture is about this instant, caught mid-way: ' + TM.stripEvent(r.en, TM.compose(x.reaction.id)) + '.') && /^ACTION: she is caught/m.test(p) && !p.includes('Her face shows what the event makes her feel') && !BODY.test(p), w + ' 사건 줄 · 몸 줄 없음 · ACTION 의 사건 표정 말은 반응이 대신(2판)');
       assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), w + ' 사건 반응은 몸만 — ' + rx[0]);
       assert(p.indexOf('REACTION: ') > p.indexOf('ACTION: she is caught'), w + ' 반응은 ACTION 뒤(사건 시선 자리)');
       tmEv++;
