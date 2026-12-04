@@ -281,7 +281,7 @@ const SEC=10, CF=S.CORE_FRAME;
   assert(r2&&g.shades.some(x=>x.key===r2.key),'2안 머리색이 있어도 옷 색 하나');
 }
 /* 기질(2026-12-03, lib/temper.js · data/temper.json — 네 공방 같은 사본) — 세계컷(새 인물)은 그 캐릭터 base 의 world.empty 행이 기본 자세 줄을 대신하고
-   「chin neither raised nor tucked」 를 뺀다. 구도 · 옷 · 색 줄은 그대로, 이어가기 · 개방(첨부)은 그대로, 기질이 없으면 글자 하나 안 바뀐다 */
+   「chin neither raised nor tucked」 를 뺐다(2026-12-04부터 턱 줄 · 몸 자세는 기질 전 그대로, 기질은 쥐는 법 · 엷은 표정만). 구도 · 옷 · 색 줄은 그대로, 이어가기 · 개방(첨부)은 그대로, 기질이 없으면 글자 하나 안 바뀐다 */
 let tmW=0;
 {
  vm.runInContext(fs.readFileSync('lib/temper.js','utf8'),ctx);
@@ -294,14 +294,14 @@ let tmW=0;
  for(const [i,n] of names.entries()){
   const base=TB.rows.filter(r=>r.sit==='world.empty')[i*3%12].trait;
   TM.use({cast:{[n]:{base,second:'tidy'}}});
-  const r=TM.worldFor(n,'empty'), pose=TM.worldPose(r,'empty',false), Pose=pose.charAt(0).toUpperCase()+pose.slice(1);
+  const r=TM.worldFor(n,'empty'), pose=TM.worldPose(r,'empty',false,null,false,STANCE.split(';')[0].replace(/^Default stance is\s*/,'')), Pose=pose.charAt(0).toUpperCase()+pose.slice(1);
   assert.deepEqual(TM.worldFor(n,'empty'),r,n+' 세계컷 반응은 캐릭터마다 늘 같다');
   assert.equal(r.row.trait,base,n+' 세계컷은 base');
   const a=buildSec(n), b=build(n), w=n+' 세계컷 기질';
-  assert(!a.includes(CHIN)&&!b.includes(CHIN)&&!a.includes(STANCE)&&a.includes(Pose),w+' 턱 · 기본 자세 줄 대신\n'+a);
+  assert(a.includes(CHIN)&&b.includes(CHIN)&&!a.includes(STANCE)&&a.includes(Pose)&&Pose.startsWith('A standing, card-ready pose, '),w+' 턱 줄은 그대로 · 기본 자세 줄에 쥐는 법 · 표정(2026-12-04)\n'+a);
   assert(pose.includes(r.row.grip)&&!/\{held\}/.test(a),w+' 쥐는 법');
   assert(!a.includes(T.handsDefault)&&!b.includes(T.handsDefault),w+' 기본 손 줄은 반응이 대신');
-  assert.equal(a,before[n][0].replace(CHIN,'').replace(STANCE,Pose).replace(' '+T.handsDefault,'').replace(T.handsDefault,''),w+' 나머지는 글자 그대로');
+  assert.equal(a,before[n][0].replace(STANCE,Pose).replace(' '+T.handsDefault,'').replace(T.handsDefault,''),w+' 나머지는 글자 그대로');
   assert(words(a)<=words(before[n][0])+30,w+' 낱말 '+words(a)+' / '+words(before[n][0]));
   assert.equal(buildSec(n,{identityMode:'reference'}),before[n][2],w+' — 이어가기(첨부)는 그대로');
   TM.use({cast:{'없는카드':{base,second:'tidy'}}});
