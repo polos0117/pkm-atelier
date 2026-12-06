@@ -97,26 +97,43 @@ assert(!build(input('꼬부기', { params: S.FACE_KEYS.map(k => [k, opts[k][0]])
 }
 
 /* 2-1. 인상(2026-11-09 — 사용자 「pkm쪽 얼굴 느낌을 지금보다 다양화」 → 「인상은 자동으로」) — 나이감 · 분위기 · 눈 색. 전신 카드에서도 보이는 차이
-   - 1025종 모두, 값은 생성기 표(IMPRESSION_AGES · IMPRESSION_VIBES), 한 분위기 12% 상한, 분위기는 열 가지 넘게 쓰인다
-   - 새 인물(경장 ①)에만 HAIR 뒤 IMPRESSION 줄 — 이어가기 · 개방 · 일상 · 끈 경우엔 없다. 눈 색을 직접 고르면 눈 색만 빠진다 */
+   - 1025종 모두, 값은 생성기 표(IMPRESSION_VIBES), 한 분위기 12% 상한, 분위기는 열 가지 넘게 쓰인다
+   - 새 인물(경장 ①)에만 HAIR 뒤 IMPRESSION 줄 — 이어가기 · 개방 · 일상 · 끈 경우엔 없다. 눈 색을 직접 고르면 눈 색만 빠진다
+   - 나이(2026-12-06 「공방마다 나이저장방식도 통일해줘」 → 「19세랑 동안 … 재분배」) — faces[번호].age = FACE_DESIGN.age 열쇠(impression.age 는 없다),
+     19세 · 동안 · 20대 초 · 중 · 후반 = 20 · 20 · 25 · 20 · 15%(차례는 tools/face-design.py --check 가 본다). IMPRESSION 줄 바로 앞 AGE 줄이 표의 글 그대로,
+     나이를 직접 고르면 빠진다 · 옛 값(impression.age early)만 든 설계는 예전처럼 「in her early twenties」 */
 {
   const vc = {};
   for (const c of cards) {
     const m = F[c.no].impression; assert(m, c.name + ' 인상 없음');
-    assert(S.IMPRESSION_AGES[m.age] && S.IMPRESSION_VIBES[m.vibe] && m.eyes, c.name + ' 인상 값 ' + JSON.stringify(m));
+    assert(S.IMPRESSION_VIBES[m.vibe] && m.eyes && !('age' in m), c.name + ' 인상 값 ' + JSON.stringify(m));
+    assert(S.FACE_DESIGN.age[F[c.no].age] && S.FACE_AGE_KO[F[c.no].age], c.name + ' 나이 ' + F[c.no].age);
     vc[m.vibe] = (vc[m.vibe] || 0) + 1;
+  }
+  const AGES = [['nineteen', .20], ['baby_faced', .20], ['early_20s', .25], ['mid_20s', .20], ['late_20s', .15]];
+  let cum = 0, prev = 0;
+  for (const [k, share] of AGES) {
+    cum += share; const want = Math.round(cards.length * cum) - prev; prev += want;
+    assert.equal(cards.filter(c => F[c.no].age === k).length, want, '나이 ' + k + ' 몫');
   }
   assert(Object.values(vc).every(n => n <= Math.floor(cards.length * 0.12)), '한 분위기 12% 상한 ' + JSON.stringify(vc));
   assert((vc.fierce || 0) <= Math.floor(cards.length * 0.04), '사나움 4% 상한(2026-11-09 「사나움을 많이 줄여줘」) ' + vc.fierce);
   assert(Object.keys(vc).length >= 10, '분위기가 고루 쓰인다 ' + Object.keys(vc).length);
   const sqm = F[card('꼬부기').no].impression, v = S.IMPRESSION_VIBES[sqm.vibe];
   const ib = t => t.split('\n\n').find(x => x.startsWith('IMPRESSION ('));
-  assert(ib(sq) && ib(sq).includes(v[1]) && ib(sq).includes(S.IMPRESSION_AGES[sqm.age][1]) && ib(sq).includes(sqm.eyes + ' eyes') && ib(sq).includes(v[3]), '새 인물에 IMPRESSION 줄: ' + ib(sq));
+  assert(ib(sq) && ib(sq).includes(v[1]) && ib(sq).includes(sqm.eyes + ' eyes') && ib(sq).includes(v[3]) && !/ in her /.test(ib(sq)), '새 인물에 IMPRESSION 줄: ' + ib(sq));
   assert(/^IMPRESSION \(reads even at card size\): an? /.test(ib(sq)), '관사');
   const paras = sq.split('\n\n'), fi = paras.findIndex(x => x.startsWith('FACE (')), ii = paras.findIndex(x => x.startsWith('IMPRESSION ('));
-  assert(ii > fi && ii <= fi + 2, 'IMPRESSION 은 FACE · HAIR 바로 뒤');
-  for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 'heavy' }], ['개방', { form: 'overdrive', baseForm: 'light' }], ['끔', { faceDesignOn: false }], ['자료 없음', { faceDesign: null }]])
-    assert(!build(input('꼬부기', extra)).includes('IMPRESSION ('), why + '에 IMPRESSION 줄이 실렸다');
+  assert(ii > fi && ii <= fi + 3, 'IMPRESSION 은 FACE · HAIR · AGE 바로 뒤');
+  assert.equal(paras[ii - 1], S.FACE_DESIGN.age[F[card('꼬부기').no].age], 'AGE 줄은 IMPRESSION 바로 앞, 표의 글 그대로');
+  assert(!build(input('꼬부기', { params: [['apparent age', '30s']] })).split('\n\n').some(x => x.startsWith('AGE: ')), '나이를 고르면 AGE 줄이 빠진다');
+  const oldFd = { ...input('꼬부기', {}).faceDesign }; oldFd.impression = { ...oldFd.impression, age: 'early' }; delete oldFd.age;
+  const oldT = build(input('꼬부기', { faceDesign: oldFd }));
+  assert(ib(oldT).includes(' woman in her early twenties') && !oldT.split('\n\n').some(x => x.startsWith('AGE: ')), '옛 값 설계는 예전 글: ' + ib(oldT));
+  for (const [why, extra] of [['이어가기', { identityMode: 'reference', form: 'heavy' }], ['개방', { form: 'overdrive', baseForm: 'light' }], ['끔', { faceDesignOn: false }], ['자료 없음', { faceDesign: null }]]) {
+    const t = build(input('꼬부기', extra));
+    assert(!t.includes('IMPRESSION (') && !t.split('\n\n').some(x => /^AGE: (?!the same)/.test(x)), why + '에 IMPRESSION · AGE 줄이 실렸다');
+  }
   for (const sc of [CASUAL, CASUAL2]) assert(!L.buildSingle(input('꼬부기', { ...sc, outputMode: 'casual', identityMode: 'reference' })).includes('IMPRESSION ('), '일상에 IMPRESSION 줄');
   const eyeMine = build(input('꼬부기', { params: [['eye color', 'gold']] }));
   assert(ib(eyeMine) && !ib(eyeMine).includes(sqm.eyes + ' eyes') && ib(eyeMine).includes(v[2]), '눈 색을 고르면 눈 색만 빠진다');

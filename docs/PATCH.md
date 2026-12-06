@@ -12,6 +12,18 @@
 
 
 
+## 2026-12-06 · claude · 나이 저장 통일(FACE_DESIGN.age) · 19세 · 동안 넣어 재분배
+- 사용자 「공방마다 나이저장방식도 통일해줘. 삼국,원소,도시 쪽에 맞추면 돼.」 · 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」
+- data/face-design.json — 나이를 impression.age(early 529 · mid 496)에서 faces[번호].age(FACE_DESIGN.age 열쇠)로 옮겼다. 그림 있는 종까지 1,025종 모두 nineteen 205 · baby_faced 205 · early_20s 256 · mid_20s 205 · late_20s 154(20 · 20 · 25 · 20 · 15%). 2안(alt)은 나이 칸이 없어 1안 나이를 쓴다. note 도 새 설명으로
+- tools/face-design.py — age 명령(어린 차례: 옛 early < mid → 진화 단계 처음 < 가운데 < 홀로 < 마지막 → 번호 해시, 분위수대로 — 다시 돌리면 바뀌는 것 0). build · impression 도 같은 design_age 를 써서 되돌아가지 않는다. --check 가 옛 impression.age · 없는 열쇠 · 배분과 다른 값을 건다. 문서 인상 칸은 FACE_AGE_KO 한글, DATA_NOTE · 「인상」 절 고침
+- lib/prompt-spec.js — FACE_DESIGN.age(일곱 열쇠, 글 = core v15 — 블록이 이 표가 있어야 덮는다) · FACE_AGE_KO 새 칸, PROMPT_LINES.impression 의 나이 자리는 옛 값 설계만(「 in her early twenties」). IMPRESSION_AGES 는 옛 값 읽기용으로 남김
+- lib/prompt-anthro.js — ageLine: 새 인물 ①에 IMPRESSION 줄 바로 앞 AGE 줄(표 글 그대로, 칸 꼴 2칸 「Age:」). 나이(apparent age)를 직접 고르면 빠진다. IMPRESSION 줄은 분위기 · 피부 · 눈빛 · 눈색 · 아이라인 그대로
+- lib/prompt-state.js — designOf 가 alt.age 도 덮는다(지금은 없음)
+- tools/guard-check.cjs — FACE_DESIGN · FACE_AGE_KO 를 지키는 칸에
+- tests/face-design.cjs · tests/prompt-sections.cjs — 나이 칸 · 몫 · AGE 줄 자리 · 직접 고르면 빠짐 · 옛 값 설계 글, 칸 대조표에 AGE → Age
+- docs/CHARACTER_FACE_DESIGNS.md(render) · IMAGE_RULES.md — 나이 설명. 옛 그림 기록의 지시문은 그대로
+- prompt.html — ?v=age1(prompt-spec · prompt-anthro · prompt-state)
+
 ## 2026-12-06 · claude · core v15 — 나이 baby_faced(동안)
 - 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘. 다른 공방도 마찬가지야」
 - lib/prompt-spec.js — style-atelier core v15 블록(나이 baby_faced), prompt.html ?v=core15

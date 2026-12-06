@@ -3,7 +3,8 @@
 
     python3 tools/face-design.py build [--seed-doc <옛 설계표.md>]   # 고르고 겹침을 풀어 json 을 쓴다
     python3 tools/face-design.py render                             # json → 설계표 문서
-    python3 tools/face-design.py impression                         # 인상(나이감 · 분위기 · 눈 색)만 고쳐 쓴다(2026-11-09)
+    python3 tools/face-design.py impression                         # 인상(분위기 · 눈 색 — 나이도 같이)만 고쳐 쓴다(2026-11-09)
+    python3 tools/face-design.py age                                # 나이(FACE_DESIGN.age 열쇠)만 다시 나눈다 — 19세 20 · 동안 20 · 20대 초 25 · 중 20 · 후 15%(2026-12-06), 다시 돌리면 바뀌는 것 0
     python3 tools/face-design.py relong                             # 긴 얼굴 특징을 셋 이상 겹친 종만 얼굴 값을 다시 고른다(2026-11-09)
     python3 tools/face-design.py spread                             # 체형 · 피부(그림 없는 진화 가족) · 앞머리 나누기(2026-11-16)
     python3 tools/face-design.py reface                             # 외형 문구 늘리기(2026-11-29, core v9 의 pkm 판) — 그림 없는 종만 비슷한 옛 값을 새 값으로 · 광대 · 눈매 디테일
@@ -957,7 +958,7 @@ def parting(names=None, redo=False):
     print(f'[가르마] 1안 {made[1]} · 2안 {made[2]} · 그대로 {kept} · 쓴 수 ' + ' · '.join(f'{p} {sum(n for (b, q), n in cnt.items() if q == p)}' for p in PARTS))
 
 
-DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {age, vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_AGES · IMPRESSION_VIBES. hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt).'
+DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt).'
 
 
 def hair_rules():
@@ -1430,6 +1431,7 @@ def build(seed_doc=None):
         if f['hair_locked']: f['hair_record'] = r['record']
         if r['adjusted']: f['adjusted'] = (f['adjusted'] + ' ' if f['adjusted'] else '') + HAIR_ADJ + r['adjusted']
     for no, m in design_impression(cards, imp_spec()).items(): faces[no]['impression'] = m   # 인상(2026-11-09)
+    for no, k in design_age(cards).items(): faces[no]['age'] = k   # 나이(2026-12-06 — FACE_DESIGN.age 열쇠)
     pcnt = {}   # 그림 없는 종에 가르마가 빠졌으면(머리가 새로 바뀌었으면) parting 과 같은 해시로 채운다
     for f in faces.values():
         if f['hair'].get(PART): part_count(pcnt, f['hair'], f['hair'][PART])
@@ -1588,12 +1590,65 @@ IMP_CAP_VIBE = {'fierce': 0.04}   # 사나움은 4% 까지(2026-11-09 사용자 
 
 def imp_spec():
     out = subprocess.run(['node', '-e', "global.window={};require('./lib/prompt-spec.js');const S=window.AtelierSpec;"
-                          "process.stdout.write(JSON.stringify({ages:S.IMPRESSION_AGES,vibes:S.IMPRESSION_VIBES}))"],
+                          "process.stdout.write(JSON.stringify({ages:S.FACE_AGE_KO,ageText:S.FACE_DESIGN.age,vibes:S.IMPRESSION_VIBES}))"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
     j = json.loads(out)
     assert set(IMP_TYPE) <= {'normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'}
     for t in IMP_TYPE.values(): assert set(t) <= set(j['vibes']), t
+    assert set(k for k, _ in AGE_SHARE) <= set(j['ages']) == set(j['ageText']), j['ages']
     return j
+
+
+# 나이(2026-12-06 사용자 「공방마다 나이저장방식도 통일해줘. 삼국,원소,도시 쪽에 맞추면 돼.」 → 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」).
+# 설계표 faces[번호].age = lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(삼국 · 원소 · 도시 공방 look.face.age 와 같은 열쇠 · 같은 글), 지시문엔 IMPRESSION 줄 앞 AGE 줄.
+# 그림 있는 종까지 모두 다시 나눈다. 차례는 어린 쪽부터 — 옛 나이(early < mid, 2026-11-27 규칙 legacy_age) → 진화 단계(처음 < 가운데 < 홀로 < 마지막) → 번호 해시, 그 차례의 몫(분위수)대로.
+# 옛 나이는 설계표에 남기지 않고 같은 규칙으로 다시 세니 build · impression · age 를 다시 돌려도 같은 값이다. 2안(alt)은 1안 나이를 그대로 쓴다
+AGE_SHARE = [('nineteen', .20), ('baby_faced', .20), ('early_20s', .25), ('mid_20s', .20), ('late_20s', .15)]
+AGE_STAGE = {'basic': 0, 'middle': 1, 'single': 2, 'final': 3}
+
+
+def legacy_age(c, stage):
+    """옛 나이(2026-11-27 ~ 12-06 impression.age) — 진화 전 · 중간은 early, 최종 진화는 mid / 진화 없는 종은 희귀 · 능력치 합 500 이상만 mid"""
+    st = c.get('stats') or []
+    total = sum(st) if len(st) == 6 else 400
+    return {'basic': 'early', 'middle': 'early', 'final': 'mid'}.get(stage) or ('mid' if c.get('rare') or total >= 500 else 'early')
+
+
+def design_age(cards):
+    """종마다 나이 열쇠 — 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 줄 세워 AGE_SHARE 몫대로"""
+    by = {c['name']: c for c in cards}
+    def rank(c):
+        stage = stage_of(c, by)
+        return (0 if legacy_age(c, stage) == 'early' else 1, AGE_STAGE[stage], h01('age|' + str(c['no'])), c['no'])
+    order = sorted(cards, key=rank)
+    n, cum, bounds = len(order), 0.0, []
+    for k, share in AGE_SHARE:
+        cum += share; bounds.append((round(n * cum), k))
+    out, i = {}, 0
+    for j, c in enumerate(order):
+        while j >= bounds[i][0]: i += 1
+        out[str(c['no'])] = bounds[i][1]
+    return out
+
+
+def age_counts(ages):
+    return ' · '.join(f"{k} {sum(1 for v in ages.values() if v == k)}" for k, _ in AGE_SHARE)
+
+
+def age():
+    """나이만 다시 나눈다(2026-12-06) — 옛 impression.age 는 지운다. 다시 돌리면 바뀌는 것 0"""
+    cards, _, _ = load_inputs()
+    data = json.load(open(DATA))
+    ages, changed = design_age(cards), 0
+    for no, k in ages.items():
+        f = data['faces'][no]
+        if f.get('age') != k or 'age' in (f.get('impression') or {}): changed += 1
+        f['age'] = k
+        (f.get('impression') or {}).pop('age', None)
+    data['note'] = DATA_NOTE   # impression.age → age 를 적은 설명
+    with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    print(f'[나이] 바뀐 종 {changed} · ' + age_counts(ages))
 
 
 def stage_of(c, by):
@@ -1609,7 +1664,7 @@ def h01(s):
 
 
 def design_impression(cards, J, prev=None):
-    """종마다 {age, vibe, eyes, cues}. 점수 — 타입(둘째 타입은 반) · 가장 높은 능력치 · 진화 단계 · 희귀 · 도감 글. 한 분위기 4.5% 상한(사나움 4%) — 점수 차가 큰 종부터 자리를 주고, 넘치면 다음 후보"""
+    """종마다 {vibe, eyes, cues}(나이는 design_age). 점수 — 타입(둘째 타입은 반) · 가장 높은 능력치 · 진화 단계 · 희귀 · 도감 글. 한 분위기 4.5% 상한(사나움 4%) — 점수 차가 큰 종부터 자리를 주고, 넘치면 다음 후보"""
     by = {c['name']: c for c in cards}
     vibes = list(J['vibes'])
     caps = {v: int(len(cards) * IMP_CAP_VIBE.get(v, IMP_CAP)) for v in vibes}
@@ -1656,13 +1711,8 @@ def assign_impression(cards, pre, vibes, caps, used, out):
         vibe = next((v for v in order if used[v] < caps[v]), order[0])
         used[vibe] += 1; pick[c['name']] = vibe
     for c, sc, order, cues, stage in pre:
-        vibe = pick[c['name']]
-        st = c.get('stats') or []
-        total = sum(st) if len(st) == 6 else 400
-        # 2026-11-27 사용자 「포켓몬공방은 케릭터들이 좀 귀염귀염 해야되는데, 키크고 성숙한 인상들이 많이 나오는거 같아」 → 「나이 20대 초반 위주」 — 20대 후반을 뺐다.
-        # 진화 전 · 중간은 초반, 최종 진화는 중반 / 진화 없는 종은 희귀 · 능력치 합 500 이상만 중반, 나머지 초반(전엔 basic 초반 · middle 중반 · final 후반, 희귀 · 500 이상 후반)
-        age = {'basic': 'early', 'middle': 'early', 'final': 'mid'}.get(stage) or ('mid' if c.get('rare') or total >= 500 else 'early')
-        out[str(c['no'])] = {'age': age, 'vibe': vibe, 'eyes': imp_eyes(c), 'cues': cues}
+        # 나이는 2026-12-06 부터 impression 밖 faces[번호].age(design_age) — 옛 early · mid 규칙은 legacy_age 가 차례의 첫 기준으로만 쓴다
+        out[str(c['no'])] = {'vibe': pick[c['name']], 'eyes': imp_eyes(c), 'cues': cues}
     return out
 
 
@@ -1675,6 +1725,7 @@ def impression():
         old = data['faces'][no].get('impression') or {}
         if data['faces'][no]['name'] in img and old.get('eyes'): m['eyes'] = old['eyes']   # 그림 있는 종의 눈 색은 그대로(2026-12-02 — 1안 잠금)
         data['faces'][no]['impression'] = m
+    for no, k in design_age(cards).items(): data['faces'][no]['age'] = k   # 나이(2026-12-06)
     with open(DATA, 'w', encoding='utf-8') as fh:   # build 와 같은 꼴
         json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
     cnt = {}
@@ -1688,13 +1739,19 @@ def check_impression(faces, quiet=False):
     for no, f in faces.items():
         m = f.get('impression')
         if not m: bad.append(f"{f['name']} 인상 없음"); continue
-        if m.get('age') not in J['ages']: bad.append(f"{f['name']} 나이 {m.get('age')}")
+        if 'age' in m: bad.append(f"{f['name']} 옛 나이 impression.age {m['age']} — 나이는 faces[번호].age(python3 tools/face-design.py age)")
+        if f.get('age') not in J['ages']: bad.append(f"{f['name']} 나이 {f.get('age')}")
+        if 'age' in (f.get('alt') or {}) and f['alt']['age'] not in J['ages']: bad.append(f"{f['name']} 2안 나이 {f['alt']['age']}")
         if m.get('vibe') not in J['vibes']: bad.append(f"{f['name']} 분위기 {m.get('vibe')}")
         if not m.get('eyes'): bad.append(f"{f['name']} 눈 색 없음")
         cnt[m.get('vibe')] = cnt.get(m.get('vibe'), 0) + 1
     for v, n in cnt.items():
         cap = int(len(faces) * IMP_CAP_VIBE.get(v, IMP_CAP))
         if n > cap: bad.append(f'분위기 {v} {n}종 > {cap}')
+    if len(faces) > 100:   # 나이 배분 = design_age(검사용 작은 사본은 건너뛴다)
+        want = design_age(load_inputs()[0])
+        off = [f['name'] for no, f in faces.items() if want.get(no) and f.get('age') != want[no]]
+        if off: bad.append(f'나이가 배분(design_age)과 다르다 {len(off)}종 — python3 tools/face-design.py age: ' + ', '.join(off[:5]))
     return bad
 
 
@@ -2051,7 +2108,7 @@ def merged(f):
     out['face'] = {**f['face'], **(a.get('face') or {})}
     if a.get('hair'): out['hair'] = dict(a['hair'])
     out['impression'] = {**(f.get('impression') or {}), **(a.get('impression') or {})}
-    for k in ('skin', 'body', 'hair_color', DETAIL_KEY):
+    for k in ('skin', 'body', 'hair_color', DETAIL_KEY, 'age'):
         if a.get(k): out[k] = a[k]
     return out
 
@@ -2684,9 +2741,9 @@ def face_line(f, keys, opts):
     return "FACE (her own structure, not the style's default face): " + '; '.join(p for p in part if p) + '.'
 
 
-def imp_row(m, J):
+def imp_row(m, J, age=''):
     if not m: return '| 인상 | 정하지 않음 |'
-    return f"| 인상 | {J['ages'][m['age']][0]} · {J['vibes'][m['vibe']][0]} · 눈 {m['eyes']} · {J['vibes'][m['vibe']][3]} |"
+    return f"| 인상 | {J['ages'].get(age, '나이 없음')} · {J['vibes'][m['vibe']][0]} · 눈 {m['eyes']} · {J['vibes'][m['vibe']][3]} |"
 
 
 def render():
@@ -2746,9 +2803,9 @@ def render():
         '## 인상',
         '',
         '전신 카드 크기에서는 턱 · 코 같은 구조 차이가 잘 안 보여 얼굴이 닮아 갔다(2026-11-09 사용자 「pkm쪽 얼굴 느낌을 지금보다 다양화」). 그래서 종마다',
-        '나이감(20대 초 · 중 · 후반) · 분위기 스물여섯(눈빛 · 아이라인이 따라온다 — 2026-11-23 섹시 · 도발 · 퇴폐 · 팜파탈 … 열둘 더함) · 눈 색을 고르고, **생성기가 새 인물(경장 ①)에만 HAIR 뒤에 `IMPRESSION:` 줄로 싣는다**.',
+        '나이 · 분위기 스물여섯(눈빛 · 아이라인이 따라온다 — 2026-11-23 섹시 · 도발 · 퇴폐 · 팜파탈 … 열둘 더함) · 눈 색을 고르고, **생성기가 새 인물(경장 ①)에만 HAIR 뒤에 `AGE:` 줄 · `IMPRESSION:` 줄로 싣는다**.',
         '',
-        '- 나이감은 진화 단계 — 처음 초반 · 가운데 중반 · 마지막 후반, 진화 없는 종은 희귀 · 능력치 합 500 이상 후반, 400 이상 중반.',
+        '- 나이(2026-12-06 사용자 「공방마다 나이저장방식도 통일해줘. 삼국,원소,도시 쪽에 맞추면 돼.」 → 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」)는 설계표 `age` 칸 — `lib/prompt-spec.js` `FACE_DESIGN.age` 의 열쇠(삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)이고 그 글이 그대로 `AGE:` 줄이 된다. 그림 있는 종까지 모두, 어린 차례(옛 나이 20대 초반 → 중반 · 진화 단계 처음 → 가운데 → 홀로 → 마지막 · 번호 해시)로 ' + ' · '.join(f"{J['ages'][k]} {round(v * 100)}%" for k, v in AGE_SHARE) + ' 를 나눈다(`python3 tools/face-design.py age` — 다시 돌려도 같다). 2안은 1안 나이를 쓴다. 생성기에서 나이(apparent age)를 직접 고르면 `AGE:` 줄이 빠진다. 그 전(2026-11-09 ~ 12-06)엔 `impression.age`(초반 · 중반)가 IMPRESSION 줄 「woman in her …」 에 실렸다 — 옛 그림 기록의 지시문은 그대로다.',
         '- 분위기는 타입(둘째 타입은 반) · 가장 높은 능력치 · 진화 단계 · 희귀 · 도감 글 낱말에 점수를 주고, 한 분위기는 1,025종의 4.5% 를(2026-11-23 — 분위기가 스물여섯이 되어 12% 에서), 사나움은 4% 를 넘지 않는다(2026-11-09).',
         '- 눈 색은 도감 색에서 두 가지 중 하나. 생성기에서 눈 색을 직접 고르면 그 값이 이긴다(IMPRESSION 줄에서 눈 색만 빠진다).',
         '- 이미 등록된 그림은 그대로다 — 새로 그리는 ① 부터.',
@@ -2823,7 +2880,7 @@ def render():
                     f"| 입 | {ko['lips'][t['lips']]} |",
                     '| 머리 | ' + (' · '.join(f"{H['name'][k]} {H['ko'][k][f['hair'][k]]}" for k in HAIR_ALL if f['hair'].get(k)) or '정하지 않음') +
                     (' (확정 그림으로 잠금)' if f.get('hair_locked') else '') + ' |',
-                    imp_row(f.get('impression'), J),
+                    imp_row(f.get('impression'), J, f.get('age')),
                     '| 체형 · 피부 | ' + (' · '.join(x for x in ['체형 ' + f['body'] if f.get('body') else '', '피부 ' + f['skin'] if f.get('skin') else ''] if x) or '정하지 않음(그림 있는 가족 · CARD_BODY)') + ' |']
             if f.get(DETAIL_KEY): out += [f"| 의상 디테일 | {dko(f[DETAIL_KEY])} |"]
             out += ['']
@@ -2846,7 +2903,7 @@ def render():
                         f"| 눈 | {ko['eye shape'][t2['eye shape']]} · 크기 {ko['eye size'][t2['eye size']]} · {ko['eye tilt'][t2['eye tilt']]} · {ko['eye spacing'][t2['eye spacing']]}" + (f" · {ko['eye detail'][t2['eye detail']]}" if t2.get('eye detail') else '') + " |",
                         f"| 눈썹 · 코 · 입 | {ko['eyebrows'][t2['eyebrows']]} · {ko['nose character'][t2['nose character']]} · {ko['lips'][t2['lips']]} |",
                         '| 머리 | ' + ' · '.join(f"{H['name'][k]} {H['ko'][k][m['hair'][k]]}" for k in HAIR_ALL if m['hair'].get(k)) + f" · 머리색 {m['hair_color']} |",
-                        imp_row(m.get('impression'), J),
+                        imp_row(m.get('impression'), J, m.get('age')),
                         f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |"] + ([f"| 의상 디테일 | {dko(m[DETAIL_KEY])} |"] if m.get(DETAIL_KEY) else []) + ['',
                         '```text', face_line(m, keys, opts), '```', '', '```text', hair_line(m['hair'], H['limits'], H['bold']), '```', '',
                         '```text', HAIR_COLOR.format(color=m['hair_color']), '```', ''] + (['```text', DET_LINE_EN(m[DETAIL_KEY]), '```', ''] if m.get(DETAIL_KEY) else [])
@@ -2857,7 +2914,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'v11', 'eyes'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'age', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'v11', 'eyes'])
     ap.add_argument('--repos')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('rest', nargs='*')
@@ -2872,6 +2929,7 @@ if __name__ == '__main__':
     if a.cmd == 'build': build(a.seed_doc)
     elif a.cmd == 'render': render()
     elif a.cmd == 'impression': impression()
+    elif a.cmd == 'age': age()
     elif a.cmd == 'relong': relong()
     elif a.cmd == 'spread': spread()
     elif a.cmd == 'reface': reface()

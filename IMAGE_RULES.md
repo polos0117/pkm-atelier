@@ -721,6 +721,7 @@ cargo 가 있으면 `cd rust && cargo run --release -p casual-look -- check …`
   같은 자료의 인상(나이감 · 분위기 · 눈 색, 2026-11-09 — 사용자 「pkm쪽 얼굴 느낌을 지금보다 다양화」 → 「인상은 자동으로」)도 HAIR 뒤 `IMPRESSION (...)` 줄로 새 인물에만 실린다 —
   전신 카드 크기에서는 턱 · 코 같은 구조보다 나이감 · 눈빛 · 아이라인이 먼저 보여서다. 눈 색을 직접 고르면 눈 색만 빠진다. 같은 날 기준 화풍(`anime_25d_gloss`) 문장의
   얼굴 묘사(큰 눈 · 작은 코와 입 · 좁은 턱)를 「자기 FACE 줄대로」로 바꿨다 — 그 말이 모든 종의 FACE 줄을 이겨 얼굴이 하나로 모였다.
+  나이는 2026-12-06 부터 설계표 `age` 칸(`FACE_DESIGN.age` 열쇠 — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)이고 IMPRESSION 줄 바로 앞 `AGE:` 줄(칸 꼴 「Age:」)로 실린다 — 19세 · 동안 · 20대 초 · 중 · 후반을 20 · 20 · 25 · 20 · 15% 로(`tools/face-design.py age`), 나이를 직접 고르면 빠진다. 옛 그림 기록의 지시문(「woman in her early twenties」)은 그대로 둔다.
   설계표 문장을 손으로 덧붙이지 않는다. 실제 제출한 최종 프롬프트는 그대로 기록한다.
 - 설계를 고칠 때는 `data/face-design.json` 을 고치고 `python3 tools/face-design.py build` → `render` 를 돌린다(인상만 다시 고르려면 `impression` → `render`).
   build 가 같은 계열 셋 이상·전체 둘 이상 다름(윤곽·눈·눈썹·코·입 다섯 묶음)을 지키고, 겹치면 원작 단서의

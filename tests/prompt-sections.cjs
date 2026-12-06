@@ -20,7 +20,7 @@ const MAP = [
   [/^INPUT: /, 0, 'Input: '], [/^SOURCE: /, 0, 'Source: '], [/^SUBJECT: /, 0, 'Subject: '],
   [/^STYLE: /, 1, ''],
   [/^FACE \(her own structure, not the style's default face\): /, 2, "Face — her own structure, not the style's default face: "],
-  [/^HAIR: /, 2, 'Hair: '], [/^HAIR COLOR: /, 2, 'Hair color: '], [/^IMPRESSION (?=\()/, 2, 'Impression '], [/^IDENTITY (?=\()/, 2, 'Identity '],
+  [/^HAIR: /, 2, 'Hair: '], [/^HAIR COLOR: /, 2, 'Hair color: '], [/^AGE: /, 2, 'Age: '] /* 설계표 나이(2026-12-06) */, [/^IMPRESSION (?=\()/, 2, 'Impression '], [/^IDENTITY (?=\()/, 2, 'Identity '],
   [/^ANATOMY: /, 2, 'Proportions: '], [/^BODY: /, 2, 'Body: '], [/^HANDS: /, 2, 'Hands: '],
   [/^FORM — (?:LIGHT|HEAVY|MOBILITY): /, 3, 'Costume: '], [/^FORM NOTE: /, 3, 'Form note: '], [/^ARMOR: /, 3, 'Armor: '], [/^MECHA SILHOUETTE: /, 3, 'Silhouette: '], [/^MECHA DETAILS: /, 3, 'Costume details: '],   /* 의상 디테일(2026-11-29) */
   [/^PALETTE: /, 3, 'Colours: '], [/^WEAR: /, 3, 'Wear: '], [/^WEAR (?=\(user choice\): )/, 3, 'Wear '], [/^HEAD: /, 3, 'Head: '], [/^MOTIFS (?=to keep: )/, 3, 'Motifs '], [/^EXPOSURE: /, 3, 'Exposure: '],
