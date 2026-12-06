@@ -9,8 +9,11 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), cp = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..'), TOOL = path.join(ROOT, 'tools/prompt-pack.cjs');
 global.window = global;
-for (const f of ['prompt-spec', 'casual-tree', 'prompt-anthro', 'prompt-lifestyle', 'game-cosplay', 'casual-plan', 'prompt-state']) require('../lib/' + f + '.js');
+/* temper(2026-12-03 기질)는 도구(tools/prompt-pack.cjs) · 화면(prompt.html)이 싣는 그대로 싣는다 — 빼면 세계컷 기본 자세 · 손 줄을 기질 없이 지어 도구가 쓴 글과 어긋난다 */
+for (const f of ['prompt-spec', 'casual-tree', 'temper', 'prompt-anthro','prompt-lifestyle', 'game-cosplay', 'casual-plan', 'prompt-state']) require('../lib/' + f + '.js');
 const S = window.AtelierSpec, CT = window.AtelierCasualTree, P = window.AtelierPrompt, L = window.AtelierLifestyle, CP = window.AtelierCasualPlan, ST = window.AtelierPromptState;
+/* 세계컷 기질 쥐는 법 떼기 — 우리 타입 효과 줄 「One open hand, <grip>, …」 → 표 글 그대로(GPT 칸 채우기 목록 · 검사기는 표 글을 본다) */
+const ungrip = (text, name) => { const r = window.AtelierTemper.worldFor(name, 'empty'); return r && r.grip ? String(text).replace(', ' + r.grip + ',', '') : text; };
 const run = (...a) => cp.spawnSync(process.execPath, [TOOL, ...a], { encoding: 'utf8' });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'prompt-pack-'));
 /* 2026-11-29 다시 그리기 — 1,025종 모두 2안이 생겼다. 「2안이 없는 종」 길(세계컷 네 장 — 새 판에 그린 종)은 피카츄의 2안을 뺀 설계표 사본으로 본다(저장소 자료는 그대로) */
@@ -230,9 +233,12 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     r = run('build', '--dir', d7); assert.equal(r.status, 0, r.stderr);
     const lt = fs.readFileSync(path.join(d7, 'light-prompt.txt'), 'utf8'), lu = JSON.parse(fs.readFileSync(path.join(d7, 'light-ui.json'), 'utf8'));
     const want = window.AtelierConceptMecha.lines(CMT, ['electric'], m);
-    /* 칸 꼴(2026-11-11) — MECHA SILHOUETTE 는 3칸 「Silhouette:」, TYPE EFFECTS 는 4칸 「Type effects:」. 글은 lines 그대로 */
+    /* 칸 꼴(2026-11-11) — MECHA SILHOUETTE 는 3칸 「Silhouette:」, TYPE EFFECTS 는 4칸 「Type effects:」. 글은 lines 그대로
+       — 기질(2026-12-03 · 12-04 worldTemper)이 있는 종은 타입 효과의 「One open hand」 뒤에 그 종 세계컷 행의 쥐는 법(grip)이 붙는다 */
+    const wr = window.AtelierTemper.worldFor('피카츄', 'empty'), gripped = x => wr && wr.grip ? x.replace(/\b([Oo]ne open hand)\b(?!,)/, '$1, ' + wr.grip + ',') : x;
+    assert(wr && wr.grip && gripped(want[1]) !== want[1], '피카츄 세계컷 기질 — 타입 효과 손에 쥐는 법');
     const LT = lt.split('\n\n'), asSec = x => x.replace(/^MECHA SILHOUETTE: /, 'Silhouette: ').replace(/^TYPE EFFECTS: /, 'Type effects: ');
-    assert(want.length === 2 && /^MECHA SILHOUETTE: /.test(want[0]) && /^TYPE EFFECTS: /.test(want[1]) && LT[3].includes('\n' + asSec(want[0]) + '\n') && LT[4].includes('\n' + asSec(want[1])), '① 메카 줄');
+    assert(want.length === 2 && /^MECHA SILHOUETTE: /.test(want[0]) && /^TYPE EFFECTS: /.test(want[1]) && LT[3].includes('\n' + asSec(want[0]) + '\n') && LT[4].includes('\n' + asSec(gripped(want[1]))), '① 메카 줄');
     assert(lt.includes('body type: ' + S.CARD_FIGURE) && lt.includes('without slimming her figure'), '① 체형 줄 · 장갑만 가늘게');
     assert.deepEqual(lu.storage.cards['피카츄'].mecha, m, '저장값에 mecha');
     assert.equal(ST.prompt(P, L, ST.initial(S, CT, CP, lu.storage.cards['피카츄'], tree1, pika, null, { C2, tree2 }).st, pika, appear, faces, tree1, tree2, CMT) + '\n', lt, '저장값 → 같은 지시문');
@@ -247,7 +253,9 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     assert(lfHead.startsWith('Design brief — fill-in design for Pikachu (피카츄), electric type') && !/Design B|Design A/.test(lf), '① 임의 설계 — 칸 채우기 머리(A · B 안 글 없음)');
     assert(pkList.length && pkList.every(t => lfHead.includes(t)) && (!pkOurs || !lfHead.includes(pkOurs.en.replace(/\.$/, ''))), '① 임의 설계 — 실루엣 목록은 그 타입 추천에서 우리 것 빼고');
     assert(/^Hair: \[HAIRSTYLE: …\]\.$/m.test(lfTpl) && /\[ARMOR SILHOUETTE: …\]/.test(lfTpl) && /^Design idea: …$/m.test(lfTpl) && /^Setting detail: …$/m.test(lfTpl) && /^Type effects: \[TYPE EFFECTS: …\]$/m.test(lfTpl), '① 임의 설계 — 칸 다섯');
-    const pkFx = (lt.match(/^Type effects: (.*)$/m) || [])[1] || '';
+    /* 우리 효과 글은 표 그대로에 기질 쥐는 법이 붙은 것 — 표의 문장과 견줄 땐 쥐는 법을 뗀다(주문 목록은 표 글 그대로) */
+    const pkFx = ungrip((lt.match(/^Type effects: (.*)$/m) || [])[1] || '', '피카츄');
+    assert.equal('Type effects: ' + pkFx, asSec(want[1]), '쥐는 법을 떼면 우리 표 글 그대로');
     assert(pkFx && lfHead.includes('Choose from ours — type effects') && pkFx.split(/(?<=\.) (?=[A-Z])/).every(x => lfHead.includes(x)) && !/Type effects line/.test(lfHead), '① 임의 설계 — 타입 효과는 우리 표의 손 · 몸 · 주변 문장에서(우리 것도 목록에)');
     /* 2026-11-29 세계컷 여섯 장 — 머리색 칸(B7, 그 종의 색 목록) · 얼굴 칸 아홉(B8 광대 · 눈매 디테일) · 체형은 우리 것 빼고(B9). 피카츄는 2안이 없다(위 설계표 사본) */
     const PK = require(TOOL), pkX = PK.freeExtra(PK.data(), pika, null), pkHcols = P.hairColourChoices(pkX.colours, '');
@@ -315,7 +323,7 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
       const det2 = ((u2.match(/^Costume details: (.*)\.$/m) || [])[1] || ''), det1 = ((u1.match(/^Costume details: (.*)\.$/m) || [])[1] || '');
       assert(det1 && det2 && det1 !== det2 && !det2.split('; ').some(x => det1.split('; ').includes(x)), '1안 · 2안 디테일 줄(그림 없는 종) — 서로 안 겹친다');
       const tryFill = (hair, hcol, body, sil, det) => 'SUMMARY: x\n' + uTpl.replace('[COSTUME DETAILS: …]', det == null ? detFor(sil, det1.split('; ').concat(det2.split('; '))) : det).replace('[HAIRSTYLE: …]', hair).replace('[HAIR COLOUR: …]', hcol).replace('[ARMOR SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like its shell.').replace('Setting detail: …', 'Setting detail: a cave.')
-        .replace('[TYPE EFFECTS: …]', (u1.match(/^Type effects: (.*)$/m) || [])[1]).replace('[BODY TYPE: …]', body).replace(/\[([A-Z ]+): …\]/g, (m0, lab) => Object.values(uFace).find(x => x.label === lab).list[0]);
+        .replace('[TYPE EFFECTS: …]', ungrip((u1.match(/^Type effects: (.*)$/m) || [])[1], un.name)).replace('[BODY TYPE: …]', body).replace(/\[([A-Z ]+): …\]/g, (m0, lab) => Object.values(uFace).find(x => x.label === lab).list[0]);
       const hair2 = (u2.match(/^Hair: (.*)\.$/m) || [])[1].split(/\s*\(|,/)[0];
       const e2 = P.freeFillErrors(u1.replace(/\n$/, ''), ui2.storage.cards[un.name] && JSON.parse(fs.readFileSync(path.join(ud, 'light-ui.json'), 'utf8')).storage.cards[un.name], CMT, tryFill(hair2, m2.hair_color, S.VOCAB_EN.body[FD[un.no].alt.body], sil2, det2), null, x2);
       assert(e2.some(x => /헤어스타일이 우리 설계와 같다/.test(x)) && e2.some(x => /머리색이 그 종의/.test(x)) && e2.some(x => /체형이/.test(x)) && e2.some(x => /실루엣이/.test(x)) && e2.some(x => /디테일 둘이 우리 설계와 같다/.test(x)), 'GPT 칸 — 우리 2안 값이면 걸린다: ' + e2.join(' / '));
@@ -356,8 +364,10 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     /* 옷 색(2026-11-07) — 계획 색이 지시문 줄로, 옷 직접 쓰기 글은 그 색 낱말을 쓴다 */
     /* 2026-11-16 구체 색(shade) — 지시문 줄은 묶음 글(「… and …」) 대신 계획의 shade 하나, 안내 · 차례표에도 shade */
     const cc = p7.cuts.find(x => x.shade), slotC = 'casual' + cc.cut, colRow = S.OUTFIT_COLORS.find(x => x.key === cc.ocolor), shRow = colRow.shades.find(x => x.key === cc.shade);
+    /* 2026-11-29 무늬 축 — 계획이 무늬(ostyle.pattern)를 얹었으면 같은 줄에 「<색> with <무늬>」(lib/prompt-anthro.js colorLine) */
+    const patC = C2.patternText(T2, cc, cc.ocolor), withPat = en => en + (patC ? (/ with /.test(en) ? ' and ' : ' with ') + patC : '');
     { const txtC = fs.readFileSync(path.join(d7b, '..', 'pikachu-7', slotC + '-prompt.txt'), 'utf8');
-      assert(txtC.includes('Outfit colours: ' + shRow.en + ' — '), '옷 색 줄 = shade 글');
+      assert(txtC.includes('Outfit colours: ' + withPat(shRow.en) + ' — '), '옷 색 줄 = shade 글(+ 무늬)');
       assert(!txtC.includes(colRow.en) && !/Outfit colours:[^\n]*such as/.test(txtC), '묶음 글 · 예시 나열 없음'); }
     assert.equal(s7.slots[slotC].guide.color.key, cc.ocolor, '안내에 옷 색');
     assert.equal(s7.slots[slotC].guide.color.shade.key, cc.shade, '안내에 구체 색');
@@ -370,7 +380,7 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
         r = run('build', '--dir', dd, '--slot', slotC, '--plan', planOld); assert.equal(r.status, 0, r.stderr);
         return (/Outfit colours: ([^\n]*?) — /.exec(fs.readFileSync(path.join(dd, slotC + '-prompt.txt'), 'utf8')) || [])[1]; });
       assert.equal(got[0], got[1], '옛 계획 — 같은 입력 같은 색');
-      assert(colRow.shades.some(x => x.en === got[0]), '옛 계획 — 그 묶음의 shade 하나: ' + got[0]); }
+      assert(colRow.shades.some(x => withPat(x.en) === got[0]), '옛 계획 — 그 묶음의 shade 하나(+ 무늬): ' + got[0]); }
     const s7d = JSON.parse(JSON.stringify(s7b)); s7d.slots[slotC].outfit = 'a fitted dress with a short hem'; s7d.slots[slotC].why = { outfit: '옷 문장 다듬기' };
     fs.writeFileSync(path.join(d7b, 'settings.json'), JSON.stringify(s7d));
     r = run('build', '--dir', d7b); assert.equal(r.status, 1); assert(new RegExp(slotC + '.outfit — 계획의 옷 색').test(r.stderr), r.stderr);

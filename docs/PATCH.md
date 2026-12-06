@@ -12,6 +12,10 @@
 
 
 
+## 2026-12-06 · claude · 지시문 묶음 검사 — 기질 · 무늬 뒤로 낡은 기대값 바로잡기
+- 사용자 「실패하던 검사들도 다 고쳐줘」 — `node tests/prompt-pack.cjs` 가 피카츄 묶음(도구가 쓴 light-prompt.txt)과 다시 지은 글이 Hands · Pose 줄에서 달라 멈췄다. 도구 · 조립부는 맞고 검사가 낡았다: 도구(tools/prompt-pack.cjs)와 화면(prompt.html)은 2026-12-03 기질(lib/temper.js)을 싣는데 검사만 안 실어, 세계컷 기본 자세 · 손 줄을 기질 없이 다시 지었다. 그림 · 묶음 자료는 손대지 않았다
+- tests/prompt-pack.cjs — lib/temper.js 를 도구와 같은 차례로 싣는다. 「① 메카 줄」 은 기질이 타입 효과 「One open hand」 뒤에 붙이는 쥐는 법(12-03 · 12-04 worldTemper)까지 넣어 견주고, GPT 칸 채우기에서 우리 타입 효과를 쓸 땐 쥐는 법을 뗀 표 글로(주문 목록 · freeFillErrors 는 표 글을 본다 — 붙인 채 넣던 검사가 틀렸다). 옷 색 줄 두 곳은 2026-11-29 무늬 축(colorLine 「<색> with <무늬>」)을 넣어 견준다. 검사를 끄거나 뺀 칸은 없다
+
 ## 2026-12-06 · claude · 나이 저장 통일(FACE_DESIGN.age) · 19세 · 동안 넣어 재분배
 - 사용자 「공방마다 나이저장방식도 통일해줘. 삼국,원소,도시 쪽에 맞추면 돼.」 · 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」
 - data/face-design.json — 나이를 impression.age(early 529 · mid 496)에서 faces[번호].age(FACE_DESIGN.age 열쇠)로 옮겼다. 그림 있는 종까지 1,025종 모두 nineteen 205 · baby_faced 205 · early_20s 256 · mid_20s 205 · late_20s 154(20 · 20 · 25 · 20 · 15%). 2안(alt)은 나이 칸이 없어 1안 나이를 쓴다. note 도 새 설명으로
