@@ -8332,7 +8332,10 @@
 },
 "why":"2안(2026-11-29) — 분위기 쿨함 · 머리 뿔 모양 머리(층 낸 컷) · 머리색 icy pale blue · 눈 dark violet-grey · 체형 voluptuous · 피부 pale · 디테일 흉부 높은 칼라 흉갑 · 팔 날 달린 팔뚝 판"
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"pick":{
+"light":2
+}
 },
 "88":{
 "name":"질퍽이",
