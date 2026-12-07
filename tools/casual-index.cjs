@@ -142,7 +142,8 @@ function cosplayOf(T, sc, rec, item) {
   const sChar = str(s && s.character), gChar = str(gen && gen.character), g = GC.game(T.gc, game);
   const character = sChar || gChar || (g && !g.many ? str(g.character) : '') || null;
   const cut = str(s && s.cut) || str(gen && gen.cut) || GC.cutOfItem(item) || null, c = cut && GC.cut(T.gc, cut);
-  return { game, gameKo: (g && str(g.ko)) || null, character, characterKo: character ? characterKo(T.gc, game, character) : null,
+  const chosen = (s && s.outfit) || (gen && gen.outfit);
+  return { ...(chosen ? { outfit: chosen.key, outfitKo: chosen.ko } : {}), game, gameKo: (g && str(g.ko)) || null, character, characterKo: character ? characterKo(T.gc, game, character) : null,
     cut, cutKo: (c && str(c.ko)) || null, by: sChar || (g && !g.many) ? 'planner' : 'gpt', round: (s && s.round === 2) ? 2 : 1 };
 }
 /* 옛 칸(갈래 cat · 예시 ex)만 있는 컷 — 트리 변환표(legacy)로 의상 계열 · 옷(tools/casual-ledger.py with_path 와 같다) */

@@ -12,6 +12,12 @@
 
 
 
+## 2026-12-07 · gpt · 코스튬 재단과 실제 의상 후보 연결
+- data/game-cosplay.json · data/anime-cosplay.json · data/casual-tree.json · data/casual-tree-v2.json — 공용 코스튬 재단 21개·의상 후보 65개와 실제 의상 특징. 일반 의상은 보존.
+- lib/cosplay-outfits.js · lib/game-cosplay.js · lib/casual-tree-v2.js — 실제 후보 선택, 수영복 묶음 균형, 재단 사이 같은 디자인 사용량 합산, 선택 스냅샷과 이전 기록 호환.
+- lib/prompt-anthro.js · lib/prompt-state.js · lib/prompt-ui.js · tools/prompt-pack.cjs · tools/casual-index.cjs · tools/casual-ledger.py — 선택한 의상이 화면·프롬프트·설계표·장부·기록에 일치. 예전 템플릿은 새 선택에서 숨김.
+- tests/casual-plan-v2.cjs · tests/cosplay-outfits-screen.cjs · tests/prompt-dom-harness.cjs · prompt.html — 활성 재단과 후보 저장 검증, 실제 생성기의 변경·재불러오기 검사, 스크립트 캐시 갱신.
+
 ## 2026-12-07 · gpt · 게임·애니 전체 코스튬의 캐릭터별 제한 해제
 - data/game-cosplay.json · data/anime-cosplay.json — 남아 있던 게임 1명·애니 20명의 modest 지정을 제거하고 게임공방 원본과 동기화. 현재 규칙과 과거 이력을 구분.
 - AGENTS.md — 모든 코스튬에 일반 규칙을 적용하는 현재 정책과 재단 분류 필드의 차이를 명시.

@@ -171,7 +171,7 @@ assert(re3 && re3.cuts[0].kept && re3.cuts[1].kept, '두 컷을 두고 다시 �
 /* 6. 게임 코스프레(2026-11-15) */
 const G = require('../lib/game-cosplay.js'), LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')), ANIME = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/anime-cosplay.json'), 'utf8'));
 const BOTH = G.withAnime(LIST, ANIME);   /* 게임 + 애니 · 만화(2026-12-01) */
-const GCR = tree.cosplay_required, CUT_KEYS = LIST.cuts.map(x => x.key);
+const GCR = tree.cosplay_required, CUT_KEYS = LIST.cuts.filter(x => !x.legacy).map(x => x.key);
 let gcn = 0;
 {
   /* 6a. 고르기 — 목록 · 쓴 기록만으로(계획기 없이) */
@@ -182,8 +182,8 @@ let gcn = 0;
   /* 주인공 하나 게임 — 재단 겹침 없이 열하나, 다 입으면 그 게임은 빠진다 */
   const mario = Object.assign({}, LIST, { games: LIST.games.filter(g => g.key === 'super_mario_bros') });
   const m = seq(mario, [], 40);
-  assert.equal(m.length, CUT_KEYS.length, '마리오 재단 스물넷 뒤 끝'); assert.equal(new Set(m.map(x => x.cut)).size, CUT_KEYS.length, '재단 겹침 없음');
-  assert(m.every(x => x.character === 'Mario' && x.round === 1) && /^a daring adult cosplay of Mario from Super Mario Bros\. — /.test(G.cosplayText(LIST, m[0])), '주인공 하나 — fixed 글');
+  assert.equal(m.length, CUT_KEYS.length, '마리오 활성 재단 스물하나 뒤 끝'); assert.equal(new Set(m.map(x => x.cut)).size, CUT_KEYS.length, '재단 겹침 없음');
+  assert(m.every(x => x.character === 'Mario' && x.round === 1) && /^a daring adult cosplay of Mario from Super Mario Bros\. — /.test(G.cosplayText(LIST, Object.assign({}, m[0], { outfit: undefined }))), '주인공 하나 — fixed 글');
   assert.equal(G.pickCosplay(LIST, m.map(x => ({ game: x.game, character: '', cut: x.cut })).concat(LIST.games.filter(g => g.key !== 'super_mario_bros').map(g => ({ game: g.key, character: g.many ? '' : g.character, cut: 'knit' }))), Math.random).game === 'super_mario_bros', false, '다 찬 주인공 게임은 빠진다(쓴 수가 가장 적어도)');
   /* 등장인물 많음(2026-11-16 「오버워치 메르시가 4케릭터안에서 2번이나」 → 「응 그래」) — 1회차도 계획기가 캐릭터를 정한다(assigned): 목록 안 · 쓴/예약 캐릭터 아님,
      여자 무게 2 · 남자 1. 목록을 다 쓰면 2회차 again(쓴 캐릭터 · 안 입은 재단), 다 차면 빠진다 */
@@ -191,7 +191,7 @@ let gcn = 0;
   const ow = Object.assign({}, LIST, { games: [OW] });
   const p1 = G.pickCosplay(ow, [{ game: 'overwatch', character: 'tracer', cut: 'bikini' }], Math.random);
   assert(p1.round === 1 && owNames.includes(p1.character) && p1.character !== 'Tracer' && !p1.used && !p1.again, '1회차 assigned — 목록 안 · 쓴 캐릭터 아님 ' + JSON.stringify(p1));
-  assert.equal(G.cosplayText(ow, p1), 'a daring adult cosplay of ' + p1.character + ' from Overwatch — the costume\'s recognisable colours and parts, ' + G.cutText(G.cut(LIST, p1.cut), false), '1회차 assigned 글');
+  assert.equal(G.cosplayText(ow, Object.assign({}, p1, { outfit: undefined })), 'a daring adult cosplay of ' + p1.character + ' from Overwatch — the costume\'s recognisable colours and parts, ' + G.cutText(G.cut(LIST, p1.cut), false), '1회차 assigned 글');
   { const twenty = seq(ow, [], 20); assert(twenty.length === 20 && new Set(twenty.map(x => G.nameKey(x.character))).size === 20 && twenty.every(x => owNames.includes(x.character) && x.round === 1), '빈 기록에서 오버워치 스무 번 — 캐릭터 안 겹침 ' + twenty.map(x => x.character)); }
   { let x = 99, f = 0; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, fem = new Set(OW.characters.filter(c => c.female).map(c => c.name));
     for (let i = 0; i < 4000; i++) if (fem.has(G.pickCosplay(ow, [], rnd).character)) f++;
@@ -202,13 +202,13 @@ let gcn = 0;
   assert.equal(G.pickCosplay(ow2, u2.slice(0, 1), () => 0).character, 'Mercy', '남은 캐릭터가 하나면 그 캐릭터');
   const p2 = G.pickCosplay(ow2, u2, () => 0);
   assert(p2.round === 2 && p2.character === 'Tracer' && p2.cut !== 'bikini', '2회차 — 덜 쓴 캐릭터 · 안 입은 재단 ' + JSON.stringify(p2));
-  assert(G.cosplayText(ow2, p2).startsWith('a daring adult cosplay of Tracer from Overwatch — the costume'), '2회차 again 글');
+  assert(G.cosplayText(ow2, Object.assign({}, p2, { outfit: undefined })).startsWith('a daring adult cosplay of Tracer from Overwatch — the costume'), '2회차 again 글');
   const fullOw = CUT_KEYS.flatMap(c => [{ game: 'overwatch', character: 'Tracer', cut: c }, { game: 'overwatch', character: 'Mercy', cut: c }]);
   assert.equal(G.pickCosplay(ow2, fullOw, Math.random), null, '캐릭터 × 재단이 다 차면 빠진다');
   assert.equal(G.pickCosplay(ow, u2, Math.random).round, 1, '목록에 남은 캐릭터가 있으면 1회차');
   assert.equal(G.pickCosplay(ow, u2, Math.random, { full: ['overwatch'] }).round, 2, '--cosplay-full 이면 2회차');
   assert.equal(G.pickCosplay(ow, [], Math.random, { full: ['overwatch'] }), null, '쓴 캐릭터가 없으면 2회차도 없다');
-  assert.deepEqual(G.cosplayAgain(ow, [{ game: 'overwatch', character: 'Tracer', cut: 'bikini' }], 'overwatch', () => 0, k => k === 'bikini' || k === 'one_piece', 'knit'), { character: 'Tracer', cut: 'one_piece' }, 'cosplayAgain — 장소가 받는 재단만');
+  assert.deepEqual(G.cosplayAgain(ow, [{ game: 'overwatch', character: 'Tracer', cut: 'bikini' }], 'overwatch', () => 0, k => k === 'swim' || k === 'mini_dress', 'knit'), { character: 'Tracer', cut: 'mini_dress' }, 'cosplayAgain — 장소가 받는 재단만');
   /* 옛 사본(characters 없음)만 예전 pick — 옛 계획의 pick 칸 글 · 2회차 몫은 그대로 */
   const owOld = Object.assign({}, LIST, { games: [Object.assign({}, OW, { characters: undefined, roster: 2 })] });
   const q1 = G.pickCosplay(owOld, [{ game: 'overwatch', character: 'Tracer', cut: 'bikini' }], Math.random);
@@ -412,7 +412,7 @@ assert(new Set(gcUsed.map(x => x.game)).size >= 3, '여덟 명이 여러 게임 
   const res = cli.recosplay(cli.args(['피카츄', '--recosplay', '--plan', planF, '--repos', tmp, '--cosplay-repos']));
   const back = JSON.parse(fs.readFileSync(planF, 'utf8')), pk = back.characters[0].cuts, nc = pk[k];
   assert(res.changed.length === 1 && res.changed[0].cut === N && nc.cosplay.character && LIST.games.some(g => g.key === nc.cosplay.game) && !nc.cosplay.used, '그 칸만 새 규칙 ' + JSON.stringify(nc.cosplay));
-  assert(nc.place === old[k].place && P.cosplayPlaceOk(tree, nc.cosplay.cut, nc.place) && nc.item === 'gc_' + nc.cosplay.cut && nc.cosplay.cut === old[k].cosplay.cut, '장소 그대로 · 원래 재단 ' + nc.place + ' ' + nc.cosplay.cut);
+  assert(nc.place === old[k].place && P.cosplayPlaceOk(tree, nc.cosplay.cut, nc.place) && nc.item === G.itemOf(LIST, nc.cosplay) && nc.cosplay.cut === old[k].cosplay.cut, '장소 그대로 · 원래 재단 ' + nc.place + ' ' + nc.cosplay.cut);
   assert(pk.every((c, i) => i === k || JSON.stringify(c) === JSON.stringify(old[i])) && JSON.stringify(back.characters[1].cuts) === JSON.stringify(old), '다른 칸 · 다른 카드는 그대로');
   assert(back.recosplay && back.recosplay[0].cuts[0].now.character === nc.cosplay.character, '계획 파일에 다시 짠 기록');
   assert.equal(cli.recosplay(cli.args(['피카츄', '--recosplay', '--plan', planF, '--repos', tmp, '--cosplay-repos'])).changed.length, 0, '두 번째는 바꿀 칸이 없다');

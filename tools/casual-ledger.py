@@ -215,20 +215,23 @@ def spec():
 
 def cosplay_lists():
     """게임 · 애니 · 만화 코스프레 목록 — 수위 낮춤 캐릭터 (게임 · 작품 열쇠, 이름 열쇠) 와 덮는 재단(lib/game-cosplay.js isModest · cutsFor 와 같다)"""
-    modest, cov = set(), set()
+    modest, cov, outfits = set(), set(), {}
     for name in ("game-cosplay.json", "anime-cosplay.json"):
         try:
             with open(os.path.join(ROOT, "data", name), encoding="utf-8") as f:
                 d = json.load(f)
         except (OSError, ValueError):
             continue
+        for cut in d.get("cuts") or []:
+            for outfit in cut.get("outfits") or []:
+                outfits[outfit["key"]] = (cut["key"], outfit["design"])
         cov |= {c["key"] for c in d.get("cuts") or [] if c.get("modest_ok") is True}
         for g in d.get("games") or []:
             for ch in g.get("characters") or []:
                 if ch.get("modest") is True:
                     for n in [ch.get("name")] + list(ch.get("aka") or []):
                         modest.add((g["key"], name_key(n)))
-    return {"cosplay_modest": modest, "cosplay_covered": cov}
+    return {"cosplay_modest": modest, "cosplay_covered": cov, "cosplay_outfits": outfits}
 
 
 def name_key(x):
@@ -849,6 +852,13 @@ def check_plan(doc, plan, sp, ledger=None):
                 bad("컷 %s: 게임 코스프레 컷에 게임 · 재단(cosplay)이 없다" % c.get("cut"))
                 continue
             want = ("gc_modest_" if cos_modest(c, sp) and x.get("cut") in sp.get("cosplay_covered", set()) else "gc_") + x.get("cut")
+            if x.get("outfit"):
+                outfit = x["outfit"]
+                valid = isinstance(outfit, dict) and sp.get("cosplay_outfits", {}).get(outfit.get("key")) == (x.get("cut"), outfit.get("design")) and isinstance(outfit.get("en"), str) and bool(outfit["en"]) and isinstance(outfit.get("ko"), str) and isinstance(outfit.get("features"), list)
+                if not valid:
+                    bad("컷 %s: 코스튬 의상 후보가 재단과 다르거나 잘못된 스냅샷" % c.get("cut"))
+                else:
+                    want = outfit["key"]
             if cos_modest(c, sp) and x.get("cut") not in sp.get("cosplay_covered", set()):
                 bad("컷 %s: 수위 낮춤 캐릭터 %s 의 재단 %s — 덮는 재단(modest_ok)만" % (c.get("cut"), x.get("character"), x.get("cut")))
             if cos_modest(c, sp) and (c.get("situ") or c.get("expose")):
