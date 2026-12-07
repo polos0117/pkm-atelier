@@ -247,7 +247,7 @@ function init(o) {
   const used = o.legacy ? [] : recentSilhouettes(o.repos, c.name);
   for (const [slot, def] of Object.entries(SL)) {
     if (def.own && !(plan && planCut(plan, c.name, def.cut))) continue;   /* 캐릭터만의 컷 자리는 계획에 90번이 있을 때만 만든다(build 는 settings 에 없어도 계획에 있으면 쓴다) */
-    const s = {};
+    const s = def.mode === 'casual' ? {} : { worldWardrobe: 'auto' };
     for (const f of def.fields) {
       if (f === 'params') { s.params = {}; const fig = !o.legacy && figureOf(d, c); if (fig) s.params['body type'] = fig; }
       else if (f === 'mecha') { s.mecha = autoMecha(d, c, used) || { set: {}, fx: [] }; s.mecha_auto = JSON.parse(JSON.stringify(s.mecha)); s.mecha_recent = used; }
@@ -290,7 +290,7 @@ function lowerOf(s, where, bad) {
 function stateOf(set, slot, d, c, plan, bad) {
   const def = slotsOf(set)[slot], s = set.slots[slot] || {};
   const where = k => slot + '.' + k;
-  for (const k of Object.keys(s)) if (def.fields.indexOf(k) < 0 && k !== 'guide' && !(def.fields.indexOf('mecha') >= 0 && (k === 'mecha_auto' || k === 'mecha_recent' || k === 'mecha_alt_auto'))) bad.push(where(k) + ' — 이 자리엔 없는 칸(고정값은 도구가 정한다)');
+  for (const k of Object.keys(s)) if (def.fields.indexOf(k) < 0 && k !== 'guide' && !(k === 'worldWardrobe' && def.mode !== 'casual') && !(def.fields.indexOf('mecha') >= 0 && (k === 'mecha_auto' || k === 'mecha_recent' || k === 'mecha_alt_auto'))) bad.push(where(k) + ' — 이 자리엔 없는 칸(고정값은 도구가 정한다)');
   const str = k => { const v = s[k]; if (v != null && typeof v !== 'string') bad.push(where(k) + ' — 글이어야 한다'); return typeof v === 'string' ? v : ''; };
   if (def.mode === 'casual') {
     if (!plan) { if (!def.own) bad.push(slot + ' — 계획 파일이 없다(init --plan 또는 settings.plan)'); return null; }
@@ -404,6 +404,7 @@ function stateOf(set, slot, d, c, plan, bad) {
   if (lw) st0.mechaExposure = lw;   /* 메카 폼 노출 한 단계씩(2026-11-08) */
   const st2 = alt && ST.initial(S, CT, CP, alt, d.tree, c, null).st;
   if (st2 && lw) st2.mechaExposure = lw;
+  if (s.worldWardrobe !== undefined) { st0.worldWardrobe = s.worldWardrobe; if (st2) st2.worldWardrobe = s.worldWardrobe; }
   return { st: st0, alt: st2 || null };
 }
 
@@ -438,7 +439,9 @@ function build(o) {
     if (refBody && SL[slot].mode === 'casual') {
       r.st.params = Object.assign({}, r.st.params, { 'body type': refBody.value });
     }
-    const x = extras(d, c), text = ST.prompt(P, L, r.st, c, x.appearance, x.face, d.tree, d.tree2, d.concept, d.cosplay);
+    const x = extras(d, c);
+    for (const state of [r.st, r.alt].filter(Boolean)) if (state.mode !== 'casual' && typeof state.worldWardrobe === 'string') state.worldWardrobe = P.planWorldWardrobe(ST.input(state,c,x.appearance,x.face,d.tree,d.tree2,d.concept,d.cosplay),state.worldWardrobe);
+    const text = ST.prompt(P, L, r.st, c, x.appearance, x.face, d.tree, d.tree2, d.concept, d.cosplay);
     const ui = { storage: { last: c.name, cards: { [c.name]: r.st } }, prompt: text };
     /* 게임 코스프레 1회차 칸의 2회차 몫(2026-11-15 — 원소와 같은 꼴) — 그리는 쪽이 더 고를 캐릭터가 없으면 이 글을 그린다 */
     const ag = r.cut && GCM.againScene(r.st.scenes.casual);
