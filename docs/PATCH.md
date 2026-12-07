@@ -12,6 +12,12 @@
 
 
 
+## 2026-12-07 · gpt · 기본 의상을 유지하는 꾸밈과 저장 호환
+- 의상별 보호 정보와 21개 마감·솔기·테두리·기존 부품 꾸밈을 연결했다. 새 계획은 최대 두 개(정체성 의상은 하나), 같은 축·부위 중복과 형태 변경을 제외한다.
+- 새 ostyle 스냅샷에 의상 설명·특징·꾸밈 문구를 저장한다. 옛 기록은 유지하고 의상 변경 시 이전 꾸밈을 지운다.
+- 기존 의상 목록·코스튬 후보는 보존했다. 공통 원본·동기화·검사 계약은 style-atelier/docs/OUTFIT_VARIATIONS.md.
+- 포켓몬 계획기의 마지막 후보 완화에서도 음료 소품은 한 묶음 한 장을 유지한다.
+
 ## 2026-12-07 · gpt · 코스튬 재단과 실제 의상 후보 연결
 - data/game-cosplay.json · data/anime-cosplay.json · data/casual-tree.json · data/casual-tree-v2.json — 공용 코스튬 재단 21개·의상 후보 65개와 실제 의상 특징. 일반 의상은 보존.
 - lib/cosplay-outfits.js · lib/game-cosplay.js · lib/casual-tree-v2.js — 실제 후보 선택, 수영복 묶음 균형, 재단 사이 같은 디자인 사용량 합산, 선택 스냅샷과 이전 기록 호환.
