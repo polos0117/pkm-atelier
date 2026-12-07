@@ -243,7 +243,16 @@ const freeOften = file => oftenMotifs(freeScenes(file));
    data/temper-cast.json 에 그 카드가 있으면 컷마다 기질(temper)과 반응(reaction — id · 자리 · 이끄는 쪽 · 기분 반전 · 한글 · 영어)을 적는다. 얼굴이 보이는 컷의 표정은 반응의 표정으로
    (묶음 안 겹침 없이 — 장부 「표정은 서로 다르게」). 자유 장면은 기질만(GPT 칸 한 줄). 없으면 아무것도 안 바꾼다(계획 그대로) */
 const TM = require(path.join(ROOT, 'lib', 'temper.js'));
+/* 사건 컷 몸(2026-12-07 — 도시 타이베이 판타지 2판 검수: 사건 행동과 계획 자세 · 기질 반응이 부딪혔다, 네 공방 같은 고침) — 계획 자세를 사건 글의 몸 갈래로 맞추고 poseBy · eventPose 를 적고
+   지시문에 안 실리는 손 · 소품 동작 · 다리 · 시선 칸을 비운다(공용 모듈 eventRepose). 계획 · 기록 · 검수가 지시문과 같은 것을 보게. 기질 반응보다 먼저(반응이 자세 꼴을 본다) */
+function reposeEvents(cuts) {
+  if (!globalThis.AtelierCasualTreeV2) { global.window = global.window || global; require(path.join(ROOT, 'lib', 'casual-tree-v2.js')); }
+  const C2 = globalThis.AtelierCasualTreeV2, t = C2 && C2.eventRepose ? C2.make(TREE2, TREE) : null; if (!t) return cuts;
+  for (const c of cuts) if (c && c.event && !c.sfree && !c.xfree) C2.eventRepose(t, c, C2.eventRowOf(t, c.event));
+  return cuts;
+}
 function temperCuts(card, cuts, seed, avoid, before) {
+  reposeEvents(cuts);
   const cast = TM.castOf(card);
   if (!cast) return;
   const prior = (before || []).filter(c => c.reaction && c.reaction.id).map(c => ({ kept: true, reaction: c.reaction, expr: c.expr }));
@@ -505,4 +514,4 @@ if (require.main === module) {
     process.stdout.write((o.json ? JSON.stringify(res.plan, null, 1) : show(o, res) + (o.reserve ? '\n예약 ' + (o.push ? '— push 했다. 이제 생성한다' : '— 그림 저장소에 그 파일만 commit·push 한 뒤 생성한다') : o.ownOnly ? '\n(캐릭터만의 컷은 예약이 없다 — 90번은 장부에 안 센다)' : '\n(예약 안 함 — --reserve --push 로 적는다)')) + '\n');
   } catch (e) { process.stderr.write('✗ ' + e.message + '\n'); process.exit(1); }
 }
-module.exports = { temperCuts, TM, TREE2, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };
+module.exports = { reposeEvents, temperCuts, TM, TREE2, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };

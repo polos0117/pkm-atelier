@@ -368,8 +368,15 @@ let tmEv = 0, tmPlain = 0;
   const TM = require('../lib/temper.js'), cast = TM.castOf('팬텀');
   assert(cast, '팬텀 기질(data/temper-cast.json)');
   const { pl } = planOne(entries, '팬텀'), dir = path.join(tmp, 'pack-temper'), pf = path.join(tmp, 'PLAN-temper.json');
-  const cuts = pl.characters[0].cuts;
-  TM.assignCuts({ cast, cuts, seed: 'ev-temper', tree2, eventRowOf: k => P.eventRowOf(tree2, k), isCharEvent: P.isCharEvent });
+  /* 씨앗 하나로는 사건 컷에 반응이 안 붙을 수 있다(반응 몫 70% · 캐릭터 사건 빼기) — 붙을 때까지 씨앗을 돌린다(2026-12-07) */
+  const cuts0 = JSON.stringify(pl.characters[0].cuts);
+  let cuts;
+  for (let k = 0; k < 30; k++) {
+    cuts = JSON.parse(cuts0);
+    TM.assignCuts({ cast, cuts, seed: k ? 'ev-temper|' + k : 'ev-temper', tree2, eventRowOf: k2 => P.eventRowOf(tree2, k2), isCharEvent: P.isCharEvent });
+    if (cuts.some(x => x.event && x.reaction)) break;
+  }
+  pl.characters[0].cuts = cuts;
   assert.equal(check(entries, pl), '', '반응을 적은 계획도 장부 check(표정 서로 다르게)');
   pl.characters[0].species = 'gengar';
   fs.writeFileSync(pf, JSON.stringify({ session: 't', planner: 'test', characters: pl.characters }));

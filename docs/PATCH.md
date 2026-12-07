@@ -12,6 +12,14 @@
 
 
 
+## 2026-12-07 · claude · 사건 행동 ↔ 기질 반응 · 계획 자세 충돌 고침
+- 사용자 타이베이 판타지 2판 검수 — 일상컷 5번(바닥에서 미끄러지며 문틀을 잡는 사건인데 반응은 「꼼짝 않고 고개만」, 계획 자세 sit_lean) · 4번(고양이에게 쪼그려 손 내밀기인데 계획 자세 sit_floor). 사건 행동과 기질 반응 · 계획 자세가 부딪히지 않게.
+- lib/temper.js · data/temper.json — 기질 5판(네 공방 같은 사본): 「가만히 · 굳음 · 고개만」 반응(tags.still)은 움직이는 사건 컷(busy — 쪼그림 · 무릎 · 미끄러짐 · 뛰기 … 낱말 넓힘)에 못 붙는다. 사건 컷 REACTION 줄은 「사건이 시키는 행동은 그대로, 기질은 그 행동을 물들일 뿐 멈추거나 대신하지 않는다」(lines.reaction_event).
+- lib/casual-tree-v2.js — eventPose(사건 글에서 그녀 몸의 자세 갈래 — 서기 · 움직임 · 쪼그림 · 무릎 · 앉기 · 눕기 · 헤엄 · 떠 있음, 사물 · 남의 동작은 빼고) · eventRepose(계획 자세가 그 갈래가 아니면 같은 장소 · 옷 · 프레이밍에서 되는 자세로 바꾸고, 사건이 정하는 칸 — 손 · 다리 · 시선 · 몸 돌림 — 을 비우고 poseBy: 'event' · eventPose 를 적는다).
+- tools/casual-plan.cjs — reposeEvents(기질 앞, 나무 모듈을 스스로 부른다). lib/prompt-anthro.js · lib/casual-plan.js(V2_FIELDS) · lib/prompt-state.js(PLAN_V2 — 잠금 · 다시 검사 비교에선 뺌) — poseBy · eventPose. prompt.html ?v=eventpose1.
+- tests/casual-events.cjs — 기질 견본: 사건 컷에 반응이 붙는 씨앗까지 돌린다(이번 일 전부터 「사건 0」 으로 걸리던 줄).
+- docs/IMAGE_AUTOMATION.md — 사건 컷 검수 기준.
+
 ## 2026-12-06 · claude · 지시문 묶음 검사 — 기질 · 무늬 뒤로 낡은 기대값 바로잡기
 - 사용자 「실패하던 검사들도 다 고쳐줘」 — `node tests/prompt-pack.cjs` 가 피카츄 묶음(도구가 쓴 light-prompt.txt)과 다시 지은 글이 Hands · Pose 줄에서 달라 멈췄다. 도구 · 조립부는 맞고 검사가 낡았다: 도구(tools/prompt-pack.cjs)와 화면(prompt.html)은 2026-12-03 기질(lib/temper.js)을 싣는데 검사만 안 실어, 세계컷 기본 자세 · 손 줄을 기질 없이 다시 지었다. 그림 · 묶음 자료는 손대지 않았다
 - tests/prompt-pack.cjs — lib/temper.js 를 도구와 같은 차례로 싣는다. 「① 메카 줄」 은 기질이 타입 효과 「One open hand」 뒤에 붙이는 쥐는 법(12-03 · 12-04 worldTemper)까지 넣어 견주고, GPT 칸 채우기에서 우리 타입 효과를 쓸 땐 쥐는 법을 뗀 표 글로(주문 목록 · freeFillErrors 는 표 글을 본다 — 붙인 채 넣던 검사가 틀렸다). 옷 색 줄 두 곳은 2026-11-29 무늬 축(colorLine 「<색> with <무늬>」)을 넣어 견준다. 검사를 끄거나 뺀 칸은 없다
