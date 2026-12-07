@@ -9768,7 +9768,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 연분홍(pale blush pink) · 금속 로즈골드 · 덧색 black"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"pick":{
+"light":2
+}
 },
 "103":{
 "name":"나시",
