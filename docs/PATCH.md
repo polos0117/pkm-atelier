@@ -12,6 +12,15 @@
 
 
 
+## 2026-12-07 · claude · 2안 갑옷색 — 덧색이 묻히는 자리 고침
+- 왜 — fb94129 검토: 덧색 hue 가 나머지 색과 같다 44종 · 덧색이 금속 갈래와 같다 33종(pale gold + yellow 같은) · 덧색 hue 를 못 읽어 계열 피하기가 안 됐다 42종(sandy ochre · tan · beige — 텅구리 갈색 계열에 sandy ochre).
+- lib/prompt-spec.js PALETTE_ALT — metals[].hue(금 · 놋쇠 yellow, 로즈골드 pink, 구리 orange, 청동 brown, 은 · 크롬 · 백금 · 건메탈 grey, 흑강 black) · accentHues(tan · beige · ochre · khaki · sand → brown, maroon → red — 나머지 색 · 머리색을 견줄 때만, 머리 hue 표 HAIR_HUES 는 그대로라 머리 쪽은 안 흔들린다) · 글 틀의 덧색 조각 accent(덧색이 없으면 빈 글).
+- tools/face-design.py — 덧색은 HAIR_HUES 로 읽히는 낱말만, hue 가 계열 · 2안 머리색 · 나머지 색 · 금속 갈래와 다르게(pal_acc_bad — 고르기 · check_palette 같은 손). 어느 덧색도 묻히는 종(색이 다 무채색 — 철화구야 · 배우르 · 퍼퓨돈 · 두리쥐)은 덧색 없이(accent '' — 검사는 묻히지 않는 덧색이 있으면 건다). lib/prompt-anthro.js paletteAlt 가 덧색 '' 를 읽는다.
+- 나머지 색 안 같은 hue(cream/white · green/dark green — 49종)는 그대로 둔다: 나머지 색은 1안 색 낱말을 차례 그대로 옮긴 것이라 원작 무늬 구분(흰 바탕 · 크림 배)을 줄이면 1안이 가진 정보가 2안에서 빠지고, 덧색은 이제 그 hue 와 늘 다르니 묻히지 않는다.
+- palette --redo(그린 종 91 건너뜀 그대로) — 2안 갑옷색 934종 가운데 240종의 Colours 줄이 바뀜(옛 판 그림만 158 · 그림 없음 82). 대조: 그림 있는 737종 1안 · 새 판에 그린 91종 2안 · 일상 · GPT · 폼 바뀜 0, 기본 화풍 1025종 글을 줄마다 견줘 바뀐 줄은 2안 Colours 뿐.
+- 검토 스크립트(S.HAIR_HUES) 기준 남은 수 — 덧색 = 나머지 hue 0 · 덧색 = 금속 갈래 0 · 덧색 = 주색 0 · hue 못 읽음 4(덧색 없음 '' 인 위 네 종).
+- tests/face-design.cjs — 덧색 묻힘 세 규칙 · 금속 갈래 표 · accentHues, 망가뜨린 표 셋(나머지 색과 같은 hue · 금 금속에 golden yellow · sandy ochre)을 도구 검사가 건다. prompt.html ?v=palalt2. 검사: face-design(+ --check 문제 0) · prompt-engine · prompt-sections · source-appearance · words · guard · patch 통과.
+
 ## 2026-12-07 · claude · 메카 실루엣 39 · 2안 갑옷색 짜임
 - 왜 — 사용자 「실루엣을 많이 늘려줘」 · 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」. 앞서 넣은 의상 구조 · 마감 문장은 그림에서 거의 안 보여 되돌렸으니, 전신 크기에서 읽히는 큰 외곽과 색 짜임으로 차이를 낸다.
 - data/concept-mecha.json — 큰 실루엣 열둘 더(27 → 39, added 2026-12-07): 종 후프 치마 bell_hoop · 인어 꼬리치마 fishtail_skirt · 끌리는 자락 gown_train · 높은 깃 칼라 tall_collar · 장갑 후드 hood_cowl · 긴 소매판 furisode_sleeves · 등지느러미 볏 dorsal_fins · 갑주 휘장 tabard_panels · 나선 띠 spiral_bands · 결정 돌기 crystal_shards · 골반 포드 hip_pods · 장갑 머플러 scarf_plates. 타입 추천 여섯 → 여덟(끝에 둘씩, 실루엣마다 세 타입), 맞지 않는 부품 not_with, 2안 잠금 lock.alt_types_n 6 · alt_before.

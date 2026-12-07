@@ -494,7 +494,10 @@ const ST = require('../lib/prompt-state.js');
    - 지시문 — 2안 Colours 줄만 「mostly <shade>, … trim and a touch of …」, 1안은 그 종의 색 그대로 · 문서 = 엔진 */
 {
   const T = S.PALETTE_ALT, newDrawn = c => !!((img[c.name] || {}).byStyle || {})[S.DEFAULT_STYLE];
-  let np = 0;
+  const XH = (T.accentHues || []).map(([h, r]) => [h, new RegExp('\\b(' + r + ')\\b')]), ahue = t => P.hueOfHair(t) || ((XH.find(([, rx]) => rx.test(String(t || '').toLowerCase())) || [])[0] || '');
+  assert.equal(ahue('sandy ochre'), 'brown'); assert.equal(ahue('beige'), 'brown'); assert.equal(P.hueOfHair('sandy ochre'), '', '머리 hue 표는 그대로');
+  assert.deepEqual(Object.fromEntries(T.metals.map(m => [m.key, m.hue])), { polished_gold: 'yellow', pale_gold: 'yellow', rose_gold: 'pink', silver: 'grey', chrome: 'grey', platinum: 'grey', gunmetal: 'grey', blackened_steel: 'black', bronze: 'brown', copper: 'orange', brass: 'yellow' }, '금속 갈래');
+  let np = 0, noAcc = 0;
   for (const c of cards) {
     const f = F[c.no], a = (f.alt || {}).palette;
     assert(!f.palette, c.name + ' 1안엔 갑옷색 짜임 없음');
@@ -505,7 +508,13 @@ const ST = require('../lib/prompt-state.js');
     const sh = (T.shades[a.family] || []).find(x => x.key === a.lead); assert(sh && P.hueOfHair(sh.en) === a.family, c.name + ' shade 는 그 계열');
     assert(!P.palette(st).includes(sh.en), c.name + ' shade 는 1안 색 낱말이 아니다');
     assert(T.metals.find(m => m.key === a.metal && m.fit.includes(a.family)), c.name + ' 금속');
-    const ah = P.hueOfHair(a.accent); assert(ah !== a.family && a.accent !== f.alt.hair_color && (!P.hueOfHair(f.alt.hair_color) || ah !== P.hueOfHair(f.alt.hair_color)), c.name + ' 덧색 hue ≠ 계열 · 머리색');
+    /* 덧색이 묻히지 않는다(2026-12-07 검토) — HAIR_HUES 로 읽히고, 계열 · 2안 머리색 · 나머지 색 · 금속 갈래와 hue 가 다르다. '' 는 덧색 없음(그 종의 색이 다 묻히는 종만 — 도구 검사가 본다) */
+    if (a.accent === '') { noAcc++; continue; }
+    const ah = P.hueOfHair(a.accent), mh = T.metals.find(m => m.key === a.metal).hue;
+    assert(ah, c.name + ' 덧색 hue 를 읽는다 — ' + a.accent);
+    assert(ah !== a.family && a.accent !== f.alt.hair_color && ahue(a.accent) !== ahue(f.alt.hair_color), c.name + ' 덧색 hue ≠ 계열 · 머리색');
+    assert(!a.rest.map(ahue).includes(ah), c.name + ' 덧색 hue ≠ 나머지 색 — ' + a.rest.join('/') + ' · ' + a.accent);
+    assert(ah !== mh, c.name + ' 덧색 hue ≠ 금속 갈래 — ' + a.metal + ' · ' + a.accent);
   }
   const one = cards.find(c => (F[c.no].alt || {}).palette && F[c.no].alt.palette.rest.length > 1);
   const t1 = P.buildPrompt(input(one.name, { faceDesign: ST.designOf(F[one.no], 1), style: S.DEFAULT_STYLE })), t2 = P.buildPrompt(input(one.name, { faceDesign: ST.designOf(F[one.no], 2), style: S.DEFAULT_STYLE }));
@@ -516,7 +525,21 @@ const ST = require('../lib/prompt-state.js');
   assert.equal(t1.split('\n').filter(l => !/^(Colours|Face|Hair|Impression|Silhouette|Costume details|body type|Age):/.test(l) && !/^Hair color:/.test(l)).length > 0, true);
   assert(doc.includes('```text\n' + col(t2) + '\n```'), one.name + ' 2안 갑옷색 문서 = 엔진');
   assert.equal(P.buildPrompt(input(one.name, { faceDesign: ST.designOf(F[one.no], 2), faceDesignOn: false, style: S.DEFAULT_STYLE })).includes('mostly '), false, '설계를 끄면 1안 색');
-  console.log(`PASS 2안 갑옷색: ${np}종(그린 종 · 고른 안 2 는 그대로) · 계열 안 shade · 금속 · 덧색 · 1안 Colours 그대로 · 문서=엔진`);
+  /* 망가뜨린 표(사본에서만) — 도구 검사가 덧색 묻힘 셋을 건다: 나머지 색과 같은 hue · 금속 갈래 · hue 못 읽음 */
+  { const pick = (pred) => cards.find(c => { const a = (F[c.no].alt || {}).palette; return a && a.accent && pred(a); });
+    const r1 = pick(a => a.rest.length && P.hueOfHair(a.rest[0])), m1 = pick(a => a !== F[r1.no].alt.palette && T.metals.find(m => m.key === a.metal).hue === 'yellow'),
+      u1 = pick(a => a !== F[r1.no].alt.palette && a !== F[m1.no].alt.palette && a.family !== 'brown');
+    const py = require('node:child_process').spawnSync('python3', ['-c', [
+      'import importlib.util,sys,json', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
+      "cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 'r=' + JSON.stringify(String(r1.no)) + ';y=' + JSON.stringify(String(m1.no)) + ';u=' + JSON.stringify(String(u1.no)),
+      "F[r]['alt']['palette']['accent']='pale '+F[r]['alt']['palette']['rest'][0]",
+      "F[y]['alt']['palette']['accent']='golden yellow'", "F[u]['alt']['palette']['accent']='sandy ochre'",
+      'print(json.dumps(m.check_palette(F,cards,img,quiet=True),ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
+    const pb = JSON.parse(py.stdout || '[]');
+    assert(pb.some(x => x.startsWith(r1.name) && /나머지 색과 같은 hue/.test(x)), '나머지 색과 같은 hue 를 건다: ' + (py.stderr || '').slice(-300) + JSON.stringify(pb.slice(0, 5)));
+    assert(pb.some(x => x.startsWith(m1.name) && /금속 \S+\(yellow\) 과 같은 갈래/.test(x)), '금속 갈래를 건다 ' + JSON.stringify(pb.filter(x => x.startsWith(m1.name))));
+    assert(pb.some(x => x.startsWith(u1.name) && /hue 를 못 읽는/.test(x)), 'hue 못 읽는 덧색을 건다 ' + JSON.stringify(pb.filter(x => x.startsWith(u1.name)))); }
+  console.log(`PASS 2안 갑옷색: ${np}종(그린 종 · 고른 안 2 는 그대로 · 덧색 없음 ${noAcc}) · 계열 안 shade · 금속 · 덧색이 계열 · 머리 · 나머지 색 · 금속 갈래에 안 묻힘 · 1안 Colours 그대로 · 문서=엔진 · 망가뜨린 표를 건다`);
 }
 const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => s + ' ' + k).join(', ');
 console.log(`PASS 얼굴 설계: 1025종 서로 다름 · 계열 ${Object.values(lines).filter(x => x.length > 1).length}개 ${pairs}쌍 셋 이상 다름 · 전체 둘 이상 다름 · 새 인물에만 FACE · 직접 고른 항목 우선 · 문서=엔진 · 칸 꼴 2칸에 같은 줄 ${secN}종 · 최대 ${most[0]}낱말(${most[1]})`);
