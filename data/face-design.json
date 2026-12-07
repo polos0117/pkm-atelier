@@ -8795,7 +8795,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 짙은 자두(deep plum purple) · 금속 은 · 덧색 warm cream · 1안 첫 색 pink 은 둘째 색으로"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"pick":{
+"light":2
+}
 },
 "93":{
 "name":"고우스트",
