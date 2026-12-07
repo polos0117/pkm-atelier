@@ -277,7 +277,7 @@ function init(o) {
 /* 옷 직접 쓰기 글이 계획 색을 따랐나 — 그 색 낱말이 하나도 없으면 고칠 칸(2026-11-07). 코스튬 컷 · 색 없는 계획은 안 본다 */
 function colorCheck(sc, cut, where, bad) {
   const g = colorGuide(cut), text = String(sc.outfit || '').toLowerCase();
-  if (!g || !text.trim()) return;
+  if (!g || !text.trim() || !g.words.length) return;   /* 여러 색 묶음(2026-12-07)은 낱말이 없다 — 안 본다 */
   if (!g.words.some(w => new RegExp('\\b' + w + '\\b').test(text))) bad.push(where('outfit') + ' — 계획의 옷 색 ' + g.ko + '(' + g.words.slice(0, 3).join(' · ') + ' …)을 쓴다');
 }
 /* 노출 낮추기(사용자 2026-11-08 「pkm쪽도 막히면 낮춰서 재시도로 룰 바꿔줘. 삼국지쪽에 맞게」) — 안전 필터에 막힌 자리만, 한 단계씩.

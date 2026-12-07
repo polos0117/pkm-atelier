@@ -439,10 +439,14 @@ let shn = 0;
     const sh = p.cuts.map(c => c.shade).filter(Boolean);
     assert(sh.length >= 3, '계획에 shade ' + sh.length);
     assert.equal(new Set(sh).size, sh.length, '한 계획 안 shade 겹침 없음');
-    assert.equal(new Set(sh.map(hueOf)).size, sh.length, '한 계획 안 hue 도 겹치지 않는다(묶음이 다르다)');
+    const single = p.cuts.filter(c => c.shade && !S.OUTFIT_COLORS.find(g => g.key === c.ocolor).multi).map(c => hueOf(c.shade));
+    assert.equal(new Set(single).size, single.length, '한 계획 안 한 색 shade 는 hue 도 겹치지 않는다(묶음이 다르다)');
+    /* 여러 색 반반(2026-12-07) — 색 붙은 컷의 여러 색 · 한 색 차이는 둘까지, 여러 색 shade 도 머리 갈래(분홍)를 hues 로 피한다 */
+    const colored = p.cuts.filter(c => c.ocolor), mN = colored.filter(c => S.OUTFIT_COLORS.find(g => g.key === c.ocolor).multi).length;
+    assert(Math.abs(2 * mN - colored.length) <= 2, '여러 색 반반 ' + mN + '/' + colored.length + ' ' + colored.map(c => c.ocolor));
     for (const c of p.cuts) {
       const fam = CT.family(tree, c.ofam);
-      if (c.shade) { assert(P.shadesOf(S, c.ocolor).some(x => x.key === c.shade), c.cut + ' 그 묶음 안 열쇠 ' + c.ocolor + '/' + c.shade); total++; if (hueOf(c.shade) === 'pink') pinkSeen++; }
+      if (c.shade) { assert(P.shadesOf(S, c.ocolor).some(x => x.key === c.shade), c.cut + ' 그 묶음 안 열쇠 ' + c.ocolor + '/' + c.shade); total++; if ((S.OUTFIT_COLORS.flatMap(g => g.shades).find(x => x.key === c.shade).hues || [hueOf(c.shade)]).includes('pink')) pinkSeen++; }
       if (!c.ocolor || (fam && (fam.costume || fam.cosplay)) || c.ofree || c.xfree || fixedCut(c)) assert(!c.shade, c.cut + ' shade 를 안 붙이는 컷 ' + c.ofam + '/' + c.item);
       else assert(c.shade, c.cut + ' 색 묶음이 있는 컷엔 shade');
     }

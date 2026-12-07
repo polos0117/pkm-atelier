@@ -175,18 +175,27 @@ assert(/Activity: /.test(v1) && !/POSTURE: /.test(v1) && v1.includes(T.handsCasu
 {
   const sc0 = { era: 'now', place: 'cafe', ofam: 'everyday', posture: 'stand', frame: 'knee_up', body: 'front_3q', head: 'with_body', camera: 'eye', expr: '' };
   const line = (sc, extra) => (/^Outfit colours: (.*?) — her own colour choice/m.exec(block(L.buildSingle(Object.assign({}, base, extra || {}, sc)), 'SCENE')) || [])[1];
+  /* 여러 색 묶음(2026-12-07) — 줄은 묶음 line(앞 「 — 」 뗌, {color} 자리에 shade en) */
+  const want = (g, x) => g.line ? g.line.replace(/^\s*—\s*/, '').replace('{color}', x.en) : x.en;
   for (const g of S.OUTFIT_COLORS) {
-    assert(g.shades.length >= 4 && g.shades.length <= 6, g.key + ' shade 넷 ~ 여섯');   /* 여섯 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */
+    if (g.multi) assert(g.shades.length >= 5 && g.shades.length <= 8 && g.line && g.line.includes('{color}') && !g.words.length, g.key + ' 여러 색 묶음 칸');
+    else assert(g.shades.length >= 4 && g.shades.length <= 6, g.key + ' shade 넷 ~ 여섯');   /* 여섯 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */
     for (const x of g.shades) {
       assert(x.key && x.ko && x.en && x.hue, g.key + ' shade 칸');
-      assert(!/\bsuch as\b|,| and | or /.test(x.en), x.key + ' 색 하나만: ' + x.en);
-      assert(g.words.some(w => new RegExp('\\b' + w + '\\b').test(x.en)), x.key + ' 묶음 낱말(옷 직접 쓰기 검사)');
-      assert.equal(line({ ...sc0, ocolor: g.key, shade: x.key }), x.en, x.key + ' 줄');
+      if (g.multi) {
+        assert(Array.isArray(x.hues) && x.hues[0] === x.hue && x.hues.every(h => S.HAIR_HUES.some(r => r[0] === h)), x.key + ' hues — 첫 갈래가 hue, 표의 갈래만');
+        const lead = g.line.replace(/^\s*—\s*/, '').split('{color}')[0].replace(/^in\s+/, '').replace(/[,\s]+$/, '').trim();
+        assert(!lead || !x.en.includes(lead), x.key + ' 같은 말 두 번 없음: ' + lead);
+      } else {
+        assert(!/\bsuch as\b|,| and | or /.test(x.en), x.key + ' 색 하나만: ' + x.en);
+        assert(g.words.some(w => new RegExp('\\b' + w + '\\b').test(x.en)), x.key + ' 묶음 낱말(옷 직접 쓰기 검사)');
+      }
+      assert.equal(line({ ...sc0, ocolor: g.key, shade: x.key }), want(g, x), x.key + ' 줄');
       n++;
     }
     const a = line({ ...sc0, ocolor: g.key }, { mech: '피카츄', cardColor: 'yellow' }), b = line({ ...sc0, ocolor: g.key }, { mech: '피카츄', cardColor: 'yellow' });
     assert.equal(a, b, g.key + ' 옛 장면 — 같은 입력 같은 색');
-    assert(g.shades.some(x => x.en === a) && a !== g.en, g.key + ' 옛 장면 — 그 묶음의 shade: ' + a);
+    assert(g.shades.some(x => want(g, x) === a) && a !== g.en, g.key + ' 옛 장면 — 그 묶음의 shade: ' + a);
     assert.equal(line({ ...sc0, ocolor: g.key, shade: 'nope' }, { mech: '피카츄', cardColor: 'yellow' }), a, g.key + ' 없는 열쇠 = 자동');
   }
   const keys = S.OUTFIT_COLORS.flatMap(g => g.shades.map(x => x.key));
@@ -201,6 +210,20 @@ assert(/Activity: /.test(v1) && !/POSTURE: /.test(v1) && v1.includes(T.handsCasu
     const txt = L.buildSingle(Object.assign({}, base, { ...sc0, ofam: fixedIt.f.key, item: fixedIt.it.key, ocolor: fixedIt.g.key }));
     const got = (/^Outfit colours: (.*?) — /m.exec(block(txt, 'SCENE')) || [])[1];
     if (got) assert.equal(got, fixedIt.g.en, '색 고정 옷 — 묶음 글 ' + fixedIt.it.key);
+  }
+  /* 여러 색 묶음(2026-12-07) — (a) line 글 · (b) hues 에 머리 갈래가 든 shade 는 shade 없는 장면에서 피한다 · (c) 색 고정 옷엔 줄 없음 */
+  {
+    assert.equal(line({ ...sc0, ocolor: 'twotone', shade: 'navy_white' }), 'in two clearly contrasting colours, navy blue and crisp white, each on its own piece or panel; both colours read clearly at first glance', '투톤 줄');
+    assert.equal(line({ ...sc0, ocolor: 'pop', shade: 'white_red' }), 'mostly crisp white with one bright cherry-red piece or trim; the single accent piece stands out clearly at first glance', '포인트 줄');
+    for (const g of S.OUTFIT_COLORS.filter(x => x.multi)) for (const c of cards.slice(0, 60)) {
+      const r = P.outfitShade({ ocolor: g.key, cut: 3 }, { mech: c.name, world: '', cardColor: 'x', faceDesign: { hair_color: 'deep cobalt blue' } }, '');
+      if (g.shades.some(x => !(x.hues || [x.hue]).includes('blue'))) assert(!(r.hues || [r.hue]).includes('blue'), g.key + ' 파란 머리 — hues 에 blue 든 shade 피함: ' + r.key);
+    }
+    const red = tree.outfits.flatMap(f => f.costume ? [] : (f.items || []).map(it => ({ f, it }))).find(({ it }) => S.OUTFIT_COLORS.some(c => c.words.some(w => new RegExp('\\b' + w + '\\b').test(String(it.en).toLowerCase()))));
+    assert(red, '색 고정 옷이 트리에 있다');
+    for (const k of ['twotone', 'block']) for (const shade of ['', S.OUTFIT_COLORS.find(g => g.key === k).shades[0].key])
+      assert(!/Outfit colours:/.test(L.buildSingle(Object.assign({}, base, { ...sc0, ofam: red.f.key, item: red.it.key, ocolor: k, shade }))), k + ' 색 고정 옷(' + red.it.key + ') — 여러 색 줄 없음');
+    n += 3;
   }
   /* 코스튬 · 옷 자유 — 줄 없음 */
   assert(!/Outfit colours:/.test(L.buildSingle(Object.assign({}, base, { ...sc0, ofam: 'pokemon_costume', ocolor: 'red', shade: 'cherry' }))), '코스튬 — 옷 색 줄 없음');

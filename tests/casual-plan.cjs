@@ -119,7 +119,13 @@ n += 4;
   }
   const allCols = entries.flatMap(e => e.cuts.map(x => x.ocolor).filter(Boolean)), cn = {};
   allCols.forEach(c => { cn[c] = (cn[c] || 0) + 1; });
-  assert(Object.keys(cn).length === S.OUTFIT_COLORS.length && Math.max(...Object.values(cn)) <= 3 * Math.min(...Object.values(cn)), N_SEQ + '명 동안 색이 고르게: ' + JSON.stringify(cn));
+  assert(Object.keys(cn).length === S.OUTFIT_COLORS.length, N_SEQ + '명 동안 색이 다 돈다: ' + JSON.stringify(cn));
+  /* 여러 색 반반(2026-12-07) — 고르게는 한 색 묶음끼리 · 여러 색 묶음끼리, 여러 색은 색 붙은 컷의 35~65% */
+  /* 색 고정 옷(옷 이름이 색을 정한 컷 — 거의 ivory)은 계획기가 고른 것이 아니라 뺀다. 한 색 쪽은 한 묶음에 몇 장뿐이라 3 × 최소 + 2 */
+  const free = {}; entries.flatMap(e => e.cuts.filter(x => x.ocolor && !named(x))).forEach(x => { free[x.ocolor] = (free[x.ocolor] || 0) + 1; });
+  for (const m of [false, true]) { const v = S.OUTFIT_COLORS.filter(g => !!g.multi === m).map(g => free[g.key] || 0); assert(Math.max(...v) <= 3 * Math.min(...v) + (m ? 0 : 2), N_SEQ + '명 동안 ' + (m ? '여러 색' : '한 색') + ' 묶음이 고르게: ' + JSON.stringify(free)); }
+  const mN = allCols.filter(k => S.OUTFIT_COLORS.find(g => g.key === k).multi).length;
+  assert(mN >= 0.35 * allCols.length && mN <= 0.65 * allCols.length, '여러 색 비율 ' + mN + '/' + allCols.length);
   n++;
 }
 /* ── 같은 씨앗 같은 답 ── */

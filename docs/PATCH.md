@@ -12,6 +12,16 @@
 
 
 
+## 2026-12-07 · claude · 일상컷 여러 색 조합 — 투톤 · 톤온톤 · 포인트 · 컬러 블록
+- 왜 — 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」. 새로 짜는 계획에서 옷 색 붙는 컷의 절반쯤이 여러 색이 되게(공통 명세 2판 — 무게 대신 한 묶음 안 반반). 그린 기록 · 있는 계획은 그대로.
+- lib/prompt-spec.js OUTFIT_COLORS — 끝에 여러 색 묶음 넷(twotone 8 · tonal 6 · pop 7 · block 5 shade, multi: true, words 빈 목록, line). shade 에 hues(든 색 갈래 전부, 첫 갈래 = hue). 이 공방은 무늬 묶음이 없다(무늬는 옷 꾸밈 축 — 그대로). 기존 묶음 · shade 글은 한 글자도 안 바꿨다.
+- lib/prompt-anthro.js — colorLine: 묶음 line 이 있으면 「Outfit colours: 」 뒤가 그 글(앞 「 — 」 뗌, {color} = shade en + 무늬). outfitShade: shade 없는 장면의 머리 갈래 피하기를 hues 로, 여러 색 묶음은 색 고정 옷(옷 이름에 색 낱말)이면 줄 없음 · 묶음 글을 {color} 에 넣는 길 없음(늘 shade — 없으면 카드 | 세계 | 번호 해시).
+- lib/casual-plan.js — chooseColors: 한 묶음 안 여러 색 · 한 색 반반(적은 쪽, 같으면 난수), 그 쪽 안은 지금 규칙(안 쓴 것 · 최근 덜 쓴 것). balanceMulti(새): 옷 자유 · 갈래 자유 컷이 색을 비운 뒤 차이가 둘 이상이면 한 컷을 적은 쪽으로(따로 씨앗 multi|…). chooseShades: 머리 갈래 · 한 계획 안 같은 갈래 피하기를 hues 로, 여러 색 묶음은 막히면 묶음을 안 바꾸고 그 단계만 건너뜀, 한 색 묶음이 막혀 바꿀 때는 한 색 묶음으로.
+- tools/prompt-pack.cjs colorCheck — 낱말이 없는 묶음(여러 색)은 옷 직접 쓰기 낱말 검사를 안 한다. prompt.html ?v=multicolor1(prompt-spec · prompt-anthro · casual-plan).
+- 잰 값(그림 · 파일 없이 메모리에서 200명 planV2, 기록 쌓으며) — 옷 색 붙은 컷 1200 중 여러 색 598 = 49.8%, 짜는 순서 4등분 50.0 · 49.7 · 50.0 · 49.7%, 한 묶음 33 ~ 50%(99% 가 35 ~ 65%), 머리 갈래 든 shade 0. 반반 다시 맞추기 전엔 전체 49.7% 지만 한 묶음 17 ~ 83% 로 쏠렸다.
+- 대조 — 그림 저장소 일상컷 기록 7,600여 장의 storage 로 다시 지은 지시문 · 옛 묶음 shade 없는 장면 해시 길(1025종 × 16묶음 × 3컷)이 바꾸기 전 코드와 바뀜 0.
+- tests/prompt-casual-v2.cjs(여러 색 줄 · hues · 같은 말 두 번 없음 · 머리 갈래 피함 · 색 고정 옷 줄 없음) · tests/casual-plan-v2.cjs(반반 · 한 색 hue 겹침 없음 · 분홍 머리 hues) · tests/casual-plan.cjs(쪽마다 고르게 · 비율 35~65%). 검사: casual-plan-v2 · prompt-engine · prompt-casual · casual-index · casual-expand · guard · prompt-snapshot 통과. prompt-casual-v2 · casual-plan · casual-own 은 바꾸기 전과 같은 자리에서 실패(표정 반응 행 · 버전1 코스프레 · 같은 세션 같은 컷 — 색과 무관, 색 단언은 그 앞에서 통과), prompt-pack 은 바꾸기 전 실패(코스프레 1회차) 자리를 지나 뒤 코스프레 assigned 단언에서 실패(씨앗 따라 사건 컷이 걸림 — 색 없음 컷), prompt-casual-dom 은 jsdom 없어 전과 같이 못 돈다.
+
 ## 2026-12-07 · claude · 2안 갑옷색 — 덧색이 묻히는 자리 고침
 - 왜 — fb94129 검토: 덧색 hue 가 나머지 색과 같다 44종 · 덧색이 금속 갈래와 같다 33종(pale gold + yellow 같은) · 덧색 hue 를 못 읽어 계열 피하기가 안 됐다 42종(sandy ochre · tan · beige — 텅구리 갈색 계열에 sandy ochre).
 - lib/prompt-spec.js PALETTE_ALT — metals[].hue(금 · 놋쇠 yellow, 로즈골드 pink, 구리 orange, 청동 brown, 은 · 크롬 · 백금 · 건메탈 grey, 흑강 black) · accentHues(tan · beige · ochre · khaki · sand → brown, maroon → red — 나머지 색 · 머리색을 견줄 때만, 머리 hue 표 HAIR_HUES 는 그대로라 머리 쪽은 안 흔들린다) · 글 틀의 덧색 조각 accent(덧색이 없으면 빈 글).
