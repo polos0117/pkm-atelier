@@ -78,3 +78,7 @@ node tools/prompt-snapshot.cjs diff /tmp/before.json /tmp/after.json --drawn-new
 - 2안 디테일은 1안과 안 겹치고 고른 실루엣과 맞아야(`fits`) — 안 맞으면 2안 실루엣을 다시 고른다(`altMecha`).
 - 일상컷 고른 안(pick 2)은 2안 머리색을 쓴다 — 2안을 다시 지으면 pick 2 인 종의 일상컷 글도 바뀐다.
 - GPT 세션은 설계표 · 낱말 칸을 고치지 않는다(가드가 되돌린다) — GPT 가 찾은 글 문제는 여기서 고친다.
+
+## 어두운 피부 입술
+
+어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」): 피부 `deep` · `bronze` 이면 입술은 `full lips` · `fuller lower lip` 말고(1안 · 2안 모두). 설계표는 `tools/face-design.py` 검사(`DARK_SKIN` · `DARK_NO_LIPS`)가 막고, 생성기에서 피부를 직접 deep · bronze 로 고르면 `lib/prompt-anthro.js` faceItems 가 설계 입술을 `medium lips` 로 싣는다. 이 공방엔 립스틱 칸이 없다.

@@ -32,6 +32,11 @@ GROUPS = [('윤곽', ['face shape', 'face length', 'face width', 'jaw & chin', '
           ('눈', ['eye shape', 'eye size', 'eye tilt', 'eye spacing', 'eye detail']),
           ('눈썹', ['eyebrows']), ('코', ['nose character']), ('입', ['lips'])]
 LINE_MIN, GLOBAL_MIN = 3, 2      # 계열 안·전체에서 달라야 할 묶음 수
+# 어두운 피부엔 도톰한 입술 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」) — 삼국 · 원소 · 도시 · 신수와 같은 규칙
+# (붉은 립 칸은 이 공방 생성기에 없다). 지시문 쪽은 lib/prompt-anthro.js 가 고른 피부로 한 번 더 막는다
+DARK_SKIN = ('deep', 'bronze')
+DARK_NO_LIPS = ('full lips', 'fuller lower lip')
+DARK_LIPS_TO = ('medium lips', 'straight even lips', 'thin lips', 'bow-shaped upper lip', 'small mouth', 'softly downturned lips', 'cat-like mouth')
 
 BASE = {'face shape': {'oval': .3}, 'face length': {'balanced': .4}, 'face width': {'medium': .4},
         'jaw & chin': {'balanced jawline': .3}, 'eye shape': {'almond': .3}, 'eye size': {'medium': .5},
@@ -1469,6 +1474,10 @@ def check(data=None, quiet=False):
         for k in keys:
             if f['face'].get(k) not in opts[k]: bad.append(f"{c['name']} {k}={f['face'].get(k)} 는 생성기에 없는 값")
         if not compatible(f['face']): bad.append(f"{c['name']} 서로 맞지 않는 조합 {f['face']}")
+        if f.get('skin') in DARK_SKIN and f['face'].get('lips') in DARK_NO_LIPS: bad.append(f"{c['name']} 1안 어두운 피부({f['skin']})에 도톰한 입술({f['face']['lips']})")
+        fa = f.get('alt') or {}
+        if (fa.get('skin') or f.get('skin')) in DARK_SKIN and (fa.get('face') or {}).get('lips') in DARK_NO_LIPS:
+            bad.append(f"{c['name']} 2안 어두운 피부({fa.get('skin') or f.get('skin')})에 도톰한 입술({fa['face']['lips']})")
         # 그림은 날마다 올라온다 — build 뒤에 등록된 종(registered 가 아직 거짓)은 다음 build 까지 기다린다. 등록 안 된 종이 registered 면 틀렸다
         if f.get('registered') and c['name'] not in img: bad.append(f"{c['name']} registered 인데 img.json 에 없다")
     G = {no: groups(f['face']) for no, f in faces.items()}
