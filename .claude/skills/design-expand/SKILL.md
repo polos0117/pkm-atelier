@@ -9,7 +9,7 @@ description: 포켓몬 공방 세계컷(① 경장) 설계를 넓힐 때 쓴다 
 
 **그린 종** 두 가지(사람 = 카드 이름, `data/img.json`):
 - 1안 잠금 = 어느 판 · 화풍이든 그림 있음(`img.json` 에 이름이 있다 — 지금 737종). 이 종의 1안은 **글자 하나도** 안 바뀐다.
-- 2안 잠금 = 새 판 기본 화풍 `anime_25d_gloss_r2` 에 그림 있음(`face-design.py` `drawn_new` — 지금 0종). 그 밖의 종은 2안을 다시 지어도 된다.
+- 2안 잠금 = 새 판 기본 화풍 `anime_25d_gloss_r2` 에 그림 있음(`face-design.py` `drawn_new` — 2026-12-07 91종, 고른 안 2 인 15종은 다 여기). 그 밖의 종은 2안을 다시 지어도 된다. 2안 실루엣도 잠근다(`lock.alt_types_n` · `alt_before` — `tools/prompt-pack.cjs` altMecha).
 
 ## 0. 먼저
 - `git pull --rebase origin main`. 사용자에게는 한국어 반말.
@@ -36,6 +36,7 @@ node tools/prompt-snapshot.cjs save /tmp/before.json      # 화풍 여덟 · wor
 ## 4. 설계표(data/face-design.json) — 누가 바뀌어도 되나
 - **1안은 그림 없는 종(288종)만.** `python3 tools/face-design.py v11`(새 값을 가족 해시 · 종 해시 몫만큼, 규칙을 다 지킬 때만) · `reface`(비슷한 옛 값 → 새 값) · `parting` · `detail` · `spread`. 새 값 판마다 `v11` 같은 명령을 새로 둔다(옛 판 명령은 두고).
 - **2안은 새 판에 안 그린 종 전부(지금 1,025종).** `alt --redo`(2안 다시 — `pick` 이 2 인 종이 있으면 먼저 사용자에게), `parting --redo` · `detail --redo`. 한 종만은 `--card <이름>`(그린 종도 `--card` 로 부를 때만 2안).
+- 2안 갑옷색(2026-12-07 — 삼국 공방 palette_personal 의 포켓몬 판): `alt.palette` = 메인색 계열 안 shade 주색 · 나머지 그 종의 색 · 금속 · 덧색. 새 2안 · `alt --redo` 뒤에 꼭 `palette`(`--redo`), 그린 종은 건너뛴다. 어휘 `lib/prompt-spec.js` PALETTE_ALT, 글 `lib/prompt-anthro.js` paletteAlt.
 - 눈 색(2026-12-02): 1안은 `imp_eyes` · 2안은 `alt_eyes` — 노란 계열은 원작 색 노랑 · 전기만(`eye_keep`). 노란 눈이 늘었으면 `python3 tools/face-design.py eyes`(그린 종 1안은 안 건드린다 — 사용자가 부탁할 때만 `--unlock-drawn` 으로 눈 색 칸 하나만, 2026-12-02 「응 그 칸만 풀어서 바꿔줘」), `--check` 의 노란 계열 12% 규칙.
 - 그린 종의 머리는 `hair_locked`(그림 기록값) — 도구가 손대지 않는다. `build` 를 다시 돌리면 alt · pick 이 지워지지 않는지 본다(3e7dbf3 에서 고침).
 - 고른 안 `pick` 은 등록 워크플로가 `picks` 로 적는다 — 손으로는 `pick <이름> 2` 만.
@@ -74,7 +75,7 @@ node tools/prompt-snapshot.cjs diff /tmp/before.json /tmp/after.json --drawn-new
 - 그린 종의 판: 1안 잠금은 두 판(옛 `anime_25d_gloss` + 새 `_r2`)의 ① 을 다 센다, 「그린 종」(2안 잠금)은 새 판만 — 둘을 섞으면 737종 1안이 바뀐다.
 - core 블록이 새 열쇠를 안 들여 새 값이 안 실린 줄 모르고 지나갈 뻔했다 — 표에 열쇠 먼저.
 - 머리 상한(4% · 보브 3%) · 계열 잇기 · 1025 겹침 규칙 때문에 새 값을 「몫」 만큼만 넣는다 — 다 못 들어가면 `--check` 가 막는다(억지로 풀지 말고 몫을 줄인다).
-- 타입 추천을 셋 → 여섯으로 늘리면 그림 있는 종의 자동 실루엣이 바뀐다 — `lock.types_n` 으로 막았다.
+- 타입 추천을 셋 → 여섯으로 늘리면 그림 있는 종의 자동 실루엣이 바뀐다 — `lock.types_n` 으로 막았다. 여섯 → 여덟(2026-12-07)은 새 판에 그린 종의 2안 실루엣도 바꾼다 — `lock.alt_types_n` · `alt_before` 로 막았다(새 실루엣엔 늘 `added` 날짜).
 - 2안 디테일은 1안과 안 겹치고 고른 실루엣과 맞아야(`fits`) — 안 맞으면 2안 실루엣을 다시 고른다(`altMecha`).
 - 일상컷 고른 안(pick 2)은 2안 머리색을 쓴다 — 2안을 다시 지으면 pick 2 인 종의 일상컷 글도 바뀐다.
 - GPT 세션은 설계표 · 낱말 칸을 고치지 않는다(가드가 되돌린다) — GPT 가 찾은 글 문제는 여기서 고친다.

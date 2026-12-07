@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "메카 옵션 표(2026-11-06) — 생성기 「새 인물 만들기」 의 큰 실루엣(silhouettes) · 부위 부품(parts) · 타입 표현(fx · type_fx)과, 지시문 묶음 ① 자동 고르기의 타입 추천(types) · 손글 종(species — types · owns) · 자동 초안(auto). 조립은 lib/concept-mecha.js. 처음엔 2D MMORPG 메카 컨셉 명령줄 도구의 표였다 — 그 도구(지시문 틀 template · 화풍 styles · 체형 card_figure)는 2026-11-08 지웠다(사용자 「도구 안쓰면 지워줘」). species 의 HAIR · FIGURE 같은 지시문 칸은 그때의 손글 기록으로 남는다. 2026-11-29 세계컷 확장 — 실루엣 27(added 여덟) · 타입 추천 여섯(앞 셋 = 1안 잠금 lock) · 부품 부위마다 여섯(의상 디테일 칸 detail — not_with · skin)",
+ "note": "메카 옵션 표(2026-11-06) — 생성기 「새 인물 만들기」 의 큰 실루엣(silhouettes) · 부위 부품(parts) · 타입 표현(fx · type_fx)과, 지시문 묶음 ① 자동 고르기의 타입 추천(types) · 손글 종(species — types · owns) · 자동 초안(auto). 조립은 lib/concept-mecha.js. 처음엔 2D MMORPG 메카 컨셉 명령줄 도구의 표였다 — 그 도구(지시문 틀 template · 화풍 styles · 체형 card_figure)는 2026-11-08 지웠다(사용자 「도구 안쓰면 지워줘」). species 의 HAIR · FIGURE 같은 지시문 칸은 그때의 손글 기록으로 남는다. 2026-11-29 세계컷 확장 — 실루엣 27(added 여덟) · 타입 추천 여섯(앞 셋 = 1안 잠금 lock) · 부품 부위마다 여섯(의상 디테일 칸 detail — not_with · skin) · 2026-12-07 실루엣 39(새 열둘 added 2026-12-07 — 타입 추천 끝에 둘씩, 여덟) · 2안 잠금 lock.alt_types_n · alt_before",
  "slots": [
   {
    "key": "silhouette",
@@ -269,6 +269,113 @@
     "shoulders"
    ],
    "added": "2026-11-29"
+  },
+  {
+   "key": "bell_hoop",
+   "ko": "종 후프 치마형",
+   "en": "a wide bell-shaped skirt cage of stacked horizontal hoop plates flaring from her waist down to her calves, closed all around like a crinoline — plates, not cloth — under fitted body armor on her upper body",
+   "owns": [
+    "hips"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "fishtail_skirt",
+   "ko": "인어 꼬리치마형",
+   "en": "a long, narrow fishtail skirt of overlapping scale-like plates hugging her hips and thighs down to her knees, then flaring into a wide fin-shaped fan around her ankles — plates, not cloth",
+   "owns": [
+    "hips",
+    "legs"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "gown_train",
+   "ko": "끌리는 자락형",
+   "en": "a long trailing train of segmented fan-like plates sweeping from the back of her waist and spreading wide across the floor behind her, open at the front to show her legs — plates, not cloth",
+   "owns": [
+    "back"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "tall_collar",
+   "ko": "높은 깃 칼라형",
+   "en": "a towering fan-shaped standing collar of rigid plates rising from the back of her shoulders high behind her head, framing her head and face from behind, over fitted body armor",
+   "owns": [
+    "back"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "hood_cowl",
+   "ko": "장갑 후드형",
+   "en": "a rigid plated hood drawn back to frame her face, flowing into a short armored cowl over her shoulders and upper chest — her whole face and the front of her hair stay visible",
+   "owns": [
+    "head",
+    "shoulders"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "furisode_sleeves",
+   "ko": "긴 소매판형",
+   "en": "very long, wide hanging sleeve plates falling from her forearms down to her knees like furisode kimono sleeves, built from rigid jointed panels — plates, not cloth — over slim body armor",
+   "owns": [
+    "arms"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "dorsal_fins",
+   "ko": "등지느러미 볏형",
+   "en": "a row of tall, blade-like dorsal fin plates rising along her spine from the back of her neck to the small of her back, staggered high to low like a crest, over fitted body armor",
+   "owns": [
+    "back"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "tabard_panels",
+   "ko": "갑주 휘장형",
+   "en": "a long, narrow rigid tabard plate hanging straight down her front and back from the collar to her knees, cinched with a wide belt and open at the sides to show her body armor and legs",
+   "owns": [
+    "chest",
+    "hips"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "spiral_bands",
+   "ko": "나선 띠 장갑형",
+   "en": "broad armor bands spiralling diagonally around her body from her shoulders down across her waist to her knees, layered like a wrapped cocoon, with the fitted inner suit showing between the turns",
+   "owns": [],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "crystal_shards",
+   "ko": "결정 돌기형",
+   "en": "angular, faceted crystal-like plate shards jutting outward at sharp angles from her shoulders, hips and forearms, giving her a jagged, gem-cut outline over fitted body armor",
+   "owns": [
+    "shoulders"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "hip_pods",
+   "ko": "골반 포드형",
+   "en": "two large rounded thruster pods mounted on the sides of her hips and sticking out sideways, widening her lower outline, with light body armor on the rest of her",
+   "owns": [
+    "hips"
+   ],
+   "added": "2026-12-07"
+  },
+  {
+   "key": "scarf_plates",
+   "ko": "장갑 머플러형",
+   "en": "a long segmented scarf of rigid plates wrapped high around her neck, its two long ends streaming far out behind her in the wind — plates, not cloth — over light, fitted body armor",
+   "owns": [],
+   "added": "2026-12-07"
   }
  ],
  "parts": {
@@ -324,7 +431,10 @@
     "key": "winglets",
     "ko": "위로 솟은 작은 날개판 어깨",
     "en": "small upswept winglet plates on the shoulders",
-    "added": "2026-11-29"
+    "added": "2026-11-29",
+    "not_with": [
+     "scarf_plates"
+    ]
    }
   ],
   "chest": [
@@ -337,7 +447,12 @@
    {
     "key": "high_collar",
     "ko": "높은 칼라 흉갑",
-    "en": "a high mechanical collar over a fitted chest plate"
+    "en": "a high mechanical collar over a fitted chest plate",
+    "not_with": [
+     "tall_collar",
+     "hood_cowl",
+     "scarf_plates"
+    ]
    },
    {
     "key": "core",
@@ -381,7 +496,10 @@
    {
     "key": "finned",
     "ko": "날 달린 팔뚝 판",
-    "en": "forearm bracers with short fin blades"
+    "en": "forearm bracers with short fin blades",
+    "not_with": [
+     "crystal_shards"
+    ]
    },
    {
     "key": "buckler",
@@ -436,7 +554,9 @@
     "en": "a fan of short plates spreading from the back of the waist",
     "not_with": [
      "tail_unit",
-     "cape_plates"
+     "cape_plates",
+     "gown_train",
+     "dorsal_fins"
     ],
     "added": "2026-11-29"
    }
@@ -445,12 +565,19 @@
    {
     "key": "thigh_boots",
     "ko": "허벅지까지 장갑 부츠",
-    "en": "armored thigh-high boots with precise knee and ankle joints"
+    "en": "armored thigh-high boots with precise knee and ankle joints",
+    "not_with": [
+     "bell_hoop"
+    ]
    },
    {
     "key": "knee_guards",
     "ko": "뾰족한 무릎 보호대 부츠",
-    "en": "armored boots with large pointed knee guards"
+    "en": "armored boots with large pointed knee guards",
+    "not_with": [
+     "bell_hoop",
+     "tabard_panels"
+    ]
    },
    {
     "key": "round_toe",
@@ -471,7 +598,10 @@
     "key": "ankle_fins",
     "ko": "발목 핀 부츠",
     "en": "armored boots with small fin plates at the ankles",
-    "added": "2026-11-29"
+    "added": "2026-11-29",
+    "not_with": [
+     "gown_train"
+    ]
    }
   ],
   "back": [
@@ -545,7 +675,8 @@
     "ko": "머리 위 떠 있는 바이저 링",
     "en": "a thin visor ring floating above her head",
     "not_with": [
-     "canopy_glass"
+     "canopy_glass",
+     "hood_cowl"
     ]
    },
    {
@@ -570,7 +701,9 @@
     "knight_plate",
     "stage_frills",
     "shield_arm",
-    "big_backpack"
+    "big_backpack",
+    "bell_hoop",
+    "tabard_panels"
    ],
    "shoulders": [
     "round_small",
@@ -587,7 +720,9 @@
     "cape_plates",
     "aero_racer",
     "ribbon_thrusters",
-    "power_limbs"
+    "power_limbs",
+    "scarf_plates",
+    "hip_pods"
    ],
    "back": [
     "thrusters"
@@ -600,7 +735,9 @@
     "hover_rings",
     "pressure_diver",
     "shell_dome",
-    "canopy_glass"
+    "canopy_glass",
+    "fishtail_skirt",
+    "dorsal_fins"
    ],
    "shoulders": [
     "layered"
@@ -619,7 +756,9 @@
     "float_units",
     "stage_frills",
     "sub_arms",
-    "cape_plates"
+    "cape_plates",
+    "furisode_sleeves",
+    "spiral_bands"
    ],
    "hips": [
     "long_panels",
@@ -633,7 +772,9 @@
     "float_units",
     "aero_racer",
     "ribbon_thrusters",
-    "frame_exposed"
+    "frame_exposed",
+    "hip_pods",
+    "scarf_plates"
    ],
    "back": [
     "fins"
@@ -649,7 +790,9 @@
     "full_armor",
     "canopy_glass",
     "sode_plates",
-    "hover_rings"
+    "hover_rings",
+    "crystal_shards",
+    "gown_train"
    ],
    "head": [
     "visor_ring"
@@ -662,7 +805,9 @@
     "segmented_parts",
     "sode_plates",
     "shield_arm",
-    "light_agile"
+    "light_agile",
+    "tabard_panels",
+    "scarf_plates"
    ],
    "arms": [
     "gauntlets"
@@ -675,7 +820,9 @@
     "sub_arms",
     "canopy_glass",
     "pressure_diver",
-    "long_coat_plate"
+    "long_coat_plate",
+    "fishtail_skirt",
+    "spiral_bands"
    ]
   },
   "ground": {
@@ -685,7 +832,9 @@
     "full_armor",
     "shell_dome",
     "pressure_diver",
-    "big_backpack"
+    "big_backpack",
+    "dorsal_fins",
+    "crystal_shards"
    ],
    "weight": [
     "heavy"
@@ -698,7 +847,9 @@
     "cape_plates",
     "aero_racer",
     "ribbon_thrusters",
-    "hover_rings"
+    "hover_rings",
+    "gown_train",
+    "hip_pods"
    ],
    "shoulders": [
     "swept"
@@ -711,7 +862,9 @@
     "hover_rings",
     "canopy_glass",
     "ribbon_thrusters",
-    "long_coat_plate"
+    "long_coat_plate",
+    "tall_collar",
+    "furisode_sleeves"
    ],
    "chest": [
     "core"
@@ -724,7 +877,9 @@
     "segmented_parts",
     "shell_dome",
     "canopy_glass",
-    "frame_exposed"
+    "frame_exposed",
+    "spiral_bands",
+    "hood_cowl"
    ]
   },
   "rock": {
@@ -734,7 +889,9 @@
     "heavy_assault",
     "shell_dome",
     "shield_arm",
-    "power_limbs"
+    "power_limbs",
+    "crystal_shards",
+    "tabard_panels"
    ],
    "weight": [
     "heavy"
@@ -747,7 +904,9 @@
     "frame_exposed",
     "canopy_glass",
     "long_coat_plate",
-    "ribbon_thrusters"
+    "ribbon_thrusters",
+    "hood_cowl",
+    "tall_collar"
    ]
   },
   "dragon": {
@@ -757,7 +916,9 @@
     "knight_plate",
     "sode_plates",
     "heavy_assault",
-    "halo_crown"
+    "halo_crown",
+    "dorsal_fins",
+    "fishtail_skirt"
    ],
    "head": [
     "crest"
@@ -770,7 +931,9 @@
     "slim_suit",
     "sode_plates",
     "frame_exposed",
-    "sub_arms"
+    "sub_arms",
+    "tall_collar",
+    "hood_cowl"
    ]
   },
   "steel": {
@@ -780,7 +943,9 @@
     "big_backpack",
     "shield_arm",
     "sode_plates",
-    "pressure_diver"
+    "pressure_diver",
+    "bell_hoop",
+    "furisode_sleeves"
    ],
    "chest": [
     "high_collar"
@@ -793,7 +958,9 @@
     "hover_rings",
     "stage_frills",
     "ribbon_thrusters",
-    "float_units"
+    "float_units",
+    "bell_hoop",
+    "gown_train"
    ],
    "chest": [
     "core"
@@ -802,7 +969,9 @@
  },
  "lock": {
   "types_n": 3,
-  "note": "1안 잠금(2026-11-29) — 그림이 있는 종(data/img.json 에 있는 종, 어느 판 · 화풍이든)의 ① 자동 실루엣(지시문 묶음 init · lib/concept-mecha.js choose lock)은 타입 추천의 앞 셋 · added 가 없는 실루엣에서만 고른다(실루엣 19 · 추천 셋이던 때 그대로). 2안 · 그림 없는 종 · GPT 목록은 추천 여섯 · 실루엣 27"
+  "note": "1안 잠금(2026-11-29) — 그림이 있는 종(data/img.json 에 있는 종, 어느 판 · 화풍이든)의 ① 자동 실루엣(지시문 묶음 init · lib/concept-mecha.js choose lock)은 타입 추천의 앞 셋 · added 가 없는 실루엣에서만 고른다(실루엣 19 · 추천 셋이던 때 그대로). 2안 · 그림 없는 종 · GPT 목록은 추천 여섯 · 실루엣 27 · 2안 잠금(2026-12-07 실루엣 39) — 새 판 기본 화풍에 그림이 있는 종(그린 종)의 2안 실루엣(tools/prompt-pack.cjs altMecha)은 타입 추천 앞 alt_types_n 개 · added 가 alt_before 보다 앞인(또는 없는) 실루엣에서만(넓히기 전 그대로)",
+  "alt_types_n": 6,
+  "alt_before": "2026-12-07"
  },
  "detail": {
   "parts": [

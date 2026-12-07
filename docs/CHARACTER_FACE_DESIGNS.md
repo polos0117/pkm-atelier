@@ -70,8 +70,9 @@
 2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그린 종(새 판 기본 화풍 `anime_25d_gloss_r2` 에 그림이 있는 종)이 아닌 종**마다 — 그림 없는 종과 옛 판 그림만 있는 종 — 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).
 2026-11-29 다시 그리기(사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」) — 기본 화풍 2판을 열고, 옛 판 그림만 있던 737종에도 2안을 더했다. 그래서 지금은 1,025종 모두 세계컷이 여섯 장이다.
 
-- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt` — 타입 추천 여섯 가운데 1안이 아니고 2안 디테일과 맞는 것) · 의상 디테일(1안 값과 안 겹침). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.
+- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt` — 타입 추천 여덟(2026-12-07 — 그린 종은 넓히기 전 여섯) 가운데 1안이 아니고 2안 디테일과 맞는 것) · 의상 디테일(1안 값과 안 겹침) · 갑옷색 짜임(2026-12-07 — 아래). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.
 - 2026-11-29 세계컷 확장(실루엣 27 · 타입 추천 여섯 · 체형 열여덟 · 머리 여덟 더함 · 의상 디테일)으로 1,025종의 2안을 모두 다시 골랐다(`alt --redo` — 아직 아무도 2안을 고르지 않았다, pick 0).
+- **갑옷색 짜임**(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 1안 `Colours:` 줄은 그 종의 색 그대로(몸 색 먼저). 2안은 `alt.palette` 로 짠다: 계열(도감 색 hue) 안의 주색 shade(1안 첫 색과 다른 결 — 같은 hue 면 밝기를 바꾼다) · 나머지 그 종의 색(1안 차례 — 1안 첫 색이 다른 hue 면 둘째로 내려간다) · 테두리 금속 · 덧색 하나(그 종의 색 · 타입색 · 무채색 결, 계열 · 2안 머리색 hue 와 다르게). 계열 안 (주색, 금속, 덧색) 짝은 겹치지 않는다. 지시문은 `Colours: mostly <주색>, with <나머지> as secondary colours, <금속> trim and a touch of <덧색>.`(`lib/prompt-spec.js` PALETTE_ALT · `lib/prompt-anthro.js` paletteAlt). 그린 종(2안 잠금)은 받지 않는다 — `palette`(새 2안 · `alt --redo` 뒤에 꼭 다시).
 - 머리색 · 눈색은 **그 종의 색 안에서**(원소 공방과 같은 A2) — 원작 특징 글의 색 · 타입색 · 도감 색의 옅은 · 짙은 결(`lib/prompt-anthro.js` creatureColours) 가운데 1안 메인색(도감 색) hue 가 아닌 것. 2안 지시문엔 `HAIR COLOR: her hair is …` 줄이 실린다(1안은 지금처럼 종의 메인색).
 - 1안 규칙을 그대로 지킨다 — 어울리지 않는 조합 · 긴 얼굴 · 광대(얼굴형 · 분위기) · 눈매 디테일(분위기) · 분위기에 안 맞는 눈 · 입 · 머리 길이와 앞머리 · 남성 전용 머리 · 상한. 2안 얼굴도 「다른 얼굴」 로 센다 — 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열(1안 · 2안)끼리는 셋 이상 다르다. 같은 진화 가족의 2안은 같은 체형 · 피부.
 - 새 판에 그린 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`(2안만). 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).
@@ -83,6 +84,7 @@
 - 그림이 이미 있는 종(①이 정본) 737
 - 2안 1025종 · 2안을 고른 종 15
 - 의상 디테일: 1안 288종(그림 없는 종) · 2안 1025종
+- 2안 갑옷색 짜임: 934종(그린 종은 2안 잠금 — 1안 색 그대로)
 - 체형 분포(1안 설계 · 2안): hourglass 67/52 · voluptuous 72/77 · curvy_athletic 74/78 · busty_slender 62/74 · curvy 38/48 · tall_curvy 69/83 · strong_curvy 6/1 · petite_curvy 42/57 · pear_curvy 68/67 · willowy_curvy 77/87 · lean_toned 69/47 · petite_voluptuous 12/36 · athletic_hourglass 11/57 · soft_plush 10/59 · long_legged_curvy 20/89 · muscular_curvy 4/30 · wasp_waist 4/46 · top_heavy_slim 3/37
 - 항목별로 쓰인 값의 수: 얼굴형 10/10 · 얼굴 길이 3/3 · 얼굴 폭 3/3 · 턱선 · 턱끝 8/8 · 광대 · 볼 4/4 · 눈매 14/14 · 눈 크기 3/3 · 눈꼬리 각도 3/3 · 눈 간격 3/3 · 눈매 디테일 4/4 · 눈썹 11/11 · 코 11/11 · 입술 11/11
 - 머리: 확정 그림으로 잠근 종 300(기록값 있음 300) · 새로 고른 종 725
@@ -5415,6 +5417,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 pink · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; soft full cheeks; hooded eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; straight even lips.
@@ -5430,6 +5433,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small tanks or cores on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep plum purple, with pink as a secondary colour, polished silver trim and a touch of warm cream.
 ```
 
 ### 093 · 고우스트 (Haunter)
@@ -5472,6 +5479,7 @@ HAIR: long twin braids.
 | 인상 | 동안 · 퇴폐 · 눈 amethyst purple · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 없음 · 금속 로즈골드 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; hooded eyes, small size, level outer corners, wide-set; long thick lashes; short rounded brows; rounded soft tip nose; full lips.
@@ -5487,6 +5495,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly pale lilac purple, with rose gold trim and a touch of pearl white.
 ```
 
 ### 094 · 팬텀 (Gengar)
@@ -5531,6 +5543,7 @@ HAIR: long twin braids.
 | 인상 | 20대 중반 · 신비 · 눈 crimson red · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, close-set; heavy upper lids; angled brows; prominent defined nose; small mouth.
@@ -5546,6 +5559,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly lavender purple, with polished gold trim and a touch of soft black.
 ```
 
 ### 095 · 롱스톤 (Onix)
@@ -5590,6 +5607,7 @@ HAIR: long wavy.
 | 인상 | 열아홉(성인) · 당당 · 눈 charcoal grey · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 놋쇠 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, upturned outer corners, close-set; heavy upper lids; angled brows; rounded soft tip nose; straight even lips.
@@ -5605,6 +5623,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; a slim headband.
+```
+
+```text
+Colours: mostly slate grey, with brass trim and a touch of khaki brown.
 ```
 
 ### 096 · 슬리프 (Drowzee)
@@ -5649,6 +5671,7 @@ HAIR: medium wavy.
 | 인상 | 열아홉(성인) · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 brown · 금속 건메탈 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; soft full cheeks; almond eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; balanced nose; small mouth.
@@ -5664,6 +5687,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly deep mustard yellow, with brown as a secondary colour, gunmetal trim and a touch of magenta pink.
 ```
 
 ### 097 · 슬리퍼 (Hypno)
@@ -5708,6 +5735,7 @@ HAIR: very long wavy.
 | 인상 | 20대 중반 · 영리함 · 눈 rose pink · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 silver · 금속 흑강 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; balanced jawline; high prominent cheekbones; cat eyes, large size, level outer corners, wide-set; thin straight brows; broad low bridge nose; medium lips.
@@ -5723,6 +5751,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly pale butter yellow, with silver as a secondary colour, blackened steel trim and a touch of magenta pink.
 ```
 
 ### 098 · 크랩 (Krabby)
@@ -5765,6 +5797,7 @@ HAIR: medium space buns.
 | 인상 | 열아홉(성인) · 온화 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 light tan · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, average spacing; angled brows; prominent defined nose; straight even lips.
@@ -5780,6 +5813,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly soft coral red, with light tan as a secondary colour, bronze trim and a touch of silver grey.
 ```
 
 ### 099 · 킹크랩 (Kingler)
@@ -5824,6 +5861,7 @@ HAIR: ponytail.
 | 인상 | 20대 중반 · 온화 · 눈 deep navy-blue · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 light tan · 금속 로즈골드 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; thin lips.
@@ -5839,6 +5877,10 @@ HAIR COLOR: her hair is light tan, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly crimson red, with light tan as a secondary colour, rose gold trim and a touch of ocean blue.
 ```
 
 ### 100 · 찌리리공 (Voltorb)
@@ -5883,6 +5925,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 없음 · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; high prominent cheekbones; almond eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; small mouth.
@@ -5898,6 +5941,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep ruby red, with polished silver trim and a touch of white.
 ```
 
 ### 101 · 붐볼 (Electrode)
@@ -5942,6 +5989,7 @@ HAIR: pixie cut.
 | 인상 | 20대 중반 · 당찬 · 눈 charcoal grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 black · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; balanced jawline; fox eyes, upturned outer corners, average spacing; heavy upper lids; thick low brows; short nose with upturned tip; cat-like mouth.
@@ -5957,6 +6005,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cherry red, with black as a secondary colour, gunmetal trim and a touch of warm cream.
 ```
 
 ### 102 · 아라리 (Exeggcute)
@@ -5999,6 +6051,7 @@ HAIR: very long wavy.
 | 인상 | 열아홉(성인) · 온화 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 없음 · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; soft full cheeks; almond eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -6014,6 +6067,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; slim temple sensors.
+```
+
+```text
+Colours: mostly pale blush pink, with rose gold trim and a touch of black.
 ```
 
 ### 103 · 나시 (Exeggutor)
@@ -6056,6 +6113,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points).
 | 인상 | 20대 중반 · 영리함 · 눈 dark violet-grey · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 brown, green · 금속 크롬 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; soft rounded jaw; almond eyes, large size, upturned outer corners, average spacing; long thick lashes; short rounded brows; balanced nose; cat-like mouth.
@@ -6071,6 +6129,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a slim headband.
+```
+
+```text
+Colours: mostly golden yellow, with brown and green as secondary colours, bright chrome trim and a touch of black.
 ```
 
 ### 104 · 탕구리 (Cubone)
@@ -6115,6 +6177,7 @@ HAIR: pixie cut.
 | 인상 | 열아홉(성인) · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 cream · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, upturned outer corners, wide-set; short rounded brows; prominent defined nose; thin lips.
@@ -6130,6 +6193,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly warm caramel brown, with cream as a secondary colour, pale gold trim and a touch of silver grey.
 ```
 
 ### 105 · 텅구리 (Marowak)
@@ -6174,6 +6241,7 @@ HAIR: bob.
 | 인상 | 20대 중반 · 사나움 · 눈 pale ice-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 cream · 금속 놋쇠 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -6189,6 +6257,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly chestnut brown, with cream as a secondary colour, brass trim and a touch of sandy ochre.
 ```
 
 ### 106 · 시라소몬 (Hitmonlee)
@@ -6233,6 +6305,7 @@ HAIR: very long high ponytail.
 | 인상 | 20대 중반 · 사나움 · 눈 crimson red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 없음 · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; high prominent cheekbones; peach-blossom eyes, downturned outer corners, wide-set; heavy upper lids; thick low brows; rounded soft tip nose; full lips.
@@ -6248,6 +6321,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly deep chocolate brown, with blackened steel trim and a touch of soft black.
 ```
 
 ### 107 · 홍수몬 (Hitmonchan)
@@ -6292,6 +6369,7 @@ HAIR: long straight.
 | 인상 | 20대 중반 · 당당 · 눈 violet · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 red, purple · 금속 청동 · 덧색 pale purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, small size, downturned outer corners, average spacing; long thick lashes; straight medium brows; balanced nose; fuller lower lip.
@@ -6307,6 +6385,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cinnamon brown, with red and purple as secondary colours, bronze trim and a touch of pale purple.
 ```
 
 ### 108 · 내루미 (Lickitung)
@@ -6351,6 +6433,7 @@ HAIR: wavy.
 | 인상 | 열아홉(성인) · 온화 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 없음 · 금속 은 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; doe eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick arched brows; balanced nose; medium lips.
@@ -6366,6 +6449,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly deep magenta pink, with polished silver trim and a touch of yellow.
 ```
 
 ### 109 · 또가스 (Koffing)
@@ -6408,6 +6495,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 장난기 · 눈 silver · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 cream · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; angular defined jaw; high prominent cheekbones; narrow eyes, small size, level outer corners, average spacing; short rounded brows; balanced nose; straight even lips.
@@ -6423,6 +6511,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly violet purple, with cream as a secondary colour, gunmetal trim and a touch of silver grey.
 ```
 
 ### 110 · 또도가스 (Weezing)
@@ -6467,6 +6559,7 @@ HAIR: asymmetric cut.
 | 인상 | 20대 후반 · 퇴폐 · 눈 violet · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 놋쇠 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; high prominent cheekbones; open rounded eyes, small size, level outer corners, average spacing; long thick lashes; thick low brows; short nose with upturned tip; full lips.
@@ -6482,6 +6575,10 @@ HAIR COLOR: her hair is pale purple, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; slim temple sensors.
+```
+
+```text
+Colours: mostly lavender purple, with brass trim and a touch of pearl white.
 ```
 
 ### 111 · 뿔카노 (Rhyhorn)
@@ -6526,6 +6623,7 @@ HAIR: wolf cut.
 | 인상 | 동안 · 당당 · 눈 chestnut brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 관자 센서 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 없음 · 금속 옅은 금 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; prominent defined nose; thin lips.
@@ -6541,6 +6639,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; slim temple sensors.
+```
+
+```text
+Colours: mostly silver grey, with pale gold trim and a touch of sandy ochre.
 ```
 
 ### 112 · 코뿌리 (Rhydon)
@@ -6585,6 +6687,7 @@ HAIR: high ponytail.
 | 인상 | 20대 초반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 black · 금속 청동 · 덧색 cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; long thick lashes; thick low brows; broad low bridge nose; straight even lips.
@@ -6600,6 +6703,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly ash grey, with black as a secondary colour, bronze trim and a touch of cream.
 ```
 
 ### 113 · 럭키 (Chansey)
@@ -6644,6 +6751,7 @@ HAIR: bob.
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 없음 · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; soft full cheeks; peach-blossom eyes, level outer corners, wide-set; short rounded brows; balanced nose; cat-like mouth.
@@ -6659,6 +6767,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly dusty rose pink, with blackened steel trim and a touch of silver grey.
 ```
 
 ### 114 · 덩쿠리 (Tangela)
@@ -6701,6 +6813,7 @@ HAIR: curly.
 | 인상 | 동안 · 수줍음 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 없음 · 금속 은 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, upturned outer corners, wide-set; straight medium brows; small delicate nose; wide mouth.
@@ -6716,6 +6829,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly sky blue, with polished silver trim and a touch of red.
 ```
 
 ### 115 · 캥카 (Kangaskhan)
@@ -6760,6 +6877,7 @@ HAIR: high ponytail.
 | 인상 | 20대 초반 · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 cream, black · 금속 구리 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -6775,6 +6893,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly mocha brown, with cream and black as secondary colours, copper trim and a touch of warm cream.
 ```
 
 ### 116 · 쏘드라 (Horsea)
@@ -6817,6 +6939,7 @@ HAIR: bob.
 | 인상 | 동안 · 온화 · 눈 crimson red · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 등 유닛 등에서 솟은 핀 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; doe eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; fuller lower lip.
@@ -6832,6 +6955,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim fin plates rising from her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep cobalt blue, with platinum trim and a touch of pearl white.
 ```
 
 ### 117 · 시드라 (Seadra)
@@ -6876,6 +7003,7 @@ HAIR: wavy.
 | 인상 | 20대 초반 · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 cream · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; soft rounded jaw; soft full cheeks; doe eyes, large size, downturned outer corners, wide-set; short straight brows; small delicate nose; medium lips.
@@ -6891,6 +7019,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly cerulean blue, with cream as a secondary colour, polished gold trim and a touch of soft black.
 ```
 
 ### 118 · 콘치 (Goldeen)
@@ -6935,6 +7067,7 @@ HAIR: straight.
 | 인상 | 동안 · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 orange · 금속 윤낸 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; fuller lower lip.
@@ -6950,6 +7083,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim forearm bracers.
+```
+
+```text
+Colours: mostly bright scarlet red, with orange as a secondary colour, polished gold trim and a touch of pink.
 ```
 
 ### 119 · 왕콘치 (Seaking)
@@ -6992,6 +7129,7 @@ HAIR: high ponytail.
 | 인상 | 20대 후반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 cream, black · 금속 옅은 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; fuller lower lip.
@@ -7007,6 +7145,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly brick red, with cream and black as secondary colours, pale gold trim and a touch of pink.
 ```
 
 ### 120 · 별가사리 (Staryu)
@@ -7049,6 +7191,7 @@ HAIR: bob.
 | 인상 | 동안 · 밝음 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 red · 금속 건메탈 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; full lips.
@@ -7064,6 +7207,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly light tan brown, with red as a secondary colour, gunmetal trim and a touch of ocean blue.
 ```
 
 ### 121 · 아쿠스타 (Starmie)
@@ -7106,6 +7253,7 @@ HAIR: straight.
 | 인상 | 20대 후반 · 몽환 · 눈 deep navy-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 red · 금속 백금 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; straight even lips.
@@ -7121,6 +7269,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly orchid purple, with red as a secondary colour, platinum trim and a touch of magenta pink.
 ```
 
 ### 122 · 마임맨 (Mr. Mime)
@@ -7165,6 +7317,7 @@ HAIR: space buns.
 | 인상 | 20대 초반 · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 white · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; small mouth.
@@ -7180,6 +7333,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly salmon pink, with white as a secondary colour, polished gold trim and a touch of soft black.
 ```
 
 ### 123 · 스라크 (Scyther)
@@ -7224,6 +7381,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 동안 · 장난기 · 눈 pale ice-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 cream, white · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; narrow eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
@@ -7239,6 +7397,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly moss green, with cream and white as secondary colours, brass trim and a touch of soft black.
 ```
 
 ### 124 · 루주라 (Jynx)
@@ -7281,6 +7443,7 @@ HAIR: long straight.
 | 인상 | 20대 후반 · 냉미녀 · 눈 violet · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 purple, white · 금속 흑강 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -7296,6 +7459,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly deep ruby red, with purple and white as secondary colours, blackened steel trim and a touch of pink.
 ```
 
 ### 125 · 에레브 (Electabuzz)
@@ -7340,6 +7507,7 @@ HAIR: long twin braids.
 | 인상 | 20대 초반 · 당찬 · 눈 dark violet-grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 black · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; fox eyes, small size, level outer corners, wide-set; heavy upper lids; straight medium brows; slim nose with a pointed tip; cat-like mouth.
@@ -7355,6 +7523,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly lemon yellow, with black as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 126 · 마그마 (Magmar)
@@ -7397,6 +7569,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction).
 | 인상 | 20대 초반 · 당찬 · 눈 taupe grey-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 yellow · 금속 크롬 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thick low brows; prominent defined nose; small mouth.
@@ -7412,6 +7585,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly brick red, with yellow as a secondary colour, bright chrome trim and a touch of tan.
 ```
 
 ### 127 · 쁘사이저 (Pinsir)
@@ -7456,6 +7633,7 @@ HAIR: long buns with tails (two round buns with long tails falling from them).
 | 인상 | 20대 초반 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 없음 · 금속 로즈골드 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, level outer corners, wide-set; long thick lashes; angled brows; straight slender bridge nose; cat-like mouth.
@@ -7471,6 +7649,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly warm caramel brown, with rose gold trim and a touch of warm cream.
 ```
 
 ### 128 · 켄타로스 (Tauros)
@@ -7515,6 +7697,7 @@ HAIR: bob.
 | 인상 | 20대 초반 · 밝음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 tan |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 gray · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; sharp eyes, upturned outer corners, average spacing; angled brows; prominent defined nose; medium lips.
@@ -7530,6 +7713,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly cinnamon brown, with gray as a secondary colour, polished gold trim and a touch of black.
 ```
 
 ### 129 · 잉어킹 (Magikarp)
@@ -7574,6 +7761,7 @@ HAIR: bob.
 | 인상 | 동안 · 쿨함 · 눈 tangerine orange · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 orange, yellow · 금속 놋쇠 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; narrow tapered chin; drooping eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; slim nose with a pointed tip; softly downturned lips.
@@ -7589,6 +7777,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cherry red, with orange and yellow as secondary colours, brass trim and a touch of pink.
 ```
 
 ### 130 · 갸라도스 (Gyarados)
@@ -7631,6 +7823,7 @@ HAIR: long high ponytail.
 | 인상 | 20대 후반 · 쿨함 · 눈 soft medium-brown · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, wide-set; heavy upper lids; long arched brows; straight slender bridge nose; medium lips.
@@ -7646,6 +7839,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 131 · 라프라스 (Lapras)
@@ -7690,6 +7887,7 @@ HAIR: long wavy.
 | 인상 | 20대 초반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 gray, cream · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; sharp eyes, large size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; fuller lower lip.
@@ -7705,6 +7903,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly azure blue, with gray and cream as secondary colours, bright chrome trim and a touch of soft black.
 ```
 
 ### 132 · 메타몽 (Ditto)
@@ -7749,6 +7951,7 @@ HAIR: medium curly.
 | 인상 | 20대 초반 · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 pink-purple · 금속 흑강 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; doe eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; small mouth.
@@ -7764,6 +7967,10 @@ HAIR COLOR: her hair is pink-purple, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly amethyst purple, with pink-purple as a secondary colour, blackened steel trim and a touch of warm cream.
 ```
 
 ### 133 · 이브이 (Eevee)
@@ -7806,6 +8013,7 @@ HAIR: medium twin tail.
 | 인상 | 동안 · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 black · 금속 구리 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; narrow eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
@@ -7821,6 +8029,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly light tan brown, with black as a secondary colour, copper trim and a touch of warm cream.
 ```
 
 ### 134 · 샤미드 (Vaporeon)
@@ -7865,6 +8077,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 20대 후반 · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
@@ -7880,6 +8093,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly navy blue, with black as a secondary colour, gunmetal trim and a touch of white.
 ```
 
 ### 135 · 쥬피썬더 (Jolteon)
@@ -7924,6 +8141,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 20대 후반 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 white · 금속 백금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; almond eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; medium lips.
@@ -7939,6 +8157,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly sunflower yellow, with white as a secondary colour, platinum trim and a touch of silver grey.
 ```
 
 ### 136 · 부스터 (Flareon)
@@ -7983,6 +8205,7 @@ HAIR: very long wavy.
 | 인상 | 20대 후반 · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 orange · 금속 흑강 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; heavy upper lids; long arched brows; small delicate nose; cat-like mouth.
@@ -7998,6 +8221,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly bright scarlet red, with orange as a secondary colour, blackened steel trim and a touch of black.
 ```
 
 ### 137 · 폴리곤 (Porygon)
@@ -8042,6 +8269,7 @@ HAIR: bob, straight bangs.
 | 인상 | 동안 · 장난기 · 눈 deep navy-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 없음 · 금속 옅은 금 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, close-set; angled brows; straight slender bridge nose; straight even lips.
@@ -8057,6 +8285,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a slim headband.
+```
+
+```text
+Colours: mostly bubblegum pink, with pale gold trim and a touch of blue.
 ```
 
 ### 138 · 암나이트 (Omanyte)
@@ -8101,6 +8333,7 @@ HAIR: very long straight.
 | 인상 | 동안 · 사나움 · 눈 chestnut brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 없음 · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; square broad jaw; almond eyes, downturned outer corners, wide-set; heavy upper lids; short rounded brows; broad low bridge nose; medium lips.
@@ -8116,6 +8349,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly navy blue, with copper trim and a touch of soft black.
 ```
 
 ### 139 · 암스타 (Omastar)
@@ -8160,6 +8397,7 @@ HAIR: long twin braids.
 | 인상 | 20대 후반 · 도도 · 눈 chestnut brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 구리 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; straight even lips.
@@ -8175,6 +8413,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly deep cobalt blue, with copper trim and a touch of pearl white.
 ```
 
 ### 140 · 투구 (Kabuto)
@@ -8219,6 +8461,7 @@ HAIR: pixie cut.
 | 인상 | 동안 · 당당 · 눈 sapphire blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 yellow · 금속 놋쇠 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; almond eyes, level outer corners, close-set; long thick lashes; thick low brows; rounded soft tip nose; cat-like mouth.
@@ -8234,6 +8477,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with yellow as a secondary colour, brass trim and a touch of ocean blue.
 ```
 
 ### 141 · 투구푸스 (Kabutops)
@@ -8278,6 +8525,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 20대 후반 · 과묵 · 눈 deep navy-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 light gray, gray · 금속 건메탈 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, small size, downturned outer corners, average spacing; long thick lashes; thick arched brows; broad low bridge nose; medium lips.
@@ -8293,6 +8541,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly mocha brown, with light gray and gray as secondary colours, gunmetal trim and a touch of ocean blue.
 ```
 
 ### 142 · 프테라 (Aerodactyl)
@@ -8335,6 +8587,7 @@ HAIR: long braid.
 | 인상 | 20대 초반 · 당당 · 눈 soft medium-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 light blue-gray · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; almond eyes, small size, level outer corners, average spacing; long thick lashes; long arched brows; straight slender bridge nose; straight even lips.
@@ -8350,6 +8603,10 @@ HAIR COLOR: her hair is light blue-gray, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly violet purple, with light blue-gray as a secondary colour, pale gold trim and a touch of white.
 ```
 
 ### 143 · 잠만보 (Snorlax)
@@ -8394,6 +8651,7 @@ HAIR: medium low bun.
 | 인상 | 20대 후반 · 퇴폐 · 눈 pale ice-blue · a smudged dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 deep |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 흉부 높은 칼라 흉갑 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 cream · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sleepy half-lidded eyes, small size, upturned outer corners, wide-set; long arched brows; broad low bridge nose; straight even lips.
@@ -8409,6 +8667,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a high mechanical collar over a fitted chest plate.
+```
+
+```text
+Colours: mostly soft matte black, with cream as a secondary colour, copper trim and a touch of silver grey.
 ```
 
 ### 144 · 프리져 (Articuno)
@@ -8453,6 +8715,7 @@ HAIR: long straight.
 | 인상 | 20대 초반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 gray · 금속 건메탈 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; wide heavy chin; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, average spacing; long thick lashes; thin straight brows; prominent defined nose; small mouth.
@@ -8468,6 +8731,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly sky blue, with gray as a secondary colour, gunmetal trim and a touch of red.
 ```
 
 ### 145 · 썬더 (Zapdos)
@@ -8512,6 +8779,7 @@ HAIR: short wolf cut.
 | 인상 | 20대 초반 · 장난기 · 눈 pale ice-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 black, light orange · 금속 청동 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; soft full cheeks; peach-blossom eyes, large size, level outer corners, close-set; thick arched brows; straight slender bridge nose; small mouth.
@@ -8527,6 +8795,10 @@ HAIR COLOR: her hair is light orange, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly honey yellow, with black and light orange as secondary colours, bronze trim and a touch of white.
 ```
 
 ### 146 · 파이어 (Moltres)
@@ -8571,6 +8843,7 @@ HAIR: long wavy.
 | 인상 | 20대 초반 · 열정 · 눈 crimson red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 brown · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; thin straight brows; long nose with low tip; small mouth.
@@ -8586,6 +8859,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly sunflower yellow, with brown as a secondary colour, gunmetal trim and a touch of white.
 ```
 
 ### 147 · 미뇽 (Dratini)
@@ -8628,6 +8905,7 @@ HAIR: very long high ponytail.
 | 인상 | 동안 · 사나움 · 눈 silver · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; straight slender bridge nose; bow-shaped upper lip.
@@ -8643,6 +8921,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, polished gold trim and a touch of soft black.
 ```
 
 ### 148 · 신뇽 (Dragonair)
@@ -8687,6 +8969,7 @@ HAIR: very long wavy.
 | 인상 | 20대 초반 · 사나움 · 눈 pale ice-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 white · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; long thick lashes; angled brows; straight slender bridge nose; thin lips.
@@ -8702,6 +8985,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly cerulean blue, with white as a secondary colour, polished silver trim and a touch of soft black.
 ```
 
 ### 149 · 망나뇽 (Dragonite)
@@ -8746,6 +9033,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees).
 | 인상 | 20대 후반 · 사나움 · 눈 deep navy-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 light orange · 금속 청동 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, upturned outer corners, close-set; heavy upper lids; thick low brows; broad low bridge nose; medium lips.
@@ -8761,6 +9049,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly cinnamon brown, with light orange as a secondary colour, bronze trim and a touch of indigo blue.
 ```
 
 ### 150 · 뮤츠 (Mewtwo)
@@ -8805,6 +9097,7 @@ HAIR: very long straight.
 | 인상 | 20대 초반 · 신비 · 눈 soft magenta · a dark smoky liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 gray · 금속 백금 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; angular defined jaw; high prominent cheekbones; sharp eyes, upturned outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; straight even lips.
@@ -8820,6 +9113,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly amethyst purple, with gray as a secondary colour, platinum trim and a touch of magenta pink.
 ```
 
 ### 151 · 뮤 (Mew)
@@ -8862,6 +9159,7 @@ HAIR: bob.
 | 인상 | 20대 초반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 없음 · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; almond eyes, large size, downturned outer corners, close-set; long thick lashes; thin straight brows; balanced nose; medium lips.
@@ -8877,6 +9175,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; slim forearm bracers.
+```
+
+```text
+Colours: mostly pale blush pink, with platinum trim and a touch of pearl white.
 ```
 
 ## 2세대 · 100종
@@ -8923,6 +9225,7 @@ HAIR: bob.
 | 인상 | 동안 · 온화 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 없음 · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, small size, level outer corners, average spacing; angled brows; short snub nose; fuller lower lip.
@@ -8938,6 +9241,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly jade green, with platinum trim and a touch of warm cream.
 ```
 
 ### 153 · 베이리프 (Bayleef)
@@ -8980,6 +9287,7 @@ HAIR: long high ponytail.
 | 인상 | 20대 초반 · 온화 · 눈 crimson red · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 pale yellow · 금속 윤낸 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; peach-blossom eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; long nose with low tip; full lips.
@@ -8995,6 +9303,10 @@ HAIR COLOR: her hair is pale yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly emerald green, with pale yellow as a secondary colour, polished gold trim and a touch of red.
 ```
 
 ### 154 · 메가니움 (Meganium)
@@ -9039,6 +9351,7 @@ HAIR: long wavy.
 | 인상 | 20대 후반 · 온화 · 눈 soft magenta · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 pink, yellow · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; peach-blossom eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; aquiline nose with convex bridge; medium lips.
@@ -9054,6 +9367,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly mint green, with pink and yellow as secondary colours, blackened steel trim and a touch of white.
 ```
 
 ### 155 · 브케인 (Cyndaquil)
@@ -9098,6 +9415,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 동안 · 당찬 · 눈 silver · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 cream · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; almond eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -9113,6 +9431,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly lemon yellow, with cream as a secondary colour, bronze trim and a touch of silver grey.
 ```
 
 ### 156 · 마그케인 (Quilava)
@@ -9157,6 +9479,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 20대 초반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 red · 금속 흑강 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; almond eyes, large size, level outer corners, average spacing; long thick lashes; long arched brows; straight slender bridge nose; cat-like mouth.
@@ -9172,6 +9495,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly deep mustard yellow, with red as a secondary colour, blackened steel trim and a touch of pearl white.
 ```
 
 ### 157 · 블레이범 (Typhlosion)
@@ -9216,6 +9543,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction).
 | 인상 | 20대 후반 · 도발 · 눈 crimson red · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 blue · 금속 은 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; almond eyes, upturned outer corners, close-set; long thick lashes; angled brows; long nose with low tip; cat-like mouth.
@@ -9231,6 +9559,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly honey yellow, with blue as a secondary colour, polished silver trim and a touch of flame red-orange.
 ```
 
 ### 158 · 리아코 (Totodile)
@@ -9273,6 +9605,7 @@ HAIR: high ponytail.
 | 인상 | 동안 · 온화 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 등 유닛 등에서 솟은 핀 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black, red · 금속 크롬 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, upturned outer corners, wide-set; fine soft arches; broad low bridge nose; straight even lips.
@@ -9288,6 +9621,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim fin plates rising from her back; a slim headband.
+```
+
+```text
+Colours: mostly powder blue, with black and red as secondary colours, bright chrome trim and a touch of warm cream.
 ```
 
 ### 159 · 엘리게이 (Croconaw)
@@ -9332,6 +9669,7 @@ HAIR: wolf cut.
 | 인상 | 20대 초반 · 쿨함 · 눈 crimson red · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black, yellow · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; thin lips.
@@ -9347,6 +9685,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with black and yellow as secondary colours, pale gold trim and a touch of red.
 ```
 
 ### 160 · 장크로다일 (Feraligatr)
@@ -9391,6 +9733,7 @@ HAIR: braid.
 | 인상 | 20대 중반 · 사나움 · 눈 crimson red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black · 금속 백금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; long nose with low tip; small mouth.
@@ -9406,6 +9749,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly navy blue, with black as a secondary colour, platinum trim and a touch of red.
 ```
 
 ### 161 · 꼬리선 (Sentret)
@@ -9450,6 +9797,7 @@ HAIR: long curly.
 | 인상 | 열아홉(성인) · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 tan |
 | 의상 디테일 | 다리·부츠 둥근 발끝 장갑 부츠 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 white · 금속 로즈골드 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; soft full cheeks; open rounded eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; balanced nose; medium lips.
@@ -9465,6 +9813,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: round-toed armored boots; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly deep chocolate brown, with white as a secondary colour, rose gold trim and a touch of silver grey.
 ```
 
 ### 162 · 다꼬리 (Furret)
@@ -9507,6 +9859,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 중반 · 밝음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 tan |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 cream · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; wide heavy chin; doe eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; long arched brows; balanced nose; cat-like mouth.
@@ -9522,6 +9875,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; compact thrusters on her back.
+```
+
+```text
+Colours: mostly warm caramel brown, with cream as a secondary colour, blackened steel trim and a touch of soft black.
 ```
 
 ### 163 · 부우부 (Hoothoot)
@@ -9566,6 +9923,7 @@ HAIR: very long straight.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 silver · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 black · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; receding soft chin; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; prominent defined nose; full lips.
@@ -9581,6 +9939,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly light tan brown, with black as a secondary colour, pale gold trim and a touch of white.
 ```
 
 ### 164 · 야부엉 (Noctowl)
@@ -9625,6 +9987,7 @@ HAIR: long half-up.
 | 인상 | 20대 중반 · 온화 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 cream · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; small mouth.
@@ -9640,6 +10003,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly chestnut brown, with cream as a secondary colour, polished gold trim and a touch of black.
 ```
 
 ### 165 · 레디바 (Ledyba)
@@ -9684,6 +10051,7 @@ HAIR: short layered.
 | 인상 | 열아홉(성인) · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 black · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; doe eyes, upturned outer corners, average spacing; short straight brows; aquiline nose with convex bridge; cat-like mouth.
@@ -9699,6 +10067,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly soft coral red, with black as a secondary colour, gunmetal trim and a touch of white.
 ```
 
 ### 166 · 레디안 (Ledian)
@@ -9743,6 +10115,7 @@ HAIR: long high ponytail.
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 black · 금속 청동 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short straight brows; short snub nose; cat-like mouth.
@@ -9758,6 +10131,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly crimson red, with black as a secondary colour, bronze trim and a touch of white.
 ```
 
 ### 167 · 페이검 (Spinarak)
@@ -9802,6 +10179,7 @@ HAIR: pixie cut.
 | 인상 | 열아홉(성인) · 밝음 · 눈 violet · no eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 white, yellow · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; narrow eyes, small size, upturned outer corners, average spacing; thick low brows; prominent defined nose; straight even lips.
@@ -9817,6 +10195,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; slim forearm bracers.
+```
+
+```text
+Colours: mostly bright lime green, with white and yellow as secondary colours, copper trim and a touch of black.
 ```
 
 ### 168 · 아리아도스 (Ariados)
@@ -9861,6 +10243,7 @@ HAIR: very long straight.
 | 인상 | 20대 중반 · 장난기 · 눈 emerald green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 white, yellow, purple · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; narrow eyes, small size, level outer corners, close-set; thick low brows; straight slender bridge nose; straight even lips.
@@ -9876,6 +10259,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly soft coral red, with white, yellow and purple as secondary colours, polished silver trim and a touch of black.
 ```
 
 ### 169 · 크로뱃 (Crobat)
@@ -9920,6 +10307,7 @@ HAIR: long straight.
 | 인상 | 20대 중반 · 퇴폐 · 눈 garnet red · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 없음 · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; hooded eyes, large size, upturned outer corners, wide-set; long thick lashes; long arched brows; prominent defined nose; full lips.
@@ -9935,6 +10323,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly deep plum purple, with pale gold trim and a touch of white.
 ```
 
 ### 170 · 초라기 (Chinchou)
@@ -9979,6 +10371,7 @@ HAIR: long wavy.
 | 인상 | 열아홉(성인) · 장난기 · 눈 honey-gold · a small flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 yellow · 금속 백금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; narrow eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; fuller lower lip.
@@ -9994,6 +10387,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep cobalt blue, with yellow as a secondary colour, platinum trim and a touch of silver grey.
 ```
 
 ### 171 · 랜턴 (Lanturn)
@@ -10038,6 +10435,7 @@ HAIR: long braid.
 | 인상 | 20대 중반 · 밝음 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 없음 · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, average spacing; straight medium brows; balanced nose; cat-like mouth.
@@ -10053,6 +10451,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cerulean blue, with pale gold trim and a touch of red.
 ```
 
 ### 172 · 피츄 (Pichu)
@@ -10097,6 +10499,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 열아홉(성인) · 밝음 · 눈 honey-gold · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 등 유닛 등에서 솟은 핀 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 없음 · 금속 크롬 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; soft full cheeks; doe eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short straight brows; balanced nose; cat-like mouth.
@@ -10112,6 +10515,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: slim fin plates rising from her back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly sunflower yellow, with bright chrome trim and a touch of pearl white.
 ```
 
 ### 173 · 삐 (Cleffa)
@@ -10156,6 +10563,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 chestnut brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 brown · 금속 건메탈 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; peach-blossom eyes, large size, level outer corners, close-set; straight medium brows; balanced nose; bow-shaped upper lip.
@@ -10171,6 +10579,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly rose pink, with brown as a secondary colour, gunmetal trim and a touch of pearl white.
 ```
 
 ### 174 · 푸푸린 (Igglybuff)
@@ -10215,6 +10627,7 @@ HAIR: short curly.
 | 인상 | 열아홉(성인) · 밝음 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 없음 · 금속 건메탈 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; soft full cheeks; peach-blossom eyes, large size, level outer corners, wide-set; feathered full brows; balanced nose; cat-like mouth.
@@ -10230,6 +10643,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly salmon pink, with gunmetal trim and a touch of red.
 ```
 
 ### 175 · 토게피 (Togepi)
@@ -10274,6 +10691,7 @@ HAIR: pixie cut.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 rose pink · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 없음 · 금속 건메탈 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; soft full cheeks; sharp eyes, small size, level outer corners, wide-set; short rounded brows; short nose with upturned tip; thin lips.
@@ -10289,6 +10707,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly cool silver-white, with gunmetal trim and a touch of pastel pink.
 ```
 
 ### 176 · 토게틱 (Togetic)
@@ -10333,6 +10755,7 @@ HAIR: long ringlet curls.
 | 인상 | 동안 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 red, blue · 금속 크롬 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, large size, level outer corners, wide-set; straight medium brows; straight slender bridge nose; medium lips.
@@ -10348,6 +10771,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pearl white, with red and blue as secondary colours, bright chrome trim and a touch of pastel pink.
 ```
 
 ### 177 · 네이티 (Natu)
@@ -10392,6 +10819,7 @@ HAIR: pixie cut.
 | 인상 | 열아홉(성인) · 신비 · 눈 taupe grey-brown · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 yellow, black · 금속 크롬 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, close-set; short rounded brows; rounded soft tip nose; full lips.
@@ -10407,6 +10835,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly deep forest green, with yellow and black as secondary colours, bright chrome trim and a touch of red.
 ```
 
 ### 178 · 네이티오 (Xatu)
@@ -10451,6 +10883,7 @@ HAIR: long straight.
 | 인상 | 20대 중반 · 신비 · 눈 charcoal grey · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 red, white, yellow · 금속 건메탈 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; thin straight brows; straight slender bridge nose; small mouth.
@@ -10466,6 +10899,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly mint green, with red, white and yellow as secondary colours, gunmetal trim and a touch of black.
 ```
 
 ### 179 · 메리프 (Mareep)
@@ -10510,6 +10947,7 @@ HAIR: long twin tail.
 | 인상 | 열아홉(성인) · 장난기 · 눈 copper · a small flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 yellow, black, blue · 금속 로즈골드 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; almond eyes, small size, upturned outer corners, average spacing; faint pale brows; balanced nose; cat-like mouth.
@@ -10525,6 +10963,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly warm ivory white, with yellow, black and blue as secondary colours, rose gold trim and a touch of orange.
 ```
 
 ### 180 · 보송송 (Flaaffy)
@@ -10569,6 +11011,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder).
 | 인상 | 동안 · 당찬 · 눈 charcoal grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 black, white · 금속 흑강 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; high prominent cheekbones; cat eyes, large size, upturned outer corners, wide-set; feathered full brows; straight slender bridge nose; cat-like mouth.
@@ -10584,6 +11027,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly bubblegum pink, with black and white as secondary colours, blackened steel trim and a touch of bright yellow.
 ```
 
 ### 181 · 전룡 (Ampharos)
@@ -10628,6 +11075,7 @@ HAIR: very long wavy.
 | 인상 | 20대 중반 · 장난기 · 눈 garnet red · a small flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 white, black · 금속 백금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; cat eyes, small size, level outer corners, wide-set; long arched brows; slim nose with a pointed tip; cat-like mouth.
@@ -10643,6 +11091,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly pale butter yellow, with white and black as secondary colours, platinum trim and a touch of red.
 ```
 
 ### 182 · 아르코 (Bellossom)
@@ -10687,6 +11139,7 @@ HAIR: wavy.
 | 인상 | 20대 중반 · 온화 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 bright red, red · 금속 청동 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; wide heavy chin; peach-blossom eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; short snub nose; medium lips.
@@ -10702,6 +11155,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly emerald green, with bright red and red as secondary colours, bronze trim and a touch of yellow.
 ```
 
 ### 183 · 마릴 (Marill)
@@ -10746,6 +11203,7 @@ HAIR: bob.
 | 인상 | 동안 · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 white, black · 금속 은 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; peach-blossom eyes, large size, downturned outer corners, wide-set; straight medium brows; long nose with low tip; softly downturned lips.
@@ -10761,6 +11219,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly azure blue, with white and black as secondary colours, polished silver trim and a touch of pastel pink.
 ```
 
 ### 184 · 마릴리 (Azumarill)
@@ -10805,6 +11267,7 @@ HAIR: high ponytail.
 | 인상 | 20대 중반 · 온화 · 눈 soft magenta · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black, white · 금속 구리 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, wide width; receding soft chin; soft full cheeks; peach-blossom eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; short nose with upturned tip; bow-shaped upper lip.
@@ -10820,6 +11283,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly powder blue, with black and white as secondary colours, copper trim and a touch of pastel pink.
 ```
 
 ### 185 · 꼬지모 (Sudowoodo)
@@ -10862,6 +11329,7 @@ HAIR: braid.
 | 인상 | 20대 중반 · 도도 · 눈 emerald green · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 yellow · 금속 로즈골드 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick arched brows; aquiline nose with convex bridge; softly downturned lips.
@@ -10877,6 +11345,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly mocha brown, with yellow as a secondary colour, rose gold trim and a touch of green.
 ```
 
 ### 186 · 왕구리 (Politoed)
@@ -10917,6 +11389,7 @@ HAIR: wavy.
 | 인상 | 20대 중반 · 온화 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 yellow · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; doe eyes, large size, downturned outer corners, wide-set; short rounded brows; balanced nose; medium lips.
@@ -10932,6 +11405,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly moss green, with yellow as a secondary colour, polished silver trim and a touch of warm cream.
 ```
 
 ### 187 · 통통코 (Hoppip)
@@ -10976,6 +11453,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 green · 금속 로즈골드 · 덧색 leaf green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; soft full cheeks; doe eyes, large size, upturned outer corners, average spacing; straight medium brows; balanced nose; medium lips.
@@ -10991,6 +11469,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly dusty rose pink, with green as a secondary colour, rose gold trim and a touch of leaf green.
 ```
 
 ### 188 · 두코 (Skiploom)
@@ -11035,6 +11517,7 @@ HAIR: medium layered.
 | 인상 | 동안 · 온화 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 white · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; peach-blossom eyes, large size, level outer corners, average spacing; short rounded brows; short nose with upturned tip; small mouth.
@@ -11050,6 +11533,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; compact thrusters on her back.
+```
+
+```text
+Colours: mostly deep forest green, with white as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 189 · 솜솜코 (Jumpluff)
@@ -11094,6 +11581,7 @@ HAIR: medium curly.
 | 인상 | 20대 중반 · 온화 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 없음 · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; phoenix eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; softly downturned lips.
@@ -11109,6 +11597,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly sky blue, with polished gold trim and a touch of white.
 ```
 
 ### 190 · 에이팜 (Aipom)
@@ -11153,6 +11645,7 @@ HAIR: long twin tail.
 | 인상 | 열아홉(성인) · 도발 · 눈 deep navy-blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 beige · 금속 로즈골드 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; soft full cheeks; narrow eyes, downturned outer corners, close-set; heavy upper lids; angled brows; balanced nose; cat-like mouth.
@@ -11168,6 +11661,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly pale lilac purple, with beige as a secondary colour, rose gold trim and a touch of blue.
 ```
 
 ### 191 · 해너츠 (Sunkern)
@@ -11212,6 +11709,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 온화 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 brown · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; angular defined jaw; narrow eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -11227,6 +11725,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep mustard yellow, with brown as a secondary colour, blackened steel trim and a touch of white.
 ```
 
 ### 192 · 해루미 (Sunflora)
@@ -11271,6 +11773,7 @@ HAIR: wavy.
 | 인상 | 20대 중반 · 온화 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 green · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; soft full cheeks; peach-blossom eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; full lips.
@@ -11286,6 +11789,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly golden yellow, with green as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 193 · 왕자리 (Yanma)
@@ -11330,6 +11837,7 @@ HAIR: high ponytail.
 | 인상 | 열아홉(성인) · 장난기 · 눈 steel blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 bright green · 금속 윤낸 금 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -11345,6 +11853,10 @@ HAIR COLOR: her hair is bright green, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly cherry red, with bright green as a secondary colour, polished gold trim and a touch of gray.
 ```
 
 ### 194 · 우파 (Wooper)
@@ -11389,6 +11901,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 온화 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 없음 · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; balanced jawline; doe eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick arched brows; broad low bridge nose; softly downturned lips.
@@ -11404,6 +11917,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cerulean blue, with polished gold trim and a touch of black.
 ```
 
 ### 195 · 누오 (Quagsire)
@@ -11448,6 +11965,7 @@ HAIR: straight.
 | 인상 | 20대 중반 · 온화 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 purple · 금속 크롬 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; doe eyes, upturned outer corners, wide-set; thin straight brows; straight slender bridge nose; fuller lower lip.
@@ -11463,6 +11981,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly azure blue, with purple as a secondary colour, bright chrome trim and a touch of sandy ochre.
 ```
 
 ### 196 · 에브이 (Espeon)
@@ -11505,6 +12027,7 @@ HAIR: straight.
 | 인상 | 20대 중반 · 신비 · 눈 rose pink · a dark smoky liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 흉부 가운데 발광 코어 흉갑 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 red · 금속 건메탈 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; high prominent cheekbones; cat eyes, small size, upturned outer corners, average spacing; heavy upper lids; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -11520,6 +12043,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a chest plate with a softly glowing round core at its centre.
+```
+
+```text
+Colours: mostly deep plum purple, with red as a secondary colour, gunmetal trim and a touch of magenta pink.
 ```
 
 ### 197 · 블래키 (Umbreon)
@@ -11564,6 +12091,7 @@ HAIR: bob.
 | 인상 | 20대 중반 · 도발 · 눈 dark brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 yellow · 금속 로즈골드 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; wide heavy chin; cat eyes, upturned outer corners, close-set; heavy upper lids; angled brows; short nose with upturned tip; cat-like mouth.
@@ -11579,6 +12107,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly jet black, with yellow as a secondary colour, rose gold trim and a touch of pearl white.
 ```
 
 ### 198 · 니로우 (Murkrow)
@@ -11623,6 +12155,7 @@ HAIR: short wolf cut.
 | 인상 | 열아홉(성인) · 장난기 · 눈 soft medium-brown · a small flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 deep |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 관자 센서 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 red · 금속 윤낸 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; soft full cheeks; cat eyes, small size, level outer corners, average spacing; angled brows; prominent defined nose; cat-like mouth.
@@ -11638,6 +12171,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; slim temple sensors.
+```
+
+```text
+Colours: mostly ink black, with red as a secondary colour, polished gold trim and a touch of yellow.
 ```
 
 ### 199 · 야도킹 (Slowking)
@@ -11682,6 +12219,7 @@ HAIR: very long wavy.
 | 인상 | 20대 중반 · 온화 · 눈 deep navy-blue · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 pale yellow · 금속 백금 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; prominent defined nose; medium lips.
@@ -11697,6 +12235,10 @@ HAIR COLOR: her hair is pale yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly deep magenta pink, with pale yellow as a secondary colour, platinum trim and a touch of ocean blue.
 ```
 
 ### 200 · 무우마 (Misdreavus)
@@ -11743,6 +12285,7 @@ HAIR: long straight, long side bangs covering one eye.
 | 인상 | 동안 · 신비 · 눈 violet · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 red · 금속 흑강 · 덧색 lilac |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; high prominent cheekbones; hooded eyes, downturned outer corners, average spacing; thick arched brows; balanced nose; softly downturned lips.
@@ -11758,6 +12301,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly pale dove grey, with red as a secondary colour, blackened steel trim and a touch of lilac.
 ```
 
 ### 201 · 안농 (Unown)
@@ -11806,6 +12353,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 초반 · 영리함 · 눈 soft magenta · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 없음 · 금속 놋쇠 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; almond eyes, large size, upturned outer corners, wide-set; long thick lashes; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -11821,6 +12369,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly obsidian black, with brass trim and a touch of magenta pink.
 ```
 
 ### 202 · 마자용 (Wobbuffet)
@@ -11869,6 +12421,7 @@ HAIR: long straight, straight bangs.
 | 인상 | 20대 후반 · 우아함 · 눈 rose pink · a fine winged eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 black · 금속 크롬 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; receding soft chin; open rounded eyes, large size, level outer corners, wide-set; short rounded brows; short nose with upturned tip; full lips.
@@ -11884,6 +12437,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly azure blue, with black as a secondary colour, bright chrome trim and a touch of magenta pink.
 ```
 
 ### 203 · 키링키 (Girafarig)
@@ -11932,6 +12489,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 동안 · 밝음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 pink, brown · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; sharp eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; thin lips.
@@ -11947,6 +12505,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a slim headband.
+```
+
+```text
+Colours: mostly golden yellow, with pink and brown as secondary colours, platinum trim and a touch of warm cream.
 ```
 
 ### 204 · 피콘 (Pineco)
@@ -11995,6 +12557,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), swept
 | 인상 | 동안 · 장난기 · 눈 garnet red · a small flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 teal · 금속 구리 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; sharp eyes, level outer corners, average spacing; angled brows; prominent defined nose; cat-like mouth.
@@ -12010,6 +12573,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly pewter grey, with teal as a secondary colour, copper trim and a touch of red.
 ```
 
 ### 205 · 쏘콘 (Forretress)
@@ -12058,6 +12625,7 @@ HAIR: medium layered.
 | 인상 | 20대 후반 · 과묵 · 눈 emerald green · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 흑강 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, average spacing; angled brows; prominent defined nose; straight even lips.
@@ -12073,6 +12641,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly lavender purple, with blackened steel trim and a touch of lime green.
 ```
 
 ### 206 · 노고치 (Dunsparce)
@@ -12121,6 +12693,7 @@ HAIR: bob.
 | 인상 | 동안 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 white · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; open rounded eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; full lips.
@@ -12136,6 +12709,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly pale butter yellow, with white as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 207 · 글라이거 (Gligar)
@@ -12182,6 +12759,7 @@ HAIR: long high ponytail.
 | 인상 | 동안 · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 tan |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 없음 · 금속 은 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, level outer corners, average spacing; long thick lashes; short rounded brows; short nose with upturned tip; fuller lower lip.
@@ -12197,6 +12775,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly pale lilac purple, with polished silver trim and a touch of sandy ochre.
 ```
 
 ### 208 · 강철톤 (Steelix)
@@ -12243,6 +12825,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 20대 후반 · 과묵 · 눈 crimson red · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 없음 · 금속 로즈골드 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, upturned outer corners, wide-set; long thick lashes; long arched brows; long nose with low tip; straight even lips.
@@ -12258,6 +12841,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pale dove grey, with rose gold trim and a touch of sandy ochre.
 ```
 
 ### 209 · 블루 (Snubbull)
@@ -12306,6 +12893,7 @@ HAIR: medium lion mane (a huge mane of voluminous curls framing her face), strai
 | 인상 | 동안 · 새침 · 애교 · 눈 deep navy-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 pale |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 blue, beige · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, close-set; feathered full brows; balanced nose; cat-like mouth.
@@ -12321,6 +12909,10 @@ HAIR COLOR: her hair is beige, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a slim headband.
+```
+
+```text
+Colours: mostly salmon pink, with blue and beige as secondary colours, pale gold trim and a touch of silver grey.
 ```
 
 ### 210 · 그랑블루 (Granbull)
@@ -12369,6 +12961,7 @@ HAIR: long petal curls (soft curls opening like petals around her face), straigh
 | 인상 | 20대 후반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 black · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; fine soft arches; long nose with low tip; bow-shaped upper lip.
@@ -12384,6 +12977,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly violet purple, with black as a secondary colour, polished gold trim and a touch of white.
 ```
 
 ### 211 · 침바루 (Qwilfish)
@@ -12432,6 +13029,7 @@ HAIR: medium wet-look slick, no bangs.
 | 인상 | 동안 · 섹시 · 눈 sapphire blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 dark teal · 금속 놋쇠 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; sharp eyes, large size, upturned outer corners, average spacing; long thick lashes; short rounded brows; short nose with upturned tip; bow-shaped upper lip.
@@ -12447,6 +13045,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly steel grey, with dark teal as a secondary colour, brass trim and a touch of pink.
 ```
 
 ### 212 · 핫삼 (Scizor)
@@ -12493,6 +13095,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), straight ba
 | 인상 | 20대 후반 · 사나움 · 눈 dark violet-grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 black · 금속 놋쇠 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; straight even lips.
@@ -12508,6 +13111,10 @@ HAIR COLOR: her hair is dark yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep ruby red, with black as a secondary colour, brass trim and a touch of silver.
 ```
 
 ### 213 · 단단지 (Shuckle)
@@ -12556,6 +13163,7 @@ HAIR: long wavy.
 | 인상 | 20대 초반 · 과묵 · 눈 emerald green · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 red · 금속 청동 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; almond eyes, upturned outer corners, close-set; thick low brows; balanced nose; softly downturned lips.
@@ -12571,6 +13179,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a slim headband.
+```
+
+```text
+Colours: mostly lemon yellow, with red as a secondary colour, bronze trim and a touch of lime green.
 ```
 
 ### 214 · 헤라크로스 (Heracross)
@@ -12617,6 +13229,7 @@ HAIR: long braid.
 | 인상 | 20대 초반 · 사나움 · 눈 jade green · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 없음 · 금속 은 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; thin lips.
@@ -12632,6 +13245,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly sky blue, with polished silver trim and a touch of lime green.
 ```
 
 ### 215 · 포푸니 (Sneasel)
@@ -12680,6 +13297,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 동안 · 쿨함 · 눈 garnet red · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 olive |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 관자 센서 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 bright red, yellow · 금속 크롬 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; high prominent cheekbones; cat eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thin straight brows; broad low bridge nose; softly downturned lips.
@@ -12695,6 +13313,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; slim temple sensors.
+```
+
+```text
+Colours: mostly glossy onyx black, with bright red and yellow as secondary colours, bright chrome trim and a touch of white.
 ```
 
 ### 216 · 깜지곰 (Teddiursa)
@@ -12743,6 +13365,7 @@ HAIR: medium lopsided twin tails (twin tails tied unevenly, one high and one low
 | 인상 | 동안 · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 orange-brown, black · 금속 놋쇠 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short straight brows; small delicate nose; medium lips.
@@ -12758,6 +13381,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; round-toed armored boots.
+```
+
+```text
+Colours: mostly chestnut brown, with orange-brown and black as secondary colours, brass trim and a touch of white.
 ```
 
 ### 217 · 링곰 (Ursaring)
@@ -12806,6 +13433,7 @@ HAIR: long wavy.
 | 인상 | 20대 초반 · 밝음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 black · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; almond eyes, large size, upturned outer corners, close-set; feathered full brows; balanced nose; medium lips.
@@ -12821,6 +13449,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly light tan brown, with black as a secondary colour, copper trim and a touch of silver grey.
 ```
 
 ### 218 · 마그마그 (Slugma)
@@ -12869,6 +13501,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 인상 | 동안 · 사나움 · 눈 deep black-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 golden beige |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 없음 · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; balanced jawline; phoenix eyes, upturned outer corners, wide-set; heavy upper lids; long arched brows; slim nose with a pointed tip; bow-shaped upper lip.
@@ -12884,6 +13517,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly brick red, with pale gold trim and a touch of silver grey.
 ```
 
 ### 219 · 마그카르고 (Magcargo)
@@ -12930,6 +13567,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 인상 | 20대 후반 · 열정 · 눈 soft medium-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 없음 · 금속 로즈골드 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; medium lips.
@@ -12945,6 +13583,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; compact thrusters on her back.
+```
+
+```text
+Colours: mostly deep ruby red, with rose gold trim and a touch of silver grey.
 ```
 
 ### 220 · 꾸꾸리 (Swinub)
@@ -12993,6 +13635,7 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), stra
 | 인상 | 열아홉(성인) · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 없음 · 금속 흑강 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; high prominent cheekbones; narrow eyes, small size, level outer corners, average spacing; long thick lashes; short rounded brows; short nose with upturned tip; softly downturned lips.
@@ -13008,6 +13651,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small tanks or cores on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly deep chocolate brown, with blackened steel trim and a touch of sandy ochre.
 ```
 
 ### 221 · 메꾸리 (Piloswine)
@@ -13056,6 +13703,7 @@ HAIR: long braid.
 | 인상 | 동안 · 사나움 · 눈 sapphire blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 없음 · 금속 건메탈 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; almond eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; broad low bridge nose; thin lips.
@@ -13071,6 +13719,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly warm caramel brown, with gunmetal trim and a touch of sandy ochre.
 ```
 
 ### 222 · 코산호 (Corsola)
@@ -13119,6 +13771,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 인상 | 열아홉(성인) · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 light blue · 금속 윤낸 금 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; broad low bridge nose; softly downturned lips.
@@ -13134,6 +13787,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly rose pink, with light blue as a secondary colour, polished gold trim and a touch of khaki brown.
 ```
 
 ### 223 · 총어 (Remoraid)
@@ -13182,6 +13839,7 @@ HAIR: bob.
 | 인상 | 열아홉(성인) · 밝음 · 눈 deep navy-blue · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 없음 · 금속 청동 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; broad low bridge nose; fuller lower lip.
@@ -13197,6 +13855,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly silver grey, with bronze trim and a touch of warm cream.
 ```
 
 ### 224 · 대포무노 (Octillery)
@@ -13245,6 +13907,7 @@ HAIR: long box braids, curtain bangs.
 | 인상 | 20대 중반 · 온화 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 yellow · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; drooping eyes, large size, downturned outer corners, average spacing; angled brows; straight slender bridge nose; small mouth.
@@ -13260,6 +13923,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly bright scarlet red, with yellow as a secondary colour, bronze trim and a touch of pearl white.
 ```
 
 ### 225 · 딜리버드 (Delibird)
@@ -13306,6 +13973,7 @@ HAIR: long straight.
 | 인상 | 20대 초반 · 냉미녀 · 눈 charcoal grey · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 white, black · 금속 크롬 · 덧색 light yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; medium lips.
@@ -13321,6 +13989,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly crimson red, with white and black as secondary colours, bright chrome trim and a touch of light yellow.
 ```
 
 ### 226 · 만타인 (Mantine)
@@ -13369,6 +14041,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), side-swept 
 | 인상 | 20대 중반 · 쿨함 · 눈 silver · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 blue · 금속 백금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, average spacing; long arched brows; straight slender bridge nose; straight even lips.
@@ -13384,6 +14057,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly amethyst purple, with blue as a secondary colour, platinum trim and a touch of white.
 ```
 
 ### 227 · 무장조 (Skarmory)
@@ -13432,6 +14109,7 @@ HAIR: long feathered, side-swept bangs.
 | 인상 | 20대 초반 · 과묵 · 눈 sapphire blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 red · 금속 구리 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, close-set; heavy upper lids; thick low brows; prominent defined nose; straight even lips.
@@ -13447,6 +14125,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly steel grey, with red as a secondary colour, copper trim and a touch of blue.
 ```
 
 ### 228 · 델빌 (Houndour)
@@ -13495,6 +14177,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 인상 | 열아홉(성인) · 도발 · 눈 silver · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 white · 금속 백금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; fox eyes, small size, level outer corners, average spacing; short rounded brows; prominent defined nose; softly downturned lips.
@@ -13510,6 +14193,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly charcoal black, with white as a secondary colour, platinum trim and a touch of silver grey.
 ```
 
 ### 229 · 헬가 (Houndoom)
@@ -13558,6 +14245,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 인상 | 20대 중반 · 퇴폐 · 눈 silver grey · a smudged dark liner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 gray, white · 금속 청동 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; sharp eyes, large size, upturned outer corners, close-set; angled brows; straight slender bridge nose; straight even lips.
@@ -13573,6 +14261,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly ink black, with gray and white as secondary colours, bronze trim and a touch of flame red-orange.
 ```
 
 ### 230 · 킹드라 (Kingdra)
@@ -13619,6 +14311,7 @@ HAIR: long wavy, choppy bangs.
 | 인상 | 20대 중반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 white · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; almond eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; prominent defined nose; softly downturned lips.
@@ -13634,6 +14327,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep cobalt blue, with white as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 231 · 코코리 (Phanpy)
@@ -13682,6 +14379,7 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 | 인상 | 열아홉(성인) · 사나움 · 눈 sapphire blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; wide heavy chin; high prominent cheekbones; almond eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; broad low bridge nose; full lips.
@@ -13697,6 +14395,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly deep cobalt blue, with pale gold trim and a touch of warm cream.
 ```
 
 ### 232 · 코리갑 (Donphan)
@@ -13745,6 +14447,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 20대 중반 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 black · 금속 로즈골드 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, average spacing; long thick lashes; feathered full brows; broad low bridge nose; cat-like mouth.
@@ -13760,6 +14463,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pewter grey, with black as a secondary colour, rose gold trim and a touch of sandy ochre.
 ```
 
 ### 233 · 폴리곤2 (Porygon2)
@@ -13806,6 +14513,7 @@ HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), straight bang
 | 인상 | 동안 · 밝음 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 magenta · 금속 놋쇠 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; soft full cheeks; drooping eyes, large size, downturned outer corners, average spacing; fine soft arches; broad low bridge nose; wide mouth.
@@ -13821,6 +14529,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly crimson red, with magenta as a secondary colour, brass trim and a touch of blue.
 ```
 
 ### 234 · 노라키 (Stantler)
@@ -13869,6 +14581,7 @@ HAIR: medium ponytail, curtain bangs.
 | 인상 | 열아홉(성인) · 온화 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 cream, black · 금속 윤낸 금 · 덧색 pale cream |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; high prominent cheekbones; almond eyes, small size, downturned outer corners, average spacing; thin straight brows; broad low bridge nose; cat-like mouth.
@@ -13884,6 +14597,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly mocha brown, with cream and black as secondary colours, polished gold trim and a touch of pale cream.
 ```
 
 ### 235 · 루브도 (Smeargle)
@@ -13932,6 +14649,7 @@ HAIR: bob.
 | 인상 | 20대 초반 · 장난기 · 눈 taupe grey-brown · a small flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 brown · 금속 옅은 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; open rounded eyes, small size, level outer corners, close-set; short rounded brows; balanced nose; medium lips.
@@ -13947,6 +14665,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; round-toed armored boots.
+```
+
+```text
+Colours: mostly moonlight white, with brown as a secondary colour, pale gold trim and a touch of soft black.
 ```
 
 ### 236 · 배루키 (Tyrogue)
@@ -13993,6 +14715,7 @@ HAIR: medium cornrows, no bangs.
 | 인상 | 열아홉(성인) · 사나움 · 눈 crimson red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 관자 센서 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 white · 금속 놋쇠 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; double-lidded eyes, downturned outer corners, wide-set; fine soft arches; rounded soft tip nose; wide mouth.
@@ -14008,6 +14731,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; slim temple sensors.
+```
+
+```text
+Colours: mostly orchid purple, with white as a secondary colour, brass trim and a touch of deep crimson.
 ```
 
 ### 237 · 카포에라 (Hitmontop)
@@ -14054,6 +14781,7 @@ HAIR: long cornrows, no bangs.
 | 인상 | 20대 중반 · 사나움 · 눈 pale ice-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 white · 금속 옅은 금 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -14069,6 +14797,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; slim forearm bracers.
+```
+
+```text
+Colours: mostly light tan brown, with white as a secondary colour, pale gold trim and a touch of blue.
 ```
 
 ### 238 · 뽀뽀라 (Smoochum)
@@ -14113,6 +14845,7 @@ HAIR: long twin braids.
 | 인상 | 열아홉(성인) · 냉미녀 · 눈 sapphire blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 cream · 금속 흑강 · 덧색 icy pale blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, upturned outer corners, average spacing; long thick lashes; thin straight brows; balanced nose; softly downturned lips.
@@ -14128,6 +14861,10 @@ HAIR COLOR: her hair is blue-green, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly rose pink, with cream as a secondary colour, blackened steel trim and a touch of icy pale blue.
 ```
 
 ### 239 · 에레키드 (Elekid)
@@ -14172,6 +14909,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 인상 | 열아홉(성인) · 수줍음 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 black · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, upturned outer corners, close-set; thick low brows; balanced nose; straight even lips.
@@ -14187,6 +14925,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly honey yellow, with black as a secondary colour, bronze trim and a touch of pearl white.
 ```
 
 ### 240 · 마그비 (Magby)
@@ -14233,6 +14975,7 @@ HAIR: medium windswept, short baby bangs.
 | 인상 | 열아홉(성인) · 열정 · 눈 dark brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 black · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, small size, upturned outer corners, wide-set; long thick lashes; angled brows; straight slender bridge nose; small mouth.
@@ -14248,6 +14991,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; slim temple sensors.
+```
+
+```text
+Colours: mostly brick red, with black as a secondary colour, blackened steel trim and a touch of yellow.
 ```
 
 ### 241 · 밀탱크 (Miltank)
@@ -14296,6 +15043,7 @@ HAIR: long braid.
 | 인상 | 20대 초반 · 온화 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 yellow · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; doe eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; medium lips.
@@ -14311,6 +15059,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly pale blush pink, with yellow as a secondary colour, polished silver trim and a touch of black.
 ```
 
 ### 242 · 해피너스 (Blissey)
@@ -14355,6 +15107,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), side-sw
 | 인상 | 20대 중반 · 신비 · 눈 pale ice-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 없음 · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; double-lidded eyes, large size, level outer corners, average spacing; long thick lashes; feathered full brows; balanced nose; softly downturned lips.
@@ -14370,6 +15123,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; slim temple sensors.
+```
+
+```text
+Colours: mostly deep magenta pink, with polished gold trim and a touch of soft black.
 ```
 
 ### 243 · 라이코 (Raikou)
@@ -14416,6 +15173,7 @@ HAIR: medium layered.
 | 인상 | 20대 초반 · 위엄 · 눈 dark violet-grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 white, light blue, purple · 금속 크롬 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; drooping eyes, small size, downturned outer corners, average spacing; long thick lashes; feathered full brows; short nose with upturned tip; M-shaped upper lip.
@@ -14431,6 +15189,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly lemon yellow, with white, light blue and purple as secondary colours, bright chrome trim and a touch of black.
 ```
 
 ### 244 · 앤테이 (Entei)
@@ -14479,6 +15241,7 @@ HAIR: medium wild flare (wild, untamed hair flaring out in every direction).
 | 인상 | 20대 초반 · 위엄 · 눈 steel blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 light gray, yellow, black · 금속 건메탈 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; thin lips.
@@ -14494,6 +15257,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly mocha brown, with light gray, yellow and black as secondary colours, gunmetal trim and a touch of gray.
 ```
 
 ### 245 · 스이쿤 (Suicune)
@@ -14542,6 +15309,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 인상 | 20대 초반 · 온화 · 눈 violet · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 구리 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; soft full cheeks; doe eyes, large size, level outer corners, average spacing; straight medium brows; broad low bridge nose; fuller lower lip.
@@ -14557,6 +15325,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, copper trim and a touch of purple.
 ```
 
 ### 246 · 애버라스 (Larvitar)
@@ -14605,6 +15377,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 인상 | 열아홉(성인) · 나른함 · 눈 deep black-brown · a soft smudged liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 red · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, level outer corners, close-set; long thick lashes; thick low brows; broad low bridge nose; straight even lips.
@@ -14620,6 +15393,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly jade green, with red as a secondary colour, polished silver trim and a touch of black.
 ```
 
 ### 247 · 데기라스 (Pupitar)
@@ -14668,6 +15445,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 동안 · 사나움 · 눈 deep navy-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 blue · 금속 옅은 금 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
@@ -14683,6 +15461,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly ash grey, with blue as a secondary colour, pale gold trim and a touch of sandy ochre.
 ```
 
 ### 248 · 마기라스 (Tyranitar)
@@ -14731,6 +15513,7 @@ HAIR: long asymmetric cut, choppy bangs.
 | 인상 | 20대 중반 · 사나움 · 눈 dark violet-grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 deep |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 gray · 금속 청동 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -14746,6 +15529,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly bright lime green, with gray as a secondary colour, bronze trim and a touch of black.
 ```
 
 ### 249 · 루기아 (Lugia)
@@ -14794,6 +15581,7 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 | 인상 | 20대 초반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 blue, dark blue · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
@@ -14809,6 +15597,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly soft cream white, with blue and dark blue as secondary colours, polished gold trim and a touch of black.
 ```
 
 ### 250 · 칠색조 (Ho-Oh)
@@ -14857,6 +15649,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), side-swept 
 | 인상 | 20대 초반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 yellow, green, black · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; straight medium brows; straight slender bridge nose; small mouth.
@@ -14872,6 +15665,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly soft coral red, with yellow, green and black as secondary colours, polished gold trim and a touch of white.
 ```
 
 ### 251 · 세레비 (Celebi)
@@ -14920,6 +15717,7 @@ HAIR: medium space buns, parted bangs.
 | 인상 | 20대 초반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 black, blue · 금속 건메탈 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; almond eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; full lips.
@@ -14935,6 +15733,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly emerald green, with black and blue as secondary colours, gunmetal trim and a touch of magenta pink.
 ```
 
 ## 3세대 · 135종
@@ -14983,6 +15785,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 열아홉(성인) · 온화 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 크롬 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, close-set; angled brows; prominent defined nose; thin lips.
@@ -14998,6 +15801,10 @@ HAIR COLOR: her hair is dark green, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly mint green, with bright chrome trim and a touch of warm cream.
 ```
 
 ### 253 · 나무돌이 (Grovyle)
@@ -15046,6 +15853,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 동안 · 당찬 · 눈 garnet red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 red · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; peach-blossom eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; bow-shaped upper lip.
@@ -15061,6 +15869,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a slim headband.
+```
+
+```text
+Colours: mostly bright lime green, with red as a secondary colour, polished gold trim and a touch of soft black.
 ```
 
 ### 254 · 나무킹 (Sceptile)
@@ -15107,6 +15919,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 중반 · 온화 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 red · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; phoenix eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; long nose with low tip; M-shaped upper lip.
@@ -15122,6 +15935,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly moss green, with red as a secondary colour, platinum trim and a touch of pearl white.
 ```
 
 ### 255 · 아차모 (Torchic)
@@ -15170,6 +15987,7 @@ HAIR: short windswept, side-swept bangs.
 | 인상 | 열아홉(성인) · 당찬 · 눈 copper · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 orange, yellow · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; fine soft arches; rounded soft tip nose; cat-like mouth.
@@ -15185,6 +16003,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly deep ruby red, with orange and yellow as secondary colours, polished silver trim and a touch of warm cream.
 ```
 
 ### 256 · 영치코 (Combusken)
@@ -15233,6 +16055,7 @@ HAIR: medium high ponytail, side-swept bangs.
 | 인상 | 동안 · 도발 · 눈 steel blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 gray · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, wide-set; long thick lashes; thick low brows; prominent defined nose; small mouth.
@@ -15248,6 +16071,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly bright scarlet red, with gray as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 257 · 번치코 (Blaziken)
@@ -15296,6 +16123,7 @@ HAIR: long top knot, short baby bangs.
 | 인상 | 20대 중반 · 열정 · 눈 silver grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 beige · 금속 옅은 금 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; medium lips.
@@ -15311,6 +16139,10 @@ HAIR COLOR: her hair is beige, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly cherry red, with beige as a secondary colour, pale gold trim and a touch of gray.
 ```
 
 ### 258 · 물짱이 (Mudkip)
@@ -15359,6 +16191,7 @@ HAIR: long beach waves, curtain bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 dark violet-grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 orange · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -15374,6 +16207,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly navy blue, with orange as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 259 · 늪짱이 (Marshtomp)
@@ -15422,6 +16259,7 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 | 인상 | 동안 · 사나움 · 눈 tangerine orange · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 orange, black · 금속 은 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; drooping eyes, small size, downturned outer corners, wide-set; long thick lashes; angled brows; prominent defined nose; fuller lower lip.
@@ -15437,6 +16275,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly navy blue, with orange and black as secondary colours, polished silver trim and a touch of sandy ochre.
 ```
 
 ### 260 · 대짱이 (Swampert)
@@ -15485,6 +16327,7 @@ HAIR: long crown braid.
 | 인상 | 20대 후반 · 사나움 · 눈 pale ice-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black, white · 금속 윤낸 금 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length; soft rounded jaw; sharp eyes, large size, level outer corners, wide-set; long thick lashes; straight medium brows; aquiline nose with convex bridge; medium lips.
@@ -15500,6 +16343,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly sky blue, with black and white as secondary colours, polished gold trim and a touch of orange.
 ```
 
 ### 261 · 포챠나 (Poochyena)
@@ -15548,6 +16395,7 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), asym
 | 인상 | 동안 · 도발 · 눈 garnet red · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 black · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; cat eyes, small size, level outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; cat-like mouth.
@@ -15563,6 +16411,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly slate grey, with black as a secondary colour, blackened steel trim and a touch of red.
 ```
 
 ### 262 · 그라에나 (Mightyena)
@@ -15611,6 +16463,7 @@ HAIR: long shaggy, asymmetric bangs.
 | 인상 | 20대 후반 · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 black · 금속 놋쇠 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; high prominent cheekbones; cat eyes, large size, upturned outer corners, average spacing; angled brows; slim nose with a pointed tip; medium lips.
@@ -15626,6 +16479,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly silver grey, with black as a secondary colour, brass trim and a touch of warm cream.
 ```
 
 ### 263 · 지그제구리 (Zigzagoon)
@@ -15672,6 +16529,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), as
 | 인상 | 동안 · 밝음 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 black · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; doe eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; long arched brows; short nose with upturned tip; small mouth.
@@ -15687,6 +16545,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly chestnut brown, with black as a secondary colour, bronze trim and a touch of silver grey.
 ```
 
 ### 264 · 직구리 (Linoone)
@@ -15733,6 +16595,7 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), asymmetric ban
 | 인상 | 20대 초반 · 밝음 · 눈 chestnut brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 brown · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; peach-blossom eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; straight even lips.
@@ -15748,6 +16611,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly snow white, with brown as a secondary colour, polished silver trim and a touch of soft black.
 ```
 
 ### 265 · 개무소 (Wurmple)
@@ -15792,6 +16659,7 @@ HAIR: long wavy.
 | 인상 | 동안 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 yellow · 금속 청동 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; sharp eyes, upturned outer corners, wide-set; thick low brows; prominent defined nose; straight even lips.
@@ -15807,6 +16675,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a slim headband.
+```
+
+```text
+Colours: mostly soft coral red, with yellow as a secondary colour, bronze trim and a touch of white.
 ```
 
 ### 266 · 실쿤 (Silcoon)
@@ -15853,6 +16725,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), face-
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 garnet red · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 없음 · 금속 구리 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; receding soft chin; soft full cheeks; open rounded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; short nose with upturned tip; small mouth.
@@ -15868,6 +16741,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cool silver-white, with copper trim and a touch of red.
 ```
 
 ### 267 · 뷰티플라이 (Beautifly)
@@ -15914,6 +16791,7 @@ HAIR: long twin tail, wispy see-through bangs.
 | 인상 | 20대 후반 · 새침 · 애교 · 눈 dark violet-grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 orange-yellow · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; soft full cheeks; hooded eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; feathered full brows; straight slender bridge nose; cat-like mouth.
@@ -15929,6 +16807,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly pale butter yellow, with orange-yellow as a secondary colour, polished silver trim and a touch of black.
 ```
 
 ### 268 · 카스쿤 (Cascoon)
@@ -15975,6 +16857,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 20대 초반 · 수줍음 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; receding soft chin; doe eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; bow-shaped upper lip.
@@ -15990,6 +16873,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly lavender purple, with pale gold trim and a touch of red.
 ```
 
 ### 269 · 독케일 (Dustox)
@@ -16036,6 +16923,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), wispy see-t
 | 인상 | 20대 후반 · 팜파탈 · 눈 amethyst purple · a long winged eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 purple, red · 금속 놋쇠 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; hooded eyes, downturned outer corners, wide-set; long thick lashes; long arched brows; short nose with upturned tip; small mouth.
@@ -16051,6 +16939,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly jade green, with purple and red as secondary colours, brass trim and a touch of violet.
 ```
 
 ### 270 · 연꽃몬 (Lotad)
@@ -16095,6 +16987,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 동안 · 몽환 · 눈 sapphire blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 blue, yellow · 금속 옅은 금 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; doe eyes, downturned outer corners, wide-set; thick low brows; aquiline nose with convex bridge; medium lips.
@@ -16110,6 +17003,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly emerald green, with blue and yellow as secondary colours, pale gold trim and a touch of ocean blue.
 ```
 
 ### 271 · 로토스 (Lombre)
@@ -16154,6 +17051,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 초반 · 섹시 · 눈 crimson red · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 light blue, blue · 금속 구리 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; fox eyes, small size, upturned outer corners, average spacing; fine soft arches; broad low bridge nose; full lips.
@@ -16169,6 +17067,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly deep forest green, with light blue and blue as secondary colours, copper trim and a touch of red.
 ```
 
 ### 272 · 로파파 (Ludicolo)
@@ -16213,6 +17115,7 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cur
 | 인상 | 20대 후반 · 아련함 · 눈 chestnut brown · a soft liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 yellow, orange · 금속 흑강 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, wide-set; straight medium brows; balanced nose; softly downturned lips.
@@ -16228,6 +17131,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly jade green, with yellow and orange as secondary colours, blackened steel trim and a touch of brown.
 ```
 
 ### 273 · 도토링 (Seedot)
@@ -16276,6 +17183,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 인상 | 동안 · 온화 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 gray · 금속 옅은 금 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; soft full cheeks; doe eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; wide mouth.
@@ -16291,6 +17199,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cinnamon brown, with gray as a secondary colour, pale gold trim and a touch of beige.
 ```
 
 ### 274 · 잎새코 (Nuzleaf)
@@ -16337,6 +17249,7 @@ HAIR: short shaggy.
 | 인상 | 20대 초반 · 온화 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 green · 금속 구리 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; soft full cheeks; doe eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; straight even lips.
@@ -16352,6 +17265,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with green as a secondary colour, copper trim and a touch of beige.
 ```
 
 ### 275 · 다탱구 (Shiftry)
@@ -16400,6 +17317,7 @@ HAIR: long braid.
 | 인상 | 20대 후반 · 온화 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 white · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; wide heavy chin; soft full cheeks; cat eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; straight slender bridge nose; medium lips.
@@ -16415,6 +17333,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep chocolate brown, with white as a secondary colour, blackened steel trim and a touch of yellow.
 ```
 
 ### 276 · 테일로 (Taillow)
@@ -16461,6 +17383,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 동안 · 밝음 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 다리·부츠 둥근 발끝 장갑 부츠 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 없음 · 금속 건메탈 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; doe eyes, level outer corners, average spacing; thick low brows; prominent defined nose; thin lips.
@@ -16476,6 +17399,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: round-toed armored boots; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cerulean blue, with gunmetal trim and a touch of yellow.
 ```
 
 ### 277 · 스왈로 (Swellow)
@@ -16524,6 +17451,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 후반 · 밝음 · 눈 crimson red · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 yellow, black · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; doe eyes, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick arched brows; prominent defined nose; small mouth.
@@ -16539,6 +17467,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly azure blue, with yellow and black as secondary colours, pale gold trim and a touch of red.
 ```
 
 ### 278 · 갈모매 (Wingull)
@@ -16585,6 +17517,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 인상 | 동안 · 장난기 · 눈 deep navy-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 light blue, black · 금속 흑강 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; open rounded eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; fuller lower lip.
@@ -16600,6 +17533,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly snow white, with light blue and black as secondary colours, blackened steel trim and a touch of ocean blue.
 ```
 
 ### 279 · 패리퍼 (Pelipper)
@@ -16646,6 +17583,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 후반 · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 white · 금속 크롬 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; long arched brows; straight slender bridge nose; softly downturned lips.
@@ -16661,6 +17599,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly sunflower yellow, with white as a secondary colour, bright chrome trim and a touch of blue.
 ```
 
 ### 280 · 랄토스 (Ralts)
@@ -16709,6 +17651,7 @@ HAIR: short horn locks (two stiff locks rising from her head like horns), parted
 | 인상 | 동안 · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -16724,6 +17667,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly moonlight white, with blackened steel trim and a touch of red.
 ```
 
 ### 281 · 킬리아 (Kirlia)
@@ -16772,6 +17719,7 @@ HAIR: bob.
 | 인상 | 20대 초반 · 몽환 · 눈 jade green · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 crimson · 금속 윤낸 금 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; straight even lips.
@@ -16787,6 +17735,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly soft cream white, with crimson as a secondary colour, polished gold trim and a touch of green.
 ```
 
 ### 282 · 가디안 (Gardevoir)
@@ -16835,6 +17787,7 @@ HAIR: short layered.
 | 인상 | 20대 후반 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 흉부 가운데 발광 코어 흉갑 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 green · 금속 은 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, wide-set; long thick lashes; angled brows; prominent defined nose; bow-shaped upper lip.
@@ -16850,6 +17803,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a chest plate with a softly glowing round core at its centre.
+```
+
+```text
+Colours: mostly warm ivory white, with green as a secondary colour, polished silver trim and a touch of pastel pink.
 ```
 
 ### 283 · 비구술 (Surskit)
@@ -16894,6 +17851,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 인상 | 동안 · 장난기 · 눈 jade green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 pink, yellow · 금속 건메탈 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; almond eyes, large size, upturned outer corners, wide-set; thick low brows; short nose with upturned tip; cat-like mouth.
@@ -16909,6 +17867,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; compact thrusters on her back.
+```
+
+```text
+Colours: mostly powder blue, with pink and yellow as secondary colours, gunmetal trim and a touch of lime green.
 ```
 
 ### 284 · 비나방 (Masquerain)
@@ -16957,6 +17919,7 @@ HAIR: long twin tail, parted bangs.
 | 인상 | 20대 후반 · 장난기 · 눈 rose pink · a small flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 pink · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; almond eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -16972,6 +17935,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly azure blue, with pink as a secondary colour, polished gold trim and a touch of white.
 ```
 
 ### 285 · 버섯꼬 (Shroomish)
@@ -17018,6 +17985,7 @@ HAIR: pixie cut, no bangs.
 | 인상 | 동안 · 아련함 · 눈 emerald green · a soft liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 green · 금속 놋쇠 · 덧색 leaf green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; soft full cheeks; doe eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; medium lips.
@@ -17033,6 +18001,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly light tan brown, with green as a secondary colour, brass trim and a touch of leaf green.
 ```
 
 ### 286 · 버섯모 (Breloom)
@@ -17079,6 +18051,7 @@ HAIR: medium layered.
 | 인상 | 20대 후반 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 red · 금속 은 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, close-set; long thick lashes; thick low brows; straight slender bridge nose; small mouth.
@@ -17094,6 +18067,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly moss green, with red as a secondary colour, polished silver trim and a touch of beige.
 ```
 
 ### 287 · 게을로 (Slakoth)
@@ -17142,6 +18119,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 동안 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 pink · 금속 청동 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; double-lidded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; short nose with upturned tip; medium lips.
@@ -17157,6 +18135,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly chestnut brown, with pink as a secondary colour, bronze trim and a touch of warm cream.
 ```
 
 ### 288 · 발바로 (Vigoroth)
@@ -17203,6 +18185,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 초반 · 장난기 · 눈 charcoal grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 red · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; narrow eyes, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; cat-like mouth.
@@ -17218,6 +18201,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly pearl white, with red as a secondary colour, rose gold trim and a touch of black.
 ```
 
 ### 289 · 게을킹 (Slaking)
@@ -17264,6 +18251,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 인상 | 20대 후반 · 밝음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 white, pink · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; soft full cheeks; doe eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; medium lips.
@@ -17279,6 +18267,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly cinnamon brown, with white and pink as secondary colours, blackened steel trim and a touch of silver grey.
 ```
 
 ### 290 · 토중몬 (Nincada)
@@ -17327,6 +18319,7 @@ HAIR: short layered, side-swept bangs.
 | 인상 | 동안 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 green · 금속 옅은 금 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; doe eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; medium lips.
@@ -17342,6 +18335,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pewter grey, with green as a secondary colour, pale gold trim and a touch of lime green.
 ```
 
 ### 291 · 아이스크 (Ninjask)
@@ -17388,6 +18385,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 인상 | 20대 후반 · 장난기 · 눈 steel blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 black · 금속 건메탈 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; soft full cheeks; hooded eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; cat-like mouth.
@@ -17403,6 +18401,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly golden yellow, with black as a secondary colour, gunmetal trim and a touch of gray.
 ```
 
 ### 292 · 껍질몬 (Shedinja)
@@ -17451,6 +18453,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction), long 
 | 인상 | 20대 후반 · 장난기 · 눈 jade green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 gray · 금속 건메탈 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; hooded eyes, small size, level outer corners, wide-set; faint pale brows; balanced nose; full lips.
@@ -17466,6 +18469,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly warm caramel brown, with gray as a secondary colour, gunmetal trim and a touch of lime green.
 ```
 
 ### 293 · 소곤룡 (Whismur)
@@ -17512,6 +18519,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), strai
 | 인상 | 동안 · 밝음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 yellow · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; receding soft chin; soft full cheeks; doe eyes, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; medium lips.
@@ -17527,6 +18535,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly bubblegum pink, with yellow as a secondary colour, platinum trim and a touch of warm cream.
 ```
 
 ### 294 · 노공룡 (Loudred)
@@ -17575,6 +18587,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings).
 | 인상 | 20대 초반 · 밝음 · 눈 taupe grey-brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 yellow, black · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; drooping eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; medium lips.
@@ -17590,6 +18603,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cerulean blue, with yellow and black as secondary colours, pale gold trim and a touch of warm cream.
 ```
 
 ### 295 · 폭음룡 (Exploud)
@@ -17636,6 +18653,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), straight ba
 | 인상 | 20대 후반 · 밝음 · 눈 taupe grey-brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 yellow · 금속 백금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; balanced jawline; soft full cheeks; doe eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
@@ -17651,6 +18669,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a slim headband.
+```
+
+```text
+Colours: mostly navy blue, with yellow as a secondary colour, platinum trim and a touch of soft black.
 ```
 
 ### 296 · 마크탕 (Makuhita)
@@ -17699,6 +18721,7 @@ HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 인상 | 동안 · 사나움 · 눈 charcoal grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 black · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; square broad jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; wide mouth.
@@ -17714,6 +18737,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly golden yellow, with black as a secondary colour, platinum trim and a touch of pearl white.
 ```
 
 ### 297 · 하리뭉 (Hariyama)
@@ -17762,6 +18789,7 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 인상 | 20대 후반 · 사나움 · 눈 crimson red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 orange, dark blue · 금속 로즈골드 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; sharp eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; thin lips.
@@ -17777,6 +18805,10 @@ HAIR COLOR: her hair is dark blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly chestnut brown, with orange and dark blue as secondary colours, rose gold trim and a touch of deep crimson.
 ```
 
 ### 298 · 루리리 (Azurill)
@@ -17823,6 +18855,7 @@ HAIR: pixie cut, asymmetric bangs.
 | 인상 | 동안 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black, white · 금속 건메탈 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; soft full cheeks; doe eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; bow-shaped upper lip.
@@ -17838,6 +18871,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly navy blue, with black and white as secondary colours, gunmetal trim and a touch of pastel pink.
 ```
 
 ### 299 · 코코파스 (Nosepass)
@@ -17886,6 +18923,7 @@ HAIR: pixie cut.
 | 인상 | 동안 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 없음 · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; high prominent cheekbones; almond eyes, downturned outer corners, wide-set; short rounded brows; balanced nose; medium lips.
@@ -17901,6 +18939,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly pale dove grey, with bronze trim and a touch of pearl white.
 ```
 
 ### 300 · 에나비 (Skitty)
@@ -17949,6 +18991,7 @@ HAIR: medium ponytail, parted bangs.
 | 인상 | 열아홉(성인) · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 pale |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 cream · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; balanced nose; medium lips.
@@ -17964,6 +19007,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; slim temple sensors.
+```
+
+```text
+Colours: mostly dusty rose pink, with cream as a secondary colour, gunmetal trim and a touch of silver grey.
 ```
 
 ### 301 · 델케티 (Delcatty)
@@ -18010,6 +19057,7 @@ HAIR: long ponytail, short baby bangs.
 | 인상 | 20대 중반 · 밝음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 pale |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 tan · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; doe eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
@@ -18025,6 +19073,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly orchid purple, with tan as a secondary colour, gunmetal trim and a touch of silver grey.
 ```
 
 ### 302 · 깜까미 (Sableye)
@@ -18073,6 +19125,7 @@ HAIR: long hime cut, straight bangs.
 | 인상 | 20대 초반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 red · 금속 흑강 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; receding soft chin; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; long thick lashes; fine soft arches; balanced nose; small mouth.
@@ -18088,6 +19141,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; compact thrusters on her back.
+```
+
+```text
+Colours: mostly orchid purple, with red as a secondary colour, blackened steel trim and a touch of black.
 ```
 
 ### 303 · 입치트 (Mawile)
@@ -18136,6 +19193,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 20대 초반 · 도도 · 눈 deep black-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 pale yellow · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, large size, level outer corners, wide-set; long thick lashes; fine soft arches; balanced nose; straight even lips.
@@ -18151,6 +19209,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly glossy onyx black, with pale yellow as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 304 · 가보리 (Aron)
@@ -18197,6 +19259,7 @@ HAIR: short blunt cut, straight bangs.
 | 인상 | 열아홉(성인) · 냉미녀 · 눈 chestnut brown · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 black · 금속 구리 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; open rounded eyes, large size, upturned outer corners, average spacing; short rounded brows; rounded soft tip nose; straight even lips.
@@ -18212,6 +19275,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; compact thrusters on her back.
+```
+
+```text
+Colours: mostly slate grey, with black as a secondary colour, copper trim and a touch of khaki brown.
 ```
 
 ### 305 · 갱도라 (Lairon)
@@ -18258,6 +19325,7 @@ HAIR: medium blunt cut, straight bangs.
 | 인상 | 동안 · 과묵 · 눈 dark brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 없음 · 금속 로즈골드 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; softly downturned lips.
@@ -18273,6 +19341,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly silver grey, with rose gold trim and a touch of warm cream.
 ```
 
 ### 306 · 보스로라 (Aggron)
@@ -18321,6 +19393,7 @@ HAIR: long blunt cut, straight bangs.
 | 인상 | 20대 중반 · 쿨함 · 눈 dark violet-grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 black · 금속 로즈골드 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, average spacing; long thick lashes; angled brows; broad low bridge nose; straight even lips.
@@ -18336,6 +19409,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a slim headband.
+```
+
+```text
+Colours: mostly ash grey, with black as a secondary colour, rose gold trim and a touch of pearl white.
 ```
 
 ### 307 · 요가랑 (Meditite)
@@ -18382,6 +19459,7 @@ HAIR: medium ringlet curls, parted bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 rose pink · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 크롬 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, close-set; long thick lashes; thick low brows; balanced nose; medium lips.
@@ -18397,6 +19475,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, bright chrome trim and a touch of pink.
 ```
 
 ### 308 · 요가램 (Medicham)
@@ -18443,6 +19525,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 사나움 · 눈 silver grey · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 gray, yellow · 금속 흑강 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, upturned outer corners, wide-set; long thick lashes; thick low brows; straight slender bridge nose; bow-shaped upper lip.
@@ -18458,6 +19541,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly crimson red, with gray and yellow as secondary colours, blackened steel trim and a touch of magenta pink.
 ```
 
 ### 309 · 썬더라이 (Electrike)
@@ -18506,6 +19593,7 @@ HAIR: medium zigzag spikes (spiky locks bent in sharp zigzags like lightning), a
 | 인상 | 열아홉(성인) · 밝음 · 눈 amber gold · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 yellow · 금속 놋쇠 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; short nose with upturned tip; cat-like mouth.
@@ -18521,6 +19609,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly deep forest green, with yellow as a secondary colour, brass trim and a touch of pearl white.
 ```
 
 ### 310 · 썬더볼트 (Manectric)
@@ -18569,6 +19661,7 @@ HAIR: long wolf cut, choppy bangs.
 | 인상 | 20대 중반 · 장난기 · 눈 sapphire blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 blue · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, level outer corners, average spacing; angled brows; prominent defined nose; cat-like mouth.
@@ -18584,6 +19677,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly honey yellow, with blue as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 311 · 플러시 (Plusle)
@@ -18630,6 +19727,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), ch
 | 인상 | 20대 초반 · 여우 · 눈 crimson red · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 red · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; fox eyes, upturned outer corners, wide-set; long thick lashes; faint pale brows; balanced nose; cat-like mouth.
@@ -18645,6 +19743,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep mustard yellow, with red as a secondary colour, bright chrome trim and a touch of soft black.
 ```
 
 ### 312 · 마이농 (Minun)
@@ -18693,6 +19795,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 20대 초반 · 여우 · 눈 deep navy-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 blue · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; fox eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; aquiline nose with convex bridge; medium lips.
@@ -18708,6 +19811,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly sunflower yellow, with blue as a secondary colour, bronze trim and a touch of silver grey.
 ```
 
 ### 313 · 볼비트 (Volbeat)
@@ -18756,6 +19863,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), parted ba
 | 인상 | 20대 초반 · 장난기 · 눈 emerald green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 medium |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 yellow, blue · 금속 흑강 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; soft full cheeks; almond eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; cat-like mouth.
@@ -18771,6 +19879,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly pale dove grey, with yellow and blue as secondary colours, blackened steel trim and a touch of lime green.
 ```
 
 ### 314 · 네오비트 (Illumise)
@@ -18817,6 +19929,7 @@ HAIR: medium layered, side-swept bangs.
 | 인상 | 20대 초반 · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 blue, yellow · 금속 윤낸 금 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; almond eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; straight even lips.
@@ -18832,6 +19945,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep plum purple, with blue and yellow as secondary colours, polished gold trim and a touch of lime green.
 ```
 
 ### 315 · 로젤리아 (Roselia)
@@ -18878,6 +19995,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), curtai
 | 인상 | 동안 · 섹시 · 눈 violet · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 yellow · 금속 옅은 금 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; high prominent cheekbones; peach-blossom eyes, small size, downturned outer corners, wide-set; straight medium brows; short nose with upturned tip; full lips.
@@ -18893,6 +20011,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly deep forest green, with yellow as a secondary colour, pale gold trim and a touch of violet.
 ```
 
 ### 316 · 꼴깍몬 (Gulpin)
@@ -18941,6 +20063,7 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 | 인상 | 열아홉(성인) · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 black · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; soft full cheeks; almond eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; fuller lower lip.
@@ -18956,6 +20079,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly mint green, with black as a secondary colour, bronze trim and a touch of pearl white.
 ```
 
 ### 317 · 꿀꺽몬 (Swalot)
@@ -19004,6 +20131,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 인상 | 20대 중반 · 팜파탈 · 눈 crimson red · a long winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 yellow · 금속 놋쇠 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; high prominent cheekbones; almond eyes, downturned outer corners, close-set; heavy upper lids; thick low brows; balanced nose; medium lips.
@@ -19019,6 +20147,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly pale lilac purple, with yellow as a secondary colour, brass trim and a touch of black.
 ```
 
 ### 318 · 샤프니아 (Carvanha)
@@ -19067,6 +20199,7 @@ HAIR: medium wavy, long side bangs.
 | 인상 | 열아홉(성인) · 사나움 · 눈 sapphire blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 yellow · 금속 크롬 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; wide heavy chin; cat eyes, small size, upturned outer corners, average spacing; heavy upper lids; short rounded brows; short nose with upturned tip; fuller lower lip.
@@ -19082,6 +20215,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cherry red, with yellow as a secondary colour, bright chrome trim and a touch of ocean blue.
 ```
 
 ### 319 · 샤크니아 (Sharpedo)
@@ -19130,6 +20267,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 20대 중반 · 우아함 · 눈 charcoal grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 구리 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, wide width; wide heavy chin; soft full cheeks; cat eyes, small size, upturned outer corners, close-set; heavy upper lids; straight medium brows; balanced nose; fuller lower lip.
@@ -19145,6 +20283,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep cobalt blue, with copper trim and a touch of warm cream.
 ```
 
 ### 320 · 고래왕자 (Wailmer)
@@ -19193,6 +20335,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -19208,6 +20351,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; a slim headband.
+```
+
+```text
+Colours: mostly deep cobalt blue, with copper trim and a touch of soft black.
 ```
 
 ### 321 · 고래왕 (Wailord)
@@ -19256,6 +20403,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), long side bangs.
 | 인상 | 20대 후반 · 섹시 · 눈 pale ice-blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 white · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; heavy upper lids; angled brows; balanced nose; fuller lower lip.
@@ -19271,6 +20419,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep cobalt blue, with white as a secondary colour, gunmetal trim and a touch of silver grey.
 ```
 
 ### 322 · 둔타 (Numel)
@@ -19319,6 +20471,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 인상 | 열아홉(성인) · 사나움 · 눈 taupe grey-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 없음 · 금속 흑강 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; angled brows; balanced nose; small mouth.
@@ -19334,6 +20487,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly lemon yellow, with blackened steel trim and a touch of green.
 ```
 
 ### 323 · 폭타 (Camerupt)
@@ -19382,6 +20539,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction), side-
 | 인상 | 20대 후반 · 사나움 · 눈 deep navy-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 tan · 금속 로즈골드 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, large size, downturned outer corners, average spacing; long thick lashes; thick low brows; broad low bridge nose; softly downturned lips.
@@ -19397,6 +20555,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; compact thrusters on her back.
+```
+
+```text
+Colours: mostly soft coral red, with tan as a secondary colour, rose gold trim and a touch of blue.
 ```
 
 ### 324 · 코터스 (Torkoal)
@@ -19443,6 +20605,7 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 | 인상 | 20대 초반 · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 black · 금속 놋쇠 · 덧색 gray-black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, small size, upturned outer corners, wide-set; heavy upper lids; long arched brows; prominent defined nose; straight even lips.
@@ -19458,6 +20621,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly cinnamon brown, with black as a secondary colour, brass trim and a touch of gray-black.
 ```
 
 ### 325 · 피그점프 (Spoink)
@@ -19506,6 +20673,7 @@ HAIR: medium chignon, parted bangs.
 | 인상 | 열아홉(성인) · 몽환 · 눈 silver grey · a soft shimmer liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 gray · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; almond eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; broad low bridge nose; full lips.
@@ -19521,6 +20689,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly soft matte black, with gray as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 326 · 피그킹 (Grumpig)
@@ -19569,6 +20741,7 @@ HAIR: long buns with tails (two round buns with long tails falling from them), p
 | 인상 | 20대 후반 · 새침 · 애교 · 눈 dark violet-grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 black, pink · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length; balanced jawline; soft full cheeks; almond eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; cat-like mouth.
@@ -19584,6 +20757,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly amethyst purple, with black and pink as secondary colours, polished silver trim and a touch of pearl white.
 ```
 
 ### 327 · 얼루기 (Spinda)
@@ -19630,6 +20807,7 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 | 인상 | 20대 초반 · 나른함 · 눈 crimson red · a soft smudged liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 red · 금속 로즈골드 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; wide heavy chin; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, small size, level outer corners, wide-set; long thick lashes; long arched brows; balanced nose; medium lips.
@@ -19645,6 +20823,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly chestnut brown, with red as a secondary colour, rose gold trim and a touch of soft black.
 ```
 
 ### 328 · 톱치 (Trapinch)
@@ -19693,6 +20875,7 @@ HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), straight bang
 | 인상 | 동안 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 white · 금속 옅은 금 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; short nose with upturned tip; small mouth.
@@ -19708,6 +20891,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly warm caramel brown, with white as a secondary colour, pale gold trim and a touch of sandy ochre.
 ```
 
 ### 329 · 비브라바 (Vibrava)
@@ -19754,6 +20941,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), side-sw
 | 인상 | 동안 · 사나움 · 눈 deep black-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 yellow, white · 금속 크롬 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length; balanced jawline; high prominent cheekbones; phoenix eyes, upturned outer corners, close-set; long thick lashes; angled brows; broad low bridge nose; bow-shaped upper lip.
@@ -19769,6 +20957,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly emerald green, with yellow and white as secondary colours, bright chrome trim and a touch of black.
 ```
 
 ### 330 · 플라이곤 (Flygon)
@@ -19817,6 +21009,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 사나움 · 눈 deep navy-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 red · 금속 구리 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; phoenix eyes, upturned outer corners, average spacing; long thick lashes; angled brows; broad low bridge nose; medium lips.
@@ -19832,6 +21025,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly bright lime green, with red as a secondary colour, copper trim and a touch of sandy ochre.
 ```
 
 ### 331 · 선인왕 (Cacnea)
@@ -19876,6 +21073,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), face-f
 | 인상 | 열아홉(성인) · 섹시 · 눈 deep black-brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 yellow · 금속 윤낸 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, wide-set; short rounded brows; short nose with upturned tip; thin lips.
@@ -19891,6 +21089,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; slim temple sensors.
+```
+
+```text
+Colours: mostly bright lime green, with yellow as a secondary colour, polished gold trim and a touch of warm cream.
 ```
 
 ### 332 · 밤선인 (Cacturne)
@@ -19937,6 +21139,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), chop
 | 인상 | 20대 중반 · 퇴폐 · 눈 charcoal grey · a smudged dark liner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 없음 · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, small size, upturned outer corners, close-set; thick low brows; prominent defined nose; straight even lips.
@@ -19952,6 +21155,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly bright lime green, with blackened steel trim and a touch of silver grey.
 ```
 
 ### 333 · 파비코 (Swablu)
@@ -19998,6 +21205,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 열아홉(성인) · 밝음 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 white · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; prominent defined nose; full lips.
@@ -20013,6 +21221,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly sky blue, with white as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 334 · 파비코리 (Altaria)
@@ -20061,6 +21273,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 중반 · 사나움 · 눈 silver · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 white · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, upturned outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; small mouth.
@@ -20076,6 +21289,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cerulean blue, with white as a secondary colour, bright chrome trim and a touch of soft black.
 ```
 
 ### 335 · 쟝고 (Zangoose)
@@ -20122,6 +21339,7 @@ HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), choppy bangs.
 | 인상 | 20대 초반 · 사나움 · 눈 crimson red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 deep red, red · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; high prominent cheekbones; cat eyes, small size, upturned outer corners, close-set; heavy upper lids; long arched brows; balanced nose; medium lips.
@@ -20137,6 +21355,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; round-toed armored boots.
+```
+
+```text
+Colours: mostly warm ivory white, with deep red and red as secondary colours, bright chrome trim and a touch of soft black.
 ```
 
 ### 336 · 세비퍼 (Seviper)
@@ -20183,6 +21405,7 @@ HAIR: very long braid, asymmetric bangs.
 | 인상 | 20대 초반 · 퇴폐 · 눈 dark brown · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 red · 금속 백금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width; narrow tapered chin; high prominent cheekbones; hooded eyes, large size, downturned outer corners, wide-set; long thick lashes; short rounded brows; prominent defined nose; medium lips.
@@ -20198,6 +21421,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly obsidian black, with red as a secondary colour, platinum trim and a touch of yellow.
 ```
 
 ### 337 · 루나톤 (Lunatone)
@@ -20242,6 +21469,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 20대 초반 · 과묵 · 눈 rose pink · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 cream · 금속 백금 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, close-set; long thick lashes; thin straight brows; straight slender bridge nose; small mouth.
@@ -20257,6 +21485,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly honey yellow, with cream as a secondary colour, platinum trim and a touch of magenta pink.
 ```
 
 ### 338 · 솔록 (Solrock)
@@ -20305,6 +21537,7 @@ HAIR: long blunt cut, wispy see-through bangs.
 | 인상 | 20대 초반 · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 orange, black · 금속 놋쇠 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, average spacing; thick low brows; broad low bridge nose; straight even lips.
@@ -20320,6 +21553,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly bright scarlet red, with orange and black as secondary colours, brass trim and a touch of yellow.
 ```
 
 ### 339 · 미꾸리 (Barboach)
@@ -20368,6 +21605,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), choppy bangs.
 | 인상 | 열아홉(성인) · 과묵 · 눈 sapphire blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 blue, black · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; high prominent cheekbones; narrow eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -20383,6 +21621,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly ash grey, with blue and black as secondary colours, pale gold trim and a touch of warm cream.
 ```
 
 ### 340 · 메깅 (Whiscash)
@@ -20429,6 +21671,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), curtain bangs.
 | 인상 | 20대 후반 · 사나움 · 눈 taupe grey-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 yellow · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; broad low bridge nose; M-shaped upper lip.
@@ -20444,6 +21687,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly azure blue, with yellow as a secondary colour, platinum trim and a touch of warm cream.
 ```
 
 ### 341 · 가재군 (Corphish)
@@ -20490,6 +21737,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 동안 · 밝음 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 deep |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 없음 · 금속 크롬 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; thin lips.
@@ -20505,6 +21753,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly brick red, with bright chrome trim and a touch of silver grey.
 ```
 
 ### 342 · 가재장군 (Crawdaunt)
@@ -20551,6 +21803,7 @@ HAIR: long asymmetric cut, choppy bangs.
 | 인상 | 20대 후반 · 몽환 · 눈 sapphire blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 deep |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 blue · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
@@ -20566,6 +21819,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cherry red, with blue as a secondary colour, pale gold trim and a touch of white.
 ```
 
 ### 343 · 오뚝군 (Baltoy)
@@ -20614,6 +21871,7 @@ HAIR: short cornrows, no bangs.
 | 인상 | 동안 · 과묵 · 눈 crimson red · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 tan · 금속 윤낸 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -20629,6 +21887,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a slim headband.
+```
+
+```text
+Colours: mostly warm caramel brown, with tan as a secondary colour, polished gold trim and a touch of red.
 ```
 
 ### 344 · 점토도리 (Claydol)
@@ -20675,6 +21937,7 @@ HAIR: long afro puffs, straight bangs.
 | 인상 | 20대 후반 · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 hourglass · 피부 deep |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 white, pink · 금속 놋쇠 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; high prominent cheekbones; almond eyes, small size, downturned outer corners, average spacing; heavy upper lids; thin straight brows; short nose with upturned tip; thin lips.
@@ -20690,6 +21953,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a slim headband.
+```
+
+```text
+Colours: mostly charcoal black, with white and pink as secondary colours, brass trim and a touch of yellow.
 ```
 
 ### 345 · 릴링 (Lileep)
@@ -20738,6 +22005,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder), straight 
 | 인상 | 열아홉(성인) · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 관자 센서 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 로즈골드 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; peach-blossom eyes, downturned outer corners, average spacing; long thick lashes; straight medium brows; balanced nose; softly downturned lips.
@@ -20753,6 +22021,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; slim temple sensors.
+```
+
+```text
+Colours: mostly lavender purple, with rose gold trim and a touch of yellow.
 ```
 
 ### 346 · 릴리요 (Cradily)
@@ -20801,6 +22073,7 @@ HAIR: long box braids, straight bangs.
 | 인상 | 20대 후반 · 과묵 · 눈 rose pink · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 yellow · 금속 건메탈 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; soft rounded jaw; peach-blossom eyes, small size, downturned outer corners, wide-set; heavy upper lids; fine soft arches; balanced nose; softly downturned lips.
@@ -20816,6 +22089,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; a slim headband.
+```
+
+```text
+Colours: mostly jade green, with yellow as a secondary colour, gunmetal trim and a touch of pink.
 ```
 
 ### 347 · 아노딥스 (Anorith)
@@ -20862,6 +22139,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 인상 | 열아홉(성인) · 사나움 · 눈 garnet red · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 white · 금속 놋쇠 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; high prominent cheekbones; double-lidded eyes, large size, downturned outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; straight even lips.
@@ -20877,6 +22155,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly steel grey, with white as a secondary colour, brass trim and a touch of red.
 ```
 
 ### 348 · 아말도 (Armaldo)
@@ -20923,6 +22205,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), straight ba
 | 인상 | 20대 후반 · 과묵 · 눈 chestnut brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 yellow, blue · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, wide-set; long thick lashes; thick low brows; straight slender bridge nose; thin lips.
@@ -20938,6 +22221,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly steel grey, with yellow and blue as secondary colours, copper trim and a touch of black.
 ```
 
 ### 349 · 빈티나 (Feebas)
@@ -20984,6 +22271,7 @@ HAIR: medium wavy, curtain bangs.
 | 인상 | 동안 · 밝음 · 눈 deep navy-blue · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 pink · 금속 청동 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; soft full cheeks; doe eyes, downturned outer corners, average spacing; thick arched brows; straight slender bridge nose; cat-like mouth.
@@ -20999,6 +22287,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly mocha brown, with pink as a secondary colour, bronze trim and a touch of ocean blue.
 ```
 
 ### 350 · 밀로틱 (Milotic)
@@ -21047,6 +22339,7 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 | 인상 | 20대 후반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 blue · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, wide-set; long thick lashes; angled brows; prominent defined nose; straight even lips.
@@ -21062,6 +22355,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly deep magenta pink, with blue as a secondary colour, pale gold trim and a touch of black.
 ```
 
 ### 351 · 캐스퐁 (Castform)
@@ -21110,6 +22407,7 @@ HAIR: short afro, curtain bangs.
 | 인상 | 20대 초반 · 사나움 · 눈 pale ice-blue · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; fine soft arches; rounded soft tip nose; medium lips.
@@ -21125,6 +22423,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly slate grey, with brass trim and a touch of soft black.
 ```
 
 ### 352 · 켈리몬 (Kecleon)
@@ -21173,6 +22475,7 @@ HAIR: long ponytail, asymmetric bangs.
 | 인상 | 20대 초반 · 당찬 · 눈 crimson red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 yellow · 금속 은 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; soft full cheeks; fox eyes, small size, level outer corners, wide-set; long thick lashes; fine soft arches; balanced nose; cat-like mouth.
@@ -21188,6 +22491,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly moss green, with yellow as a secondary colour, polished silver trim and a touch of red.
 ```
 
 ### 353 · 어둠대신 (Shuppet)
@@ -21236,6 +22543,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 인상 | 동안 · 퇴폐 · 눈 deep navy-blue · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 gray · 금속 로즈골드 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
@@ -21251,6 +22559,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly glossy onyx black, with gray as a secondary colour, rose gold trim and a touch of dusky purple.
 ```
 
 ### 354 · 다크펫 (Banette)
@@ -21299,6 +22611,7 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 | 인상 | 20대 후반 · 신비 · 눈 soft magenta · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 흉부 쌍 통풍구 흉갑 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 yellow · 금속 윤낸 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, small size, downturned outer corners, wide-set; straight medium brows; prominent defined nose; thin lips.
@@ -21314,6 +22627,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a chest plate with twin cooling vents.
+```
+
+```text
+Colours: mostly jet black, with yellow as a secondary colour, polished gold trim and a touch of pink.
 ```
 
 ### 355 · 해골몽 (Duskull)
@@ -21362,6 +22679,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), long si
 | 인상 | 열아홉(성인) · 신비 · 눈 violet · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 없음 · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; hooded eyes, small size, upturned outer corners, average spacing; long thick lashes; long arched brows; balanced nose; softly downturned lips.
@@ -21377,6 +22695,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly ink black, with pale gold trim and a touch of silver grey.
 ```
 
 ### 356 · 미라몽 (Dusclops)
@@ -21425,6 +22747,7 @@ HAIR: long curly, long side bangs covering one eye.
 | 인상 | 동안 · 퇴폐 · 눈 steel blue · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 gray · 금속 크롬 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; soft full cheeks; hooded eyes, large size, upturned outer corners, average spacing; long thick lashes; thin straight brows; balanced nose; small mouth.
@@ -21440,6 +22763,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; a slim headband.
+```
+
+```text
+Colours: mostly jet black, with gray as a secondary colour, bright chrome trim and a touch of red.
 ```
 
 ### 357 · 트로피우스 (Tropius)
@@ -21486,6 +22813,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 초반 · 나른함 · 눈 charcoal grey · a soft smudged liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 brown · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; sleepy half-lidded eyes, small size, upturned outer corners, average spacing; fine soft arches; long nose with low tip; medium lips.
@@ -21501,6 +22829,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly jade green, with brown as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 358 · 치렁 (Chimecho)
@@ -21547,6 +22879,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 | 인상 | 20대 후반 · 신비 · 눈 soft magenta · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 white · 금속 크롬 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; almond eyes, upturned outer corners, close-set; long thick lashes; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -21562,6 +22895,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim temple sensors.
+```
+
+```text
+Colours: mostly navy blue, with white as a secondary colour, bright chrome trim and a touch of magenta pink.
 ```
 
 ### 359 · 앱솔 (Absol)
@@ -21610,6 +22947,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 20대 초반 · 퇴폐 · 눈 charcoal grey · a smudged dark liner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 deep |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 없음 · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; sharp eyes, upturned outer corners, wide-set; heavy upper lids; thick low brows; prominent defined nose; straight even lips.
@@ -21625,6 +22963,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly snow white, with pale gold trim and a touch of silver grey.
 ```
 
 ### 360 · 마자 (Wynaut)
@@ -21671,6 +23013,7 @@ HAIR: medium zigzag spikes (spiky locks bent in sharp zigzags like lightning), a
 | 인상 | 열아홉(성인) · 영리함 · 눈 rose pink · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 turquoise, white · 금속 옅은 금 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; soft full cheeks; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thin straight brows; balanced nose; medium lips.
@@ -21686,6 +23029,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly powder blue, with turquoise and white as secondary colours, pale gold trim and a touch of magenta pink.
 ```
 
 ### 361 · 눈꼬마 (Snorunt)
@@ -21732,6 +23079,7 @@ HAIR: medium chignon, straight bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 copper · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 black, yellow · 금속 구리 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; soft rounded jaw; high prominent cheekbones; doe eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -21747,6 +23095,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pale dove grey, with black and yellow as secondary colours, copper trim and a touch of orange.
 ```
 
 ### 362 · 얼음귀신 (Glalie)
@@ -21793,6 +23145,7 @@ HAIR: long top knot, straight bangs.
 | 인상 | 20대 중반 · 우아함 · 눈 charcoal grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 black · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, large size, upturned outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -21808,6 +23161,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly pewter grey, with black as a secondary colour, bronze trim and a touch of pearl white.
 ```
 
 ### 363 · 대굴레오 (Spheal)
@@ -21856,6 +23213,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 인상 | 열아홉(성인) · 쿨함 · 눈 dark violet-grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; high prominent cheekbones; almond eyes, small size, downturned outer corners, average spacing; long thick lashes; long arched brows; straight slender bridge nose; fuller lower lip.
@@ -21871,6 +23229,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, copper trim and a touch of black.
 ```
 
 ### 364 · 씨레오 (Sealeo)
@@ -21917,6 +23279,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 동안 · 쿨함 · 눈 silver · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 white · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; hooded eyes, small size, level outer corners, average spacing; long thick lashes; straight medium brows; straight slender bridge nose; fuller lower lip.
@@ -21932,6 +23295,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly cerulean blue, with white as a secondary colour, copper trim and a touch of soft black.
 ```
 
 ### 365 · 씨카이저 (Walrein)
@@ -21980,6 +23347,7 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 | 인상 | 20대 중반 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 white · 금속 백금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; broad low bridge nose; thin lips.
@@ -21995,6 +23363,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly azure blue, with white as a secondary colour, platinum trim and a touch of silver grey.
 ```
 
 ### 366 · 진주몽 (Clamperl)
@@ -22041,6 +23413,7 @@ HAIR: very long drill curls (glossy spiral drill curls hanging like springs), cu
 | 인상 | 열아홉(성인) · 몽환 · 눈 silver grey · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 silver, pink · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; soft full cheeks; doe eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; faint pale brows; aquiline nose with convex bridge; wide mouth.
@@ -22056,6 +23429,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly navy blue, with silver and pink as secondary colours, polished silver trim and a touch of white.
 ```
 
 ### 367 · 헌테일 (Huntail)
@@ -22102,6 +23479,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), swept-back fringe.
 | 인상 | 20대 중반 · 섹시 · 눈 tangerine orange · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 orange · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, upturned outer corners, close-set; thin straight brows; straight slender bridge nose; small mouth.
@@ -22117,6 +23495,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly sky blue, with orange as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 368 · 분홍장이 (Gorebyss)
@@ -22163,6 +23545,7 @@ HAIR: very long wavy, curtain bangs.
 | 인상 | 20대 중반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 purple · 금속 로즈골드 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; thin lips.
@@ -22178,6 +23561,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly salmon pink, with purple as a secondary colour, rose gold trim and a touch of white.
 ```
 
 ### 369 · 시라칸 (Relicanth)
@@ -22224,6 +23611,7 @@ HAIR: long wet-look slick, no bangs.
 | 인상 | 20대 초반 · 과묵 · 눈 deep navy-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 brown, red · 금속 로즈골드 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; double-lidded eyes, large size, upturned outer corners, average spacing; feathered full brows; short nose with upturned tip; softly downturned lips.
@@ -22239,6 +23627,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly silver grey, with brown and red as secondary colours, rose gold trim and a touch of tan.
 ```
 
 ### 370 · 사랑동이 (Luvdisc)
@@ -22287,6 +23679,7 @@ HAIR: medium beach waves, curtain bangs.
 | 인상 | 20대 초반 · 섹시 · 눈 deep navy-blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 없음 · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, large size, downturned outer corners, average spacing; long thick lashes; short rounded brows; balanced nose; fuller lower lip.
@@ -22302,6 +23695,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly salmon pink, with polished silver trim and a touch of pearl white.
 ```
 
 ### 371 · 아공이 (Bagon)
@@ -22350,6 +23747,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), long
 | 인상 | 동안 · 사나움 · 눈 soft medium-brown · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 yellow, gray · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, small size, upturned outer corners, wide-set; heavy upper lids; straight medium brows; balanced nose; medium lips.
@@ -22365,6 +23763,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly sky blue, with yellow and gray as secondary colours, polished gold trim and a touch of soft black.
 ```
 
 ### 372 · 쉘곤 (Shelgon)
@@ -22413,6 +23815,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no b
 | 인상 | 동안 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 red, gray · 금속 건메탈 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
@@ -22428,6 +23831,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pearl white, with red and gray as secondary colours, gunmetal trim and a touch of indigo blue.
 ```
 
 ### 373 · 보만다 (Salamence)
@@ -22476,6 +23883,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), side
 | 인상 | 20대 후반 · 위엄 · 눈 crimson red · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 red, gray · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; angled brows; balanced nose; straight even lips.
@@ -22491,6 +23899,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep cobalt blue, with red and gray as secondary colours, pale gold trim and a touch of white.
 ```
 
 ### 374 · 메탕 (Beldum)
@@ -22537,6 +23949,7 @@ HAIR: medium curly, face-framing side locks.
 | 인상 | 동안 · 과묵 · 눈 steel blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 없음 · 금속 윤낸 금 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; high prominent cheekbones; almond eyes, downturned outer corners, wide-set; long thick lashes; long arched brows; rounded soft tip nose; straight even lips.
@@ -22552,6 +23965,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; slim temple sensors.
+```
+
+```text
+Colours: mostly sky blue, with polished gold trim and a touch of silver.
 ```
 
 ### 375 · 메탕구 (Metang)
@@ -22596,6 +24013,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), straigh
 | 인상 | 20대 초반 · 과묵 · 눈 teal · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 teal · 금속 구리 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; thin lips.
@@ -22611,6 +24029,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly deep cobalt blue, with teal as a secondary colour, copper trim and a touch of gray.
 ```
 
 ### 376 · 메타그로스 (Metagross)
@@ -22659,6 +24081,7 @@ HAIR: long triple ponytails (three high ponytails fanning out), wispy see-throug
 | 인상 | 20대 후반 · 영리함 · 눈 steel blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 turquoise · 금속 크롬 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; almond eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -22674,6 +24097,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly cerulean blue, with turquoise as a secondary colour, bright chrome trim and a touch of silver.
 ```
 
 ### 377 · 레지락 (Regirock)
@@ -22720,6 +24147,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 20대 초반 · 위엄 · 눈 copper · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 orange · 금속 윤낸 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; straight even lips.
@@ -22735,6 +24163,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep chocolate brown, with orange as a secondary colour, polished gold trim and a touch of warm cream.
 ```
 
 ### 378 · 레지아이스 (Regice)
@@ -22781,6 +24213,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 초반 · 도도 · 눈 deep black-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 yellow · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; thin lips.
@@ -22796,6 +24229,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly azure blue, with yellow as a secondary colour, gunmetal trim and a touch of warm cream.
 ```
 
 ### 379 · 레지스틸 (Registeel)
@@ -22842,6 +24279,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 인상 | 20대 초반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 red · 금속 청동 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; peach-blossom eyes, small size, downturned outer corners, close-set; heavy upper lids; angled brows; balanced nose; straight even lips.
@@ -22857,6 +24295,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly steel grey, with red as a secondary colour, bronze trim and a touch of black.
 ```
 
 ### 380 · 라티아스 (Latias)
@@ -22905,6 +24347,7 @@ HAIR: long chignon, parted bangs.
 | 인상 | 20대 초반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 가운데 발광 코어 흉갑 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 없음 · 금속 은 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thin straight brows; long nose with low tip; softly downturned lips.
@@ -22920,6 +24363,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a chest plate with a softly glowing round core at its centre.
+```
+
+```text
+Colours: mostly deep ruby red, with polished silver trim and a touch of indigo blue.
 ```
 
 ### 381 · 라티오스 (Latios)
@@ -22968,6 +24415,7 @@ HAIR: long hime cut, straight bangs.
 | 인상 | 20대 초반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 white · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -22983,6 +24431,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly deep cobalt blue, with white as a secondary colour, polished gold trim and a touch of soft black.
 ```
 
 ### 382 · 가이오가 (Kyogre)
@@ -23031,6 +24483,7 @@ HAIR: long wet-look slick, no bangs.
 | 인상 | 20대 초반 · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 red · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
@@ -23046,6 +24499,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly powder blue, with red as a secondary colour, polished gold trim and a touch of white.
 ```
 
 ### 383 · 그란돈 (Groudon)
@@ -23094,6 +24551,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 인상 | 20대 초반 · 과묵 · 눈 pale ice-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 white · 금속 로즈골드 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; broad low bridge nose; straight even lips.
@@ -23109,6 +24567,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly crimson red, with white as a secondary colour, rose gold trim and a touch of gray.
 ```
 
 ### 384 · 레쿠쟈 (Rayquaza)
@@ -23157,6 +24619,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 초반 · 도도 · 눈 charcoal grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 black · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
@@ -23172,6 +24635,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly mint green, with black as a secondary colour, copper trim and a touch of white.
 ```
 
 ### 385 · 지라치 (Jirachi)
@@ -23218,6 +24685,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 초반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 blue · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; receding soft chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, upturned outer corners, wide-set; thin straight brows; straight slender bridge nose; straight even lips.
@@ -23233,6 +24701,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly pale butter yellow, with blue as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 386 · 테오키스 (Deoxys)
@@ -23279,6 +24751,7 @@ HAIR: long chignon, face-framing side locks.
 | 인상 | 20대 초반 · 영리함 · 눈 dark violet-grey · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 black, purple · 금속 윤낸 금 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, downturned outer corners, close-set; long thick lashes; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -23294,6 +24767,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly soft coral red, with black and purple as secondary colours, polished gold trim and a touch of blue.
 ```
 
 ## 4세대 · 107종
@@ -23344,6 +24821,7 @@ HAIR: short cornrows, no bangs.
 | 인상 | 열아홉(성인) · 밝음 · 눈 chestnut brown · no eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 관자 센서 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 brown, black · 금속 백금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; doe eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -23359,6 +24837,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; slim temple sensors.
+```
+
+```text
+Colours: mostly mint green, with brown and black as secondary colours, platinum trim and a touch of yellow.
 ```
 
 ### 388 · 수풀부기 (Grotle)
@@ -23405,6 +24887,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder), no bangs.
 | 인상 | 동안 · 몽환 · 눈 chestnut brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 brown · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; almond eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; cat-like mouth.
@@ -23420,6 +24903,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly moss green, with brown as a secondary colour, gunmetal trim and a touch of warm cream.
 ```
 
 ### 389 · 토대부기 (Torterra)
@@ -23468,6 +24955,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder), choppy ba
 | 인상 | 20대 중반 · 사나움 · 눈 silver · a crisp winged eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 white, black · 금속 청동 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; angular defined jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
@@ -23483,6 +24971,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly bright lime green, with white and black as secondary colours, bronze trim and a touch of sandy ochre.
 ```
 
 ### 390 · 불꽃숭이 (Chimchar)
@@ -23531,6 +25023,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 | 인상 | 열아홉(성인) · 밝음 · 눈 crimson red · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 red, yellow · 금속 청동 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; angular defined jaw; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; medium lips.
@@ -23546,6 +25039,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with red and yellow as secondary colours, bronze trim and a touch of flame red-orange.
 ```
 
 ### 391 · 파이숭이 (Monferno)
@@ -23594,6 +25091,7 @@ HAIR: long high ponytail, side-swept bangs.
 | 인상 | 동안 · 열정 · 눈 silver · a short flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 orange, red · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; almond eyes, small size, level outer corners, average spacing; heavy upper lids; feathered full brows; balanced nose; straight even lips.
@@ -23609,6 +25107,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly light tan brown, with orange and red as secondary colours, copper trim and a touch of white.
 ```
 
 ### 392 · 초염몽 (Infernape)
@@ -23657,6 +25159,7 @@ HAIR: long high ponytail, no bangs.
 | 인상 | 20대 후반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 white, gold, red · 금속 놋쇠 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; rounded soft tip nose; straight even lips.
@@ -23672,6 +25175,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly cinnamon brown, with white, gold and red as secondary colours, brass trim and a touch of orange.
 ```
 
 ### 393 · 팽도리 (Piplup)
@@ -23720,6 +25227,7 @@ HAIR: short feathered, curtain bangs.
 | 인상 | 열아홉(성인) · 위엄 · 눈 dark brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 크롬 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; wide heavy chin; high prominent cheekbones; almond eyes, large size, downturned outer corners, average spacing; long thick lashes; straight medium brows; straight slender bridge nose; thin lips.
@@ -23735,6 +25243,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, bright chrome trim and a touch of yellow.
 ```
 
 ### 394 · 팽태자 (Prinplup)
@@ -23783,6 +25295,7 @@ HAIR: medium feathered, curtain bangs.
 | 인상 | 동안 · 몽환 · 눈 taupe grey-brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 white · 금속 건메탈 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; high prominent cheekbones; sleepy half-lidded eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short straight brows; prominent defined nose; small mouth.
@@ -23798,6 +25311,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim temple sensors.
+```
+
+```text
+Colours: mostly navy blue, with white as a secondary colour, gunmetal trim and a touch of yellow.
 ```
 
 ### 395 · 엠페르트 (Empoleon)
@@ -23846,6 +25363,7 @@ HAIR: long slicked back, no bangs.
 | 인상 | 20대 후반 · 몽환 · 눈 steel blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 흉부 높은 칼라 흉갑 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 yellow · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; angular defined jaw; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -23861,6 +25379,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a high mechanical collar over a fitted chest plate.
+```
+
+```text
+Colours: mostly azure blue, with yellow as a secondary colour, polished silver trim and a touch of soft black.
 ```
 
 ### 396 · 찌르꼬 (Starly)
@@ -23907,6 +25429,7 @@ HAIR: short layered, face-framing side locks.
 | 인상 | 열아홉(성인) · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 white, orange · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; straight slender bridge nose; medium lips.
@@ -23922,6 +25445,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cinnamon brown, with white and orange as secondary colours, copper trim and a touch of black.
 ```
 
 ### 397 · 찌르버드 (Staravia)
@@ -23970,6 +25497,7 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 | 인상 | 동안 · 장난기 · 눈 silver · a small flick of eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 black, orange · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; almond eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; small mouth.
@@ -23985,6 +25513,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly mocha brown, with black and orange as secondary colours, blackened steel trim and a touch of white.
 ```
 
 ### 398 · 찌르호크 (Staraptor)
@@ -24033,6 +25565,7 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 | 인상 | 20대 후반 · 우아함 · 눈 charcoal grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 black, yellow, white · 금속 로즈골드 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; long arched brows; prominent defined nose; small mouth.
@@ -24048,6 +25581,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly warm caramel brown, with black, yellow and white as secondary colours, rose gold trim and a touch of red.
 ```
 
 ### 399 · 비버니 (Bidoof)
@@ -24094,6 +25631,7 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), chop
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 crimson red · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 cream, red · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; high prominent cheekbones; almond eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; cat-like mouth.
@@ -24109,6 +25647,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly warm caramel brown, with cream and red as secondary colours, polished gold trim and a touch of black.
 ```
 
 ### 400 · 비버통 (Bibarel)
@@ -24155,6 +25697,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), curtain
 | 인상 | 20대 중반 · 퇴폐 · 눈 deep navy-blue · a smudged dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 red · 금속 건메탈 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; balanced jawline; hooded eyes, large size, downturned outer corners, wide-set; short rounded brows; balanced nose; medium lips.
@@ -24170,6 +25713,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly mocha brown, with red as a secondary colour, gunmetal trim and a touch of tan.
 ```
 
 ### 401 · 귀뚤뚜기 (Kricketot)
@@ -24218,6 +25765,7 @@ HAIR: short twin tail, parted bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 jade green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 olive |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 pale yellow · 금속 청동 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; balanced jawline; soft full cheeks; almond eyes, upturned outer corners, close-set; thick low brows; balanced nose; cat-like mouth.
@@ -24233,6 +25781,10 @@ HAIR COLOR: her hair is pale yellow, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; compact thrusters on her back.
+```
+
+```text
+Colours: mostly bright scarlet red, with pale yellow as a secondary colour, bronze trim and a touch of black.
 ```
 
 ### 402 · 귀뚤톡크 (Kricketune)
@@ -24281,6 +25833,7 @@ HAIR: long twin tail, parted bangs.
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 olive |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 tan · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; soft full cheeks; almond eyes, downturned outer corners, close-set; feathered full brows; broad low bridge nose; cat-like mouth.
@@ -24296,6 +25849,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly crimson red, with tan as a secondary colour, polished gold trim and a touch of black.
 ```
 
 ### 403 · 꼬링크 (Shinx)
@@ -24344,6 +25901,7 @@ HAIR: long ponytail, choppy bangs.
 | 인상 | 열아홉(성인) · 열정 · 눈 amber gold · a short flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 yellow, red · 금속 백금 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; high prominent cheekbones; narrow eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; balanced nose; medium lips.
@@ -24359,6 +25917,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly cerulean blue, with yellow and red as secondary colours, platinum trim and a touch of bright yellow.
 ```
 
 ### 404 · 럭시오 (Luxio)
@@ -24407,6 +25969,7 @@ HAIR: long looped twin tails (twin tails looped back up into two rings), choppy 
 | 인상 | 동안 · 당찬 · 눈 charcoal grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black, yellow · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; long thick lashes; thick low brows; balanced nose; cat-like mouth.
@@ -24422,6 +25985,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with black and yellow as secondary colours, pale gold trim and a touch of pearl white.
 ```
 
 ### 405 · 렌트라 (Luxray)
@@ -24470,6 +26037,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 black, yellow · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; almond eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; cat-like mouth.
@@ -24485,6 +26053,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly azure blue, with black and yellow as secondary colours, polished silver trim and a touch of warm cream.
 ```
 
 ### 406 · 꼬몽울 (Budew)
@@ -24533,6 +26105,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), asymme
 | 인상 | 열아홉(성인) · 수줍음 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 yellow · 금속 크롬 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; balanced jawline; peach-blossom eyes, small size, level outer corners, wide-set; straight medium brows; balanced nose; straight even lips.
@@ -24548,6 +26121,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly deep forest green, with yellow as a secondary colour, bright chrome trim and a touch of blue.
 ```
 
 ### 407 · 로즈레이드 (Roserade)
@@ -24594,6 +26171,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), curtain
 | 인상 | 20대 중반 · 팜파탈 · 눈 amethyst purple · a long winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 yellow · 금속 윤낸 금 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; fox eyes, small size, upturned outer corners, close-set; heavy upper lids; long arched brows; balanced nose; fuller lower lip.
@@ -24609,6 +26187,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly emerald green, with yellow as a secondary colour, polished gold trim and a touch of violet.
 ```
 
 ### 408 · 두개도스 (Cranidos)
@@ -24655,6 +26237,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 열아홉(성인) · 과묵 · 눈 garnet red · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 pale |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 구리 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; prominent defined nose; softly downturned lips.
@@ -24670,6 +26253,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep cobalt blue, with copper trim and a touch of red.
 ```
 
 ### 409 · 램펄드 (Rampardos)
@@ -24716,6 +26303,7 @@ HAIR: long wolf cut, swept-back fringe.
 | 인상 | 20대 후반 · 과묵 · 눈 chestnut brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 pale |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 없음 · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; straight even lips.
@@ -24731,6 +26319,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; slim temple sensors.
+```
+
+```text
+Colours: mostly sky blue, with polished gold trim and a touch of silver grey.
 ```
 
 ### 410 · 방패톱스 (Shieldon)
@@ -24779,6 +26371,7 @@ HAIR: short blunt cut, swept-back fringe.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 chestnut brown · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 white, black · 금속 흑강 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, large size, upturned outer corners, average spacing; long thick lashes; feathered full brows; balanced nose; straight even lips.
@@ -24794,6 +26387,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly pale dove grey, with white and black as secondary colours, blackened steel trim and a touch of khaki brown.
 ```
 
 ### 411 · 바리톱스 (Bastiodon)
@@ -24842,6 +26439,7 @@ HAIR: long blunt cut, straight bangs.
 | 인상 | 20대 후반 · 도도 · 눈 dark brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 없음 · 금속 흑강 · 덧색 cream-yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, level outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -24857,6 +26455,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly pewter grey, with blackened steel trim and a touch of cream-yellow.
 ```
 
 ### 412 · 도롱충이 (Burmy)
@@ -24905,6 +26507,7 @@ HAIR: short curly, parted bangs.
 | 인상 | 열아홉(성인) · 장난기 · 눈 silver · a small flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 black · 금속 놋쇠 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; small mouth.
@@ -24920,6 +26523,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly emerald green, with black as a secondary colour, brass trim and a touch of white.
 ```
 
 ### 413 · 도롱마담 (Wormadam)
@@ -24964,6 +26571,7 @@ HAIR: short twin tail, parted bangs.
 | 인상 | 20대 후반 · 우아함 · 눈 emerald green · a fine winged eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 없음 · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, wide-set; long thick lashes; fine soft arches; straight slender bridge nose; fuller lower lip.
@@ -24979,6 +26587,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly deep forest green, with pale gold trim and a touch of pearl white.
 ```
 
 ### 414 · 나메일 (Mothim)
@@ -25025,6 +26637,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 나른함 · 눈 steel blue · a soft smudged liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 black, tan · 금속 청동 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; high prominent cheekbones; peach-blossom eyes, large size, downturned outer corners, wide-set; long thick lashes; feathered full brows; straight slender bridge nose; full lips.
@@ -25040,6 +26653,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly lemon yellow, with black and tan as secondary colours, bronze trim and a touch of gray.
 ```
 
 ### 415 · 세꿀버리 (Combee)
@@ -25086,6 +26703,7 @@ HAIR: medium space buns, wispy see-through bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 black · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; receding soft chin; almond eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; cat-like mouth.
@@ -25101,6 +26719,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly sunflower yellow, with black as a secondary colour, polished silver trim and a touch of white.
 ```
 
 ### 416 · 비퀸 (Vespiquen)
@@ -25147,6 +26769,7 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 | 인상 | 20대 중반 · 장난기 · 눈 jade green · a small flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 black · 금속 은 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, large size, upturned outer corners, close-set; angled brows; balanced nose; cat-like mouth.
@@ -25162,6 +26785,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly lemon yellow, with black as a secondary colour, polished silver trim and a touch of orange.
 ```
 
 ### 417 · 파치리스 (Pachirisu)
@@ -25206,6 +26833,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 20대 초반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 light blue · 금속 로즈골드 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; balanced jawline; soft full cheeks; sharp eyes, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; cat-like mouth.
@@ -25221,6 +26849,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly soft cream white, with light blue as a secondary colour, rose gold trim and a touch of bright yellow.
 ```
 
 ### 418 · 브이젤 (Buizel)
@@ -25267,6 +26899,7 @@ HAIR: medium triple ponytails (three high ponytails fanning out), curtain bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 bronze |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 yellow, blue · 금속 윤낸 금 · 덧색 cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; drooping eyes, small size, downturned outer corners, average spacing; heavy upper lids; long arched brows; straight slender bridge nose; thin lips.
@@ -25282,6 +26915,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim temple sensors.
+```
+
+```text
+Colours: mostly chestnut brown, with yellow and blue as secondary colours, polished gold trim and a touch of cream.
 ```
 
 ### 419 · 플로젤 (Floatzel)
@@ -25326,6 +26963,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), curtain ban
 | 인상 | 20대 후반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 blue · 금속 구리 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; receding soft chin; soft full cheeks; almond eyes, small size, downturned outer corners, wide-set; long thick lashes; angled brows; balanced nose; bow-shaped upper lip.
@@ -25341,6 +26979,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly mocha brown, with blue as a secondary colour, copper trim and a touch of yellow.
 ```
 
 ### 420 · 체리버 (Cherubi)
@@ -25385,6 +27027,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 열아홉(성인) · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy · 피부 pale |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 green · 금속 흑강 · 덧색 purple-red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; receding soft chin; soft full cheeks; doe eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; full lips.
@@ -25400,6 +27043,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly dusty rose pink, with green as a secondary colour, blackened steel trim and a touch of purple-red.
 ```
 
 ### 421 · 체리꼬 (Cherrim)
@@ -25448,6 +27095,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 중반 · 수줍음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 pale |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 deep pink, green · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; short snub nose; cat-like mouth.
@@ -25463,6 +27111,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly orchid purple, with deep pink and green as secondary colours, pale gold trim and a touch of silver grey.
 ```
 
 ### 422 · 깝질무 (Shellos)
@@ -25511,6 +27163,7 @@ HAIR: short afro, curtain bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 yellow · 금속 로즈골드 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; high prominent cheekbones; open rounded eyes, large size, downturned outer corners, wide-set; long thick lashes; fine soft arches; short nose with upturned tip; thin lips.
@@ -25526,6 +27179,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly violet purple, with yellow as a secondary colour, rose gold trim and a touch of ocean blue.
 ```
 
 ### 423 · 트리토돈 (Gastrodon)
@@ -25572,6 +27229,7 @@ HAIR: long locs, curtain bangs.
 | 인상 | 20대 중반 · 아련함 · 눈 soft magenta · a soft liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 pink · 금속 놋쇠 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, large size, downturned outer corners, average spacing; fine soft arches; broad low bridge nose; cat-like mouth.
@@ -25587,6 +27245,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly pale lilac purple, with pink as a secondary colour, brass trim and a touch of ocean blue.
 ```
 
 ### 424 · 겟핸보숭 (Ambipom)
@@ -25631,6 +27293,7 @@ HAIR: long twin tail, curtain bangs.
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; hooded eyes, upturned outer corners, close-set; angled brows; balanced nose; medium lips.
@@ -25646,6 +27309,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly lavender purple, with blackened steel trim and a touch of silver grey.
 ```
 
 ### 425 · 흔들풍손 (Drifloon)
@@ -25692,6 +27359,7 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), long side bang
 | 인상 | 열아홉(성인) · 신비 · 눈 charcoal grey · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 없음 · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; hooded eyes, upturned outer corners, close-set; long thick lashes; fine soft arches; short nose with upturned tip; full lips.
@@ -25707,6 +27375,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly deep plum purple, with polished gold trim and a touch of black.
 ```
 
 ### 426 · 둥실라이드 (Drifblim)
@@ -25753,6 +27425,7 @@ HAIR: long curly, long side bangs covering one eye.
 | 인상 | 20대 중반 · 신비 · 눈 silver · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 없음 · 금속 백금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; balanced jawline; high prominent cheekbones; hooded eyes, upturned outer corners, close-set; long thick lashes; short rounded brows; short nose with upturned tip; small mouth.
@@ -25768,6 +27441,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep plum purple, with platinum trim and a touch of white.
 ```
 
 ### 427 · 이어롤 (Buneary)
@@ -25814,6 +27491,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 | 인상 | 열아홉(성인) · 장난기 · 눈 silver · a small flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 light tan · 금속 옅은 금 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; soft full cheeks; hooded eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; long arched brows; aquiline nose with convex bridge; cat-like mouth.
@@ -25829,6 +27507,10 @@ HAIR COLOR: her hair is light tan, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly warm caramel brown, with light tan as a secondary colour, pale gold trim and a touch of tan.
 ```
 
 ### 428 · 이어롭 (Lopunny)
@@ -25877,6 +27559,7 @@ HAIR: long wild flare (wild, untamed hair flaring out in every direction), wispy
 | 인상 | 20대 중반 · 장난기 · 눈 soft magenta · a small flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 black · 금속 청동 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; fox eyes, small size, upturned outer corners, close-set; feathered full brows; balanced nose; cat-like mouth.
@@ -25892,6 +27575,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cinnamon brown, with black as a secondary colour, bronze trim and a touch of pink.
 ```
 
 ### 429 · 무우마직 (Mismagius)
@@ -25938,6 +27625,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 | 인상 | 20대 중반 · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 red · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; receding soft chin; drooping eyes, large size, downturned outer corners, average spacing; short rounded brows; rounded soft tip nose; full lips.
@@ -25953,6 +27641,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly amethyst purple, with red as a secondary colour, polished silver trim and a touch of soft black.
 ```
 
 ### 430 · 돈크로우 (Honchkrow)
@@ -25999,6 +27691,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 중반 · 퇴폐 · 눈 dark brown · a smudged dark liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 deep |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 red, white · 금속 은 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; cat eyes, small size, level outer corners, average spacing; long arched brows; prominent defined nose; small mouth.
@@ -26014,6 +27707,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly charcoal black, with red and white as secondary colours, polished silver trim and a touch of yellow.
 ```
 
 ### 431 · 나옹마 (Glameow)
@@ -26062,6 +27759,7 @@ HAIR: short curly, curtain bangs.
 | 인상 | 열아홉(성인) · 장난기 · 눈 pale ice-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 black · 금속 청동 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; cat eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; balanced nose; cat-like mouth.
@@ -26077,6 +27775,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly slate grey, with black as a secondary colour, bronze trim and a touch of white.
 ```
 
 ### 432 · 몬냥이 (Purugly)
@@ -26125,6 +27827,7 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 | 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 white · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; soft rounded jaw; cat eyes, small size, level outer corners, wide-set; short straight brows; slim nose with a pointed tip; medium lips.
@@ -26140,6 +27843,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly ash grey, with white as a secondary colour, brass trim and a touch of soft black.
 ```
 
 ### 433 · 랑딸랑 (Chingling)
@@ -26188,6 +27895,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 | 인상 | 열아홉(성인) · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 red · 금속 흑강 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; balanced jawline; doe eyes, large size, upturned outer corners, close-set; faint pale brows; balanced nose; straight even lips.
@@ -26203,6 +27911,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; slim forearm bracers.
+```
+
+```text
+Colours: mostly honey yellow, with red as a secondary colour, blackened steel trim and a touch of magenta pink.
 ```
 
 ### 434 · 스컹뿡 (Stunky)
@@ -26251,6 +27963,7 @@ HAIR: short wolf cut, asymmetric bangs.
 | 인상 | 열아홉(성인) · 장난기 · 눈 dark violet-grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 cream, white · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
@@ -26266,6 +27979,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly amethyst purple, with cream and white as secondary colours, polished gold trim and a touch of black.
 ```
 
 ### 435 · 스컹탱크 (Skuntank)
@@ -26310,6 +28027,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 20대 중반 · 팜파탈 · 눈 charcoal grey · a long winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 cream · 금속 건메탈 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; cat eyes, large size, upturned outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -26325,6 +28043,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly pale lilac purple, with cream as a secondary colour, gunmetal trim and a touch of tan.
 ```
 
 ### 436 · 동미러 (Bronzor)
@@ -26369,6 +28091,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), side-swept 
 | 인상 | 열아홉(성인) · 과묵 · 눈 soft magenta · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 청동 · 덧색 dark blue |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; straight even lips.
@@ -26384,6 +28107,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly mint green, with bronze trim and a touch of dark blue.
 ```
 
 ### 437 · 동탁군 (Bronzong)
@@ -26432,6 +28159,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 20대 중반 · 과묵 · 눈 silver grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 없음 · 금속 흑강 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -26447,6 +28175,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly moss green, with blackened steel trim and a touch of silver.
 ```
 
 ### 438 · 꼬지지 (Bonsly)
@@ -26493,6 +28225,7 @@ HAIR: short cornrows, no bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 charcoal grey · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 yellow · 금속 놋쇠 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; high prominent cheekbones; upturned eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick arched brows; broad low bridge nose; wide mouth.
@@ -26508,6 +28241,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small tanks or cores on her back; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly light tan brown, with yellow as a secondary colour, brass trim and a touch of black.
 ```
 
 ### 439 · 흉내내 (Mime Jr.)
@@ -26554,6 +28291,7 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 deep navy-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 dark blue · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; soft rounded jaw; soft full cheeks; almond eyes, large size, upturned outer corners, average spacing; fine soft arches; balanced nose; cat-like mouth.
@@ -26569,6 +28307,10 @@ HAIR COLOR: her hair is dark blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly bubblegum pink, with dark blue as a secondary colour, gunmetal trim and a touch of warm cream.
 ```
 
 ### 440 · 핑복 (Happiny)
@@ -26613,6 +28355,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 garnet red · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 white · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; soft full cheeks; open rounded eyes, large size, upturned outer corners, wide-set; fine soft arches; rounded soft tip nose; small mouth.
@@ -26628,6 +28371,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly rose pink, with white as a secondary colour, pale gold trim and a touch of red.
 ```
 
 ### 441 · 페라페 (Chatot)
@@ -26676,6 +28423,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 white · 금속 백금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; sharp eyes, small size, upturned outer corners, average spacing; feathered full brows; straight slender bridge nose; medium lips.
@@ -26691,6 +28439,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly soft matte black, with white as a secondary colour, platinum trim and a touch of silver grey.
 ```
 
 ### 442 · 화강돌 (Spiritomb)
@@ -26739,6 +28491,7 @@ HAIR: long asymmetric cut, long side bangs covering one eye.
 | 인상 | 20대 초반 · 우수 · 눈 dark violet-grey · a soft dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 green · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; drooping eyes, large size, downturned outer corners, wide-set; straight medium brows; balanced nose; medium lips.
@@ -26754,6 +28507,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; slim forearm bracers.
+```
+
+```text
+Colours: mostly violet purple, with green as a secondary colour, rose gold trim and a touch of black.
 ```
 
 ### 443 · 딥상어동 (Gible)
@@ -26798,6 +28555,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 인상 | 열아홉(성인) · 위엄 · 눈 sapphire blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thick low brows; broad low bridge nose; thin lips.
@@ -26813,6 +28571,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly deep cobalt blue, with bright chrome trim and a touch of soft black.
 ```
 
 ### 444 · 한바이트 (Gabite)
@@ -26859,6 +28621,7 @@ HAIR: long braid, long side bangs.
 | 인상 | 동안 · 위엄 · 눈 dark brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 없음 · 금속 은 · 덧색 gold |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; medium lips.
@@ -26874,6 +28637,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly navy blue, with polished silver trim and a touch of gold.
 ```
 
 ### 445 · 한카리아스 (Garchomp)
@@ -26922,6 +28689,7 @@ HAIR: giant braid (one enormous, thick braid hanging down to her knees), long si
 | 인상 | 20대 중반 · 당당 · 눈 taupe grey-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 white · 금속 백금 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; narrow eyes, small size, level outer corners, close-set; heavy upper lids; thick low brows; broad low bridge nose; medium lips.
@@ -26937,6 +28705,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly navy blue, with white as a secondary colour, platinum trim and a touch of sandy ochre.
 ```
 
 ### 446 · 먹고자 (Munchlax)
@@ -26981,6 +28753,7 @@ HAIR: medium space buns, straight bangs.
 | 인상 | 열아홉(성인) · 장난기 · 눈 pale ice-blue · a small flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 deep |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 cream · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; almond eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; cat-like mouth.
@@ -26996,6 +28769,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly obsidian black, with cream as a secondary colour, copper trim and a touch of silver grey.
 ```
 
 ### 447 · 리오르 (Riolu)
@@ -27042,6 +28819,7 @@ HAIR: medium high ponytail, no bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 light |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; rounded soft tip nose; cat-like mouth.
@@ -27057,6 +28835,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly navy blue, with black as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 448 · 루카리오 (Lucario)
@@ -27105,6 +28887,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), swep
 | 인상 | 20대 중반 · 과묵 · 눈 crimson red · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 light |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black · 금속 크롬 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, wide-set; long thick lashes; angled brows; prominent defined nose; straight even lips.
@@ -27120,6 +28903,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly sky blue, with black as a secondary colour, bright chrome trim and a touch of silver.
 ```
 
 ### 449 · 히포포타스 (Hippopotas)
@@ -27168,6 +28955,7 @@ HAIR: medium low bun, swept-back fringe.
 | 인상 | 열아홉(성인) · 과묵 · 눈 chestnut brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 없음 · 금속 흑강 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; soft rounded jaw; high prominent cheekbones; upturned eyes, small size, upturned outer corners, average spacing; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -27183,6 +28971,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; slim forearm bracers.
+```
+
+```text
+Colours: mostly deep chocolate brown, with blackened steel trim and a touch of warm cream.
 ```
 
 ### 450 · 하마돈 (Hippowdon)
@@ -27231,6 +29023,7 @@ HAIR: long low bun, side-swept bangs.
 | 인상 | 20대 중반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 dark gray · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; balanced jawline; almond eyes, upturned outer corners, average spacing; heavy upper lids; short rounded brows; broad low bridge nose; softly downturned lips.
@@ -27246,6 +29039,10 @@ HAIR COLOR: her hair is dark gray, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly chestnut brown, with dark gray as a secondary colour, rose gold trim and a touch of black.
 ```
 
 ### 451 · 스콜피 (Skorupi)
@@ -27294,6 +29091,7 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 | 인상 | 열아홉(성인) · 도발 · 눈 jade green · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 blue · 금속 옅은 금 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, upturned outer corners, close-set; heavy upper lids; faint pale brows; short snub nose; full lips.
@@ -27309,6 +29107,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep plum purple, with blue as a secondary colour, pale gold trim and a touch of lime green.
 ```
 
 ### 452 · 드래피온 (Drapion)
@@ -27357,6 +29159,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 인상 | 20대 중반 · 섹시 · 눈 dark violet-grey · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 없음 · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; high prominent cheekbones; cat eyes, small size, level outer corners, close-set; long thick lashes; angled brows; aquiline nose with convex bridge; softly downturned lips.
@@ -27372,6 +29175,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly pale lilac purple, with gunmetal trim and a touch of warm cream.
 ```
 
 ### 453 · 삐딱구리 (Croagunk)
@@ -27418,6 +29225,7 @@ HAIR: medium cornrows, no bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 black, orange · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; hooded eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; M-shaped upper lip.
@@ -27433,6 +29241,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; compact thrusters on her back.
+```
+
+```text
+Colours: mostly cerulean blue, with black and orange as secondary colours, polished gold trim and a touch of white.
 ```
 
 ### 454 · 독개굴 (Toxicroak)
@@ -27479,6 +29291,7 @@ HAIR: long cornrows, no bangs.
 | 인상 | 20대 중반 · 퇴폐 · 눈 charcoal grey · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 light |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 red, white · 금속 건메탈 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; soft full cheeks; sharp eyes, small size, upturned outer corners, close-set; heavy upper lids; angled brows; balanced nose; thin lips.
@@ -27494,6 +29307,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep cobalt blue, with red and white as secondary colours, gunmetal trim and a touch of black.
 ```
 
 ### 455 · 무스틈니 (Carnivine)
@@ -27540,6 +29357,7 @@ HAIR: long box braids, choppy bangs.
 | 인상 | 20대 초반 · 아련함 · 눈 garnet red · a soft liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 red, yellow · 금속 백금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; almond eyes, large size, upturned outer corners, wide-set; thin straight brows; aquiline nose with convex bridge; softly downturned lips.
@@ -27555,6 +29373,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly emerald green, with red and yellow as secondary colours, platinum trim and a touch of soft black.
 ```
 
 ### 456 · 형광어 (Finneon)
@@ -27601,6 +29423,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), wispy see-through bangs.
 | 인상 | 열아홉(성인) · 장난기 · 눈 soft magenta · a small flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 pink · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; narrow eyes, small size, downturned outer corners, average spacing; short straight brows; prominent defined nose; cat-like mouth.
@@ -27616,6 +29439,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly powder blue, with pink as a secondary colour, copper trim and a touch of silver grey.
 ```
 
 ### 457 · 네오라이트 (Lumineon)
@@ -27662,6 +29489,7 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 | 인상 | 20대 중반 · 섹시 · 눈 rose pink · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 deep pink · 금속 구리 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; long thick lashes; straight medium brows; slim nose with a pointed tip; fuller lower lip.
@@ -27677,6 +29505,10 @@ HAIR COLOR: her hair is deep pink, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a slim headband.
+```
+
+```text
+Colours: mostly cerulean blue, with deep pink as a secondary colour, copper trim and a touch of pearl white.
 ```
 
 ### 458 · 타만타 (Mantyke)
@@ -27723,6 +29555,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 열아홉(성인) · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 red · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; cat eyes, small size, upturned outer corners, average spacing; heavy upper lids; short rounded brows; short nose with upturned tip; small mouth.
@@ -27738,6 +29571,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly navy blue, with red as a secondary colour, pale gold trim and a touch of white.
 ```
 
 ### 459 · 눈쓰개 (Snover)
@@ -27782,6 +29619,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 열아홉(성인) · 아련함 · 눈 deep navy-blue · a soft liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 green · 금속 크롬 · 덧색 icy pale blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; sharp eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
@@ -27797,6 +29635,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cool silver-white, with green as a secondary colour, bright chrome trim and a touch of icy pale blue.
 ```
 
 ### 460 · 눈설왕 (Abomasnow)
@@ -27843,6 +29685,7 @@ HAIR: long crown braid, choppy bangs.
 | 인상 | 20대 중반 · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 green · 금속 구리 · 덧색 icy pale blue |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; peach-blossom eyes, small size, downturned outer corners, close-set; long thick lashes; feathered full brows; aquiline nose with convex bridge; thin lips.
@@ -27858,6 +29701,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly moonlight white, with green as a secondary colour, copper trim and a touch of icy pale blue.
 ```
 
 ### 461 · 포푸니라 (Weavile)
@@ -27906,6 +29753,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 중반 · 여우 · 눈 deep black-brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 gray, yellow · 금속 청동 · 덧색 bright red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; cat eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; cat-like mouth.
@@ -27921,6 +29769,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly jet black, with gray and yellow as secondary colours, bronze trim and a touch of bright red.
 ```
 
 ### 462 · 자포코일 (Magnezone)
@@ -27965,6 +29817,7 @@ HAIR: long asymmetric cut, face-framing side locks.
 | 인상 | 20대 중반 · 여우 · 눈 garnet red · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 없음 · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, close-set; heavy upper lids; angled brows; broad low bridge nose; cat-like mouth.
@@ -27980,6 +29833,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly pale dove grey, with blackened steel trim and a touch of red.
 ```
 
 ### 463 · 내룸벨트 (Lickilicky)
@@ -28024,6 +29881,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), short b
 | 인상 | 20대 중반 · 우아함 · 눈 dark brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 white · 금속 윤낸 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; heavy upper lids; long arched brows; balanced nose; medium lips.
@@ -28039,6 +29897,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly salmon pink, with white as a secondary colour, polished gold trim and a touch of yellow.
 ```
 
 ### 464 · 거대코뿌리 (Rhyperior)
@@ -28083,6 +29945,7 @@ HAIR: long high ponytail, no bangs.
 | 인상 | 20대 중반 · 과묵 · 눈 garnet red · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 orange · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -28098,6 +29961,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly ash grey, with orange as a secondary colour, pale gold trim and a touch of red.
 ```
 
 ### 465 · 덩쿠림보 (Tangrowth)
@@ -28140,6 +30007,7 @@ HAIR: long petal curls (soft curls opening like petals around her face), curtain
 | 인상 | 20대 중반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black · 금속 구리 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, small size, downturned outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; softly downturned lips.
@@ -28155,6 +30023,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly powder blue, with black as a secondary colour, copper trim and a touch of warm cream.
 ```
 
 ### 466 · 에레키블 (Electivire)
@@ -28199,6 +30071,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), choppy bang
 | 인상 | 20대 중반 · 장난기 · 눈 charcoal grey · a small flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 black · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; receding soft chin; narrow eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -28214,6 +30087,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep mustard yellow, with black as a secondary colour, blackened steel trim and a touch of silver grey.
 ```
 
 ### 467 · 마그마번 (Magmortar)
@@ -28258,6 +30135,7 @@ HAIR: long windswept, choppy bangs.
 | 인상 | 20대 중반 · 도발 · 눈 rose pink · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 yellow · 금속 건메탈 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, level outer corners, wide-set; short rounded brows; straight slender bridge nose; straight even lips.
@@ -28273,6 +30151,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep ruby red, with yellow as a secondary colour, gunmetal trim and a touch of pink.
 ```
 
 ### 468 · 토게키스 (Togekiss)
@@ -28319,6 +30201,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 rose pink · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 가운데 발광 코어 흉갑 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 없음 · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; straight even lips.
@@ -28334,6 +30217,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a chest plate with a softly glowing round core at its centre.
+```
+
+```text
+Colours: mostly warm ivory white, with gunmetal trim and a touch of silver grey.
 ```
 
 ### 469 · 메가자리 (Yanmega)
@@ -28378,6 +30265,7 @@ HAIR: long twin tail, side-swept bangs.
 | 인상 | 20대 중반 · 장난기 · 눈 silver · a small flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 white, red · 금속 건메탈 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, upturned outer corners, close-set; thick low brows; prominent defined nose; straight even lips.
@@ -28393,6 +30281,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; slim temple sensors.
+```
+
+```text
+Colours: mostly jade green, with white and red as secondary colours, gunmetal trim and a touch of black.
 ```
 
 ### 470 · 리피아 (Leafeon)
@@ -28437,6 +30329,7 @@ HAIR: long half-up, side-swept bangs.
 | 인상 | 20대 중반 · 수줍음 · 눈 chestnut brown · no eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 tan, dark brown · 금속 윤낸 금 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; peach-blossom eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; full lips.
@@ -28452,6 +30345,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly moss green, with tan and dark brown as secondary colours, polished gold trim and a touch of brown.
 ```
 
 ### 471 · 글레이시아 (Glaceon)
@@ -28496,6 +30393,7 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 | 인상 | 20대 중반 · 우아함 · 눈 aqua blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 teal · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, upturned outer corners, average spacing; long thick lashes; thin straight brows; small delicate nose; wide mouth.
@@ -28511,6 +30409,10 @@ HAIR COLOR: her hair is teal, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly cerulean blue, with teal as a secondary colour, polished silver trim and a touch of warm cream.
 ```
 
 ### 472 · 글라이온 (Gliscor)
@@ -28557,6 +30459,7 @@ HAIR: long low bun, side-swept bangs.
 | 인상 | 20대 중반 · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 tan |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 red · 금속 백금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; hooded eyes, upturned outer corners, average spacing; long thick lashes; straight medium brows; straight slender bridge nose; medium lips.
@@ -28572,6 +30475,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; compact thrusters on her back.
+```
+
+```text
+Colours: mostly violet purple, with red as a secondary colour, platinum trim and a touch of white.
 ```
 
 ### 473 · 맘모꾸리 (Mamoswine)
@@ -28620,6 +30527,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 중반 · 쿨함 · 눈 silver · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 blue · 금속 놋쇠 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; double-lidded eyes, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; broad low bridge nose; softly downturned lips.
@@ -28635,6 +30543,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly light tan brown, with blue as a secondary colour, brass trim and a touch of white.
 ```
 
 ### 474 · 폴리곤Z (Porygon-Z)
@@ -28679,6 +30591,7 @@ HAIR: medium lopsided twin tails (twin tails tied unevenly, one high and one low
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 blue, black · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; almond eyes, large size, downturned outer corners, average spacing; angled brows; balanced nose; cat-like mouth.
@@ -28694,6 +30607,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly bright scarlet red, with blue and black as secondary colours, blackened steel trim and a touch of yellow.
 ```
 
 ### 475 · 엘레이드 (Gallade)
@@ -28742,6 +30659,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 | 인상 | 20대 중반 · 몽환 · 눈 aqua blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 teal, green · 금속 윤낸 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thin straight brows; straight slender bridge nose; thin lips.
@@ -28757,6 +30675,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly pearl white, with teal and green as secondary colours, polished gold trim and a touch of red.
 ```
 
 ### 476 · 대코파스 (Probopass)
@@ -28803,6 +30725,7 @@ HAIR: long blocky layers (thick, blocky layered hair with heavy squared-off ends
 | 인상 | 20대 중반 · 도도 · 눈 chestnut brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 red · 금속 놋쇠 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; high prominent cheekbones; narrow eyes, downturned outer corners, average spacing; heavy upper lids; fine soft arches; broad low bridge nose; softly downturned lips.
@@ -28818,6 +30741,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly steel grey, with red as a secondary colour, brass trim and a touch of black.
 ```
 
 ### 477 · 야느와르몽 (Dusknoir)
@@ -28866,6 +30793,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 | 인상 | 20대 중반 · 신비 · 눈 violet · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 yellow · 금속 은 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; narrow tapered chin; almond eyes, large size, level outer corners, close-set; long thick lashes; short straight brows; small delicate nose; softly downturned lips.
@@ -28881,6 +30809,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly soft matte black, with yellow as a secondary colour, polished silver trim and a touch of dusky purple.
 ```
 
 ### 478 · 눈여아 (Froslass)
@@ -28925,6 +30857,7 @@ HAIR: long chignon, face-framing side locks.
 | 인상 | 20대 중반 · 쿨함 · 눈 amethyst purple · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 없음 · 금속 구리 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, small size, downturned outer corners, close-set; heavy upper lids; thick arched brows; straight slender bridge nose; softly downturned lips.
@@ -28940,6 +30873,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly soft cream white, with copper trim and a touch of dusky purple.
 ```
 
 ### 479 · 로토무 (Rotom)
@@ -28988,6 +30925,7 @@ HAIR: long side ponytail, asymmetric bangs.
 | 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 orange, blue, pale blue · 금속 크롬 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, average spacing; heavy upper lids; straight medium brows; short nose with upturned tip; cat-like mouth.
@@ -29003,6 +30941,10 @@ HAIR COLOR: her hair is pale blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly brick red, with orange, blue and pale blue as secondary colours, bright chrome trim and a touch of bright yellow.
 ```
 
 ### 480 · 유크시 (Uxie)
@@ -29051,6 +30993,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 초반 · 도도 · 눈 garnet red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 golden beige |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 없음 · 금속 백금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; high prominent cheekbones; fox eyes, small size, level outer corners, average spacing; heavy upper lids; thin straight brows; short nose with upturned tip; softly downturned lips.
@@ -29066,6 +31009,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly deep mustard yellow, with platinum trim and a touch of red.
 ```
 
 ### 481 · 엠라이트 (Mesprit)
@@ -29114,6 +31061,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), parted bang
 | 인상 | 20대 초반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 없음 · 금속 로즈골드 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; high prominent cheekbones; almond eyes, downturned outer corners, average spacing; thin straight brows; balanced nose; softly downturned lips.
@@ -29129,6 +31077,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly pale blush pink, with rose gold trim and a touch of red.
 ```
 
 ### 482 · 아그놈 (Azelf)
@@ -29177,6 +31129,7 @@ HAIR: very long hime cut, straight bangs.
 | 인상 | 20대 초반 · 영리함 · 눈 garnet red · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 red · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; wide heavy chin; soft full cheeks; almond eyes, large size, upturned outer corners, close-set; straight medium brows; balanced nose; cat-like mouth.
@@ -29192,6 +31145,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly azure blue, with red as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 483 · 디아루가 (Dialga)
@@ -29238,6 +31195,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 인상 | 20대 초반 · 도도 · 눈 silver grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 light blue, deep blue · 금속 흑강 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -29253,6 +31211,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; compact thrusters on her back.
+```
+
+```text
+Colours: mostly warm ivory white, with light blue and deep blue as secondary colours, blackened steel trim and a touch of silver.
 ```
 
 ### 484 · 펄기아 (Palkia)
@@ -29301,6 +31263,7 @@ HAIR: long slicked back, no bangs.
 | 인상 | 20대 초반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 어깨 겹친 어깨판 · 흉부 높은 칼라 흉갑 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 white · 금속 놋쇠 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; straight even lips.
@@ -29316,6 +31279,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a high mechanical collar over a fitted chest plate.
+```
+
+```text
+Colours: mostly orchid purple, with white as a secondary colour, brass trim and a touch of indigo blue.
 ```
 
 ### 485 · 히드런 (Heatran)
@@ -29362,6 +31329,7 @@ HAIR: long blunt cut, wispy see-through bangs.
 | 인상 | 20대 초반 · 위엄 · 눈 silver grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 없음 · 금속 건메탈 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, upturned outer corners, average spacing; long thick lashes; angled brows; broad low bridge nose; straight even lips.
@@ -29377,6 +31345,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; compact thrusters on her back.
+```
+
+```text
+Colours: mostly warm caramel brown, with gunmetal trim and a touch of silver.
 ```
 
 ### 486 · 레지기가스 (Regigigas)
@@ -29425,6 +31397,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 초반 · 도도 · 눈 charcoal grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 black, yellow · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, average spacing; long thick lashes; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -29440,6 +31413,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly moonlight white, with black and yellow as secondary colours, pale gold trim and a touch of silver grey.
 ```
 
 ### 487 · 기라티나 (Giratina)
@@ -29488,6 +31465,7 @@ HAIR: very long braid, long side bangs covering one eye.
 | 인상 | 20대 초반 · 위엄 · 눈 garnet red · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 red, gold · 금속 옅은 금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; small mouth.
@@ -29503,6 +31481,10 @@ HAIR COLOR: her hair is gold, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly charcoal black, with red and gold as secondary colours, pale gold trim and a touch of indigo blue.
 ```
 
 ### 488 · 크레세리아 (Cresselia)
@@ -29551,6 +31533,7 @@ HAIR: floor-length hair (loose hair so long it reaches the floor and trails behi
 | 인상 | 20대 초반 · 몽환 · 눈 deep navy-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy · 피부 golden beige |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 blue, pink · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; narrow eyes, small size, level outer corners, close-set; thin straight brows; straight slender bridge nose; small mouth.
@@ -29566,6 +31549,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pale butter yellow, with blue and pink as secondary colours, bronze trim and a touch of silver grey.
 ```
 
 ### 489 · 피오네 (Phione)
@@ -29614,6 +31601,7 @@ HAIR: short afro, curtain bangs.
 | 인상 | 20대 초반 · 아련함 · 눈 steel blue · a soft liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 medium |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black · 금속 백금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; double-lidded eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; full lips.
@@ -29629,6 +31617,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with black as a secondary colour, platinum trim and a touch of red.
 ```
 
 ### 490 · 마나피 (Manaphy)
@@ -29675,6 +31667,7 @@ HAIR: short twin tail, parted bangs.
 | 인상 | 20대 초반 · 아련함 · 눈 garnet red · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 red, yellow · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; soft full cheeks; doe eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
@@ -29690,6 +31683,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly azure blue, with red and yellow as secondary colours, pale gold trim and a touch of pearl white.
 ```
 
 ### 491 · 다크라이 (Darkrai)
@@ -29736,6 +31733,7 @@ HAIR: side-shaved long hair, asymmetric bangs.
 | 인상 | 20대 초반 · 퇴폐 · 눈 aqua blue · a smudged dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 없음 · 금속 구리 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; wide heavy chin; high prominent cheekbones; cat eyes, small size, level outer corners, average spacing; heavy upper lids; angled brows; short snub nose; cat-like mouth.
@@ -29751,6 +31749,10 @@ HAIR COLOR: her hair is teal, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; slim temple sensors.
+```
+
+```text
+Colours: mostly ink black, with copper trim and a touch of pearl white.
 ```
 
 ### 492 · 쉐이미 (Shaymin)
@@ -29799,6 +31801,7 @@ HAIR: very long half-up, curtain bangs.
 | 인상 | 20대 초반 · 도도 · 눈 soft magenta · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 pink · 금속 놋쇠 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; high prominent cheekbones; peach-blossom eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short straight brows; slim nose with a pointed tip; medium lips.
@@ -29814,6 +31817,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; a slim headband.
+```
+
+```text
+Colours: mostly bright lime green, with pink as a secondary colour, brass trim and a touch of pearl white.
 ```
 
 ### 493 · 아르세우스 (Arceus)
@@ -29862,6 +31869,7 @@ HAIR: very long drill curls (glossy spiral drill curls hanging like springs), cu
 | 인상 | 20대 초반 · 도도 · 눈 deep black-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 gray, gold · 금속 로즈골드 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; faint pale brows; balanced nose; medium lips.
@@ -29877,6 +31885,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly soft cream white, with gray and gold as secondary colours, rose gold trim and a touch of green.
 ```
 
 ## 5세대 · 156종
@@ -29927,6 +31939,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), straight ba
 | 인상 | 20대 초반 · 위엄 · 눈 soft magenta · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 cream · 금속 건메탈 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; straight even lips.
@@ -29942,6 +31955,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly honey yellow, with cream as a secondary colour, gunmetal trim and a touch of flame red-orange.
 ```
 
 ### 495 · 주리비얀 (Snivy)
@@ -29990,6 +32007,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 열아홉(성인) · 수줍음 · 눈 deep black-brown · no eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 cream · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; high prominent cheekbones; almond eyes, small size, level outer corners, close-set; straight medium brows; aquiline nose with convex bridge; medium lips.
@@ -30005,6 +32023,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly emerald green, with cream as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 496 · 샤비 (Servine)
@@ -30051,6 +32073,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 동안 · 장난기 · 눈 dark brown · a small flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 yellow · 금속 청동 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; wide mouth.
@@ -30066,6 +32089,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly deep forest green, with yellow as a secondary colour, bronze trim and a touch of soft black.
 ```
 
 ### 497 · 샤로다 (Serperior)
@@ -30114,6 +32141,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 후반 · 나른함 · 눈 dark brown · a soft smudged liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 yellow, white · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; soft full cheeks; sleepy half-lidded eyes, upturned outer corners, wide-set; long thick lashes; fine soft arches; aquiline nose with convex bridge; wide mouth.
@@ -30129,6 +32157,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly jade green, with yellow and white as secondary colours, blackened steel trim and a touch of soft black.
 ```
 
 ### 498 · 뚜꾸리 (Tepig)
@@ -30177,6 +32209,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 인상 | 열아홉(성인) · 도발 · 눈 dark brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 yellow · 금속 건메탈 · 덧색 dark brown |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; cat-like mouth.
@@ -30192,6 +32225,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cherry red, with yellow as a secondary colour, gunmetal trim and a touch of dark brown.
 ```
 
 ### 499 · 차오꿀 (Pignite)
@@ -30240,6 +32277,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 인상 | 동안 · 열정 · 눈 dark brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 brown · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; soft rounded jaw; soft full cheeks; phoenix eyes, upturned outer corners, close-set; long thick lashes; short rounded brows; short nose with upturned tip; small mouth.
@@ -30255,6 +32293,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; compact thrusters on her back.
+```
+
+```text
+Colours: mostly brick red, with brown as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 500 · 염무왕 (Emboar)
@@ -30303,6 +32345,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 인상 | 20대 중반 · 열정 · 눈 deep black-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 black · 금속 로즈골드 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; broad low bridge nose; M-shaped upper lip.
@@ -30318,6 +32361,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a slim headband.
+```
+
+```text
+Colours: mostly brick red, with black as a secondary colour, rose gold trim and a touch of yellow.
 ```
 
 ### 501 · 수댕이 (Oshawott)
@@ -30366,6 +32413,7 @@ HAIR: short tight curls, straight bangs.
 | 인상 | 열아홉(성인) · 몽환 · 눈 copper · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 white · 금속 백금 · 덧색 dark orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; soft full cheeks; sleepy half-lidded eyes, small size, downturned outer corners, wide-set; short rounded brows; short nose with upturned tip; full lips.
@@ -30381,6 +32429,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly sky blue, with white as a secondary colour, platinum trim and a touch of dark orange.
 ```
 
 ### 502 · 쌍검자비 (Dewott)
@@ -30429,6 +32481,7 @@ HAIR: medium beach waves, curtain bangs.
 | 인상 | 동안 · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white, black · 금속 은 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; aquiline nose with convex bridge; thin lips.
@@ -30444,6 +32497,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly powder blue, with white and black as secondary colours, polished silver trim and a touch of red.
 ```
 
 ### 503 · 대검귀 (Samurott)
@@ -30492,6 +32549,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 20대 중반 · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 white · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; balanced jawline; sleepy half-lidded eyes, small size, upturned outer corners, wide-set; angled brows; prominent defined nose; straight even lips.
@@ -30507,6 +32565,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly cerulean blue, with white as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 504 · 보르쥐 (Patrat)
@@ -30555,6 +32617,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 garnet red · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 black, yellow · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; hooded eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short straight brows; short snub nose; medium lips.
@@ -30570,6 +32633,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; slim temple sensors.
+```
+
+```text
+Colours: mostly light tan brown, with black and yellow as secondary colours, blackened steel trim and a touch of white.
 ```
 
 ### 505 · 보르그 (Watchog)
@@ -30616,6 +32683,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 우아함 · 눈 crimson red · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 yellow · 금속 청동 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; narrow eyes, upturned outer corners, close-set; heavy upper lids; straight medium brows; balanced nose; straight even lips.
@@ -30631,6 +32699,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly deep chocolate brown, with yellow as a secondary colour, bronze trim and a touch of white.
 ```
 
 ### 506 · 요테리 (Lillipup)
@@ -30679,6 +32751,7 @@ HAIR: short twin tail, choppy bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 garnet red · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 cream · 금속 윤낸 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; long nose with low tip; medium lips.
@@ -30694,6 +32767,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly cinnamon brown, with cream as a secondary colour, polished gold trim and a touch of red.
 ```
 
 ### 507 · 하데리어 (Herdier)
@@ -30742,6 +32819,7 @@ HAIR: medium ponytail, side-swept bangs.
 | 인상 | 동안 · 여우 · 눈 dark violet-grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 cream · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thin straight brows; straight slender bridge nose; medium lips.
@@ -30757,6 +32835,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly ash grey, with cream as a secondary colour, copper trim and a touch of black.
 ```
 
 ### 508 · 바랜드 (Stoutland)
@@ -30801,6 +32883,7 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 charcoal grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 흉부 겹판 흉갑 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 cream, white · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; long arched brows; short snub nose; cat-like mouth.
@@ -30816,6 +32899,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a chest of overlapping layered plates.
+```
+
+```text
+Colours: mostly silver grey, with cream and white as secondary colours, pale gold trim and a touch of black.
 ```
 
 ### 509 · 쌔비냥 (Purrloin)
@@ -30862,6 +32949,7 @@ HAIR: short wild flare (wild, untamed hair flaring out in every direction), asym
 | 인상 | 열아홉(성인) · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 pale |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; medium lips.
@@ -30877,6 +32965,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly lavender purple, with polished silver trim and a touch of black.
 ```
 
 ### 510 · 레파르다스 (Liepard)
@@ -30923,6 +33015,7 @@ HAIR: long drill curls (glossy spiral drill curls hanging like springs), asymmet
 | 인상 | 20대 중반 · 여우 · 눈 dark violet-grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 pale |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 yellow · 금속 로즈골드 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; cat eyes, small size, upturned outer corners, wide-set; long thick lashes; angled brows; balanced nose; straight even lips.
@@ -30938,6 +33031,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep plum purple, with yellow as a secondary colour, rose gold trim and a touch of pink.
 ```
 
 ### 511 · 야나프 (Pansage)
@@ -30986,6 +33083,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 열아홉(성인) · 수줍음 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 black · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, wide-set; feathered full brows; balanced nose; M-shaped upper lip.
@@ -31001,6 +33099,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly bright lime green, with black as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 512 · 야나키 (Simisage)
@@ -31049,6 +33151,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 초반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 black, white, cream · 금속 놋쇠 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, close-set; long thick lashes; thin straight brows; small delicate nose; medium lips.
@@ -31064,6 +33167,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly deep forest green, with black, white and cream as secondary colours, brass trim and a touch of silver grey.
 ```
 
 ### 513 · 바오프 (Pansear)
@@ -31112,6 +33219,7 @@ HAIR: long ponytail, swept-back fringe.
 | 인상 | 열아홉(성인) · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 없음 · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; phoenix eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; fuller lower lip.
@@ -31127,6 +33235,10 @@ HAIR COLOR: her hair is deep red, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly soft coral red, with bronze trim and a touch of pearl white.
 ```
 
 ### 514 · 바오키 (Simisear)
@@ -31173,6 +33285,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), chop
 | 인상 | 20대 중반 · 열정 · 눈 silver · a short flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 white, black · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; almond eyes, large size, upturned outer corners, average spacing; angled brows; balanced nose; cat-like mouth.
@@ -31188,6 +33301,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly bright scarlet red, with white and black as secondary colours, pale gold trim and a touch of silver grey.
 ```
 
 ### 515 · 앗차프 (Panpour)
@@ -31236,6 +33353,7 @@ HAIR: medium high ponytail, curtain bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 크롬 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; open rounded eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; short nose with upturned tip; softly downturned lips.
@@ -31251,6 +33369,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly deep cobalt blue, with bright chrome trim and a touch of silver grey.
 ```
 
 ### 516 · 앗차키 (Simipour)
@@ -31297,6 +33419,7 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 | 인상 | 20대 중반 · 몽환 · 눈 dark violet-grey · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 black, cream · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; balanced jawline; doe eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick arched brows; short snub nose; medium lips.
@@ -31312,6 +33435,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cerulean blue, with black and cream as secondary colours, gunmetal trim and a touch of silver grey.
 ```
 
 ### 517 · 몽나 (Munna)
@@ -31356,6 +33483,7 @@ HAIR: medium lion mane (a huge mane of voluminous curls framing her face), parte
 | 인상 | 열아홉(성인) · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 없음 · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; bow-shaped upper lip.
@@ -31371,6 +33499,10 @@ HAIR COLOR: her hair is deep pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly deep magenta pink, with platinum trim and a touch of warm cream.
 ```
 
 ### 518 · 몽얌나 (Musharna)
@@ -31415,6 +33547,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), parted 
 | 인상 | 20대 초반 · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 없음 · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, large size, level outer corners, average spacing; thin straight brows; balanced nose; thin lips.
@@ -31430,6 +33563,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly pale blush pink, with polished silver trim and a touch of warm cream.
 ```
 
 ### 519 · 콩둘기 (Pidove)
@@ -31478,6 +33615,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 rose pink · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 black · 금속 청동 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; soft full cheeks; open rounded eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; faint pale brows; straight slender bridge nose; medium lips.
@@ -31493,6 +33631,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly steel grey, with black as a secondary colour, bronze trim and a touch of pink.
 ```
 
 ### 520 · 유토브 (Tranquill)
@@ -31541,6 +33683,7 @@ HAIR: medium feathered, side-swept bangs.
 | 인상 | 동안 · 새침 · 애교 · 눈 soft magenta · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 black, yellow · 금속 로즈골드 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; prominent defined nose; small mouth.
@@ -31556,6 +33699,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; slim temple sensors.
+```
+
+```text
+Colours: mostly slate grey, with black and yellow as secondary colours, rose gold trim and a touch of pink.
 ```
 
 ### 521 · 켄호로우 (Unfezant)
@@ -31604,6 +33751,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 초반 · 우아함 · 눈 dark brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 없음 · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; soft full cheeks; open rounded eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; bow-shaped upper lip.
@@ -31619,6 +33767,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pale dove grey, with pale gold trim and a touch of yellow.
 ```
 
 ### 522 · 줄뮤마 (Blitzle)
@@ -31667,6 +33819,7 @@ HAIR: medium wolf cut, short baby bangs.
 | 인상 | 열아홉(성인) · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 white · 금속 로즈골드 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; sharp eyes, upturned outer corners, average spacing; long thick lashes; feathered full brows; prominent defined nose; straight even lips.
@@ -31682,6 +33835,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly glossy onyx black, with white as a secondary colour, rose gold trim and a touch of bright yellow.
 ```
 
 ### 523 · 제브라이카 (Zebstrika)
@@ -31728,6 +33885,7 @@ HAIR: long wolf cut, choppy bangs.
 | 인상 | 20대 초반 · 당찬 · 눈 amber gold · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 white · 금속 크롬 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; cat-like mouth.
@@ -31743,6 +33901,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly charcoal black, with white as a secondary colour, bright chrome trim and a touch of bright yellow.
 ```
 
 ### 524 · 단굴 (Roggenrola)
@@ -31789,6 +33951,7 @@ HAIR: short blocky layers (thick, blocky layered hair with heavy squared-off end
 | 인상 | 열아홉(성인) · 당당 · 눈 chestnut brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 brown · 금속 건메탈 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; straight even lips.
@@ -31804,6 +33967,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep cobalt blue, with brown as a secondary colour, gunmetal trim and a touch of yellow.
 ```
 
 ### 525 · 암트르 (Boldore)
@@ -31850,6 +34017,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 20대 초반 · 과묵 · 눈 taupe grey-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 orange · 금속 윤낸 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; high prominent cheekbones; drooping eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; broad low bridge nose; softly downturned lips.
@@ -31865,6 +34033,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly azure blue, with orange as a secondary colour, polished gold trim and a touch of yellow.
 ```
 
 ### 526 · 기가이어스 (Gigalith)
@@ -31911,6 +34083,7 @@ HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), 
 | 인상 | 20대 후반 · 과묵 · 눈 soft medium-brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 red-orange · 금속 은 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; small mouth.
@@ -31926,6 +34099,10 @@ HAIR COLOR: her hair is red-orange, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep cobalt blue, with red-orange as a secondary colour, polished silver trim and a touch of gray.
 ```
 
 ### 527 · 또르박쥐 (Woobat)
@@ -31972,6 +34149,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 동안 · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black · 금속 백금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; straight even lips.
@@ -31987,6 +34165,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly navy blue, with black as a secondary colour, platinum trim and a touch of white.
 ```
 
 ### 528 · 맘박쥐 (Swoobat)
@@ -32033,6 +34215,7 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 | 인상 | 20대 중반 · 우아함 · 눈 silver · a fine winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 가운데 발광 코어 흉갑 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 pink · 금속 크롬 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; balanced jawline; phoenix eyes, upturned outer corners, close-set; heavy upper lids; thin straight brows; balanced nose; M-shaped upper lip.
@@ -32048,6 +34231,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a chest plate with a softly glowing round core at its centre.
+```
+
+```text
+Colours: mostly navy blue, with pink as a secondary colour, bright chrome trim and a touch of black.
 ```
 
 ### 529 · 두더류 (Drilbur)
@@ -32094,6 +34281,7 @@ HAIR: short spiky hair (big, gravity-defying spikes standing out in sharp points
 | 인상 | 열아홉(성인) · 과묵 · 눈 pale ice-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 navy-blue, white · 금속 구리 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; almond eyes, large size, level outer corners, wide-set; straight medium brows; balanced nose; softly downturned lips.
@@ -32109,6 +34297,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly slate grey, with navy-blue and white as secondary colours, copper trim and a touch of blue.
 ```
 
 ### 530 · 몰드류 (Excadrill)
@@ -32157,6 +34349,7 @@ HAIR: medium asymmetric cut, long side bangs.
 | 인상 | 20대 중반 · 과묵 · 눈 dark brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 dark brown, white · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; almond eyes, large size, downturned outer corners, average spacing; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -32172,6 +34365,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pewter grey, with dark brown and white as secondary colours, pale gold trim and a touch of red.
 ```
 
 ### 531 · 다부니 (Audino)
@@ -32220,6 +34417,7 @@ HAIR: long buns with tails (two round buns with long tails falling from them), c
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 deep navy-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 없음 · 금속 건메탈 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; cat eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; balanced nose; medium lips.
@@ -32235,6 +34433,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; round-toed armored boots.
+```
+
+```text
+Colours: mostly pale blush pink, with gunmetal trim and a touch of blue.
 ```
 
 ### 532 · 으랏차 (Timburr)
@@ -32281,6 +34483,7 @@ HAIR: medium cornrows, no bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 rose pink · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 dark purple · 금속 로즈골드 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; receding soft chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, close-set; heavy upper lids; fine soft arches; balanced nose; small mouth.
@@ -32296,6 +34499,10 @@ HAIR COLOR: her hair is dark purple, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly steel grey, with dark purple as a secondary colour, rose gold trim and a touch of pink.
 ```
 
 ### 533 · 토쇠골 (Gurdurr)
@@ -32342,6 +34549,7 @@ HAIR: long cornrows, no bangs.
 | 인상 | 동안 · 열정 · 눈 violet · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 dark red · 금속 로즈골드 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; peach-blossom eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; thin lips.
@@ -32357,6 +34565,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly silver grey, with dark red as a secondary colour, rose gold trim and a touch of violet.
 ```
 
 ### 534 · 노보청 (Conkeldurr)
@@ -32403,6 +34615,7 @@ HAIR: long braid, no bangs.
 | 인상 | 20대 중반 · 당당 · 눈 violet · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 violet · 금속 로즈골드 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; high prominent cheekbones; cat eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; medium lips.
@@ -32418,6 +34631,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly warm caramel brown, with violet as a secondary colour, rose gold trim and a touch of pearl white.
 ```
 
 ### 535 · 동챙이 (Tympole)
@@ -32464,6 +34681,7 @@ HAIR: short finger waves, long side bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 charcoal grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black · 금속 윤낸 금 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, downturned outer corners, close-set; heavy upper lids; straight medium brows; long nose with low tip; fuller lower lip.
@@ -32479,6 +34697,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly powder blue, with black as a secondary colour, polished gold trim and a touch of tan.
 ```
 
 ### 536 · 두까비 (Palpitoad)
@@ -32525,6 +34747,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), long side bangs.
 | 인상 | 동안 · 아련함 · 눈 dark violet-grey · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 은 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; soft full cheeks; drooping eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; softly downturned lips.
@@ -32540,6 +34763,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly deep cobalt blue, with polished silver trim and a touch of sandy ochre.
 ```
 
 ### 537 · 두빅굴 (Seismitoad)
@@ -32582,6 +34809,7 @@ HAIR: medium finger waves, long side bangs.
 | 인상 | 20대 중반 · 아련함 · 눈 garnet red · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 없음 · 금속 크롬 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; broad low bridge nose; fuller lower lip.
@@ -32597,6 +34825,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly navy blue, with bright chrome trim and a touch of sandy ochre.
 ```
 
 ### 538 · 던지미 (Throh)
@@ -32643,6 +34875,7 @@ HAIR: medium undercut, no bangs.
 | 인상 | 20대 초반 · 당찬 · 눈 charcoal grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 black · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; fox eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; short nose with upturned tip; straight even lips.
@@ -32658,6 +34891,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly brick red, with black as a secondary colour, gunmetal trim and a touch of silver grey.
 ```
 
 ### 539 · 타격귀 (Sawk)
@@ -32704,6 +34941,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 인상 | 20대 초반 · 당당 · 눈 garnet red · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 light |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black · 금속 윤낸 금 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; straight even lips.
@@ -32719,6 +34957,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly navy blue, with black as a secondary colour, polished gold trim and a touch of deep crimson.
 ```
 
 ### 540 · 두르보 (Sewaddle)
@@ -32765,6 +35007,7 @@ HAIR: medium space buns, straight bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 emerald green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 olive |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 green, orange · 금속 흑강 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; peach-blossom eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; small mouth.
@@ -32780,6 +35023,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly lemon yellow, with green and orange as secondary colours, blackened steel trim and a touch of lime green.
 ```
 
 ### 541 · 두르쿤 (Swadloon)
@@ -32826,6 +35073,7 @@ HAIR: medium messy bun, face-framing side locks.
 | 인상 | 동안 · 새침 · 애교 · 눈 emerald green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 olive |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; long nose with low tip; cat-like mouth.
@@ -32841,6 +35089,10 @@ HAIR COLOR: her hair is pale green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly mint green, with gunmetal trim and a touch of silver grey.
 ```
 
 ### 542 · 모아머 (Leavanny)
@@ -32887,6 +35139,7 @@ HAIR: long space buns, short baby bangs.
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 jade green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 olive |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 green, dark green · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; peach-blossom eyes, small size, downturned outer corners, close-set; short rounded brows; balanced nose; full lips.
@@ -32902,6 +35155,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly pale butter yellow, with green and dark green as secondary colours, gunmetal trim and a touch of warm cream.
 ```
 
 ### 543 · 마디네 (Venipede)
@@ -32950,6 +35207,7 @@ HAIR: short undercut, asymmetric bangs.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 black · 금속 놋쇠 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; drooping eyes, large size, downturned outer corners, wide-set; straight medium brows; balanced nose; full lips.
@@ -32965,6 +35223,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; a slim headband.
+```
+
+```text
+Colours: mostly deep ruby red, with black as a secondary colour, brass trim and a touch of violet.
 ```
 
 ### 544 · 휠구 (Whirlipede)
@@ -33011,6 +35273,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 동안 · 섹시 · 눈 jade green · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 purple · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; balanced jawline; almond eyes, large size, downturned outer corners, average spacing; long thick lashes; faint pale brows; balanced nose; softly downturned lips.
@@ -33026,6 +35289,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pewter grey, with purple as a secondary colour, blackened steel trim and a touch of red.
 ```
 
 ### 545 · 펜드라 (Scolipede)
@@ -33074,6 +35341,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 수줍음 · 눈 violet · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 purple · 금속 크롬 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; balanced jawline; hooded eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; full lips.
@@ -33089,6 +35357,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly crimson red, with purple as a secondary colour, bright chrome trim and a touch of violet.
 ```
 
 ### 546 · 소미안 (Cottonee)
@@ -33135,6 +35407,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 soft magenta · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 관자 센서 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 없음 · 금속 크롬 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; balanced jawline; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; cat-like mouth.
@@ -33150,6 +35423,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; slim temple sensors.
+```
+
+```text
+Colours: mostly moss green, with bright chrome trim and a touch of pastel pink.
 ```
 
 ### 547 · 엘풍 (Whimsicott)
@@ -33196,6 +35473,7 @@ HAIR: medium ringlet curls, curtain bangs.
 | 인상 | 20대 중반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 brown · 금속 크롬 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; full lips.
@@ -33211,6 +35489,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly jade green, with brown as a secondary colour, bright chrome trim and a touch of pastel pink.
 ```
 
 ### 548 · 치릴리 (Petilil)
@@ -33257,6 +35539,7 @@ HAIR: medium messy bun, parted bangs.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 white · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, average spacing; straight medium brows; short nose with upturned tip; M-shaped upper lip.
@@ -33272,6 +35555,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly moss green, with white as a secondary colour, copper trim and a touch of silver grey.
 ```
 
 ### 549 · 드레디어 (Lilligant)
@@ -33320,6 +35607,7 @@ HAIR: long messy bun, curtain bangs.
 | 인상 | 20대 중반 · 수줍음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 scarlet, gold · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; soft full cheeks; peach-blossom eyes, large size, level outer corners, wide-set; thick arched brows; aquiline nose with convex bridge; full lips.
@@ -33335,6 +35623,10 @@ HAIR COLOR: her hair is scarlet, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly emerald green, with scarlet and gold as secondary colours, pale gold trim and a touch of white.
 ```
 
 ### 550 · 배쓰나이 (Basculin)
@@ -33381,6 +35673,7 @@ HAIR: medium wavy, choppy bangs.
 | 인상 | 열아홉(성인) · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 white · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; fuller lower lip.
@@ -33396,6 +35689,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly moss green, with white as a secondary colour, polished gold trim and a touch of black.
 ```
 
 ### 551 · 깜눈크 (Sandile)
@@ -33442,6 +35739,7 @@ HAIR: medium low bun, asymmetric bangs.
 | 인상 | 열아홉(성인) · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 black · 금속 구리 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; prominent defined nose; small mouth.
@@ -33457,6 +35755,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly chestnut brown, with black as a secondary colour, copper trim and a touch of sandy ochre.
 ```
 
 ### 552 · 악비르 (Krokorok)
@@ -33503,6 +35805,7 @@ HAIR: long low bun, asymmetric bangs.
 | 인상 | 동안 · 과묵 · 눈 charcoal grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 tan, white · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; thick low brows; prominent defined nose; straight even lips.
@@ -33518,6 +35821,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; a slim headband.
+```
+
+```text
+Colours: mostly mocha brown, with tan and white as secondary colours, pale gold trim and a touch of black.
 ```
 
 ### 553 · 악비아르 (Krookodile)
@@ -33564,6 +35871,7 @@ HAIR: long buns with tails (two round buns with long tails falling from them), a
 | 인상 | 20대 중반 · 과묵 · 눈 pale ice-blue · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 maroon, black · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, small size, upturned outer corners, close-set; long thick lashes; short rounded brows; prominent defined nose; straight even lips.
@@ -33579,6 +35887,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a slim headband.
+```
+
+```text
+Colours: mostly bright scarlet red, with maroon and black as secondary colours, blackened steel trim and a touch of white.
 ```
 
 ### 554 · 달막화 (Darumaka)
@@ -33627,6 +35939,7 @@ HAIR: medium flame-tipped hair (hair fanning upward in points like rising flames
 | 인상 | 열아홉(성인) · 도발 · 눈 tangerine orange · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 orange, yellow · 금속 로즈골드 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; wide heavy chin; high prominent cheekbones; phoenix eyes, upturned outer corners, close-set; heavy upper lids; short straight brows; balanced nose; cat-like mouth.
@@ -33642,6 +35955,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cherry red, with orange and yellow as secondary colours, rose gold trim and a touch of warm cream.
 ```
 
 ### 555 · 불비달마 (Darmanitan)
@@ -33690,6 +36007,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 인상 | 20대 중반 · 도발 · 눈 garnet red · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 tan · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; soft rounded jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; short rounded brows; rounded soft tip nose; small mouth.
@@ -33705,6 +36023,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; slim temple sensors.
+```
+
+```text
+Colours: mostly soft coral red, with tan as a secondary colour, pale gold trim and a touch of warm cream.
 ```
 
 ### 556 · 마라카치 (Maractus)
@@ -33749,6 +36071,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 20대 초반 · 나른함 · 눈 rose pink · a soft smudged liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 pink, yellow · 금속 흑강 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; peach-blossom eyes, large size, downturned outer corners, wide-set; thick low brows; prominent defined nose; thin lips.
@@ -33764,6 +36087,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly mint green, with pink and yellow as secondary colours, blackened steel trim and a touch of warm cream.
 ```
 
 ### 557 · 돌살이 (Dwebble)
@@ -33812,6 +36139,7 @@ HAIR: short blunt cut, face-framing side locks.
 | 인상 | 열아홉(성인) · 과묵 · 눈 jade green · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 없음 · 금속 윤낸 금 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; cat eyes, upturned outer corners, average spacing; heavy upper lids; thick low brows; broad low bridge nose; softly downturned lips.
@@ -33827,6 +36155,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; slim forearm bracers.
+```
+
+```text
+Colours: mostly deep ruby red, with polished gold trim and a touch of lime green.
 ```
 
 ### 558 · 암팰리스 (Crustle)
@@ -33875,6 +36207,7 @@ HAIR: long blunt cut, straight bangs.
 | 인상 | 20대 중반 · 과묵 · 눈 chestnut brown · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 gray · 금속 윤낸 금 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; balanced nose; medium lips.
@@ -33890,6 +36223,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly crimson red, with gray as a secondary colour, polished gold trim and a touch of khaki brown.
 ```
 
 ### 559 · 곤율랭 (Scraggy)
@@ -33938,6 +36275,7 @@ HAIR: medium top knot, long side bangs covering one eye.
 | 인상 | 열아홉(성인) · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 red · 금속 크롬 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; cat eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; cat-like mouth.
@@ -33953,6 +36291,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly sunflower yellow, with red as a secondary colour, bright chrome trim and a touch of black.
 ```
 
 ### 560 · 곤율거니 (Scrafty)
@@ -34001,6 +36343,7 @@ HAIR: long top knot, long side bangs covering one eye.
 | 인상 | 20대 중반 · 퇴폐 · 눈 silver grey · a smudged dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 yellow · 금속 로즈골드 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thick low brows; long nose with low tip; medium lips.
@@ -34016,6 +36359,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep ruby red, with yellow as a secondary colour, rose gold trim and a touch of gray.
 ```
 
 ### 561 · 심보러 (Sigilyph)
@@ -34062,6 +36409,7 @@ HAIR: long zigzag spikes (spiky locks bent in sharp zigzags like lightning), cho
 | 인상 | 20대 초반 · 몽환 · 눈 garnet red · a soft shimmer liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 blue, green · 금속 청동 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -34077,6 +36425,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly obsidian black, with blue and green as secondary colours, bronze trim and a touch of red.
 ```
 
 ### 562 · 데스마스 (Yamask)
@@ -34123,6 +36475,7 @@ HAIR: long braid, long side bangs covering one eye.
 | 인상 | 열아홉(성인) · 아련함 · 눈 garnet red · a soft liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 tan |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 없음 · 금속 윤낸 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; hooded eyes, small size, upturned outer corners, close-set; angled brows; short snub nose; softly downturned lips.
@@ -34138,6 +36491,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly jet black, with polished gold trim and a touch of red.
 ```
 
 ### 563 · 데스니칸 (Cofagrigus)
@@ -34184,6 +36541,7 @@ HAIR: long side braid (a single thick braid draped over one shoulder), long side
 | 인상 | 20대 중반 · 퇴폐 · 눈 violet · a smudged dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 tan |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 없음 · 금속 흑강 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; almond eyes, small size, level outer corners, wide-set; heavy upper lids; short rounded brows; balanced nose; medium lips.
@@ -34199,6 +36557,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pale butter yellow, with blackened steel trim and a touch of dusky purple.
 ```
 
 ### 564 · 프로토가 (Tirtouga)
@@ -34245,6 +36607,7 @@ HAIR: medium beach waves, no bangs.
 | 인상 | 열아홉(성인) · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; cat eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short straight brows; balanced nose; fuller lower lip.
@@ -34260,6 +36623,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with black as a secondary colour, platinum trim and a touch of warm cream.
 ```
 
 ### 565 · 늑골라 (Carracosta)
@@ -34306,6 +36673,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 20대 중반 · 과묵 · 눈 dark violet-grey · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 voluptuous · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 없음 · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, average spacing; long thick lashes; thick low brows; straight slender bridge nose; straight even lips.
@@ -34321,6 +36689,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly navy blue, with pale gold trim and a touch of black.
 ```
 
 ### 566 · 아켄 (Archen)
@@ -34367,6 +36739,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 열아홉(성인) · 과묵 · 눈 silver · no eyeliner, natural strong brows |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 blue · 금속 크롬 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; almond eyes, small size, level outer corners, close-set; heavy upper lids; feathered full brows; straight slender bridge nose; softly downturned lips.
@@ -34382,6 +36755,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim temple sensors.
+```
+
+```text
+Colours: mostly golden yellow, with blue as a secondary colour, bright chrome trim and a touch of red.
 ```
 
 ### 567 · 아케오스 (Archeops)
@@ -34428,6 +36805,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 중반 · 당당 · 눈 chestnut brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 green, red · 금속 청동 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; balanced nose; softly downturned lips.
@@ -34443,6 +36821,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep mustard yellow, with green and red as secondary colours, bronze trim and a touch of blue.
 ```
 
 ### 568 · 깨봉이 (Trubbish)
@@ -34489,6 +36871,7 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 | 인상 | 열아홉(성인) · 팜파탈 · 눈 amethyst purple · a long winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 없음 · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, downturned outer corners, close-set; short rounded brows; short nose with upturned tip; full lips.
@@ -34504,6 +36887,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly bright lime green, with platinum trim and a touch of pearl white.
 ```
 
 ### 569 · 더스트나 (Garbodor)
@@ -34550,6 +36937,7 @@ HAIR: long drip-tip hair (hair hanging in heavy rounded drips at the tips — re
 | 인상 | 20대 초반 · 팜파탈 · 눈 soft magenta · a long winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 blue · 금속 은 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; open rounded eyes, large size, upturned outer corners, close-set; long thick lashes; straight medium brows; balanced nose; medium lips.
@@ -34565,6 +36953,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a slim headband.
+```
+
+```text
+Colours: mostly moss green, with blue as a secondary colour, polished silver trim and a touch of pink.
 ```
 
 ### 570 · 조로아 (Zorua)
@@ -34611,6 +37003,7 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 | 인상 | 열아홉(성인) · 여우 · 눈 deep navy-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 medium |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 black, red · 금속 구리 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; high prominent cheekbones; hooded eyes, small size, downturned outer corners, wide-set; long thick lashes; angled brows; aquiline nose with convex bridge; cat-like mouth.
@@ -34626,6 +37019,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly silver grey, with black and red as secondary colours, copper trim and a touch of blue.
 ```
 
 ### 571 · 조로아크 (Zoroark)
@@ -34674,6 +37071,7 @@ HAIR: long buns with tails (two round buns with long tails falling from them), a
 | 인상 | 20대 초반 · 팜파탈 · 눈 crimson red · a long winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 red, black · 금속 청동 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, wide width; balanced jawline; high prominent cheekbones; cat eyes, small size, level outer corners, close-set; heavy upper lids; feathered full brows; long nose with low tip; small mouth.
@@ -34689,6 +37087,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly pewter grey, with red and black as secondary colours, bronze trim and a touch of warm cream.
 ```
 
 ### 572 · 치라미 (Minccino)
@@ -34737,6 +37139,7 @@ HAIR: short twin tail, long side bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 dark brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 white · 금속 구리 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face; balanced jawline; soft full cheeks; double-lidded eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -34752,6 +37155,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly ash grey, with white as a secondary colour, copper trim and a touch of brown.
 ```
 
 ### 573 · 치라치노 (Cinccino)
@@ -34800,6 +37207,7 @@ HAIR: long ponytail, long side bangs.
 | 인상 | 20대 중반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; open rounded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
@@ -34815,6 +37223,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly slate grey, with copper trim and a touch of soft black.
 ```
 
 ### 574 · 고디탱 (Gothita)
@@ -34861,6 +37273,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), as
 | 인상 | 열아홉(성인) · 신비 · 눈 pale ice-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 white, black · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; high prominent cheekbones; peach-blossom eyes, downturned outer corners, wide-set; heavy upper lids; thin straight brows; balanced nose; softly downturned lips.
@@ -34876,6 +37289,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly violet purple, with white and black as secondary colours, blackened steel trim and a touch of red.
 ```
 
 ### 575 · 고디보미 (Gothorita)
@@ -34920,6 +37337,7 @@ HAIR: medium layered, parted bangs.
 | 인상 | 동안 · 신비 · 눈 soft magenta · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 white · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; high prominent cheekbones; peach-blossom eyes, downturned outer corners, close-set; heavy upper lids; long arched brows; balanced nose; softly downturned lips.
@@ -34935,6 +37353,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly orchid purple, with white as a secondary colour, pale gold trim and a touch of red.
 ```
 
 ### 576 · 고디모아젤 (Gothitelle)
@@ -34981,6 +37403,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 | 인상 | 20대 중반 · 영리함 · 눈 deep navy-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 black, pink, white · 금속 건메탈 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; balanced jawline; high prominent cheekbones; almond eyes, upturned outer corners, close-set; long thick lashes; straight medium brows; balanced nose; cat-like mouth.
@@ -34996,6 +37419,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly amethyst purple, with black, pink and white as secondary colours, gunmetal trim and a touch of red.
 ```
 
 ### 577 · 유니란 (Solosis)
@@ -35044,6 +37471,7 @@ HAIR: pixie cut, parted bangs.
 | 인상 | 열아홉(성인) · 신비 · 눈 rose pink · a dark smoky liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 red · 금속 백금 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; wide heavy chin; high prominent cheekbones; almond eyes, large size, downturned outer corners, wide-set; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -35059,6 +37487,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a slim headband.
+```
+
+```text
+Colours: mostly jade green, with red as a secondary colour, platinum trim and a touch of magenta pink.
 ```
 
 ### 578 · 듀란 (Duosion)
@@ -35105,6 +37537,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), parted bangs.
 | 인상 | 20대 초반 · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 red · 금속 윤낸 금 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; almond eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; bow-shaped upper lip.
@@ -35120,6 +37553,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly bright lime green, with red as a secondary colour, polished gold trim and a touch of magenta pink.
 ```
 
 ### 579 · 란쿨루스 (Reuniclus)
@@ -35166,6 +37603,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 | 인상 | 20대 후반 · 팜파탈 · 눈 rose pink · a long winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 없음 · 금속 놋쇠 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; balanced jawline; high prominent cheekbones; open rounded eyes, large size, downturned outer corners, close-set; long thick lashes; thin straight brows; rounded soft tip nose; small mouth.
@@ -35181,6 +37619,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep forest green, with brass trim and a touch of warm cream.
 ```
 
 ### 580 · 꼬지보리 (Ducklett)
@@ -35227,6 +37669,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 yellow · 금속 크롬 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; phoenix eyes, small size, upturned outer corners, wide-set; straight medium brows; straight slender bridge nose; softly downturned lips.
@@ -35242,6 +37685,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with yellow as a secondary colour, bright chrome trim and a touch of white.
 ```
 
 ### 581 · 스완나 (Swanna)
@@ -35288,6 +37735,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 후반 · 새침 · 애교 · 눈 deep navy-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 없음 · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; hooded eyes, small size, upturned outer corners, average spacing; long arched brows; straight slender bridge nose; medium lips.
@@ -35303,6 +37751,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim temple sensors.
+```
+
+```text
+Colours: mostly pearl white, with polished silver trim and a touch of soft black.
 ```
 
 ### 582 · 바닐프티 (Vanillite)
@@ -35349,6 +37801,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 열아홉(성인) · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 light blue, dark blue · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, wide-set; long thick lashes; straight medium brows; rounded soft tip nose; full lips.
@@ -35364,6 +37817,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly snow white, with light blue and dark blue as secondary colours, polished gold trim and a touch of silver grey.
 ```
 
 ### 583 · 바닐리치 (Vanillish)
@@ -35410,6 +37867,7 @@ HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), 
 | 인상 | 동안 · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 dark blue · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; high prominent cheekbones; open rounded eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; short nose with upturned tip; full lips.
@@ -35425,6 +37883,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly moonlight white, with dark blue as a secondary colour, blackened steel trim and a touch of silver grey.
 ```
 
 ### 584 · 배바닐라 (Vanilluxe)
@@ -35471,6 +37933,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 인상 | 20대 후반 · 쿨함 · 눈 sapphire blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 light blue · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; full lips.
@@ -35486,6 +37949,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly cool silver-white, with light blue as a secondary colour, copper trim and a touch of soft black.
 ```
 
 ### 585 · 사철록 (Deerling)
@@ -35534,6 +38001,7 @@ HAIR: medium half-up, curtain bangs.
 | 인상 | 동안 · 새침 · 애교 · 눈 soft medium-brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 없음 · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; balanced jawline; soft full cheeks; almond eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; slim nose with a pointed tip; medium lips.
@@ -35549,6 +38017,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly pale blush pink, with blackened steel trim and a touch of yellow.
 ```
 
 ### 586 · 바라철록 (Sawsbuck)
@@ -35593,6 +38065,7 @@ HAIR: long half-up, short baby bangs.
 | 인상 | 20대 후반 · 새침 · 애교 · 눈 emerald green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 cream, light orange · 금속 청동 · 덧색 leaf green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; faint pale brows; short nose with upturned tip; medium lips.
@@ -35608,6 +38081,10 @@ HAIR COLOR: her hair is light orange, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly light tan brown, with cream and light orange as secondary colours, bronze trim and a touch of leaf green.
 ```
 
 ### 587 · 에몽가 (Emolga)
@@ -35654,6 +38131,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), as
 | 인상 | 20대 초반 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 yellow, black · 금속 건메탈 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; soft full cheeks; fox eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -35669,6 +38147,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly pearl white, with yellow and black as secondary colours, gunmetal trim and a touch of bright yellow.
 ```
 
 ### 588 · 딱정곤 (Karrablast)
@@ -35715,6 +38197,7 @@ HAIR: pixie cut, straight bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 tangerine orange · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black · 금속 구리 · 덧색 teal |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; balanced jawline; soft full cheeks; hooded eyes, large size, downturned outer corners, wide-set; angled brows; long nose with low tip; cat-like mouth.
@@ -35730,6 +38213,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a slim headband.
+```
+
+```text
+Colours: mostly powder blue, with black as a secondary colour, copper trim and a touch of teal.
 ```
 
 ### 589 · 슈바르고 (Escavalier)
@@ -35776,6 +38263,7 @@ HAIR: long blunt cut, swept-back fringe.
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 jade green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 red · 금속 놋쇠 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; sharp eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; thin lips.
@@ -35791,6 +38279,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly ash grey, with red as a secondary colour, brass trim and a touch of lime green.
 ```
 
 ### 590 · 깜놀버슬 (Foongus)
@@ -35837,6 +38329,7 @@ HAIR: medium drip-tip hair (hair hanging in heavy rounded drips at the tips — 
 | 인상 | 동안 · 팜파탈 · 눈 soft magenta · a long winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 olive |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 pink · 금속 옅은 금 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; balanced jawline; peach-blossom eyes, large size, downturned outer corners, wide-set; fine soft arches; rounded soft tip nose; small mouth.
@@ -35852,6 +38345,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly warm ivory white, with pink as a secondary colour, pale gold trim and a touch of violet.
 ```
 
 ### 591 · 뽀록나 (Amoonguss)
@@ -35898,6 +38395,7 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 | 인상 | 20대 후반 · 나른함 · 눈 steel blue · a soft smudged liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 gray · 금속 구리 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; sleepy half-lidded eyes, small size, level outer corners, wide-set; angled brows; short snub nose; small mouth.
@@ -35913,6 +38411,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly cool silver-white, with gray as a secondary colour, copper trim and a touch of pink.
 ```
 
 ### 592 · 탱그릴 (Frillish)
@@ -35959,6 +38461,7 @@ HAIR: long floating hair (long hair drifting weightlessly around her as if under
 | 인상 | 동안 · 몽환 · 눈 deep navy-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 없음 · 금속 크롬 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; straight even lips.
@@ -35974,6 +38477,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly snow white, with bright chrome trim and a touch of ocean blue.
 ```
 
 ### 593 · 탱탱겔 (Jellicent)
@@ -36020,6 +38527,7 @@ HAIR: jellyfish cut (a short rounded top layer over long straight lower hair), s
 | 인상 | 20대 후반 · 우아함 · 눈 crimson red · a fine winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 크롬 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, large size, downturned outer corners, wide-set; long thick lashes; feathered full brows; broad low bridge nose; small mouth.
@@ -36035,6 +38543,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly moonlight white, with bright chrome trim and a touch of red.
 ```
 
 ### 594 · 맘복치 (Alomomola)
@@ -36081,6 +38593,7 @@ HAIR: very long fishtail braid, wispy see-through bangs.
 | 인상 | 20대 초반 · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 없음 · 금속 로즈골드 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, small size, downturned outer corners, average spacing; long thick lashes; straight medium brows; short snub nose; bow-shaped upper lip.
@@ -36096,6 +38609,10 @@ HAIR COLOR: her hair is gold, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly deep magenta pink, with rose gold trim and a touch of ocean blue.
 ```
 
 ### 595 · 파쪼옥 (Joltik)
@@ -36144,6 +38661,7 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), choppy bangs.
 | 인상 | 동안 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 없음 · 금속 건메탈 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; high prominent cheekbones; cat eyes, upturned outer corners, close-set; heavy upper lids; short rounded brows; rounded soft tip nose; full lips.
@@ -36159,6 +38677,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly lemon yellow, with gunmetal trim and a touch of blue.
 ```
 
 ### 596 · 전툴라 (Galvantula)
@@ -36205,6 +38727,7 @@ HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), choppy bangs.
 | 인상 | 20대 후반 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 blue · 금속 은 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; high prominent cheekbones; fox eyes, upturned outer corners, close-set; long thick lashes; thick low brows; short snub nose; cat-like mouth.
@@ -36220,6 +38743,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly deep mustard yellow, with blue as a secondary colour, polished silver trim and a touch of lime green.
 ```
 
 ### 597 · 철시드 (Ferroseed)
@@ -36266,6 +38793,7 @@ HAIR: medium asymmetric cut, face-framing side locks.
 | 인상 | 동안 · 새침 · 애교 · 눈 jade green · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 black · 금속 구리 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; soft rounded jaw; narrow eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; straight even lips.
@@ -36281,6 +38809,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a slim headband.
+```
+
+```text
+Colours: mostly silver grey, with black as a secondary colour, copper trim and a touch of green.
 ```
 
 ### 598 · 너트령 (Ferrothorn)
@@ -36327,6 +38859,7 @@ HAIR: long asymmetric cut, choppy bangs.
 | 인상 | 20대 초반 · 나른함 · 눈 jade green · a soft smudged liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 green · 금속 로즈골드 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; thin lips.
@@ -36342,6 +38875,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly steel grey, with green as a secondary colour, rose gold trim and a touch of pearl white.
 ```
 
 ### 599 · 기어르 (Klink)
@@ -36388,6 +38925,7 @@ HAIR: short blunt cut, straight bangs.
 | 인상 | 열아홉(성인) · 쿨함 · 눈 steel blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 없음 · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; wide heavy chin; sleepy half-lidded eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; softly downturned lips.
@@ -36403,6 +38941,10 @@ HAIR COLOR: her hair is pale gray, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly pewter grey, with pale gold trim and a touch of pearl white.
 ```
 
 ### 600 · 기기어르 (Klang)
@@ -36451,6 +38993,7 @@ HAIR: medium blunt cut, straight bangs.
 | 인상 | 20대 초반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 청동 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; feathered full brows; rounded soft tip nose; softly downturned lips.
@@ -36466,6 +39009,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a slim headband.
+```
+
+```text
+Colours: mostly slate grey, with bronze trim and a touch of warm cream.
 ```
 
 ### 601 · 기기기어르 (Klinklang)
@@ -36514,6 +39061,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 20대 후반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 light |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 red · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; prominent defined nose; straight even lips.
@@ -36529,6 +39077,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly pewter grey, with red as a secondary colour, brass trim and a touch of soft black.
 ```
 
 ### 602 · 저리어 (Tynamo)
@@ -36575,6 +39127,7 @@ HAIR: short finger waves, long side bangs.
 | 인상 | 동안 · 당찬 · 눈 garnet red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 yellow · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; fox eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; long nose with low tip; full lips.
@@ -36590,6 +39143,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly cool silver-white, with yellow as a secondary colour, pale gold trim and a touch of red.
 ```
 
 ### 603 · 저리릴 (Eelektrik)
@@ -36636,6 +39193,7 @@ HAIR: medium finger waves, long side bangs.
 | 인상 | 20대 초반 · 열정 · 눈 amber gold · a short flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 beige, red · 금속 크롬 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; wide heavy chin; high prominent cheekbones; narrow eyes, upturned outer corners, average spacing; heavy upper lids; thick low brows; balanced nose; medium lips.
@@ -36651,6 +39209,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly powder blue, with beige and red as secondary colours, bright chrome trim and a touch of bright yellow.
 ```
 
 ### 604 · 저리더프 (Eelektross)
@@ -36697,6 +39259,7 @@ HAIR: long locs, long side bangs.
 | 인상 | 20대 후반 · 여우 · 눈 honey-gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 yellow, red · 금속 은 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; almond eyes, downturned outer corners, average spacing; long thick lashes; fine soft arches; short nose with upturned tip; cat-like mouth.
@@ -36712,6 +39275,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cerulean blue, with yellow and red as secondary colours, polished silver trim and a touch of bright yellow.
 ```
 
 ### 605 · 리그레 (Elgyem)
@@ -36758,6 +39325,7 @@ HAIR: pixie cut, parted bangs.
 | 인상 | 동안 · 몽환 · 눈 charcoal grey · a soft shimmer liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 black · 금속 윤낸 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; soft rounded jaw; soft full cheeks; cat eyes, large size, upturned outer corners, close-set; straight medium brows; short nose with upturned tip; medium lips.
@@ -36773,6 +39341,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; slim temple sensors.
+```
+
+```text
+Colours: mostly azure blue, with black as a secondary colour, polished gold trim and a touch of pearl white.
 ```
 
 ### 606 · 벰크 (Beheeyem)
@@ -36819,6 +39391,7 @@ HAIR: drill sidelocks (long straight hair with two drill-curled sidelocks framin
 | 인상 | 20대 후반 · 신비 · 눈 charcoal grey · a dark smoky liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 없음 · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; hooded eyes, large size, downturned outer corners, close-set; long thick lashes; thin straight brows; broad low bridge nose; softly downturned lips.
@@ -36834,6 +39407,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with pale gold trim and a touch of black.
 ```
 
 ### 607 · 불켜미 (Litwick)
@@ -36882,6 +39459,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 인상 | 동안 · 우수 · 눈 garnet red · a soft dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 관자 센서 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 purple · 금속 은 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; angled brows; slim nose with a pointed tip; bow-shaped upper lip.
@@ -36897,6 +39475,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; slim temple sensors.
+```
+
+```text
+Colours: mostly soft cream white, with purple as a secondary colour, polished silver trim and a touch of flame red-orange.
 ```
 
 ### 608 · 램프라 (Lampent)
@@ -36945,6 +39527,7 @@ HAIR: medium windswept, long side bangs covering one eye.
 | 인상 | 20대 초반 · 신비 · 눈 violet · a dark smoky liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 없음 · 금속 윤낸 금 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; short rounded brows; rounded soft tip nose; small mouth.
@@ -36960,6 +39543,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly glossy onyx black, with polished gold trim and a touch of purple.
 ```
 
 ### 609 · 샹델라 (Chandelure)
@@ -37008,6 +39595,7 @@ HAIR: long windswept, long side bangs covering one eye.
 | 인상 | 20대 후반 · 몽환 · 눈 violet · a soft shimmer liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 없음 · 금속 놋쇠 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; phoenix eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; rounded soft tip nose; small mouth.
@@ -37023,6 +39611,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly soft matte black, with brass trim and a touch of purple.
 ```
 
 ### 610 · 터검니 (Axew)
@@ -37071,6 +39663,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 인상 | 동안 · 당당 · 눈 garnet red · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, upturned outer corners, close-set; long thick lashes; thick low brows; balanced nose; thin lips.
@@ -37086,6 +39679,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly mint green, with pale gold trim and a touch of red.
 ```
 
 ### 611 · 액슨도 (Fraxure)
@@ -37132,6 +39729,7 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), parted 
 | 인상 | 20대 초반 · 위엄 · 눈 steel blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 gray, red · 금속 구리 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, small size, downturned outer corners, wide-set; heavy upper lids; straight medium brows; short snub nose; medium lips.
@@ -37147,6 +39745,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly jade green, with gray and red as secondary colours, copper trim and a touch of indigo blue.
 ```
 
 ### 612 · 액스라이즈 (Haxorus)
@@ -37195,6 +39797,7 @@ HAIR: long horn locks (two stiff locks rising from her head like horns), no bang
 | 인상 | 20대 후반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 black · 금속 크롬 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, average spacing; angled brows; straight slender bridge nose; M-shaped upper lip.
@@ -37210,6 +39813,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly pale butter yellow, with black as a secondary colour, bright chrome trim and a touch of red.
 ```
 
 ### 613 · 코고미 (Cubchoo)
@@ -37256,6 +39863,7 @@ HAIR: short tight curls, short baby bangs.
 | 인상 | 동안 · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 pale blue, light blue · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; open rounded eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; small mouth.
@@ -37271,6 +39879,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly soft cream white, with pale blue and light blue as secondary colours, gunmetal trim and a touch of soft black.
 ```
 
 ### 614 · 툰베어 (Beartic)
@@ -37317,6 +39929,7 @@ HAIR: very long beach waves, face-framing side locks.
 | 인상 | 20대 후반 · 쿨함 · 눈 dark violet-grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 없음 · 금속 흑강 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, downturned outer corners, average spacing; heavy upper lids; thin straight brows; broad low bridge nose; medium lips.
@@ -37332,6 +39945,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly snow white, with blackened steel trim and a touch of black.
 ```
 
 ### 615 · 프리지오 (Cryogonal)
@@ -37380,6 +39997,7 @@ HAIR: medium looped twin tails (twin tails looped back up into two rings), face-
 | 인상 | 20대 초반 · 냉미녀 · 눈 deep navy-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 light |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 없음 · 금속 크롬 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; thin straight brows; small delicate nose; thin lips.
@@ -37395,6 +40013,10 @@ HAIR COLOR: her hair is deep blue, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly deep cobalt blue, with bright chrome trim and a touch of pearl white.
 ```
 
 ### 616 · 쪼마리 (Shelmet)
@@ -37443,6 +40065,7 @@ HAIR: pixie cut, straight bangs.
 | 인상 | 동안 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 gray · 금속 놋쇠 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; soft full cheeks; doe eyes, large size, level outer corners, average spacing; short straight brows; long nose with low tip; fuller lower lip.
@@ -37458,6 +40081,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly bright scarlet red, with gray as a secondary colour, brass trim and a touch of green.
 ```
 
 ### 617 · 어지리더 (Accelgor)
@@ -37504,6 +40131,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), wispy see-through b
 | 인상 | 20대 후반 · 새침 · 애교 · 눈 rose pink · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 green, black · 금속 은 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; soft full cheeks; fox eyes, small size, level outer corners, close-set; thick arched brows; balanced nose; cat-like mouth.
@@ -37519,6 +40147,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep ruby red, with green and black as secondary colours, polished silver trim and a touch of pink.
 ```
 
 ### 618 · 메더 (Stunfisk)
@@ -37565,6 +40197,7 @@ HAIR: medium wavy, long side bangs.
 | 인상 | 20대 초반 · 당당 · 눈 honey-gold · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
 | 의상 디테일 | 등 유닛 등에서 솟은 핀 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 없음 · 금속 흑강 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; high prominent cheekbones; doe eyes, large size, upturned outer corners, average spacing; long thick lashes; straight medium brows; balanced nose; fuller lower lip.
@@ -37580,6 +40213,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: slim fin plates rising from her back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep chocolate brown, with blackened steel trim and a touch of pearl white.
 ```
 
 ### 619 · 비조푸 (Mienfoo)
@@ -37626,6 +40263,7 @@ HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 인상 | 동안 · 당당 · 눈 rose pink · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 pink, red · 금속 백금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, small size, downturned outer corners, wide-set; long thick lashes; thick low brows; broad low bridge nose; small mouth.
@@ -37641,6 +40279,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly sunflower yellow, with pink and red as secondary colours, platinum trim and a touch of soft black.
 ```
 
 ### 620 · 비조도 (Mienshao)
@@ -37687,6 +40329,7 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 인상 | 20대 중반 · 열정 · 눈 soft medium-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; square broad jaw; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; short nose with upturned tip; M-shaped upper lip.
@@ -37702,6 +40345,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly lavender purple, with blackened steel trim and a touch of yellow.
 ```
 
 ### 621 · 크리만 (Druddigon)
@@ -37748,6 +40395,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), face
 | 인상 | 20대 초반 · 위엄 · 눈 dark brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 없음 · 금속 놋쇠 · 덧색 pale yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, upturned outer corners, wide-set; heavy upper lids; thick low brows; prominent defined nose; straight even lips.
@@ -37763,6 +40411,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; slim temple sensors.
+```
+
+```text
+Colours: mostly soft coral red, with brass trim and a touch of pale yellow.
 ```
 
 ### 622 · 골비람 (Golett)
@@ -37809,6 +40461,7 @@ HAIR: medium blocky layers (thick, blocky layered hair with heavy squared-off en
 | 인상 | 열아홉(성인) · 우수 · 눈 violet · a soft dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 cyan · 금속 구리 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; soft full cheeks; hooded eyes, small size, level outer corners, wide-set; long thick lashes; long arched brows; balanced nose; medium lips.
@@ -37824,6 +40477,10 @@ HAIR COLOR: her hair is cyan, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a slim headband.
+```
+
+```text
+Colours: mostly emerald green, with cyan as a secondary colour, copper trim and a touch of sandy ochre.
 ```
 
 ### 623 · 골루그 (Golurk)
@@ -37870,6 +40527,7 @@ HAIR: very long floating hair (long hair drifting weightlessly around her as if 
 | 인상 | 20대 중반 · 우수 · 눈 teal · a soft dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 tan |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 teal · 금속 은 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, large size, downturned outer corners, wide-set; short rounded brows; balanced nose; softly downturned lips.
@@ -37885,6 +40543,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep forest green, with teal as a secondary colour, polished silver trim and a touch of blue.
 ```
 
 ### 624 · 자망칼 (Pawniard)
@@ -37933,6 +40595,7 @@ HAIR: short asymmetric cut, asymmetric bangs.
 | 인상 | 열아홉(성인) · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 gray · 금속 청동 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; cat eyes, small size, upturned outer corners, close-set; long thick lashes; fine soft arches; rounded soft tip nose; medium lips.
@@ -37948,6 +40611,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly brick red, with gray as a secondary colour, bronze trim and a touch of black.
 ```
 
 ### 625 · 절각참 (Bisharp)
@@ -37994,6 +40661,7 @@ HAIR: long asymmetric cut, asymmetric bangs.
 | 인상 | 동안 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 gold, yellow, white · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; receding soft chin; soft full cheeks; cat eyes, small size, level outer corners, close-set; angled brows; rounded soft tip nose; cat-like mouth.
@@ -38009,6 +40677,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly cherry red, with gold, yellow and white as secondary colours, polished silver trim and a touch of black.
 ```
 
 ### 626 · 버프론 (Bouffalant)
@@ -38055,6 +40727,7 @@ HAIR: long layered, curtain bangs.
 | 인상 | 20대 초반 · 도발 · 눈 steel blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 black, gray · 금속 구리 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; balanced jawline; high prominent cheekbones; fox eyes, upturned outer corners, wide-set; thin straight brows; balanced nose; cat-like mouth.
@@ -38070,6 +40743,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly chestnut brown, with black and gray as secondary colours, copper trim and a touch of beige.
 ```
 
 ### 627 · 수리둥보 (Rufflet)
@@ -38116,6 +40793,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 dark brown · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 blue · 금속 은 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; balanced jawline; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; feathered full brows; balanced nose; medium lips.
@@ -38131,6 +40809,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly warm ivory white, with blue as a secondary colour, polished silver trim and a touch of yellow.
 ```
 
 ### 628 · 워글 (Braviary)
@@ -38177,6 +40859,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 중반 · 새침 · 애교 · 눈 dark violet-grey · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 없음 · 금속 크롬 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, level outer corners, average spacing; straight medium brows; prominent defined nose; small mouth.
@@ -38192,6 +40875,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly soft coral red, with bright chrome trim and a touch of yellow.
 ```
 
 ### 629 · 벌차이 (Vullaby)
@@ -38238,6 +40925,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), face-fram
 | 인상 | 열아홉(성인) · 우수 · 눈 soft magenta · a soft dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 deep |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 dark gray, gray · 금속 건메탈 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; open rounded eyes, large size, level outer corners, average spacing; fine soft arches; straight slender bridge nose; thin lips.
@@ -38253,6 +40941,10 @@ HAIR COLOR: her hair is dark gray, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim temple sensors.
+```
+
+```text
+Colours: mostly cinnamon brown, with dark gray and gray as secondary colours, gunmetal trim and a touch of pink.
 ```
 
 ### 630 · 버랜지나 (Mandibuzz)
@@ -38299,6 +40991,7 @@ HAIR: long shaggy, side-swept bangs.
 | 인상 | 20대 후반 · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 deep |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 black, tan · 금속 놋쇠 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; cat eyes, small size, level outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; small mouth.
@@ -38314,6 +41007,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly mocha brown, with black and tan as secondary colours, brass trim and a touch of pink.
 ```
 
 ### 631 · 앤티골 (Heatmor)
@@ -38360,6 +41057,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 초반 · 당찬 · 눈 taupe grey-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 golden beige |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 yellow · 금속 건메탈 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, close-set; heavy upper lids; angled brows; short snub nose; cat-like mouth.
@@ -38375,6 +41073,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cherry red, with yellow as a secondary colour, gunmetal trim and a touch of beige.
 ```
 
 ### 632 · 아이앤트 (Durant)
@@ -38421,6 +41123,7 @@ HAIR: short twin tail, straight bangs.
 | 인상 | 20대 초반 · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 olive |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 black · 금속 흑강 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, wide-set; angled brows; balanced nose; thin lips.
@@ -38436,6 +41139,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly ash grey, with black as a secondary colour, blackened steel trim and a touch of lime green.
 ```
 
 ### 633 · 모노두 (Deino)
@@ -38484,6 +41191,7 @@ HAIR: medium lion mane (a huge mane of voluminous curls framing her face), long 
 | 인상 | 동안 · 여우 · 눈 dark violet-grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 black, purple · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; cat eyes, small size, level outer corners, close-set; long thick lashes; straight medium brows; long nose with low tip; cat-like mouth.
@@ -38499,6 +41207,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly azure blue, with black and purple as secondary colours, pale gold trim and a touch of silver grey.
 ```
 
 ### 634 · 디헤드 (Zweilous)
@@ -38547,6 +41259,7 @@ HAIR: long lion mane (a huge mane of voluminous curls framing her face), long si
 | 인상 | 20대 초반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; cat eyes, large size, upturned outer corners, average spacing; angled brows; aquiline nose with convex bridge; medium lips.
@@ -38562,6 +41275,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly powder blue, with black as a secondary colour, platinum trim and a touch of warm cream.
 ```
 
 ### 635 · 삼삼드래 (Hydreigon)
@@ -38610,6 +41327,7 @@ HAIR: long cloud hair (a huge, fluffy cloud of soft, airy hair), long side bangs
 | 인상 | 20대 후반 · 퇴폐 · 눈 charcoal grey · a smudged dark liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black · 금속 건메탈 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, downturned outer corners, close-set; heavy upper lids; angled brows; straight slender bridge nose; thin lips.
@@ -38625,6 +41343,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly sky blue, with black as a secondary colour, gunmetal trim and a touch of pearl white.
 ```
 
 ### 636 · 활화르바 (Larvesta)
@@ -38671,6 +41393,7 @@ HAIR: medium horn locks (two stiff locks rising from her head like horns), parte
 | 인상 | 동안 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 red, black · 금속 옅은 금 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, level outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; straight even lips.
@@ -38686,6 +41409,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pearl white, with red and black as secondary colours, pale gold trim and a touch of lime green.
 ```
 
 ### 637 · 불카모스 (Volcarona)
@@ -38732,6 +41459,7 @@ HAIR: long winged sidelocks (side locks swept out like small wings), parted bang
 | 인상 | 20대 후반 · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 관자 센서 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 red · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, level outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; medium lips.
@@ -38747,6 +41475,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; slim temple sensors.
+```
+
+```text
+Colours: mostly snow white, with red as a secondary colour, rose gold trim and a touch of black.
 ```
 
 ### 638 · 코바르온 (Cobalion)
@@ -38795,6 +41527,7 @@ HAIR: very long razor-cut points (razor-straight hair cut into sharp angled poin
 | 인상 | 20대 초반 · 위엄 · 눈 silver · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 aqua-blue, gray, yellow, black · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, large size, downturned outer corners, average spacing; feathered full brows; broad low bridge nose; medium lips.
@@ -38810,6 +41543,10 @@ HAIR COLOR: her hair is aqua-blue, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly azure blue, with aqua-blue, gray, yellow and black as secondary colours, copper trim and a touch of white.
 ```
 
 ### 639 · 테라키온 (Terrakion)
@@ -38858,6 +41595,7 @@ HAIR: very long spiky ponytail (a long high ponytail flaring into spiky points),
 | 인상 | 20대 초반 · 당당 · 눈 dark brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 brown, orange · 금속 흑강 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, average spacing; angled brows; broad low bridge nose; straight even lips.
@@ -38873,6 +41611,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly pale dove grey, with brown and orange as secondary colours, blackened steel trim and a touch of black.
 ```
 
 ### 640 · 비리디온 (Virizion)
@@ -38921,6 +41663,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 초반 · 도도 · 눈 charcoal grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 tan |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 black · 금속 크롬 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; long nose with low tip; thin lips.
@@ -38936,6 +41679,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly mint green, with black as a secondary colour, bright chrome trim and a touch of silver grey.
 ```
 
 ### 641 · 토네로스 (Tornadus)
@@ -38984,6 +41731,7 @@ HAIR: very long wavy, choppy bangs.
 | 인상 | 20대 초반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 light |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 쌍 통풍구 흉갑 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 purple · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; thin lips.
@@ -38999,6 +41747,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a chest plate with twin cooling vents.
+```
+
+```text
+Colours: mostly emerald green, with purple as a secondary colour, gunmetal trim and a touch of white.
 ```
 
 ### 642 · 볼트로스 (Thundurus)
@@ -39047,6 +41799,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 20대 초반 · 위엄 · 눈 amethyst purple · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 purple · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -39062,6 +41815,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim forearm bracers.
+```
+
+```text
+Colours: mostly azure blue, with purple as a secondary colour, pale gold trim and a touch of white.
 ```
 
 ### 643 · 레시라무 (Reshiram)
@@ -39110,6 +41867,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 초반 · 도도 · 눈 silver grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 gray · 금속 윤낸 금 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; phoenix eyes, small size, upturned outer corners, close-set; long thick lashes; angled brows; long nose with low tip; softly downturned lips.
@@ -39125,6 +41883,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly moonlight white, with gray as a secondary colour, polished gold trim and a touch of flame red-orange.
 ```
 
 ### 644 · 제크로무 (Zekrom)
@@ -39173,6 +41935,7 @@ HAIR: long slicked back, no bangs.
 | 인상 | 20대 초반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 없음 · 금속 백금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -39188,6 +41951,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly charcoal black, with platinum trim and a touch of indigo blue.
 ```
 
 ### 645 · 랜드로스 (Landorus)
@@ -39243,6 +42010,7 @@ Costume details: sharp shoulder plates swept up and back; a chest plate with twi
 | 인상 | 20대 초반 · 위엄 · 눈 rose pink · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 pink, white · 금속 옅은 금 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, upturned outer corners, average spacing; angled brows; prominent defined nose; thin lips.
@@ -39258,6 +42026,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly chestnut brown, with pink and white as secondary colours, pale gold trim and a touch of sandy ochre.
 ```
 
 ### 646 · 큐레무 (Kyurem)
@@ -39311,6 +42083,7 @@ Costume details: slim forearm bracers; crest- or ear-shaped head ornaments.
 | 인상 | 20대 초반 · 도도 · 눈 deep navy-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 놋쇠 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, upturned outer corners, close-set; heavy upper lids; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -39326,6 +42099,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly slate grey, with brass trim and a touch of warm cream.
 ```
 
 ### 647 · 케르디오 (Keldeo)
@@ -39379,6 +42156,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 초반 · 몽환 · 눈 crimson red · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 bronze |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 cream, light blue, blue, white · 금속 백금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; receding soft chin; soft full cheeks; sleepy half-lidded eyes, small size, downturned outer corners, average spacing; feathered full brows; balanced nose; small mouth.
@@ -39394,6 +42172,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a slim headband.
+```
+
+```text
+Colours: mostly golden yellow, with cream, light blue, blue and white as secondary colours, platinum trim and a touch of red.
 ```
 
 ### 648 · 메로엣타 (Meloetta)
@@ -39449,6 +42231,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; r
 | 인상 | 20대 초반 · 새침 · 애교 · 눈 soft magenta · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 black · 금속 로즈골드 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; receding soft chin; soft full cheeks; almond eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; slim nose with a pointed tip; cat-like mouth.
@@ -39464,6 +42247,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly cool silver-white, with black as a secondary colour, rose gold trim and a touch of magenta pink.
 ```
 
 ### 649 · 게노세크트 (Genesect)
@@ -39517,6 +42304,7 @@ Costume details: a chest of overlapping layered plates; a pair of small tanks or
 | 인상 | 20대 초반 · 도도 · 눈 steel blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 pale |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 없음 · 금속 옅은 금 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; narrow eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; straight slender bridge nose; softly downturned lips.
@@ -39532,6 +42320,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly pale lilac purple, with pale gold trim and a touch of gray.
 ```
 
 ## 6세대 · 72종
@@ -39580,6 +42372,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 열아홉(성인) · 나른함 · 눈 crimson red · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 red · 금속 놋쇠 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, upturned outer corners, wide-set; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -39595,6 +42388,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly mint green, with red as a secondary colour, brass trim and a touch of pearl white.
 ```
 
 ### 651 · 도치보구 (Quilladin)
@@ -39643,6 +42440,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 동안 · 도발 · 눈 chestnut brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 pink · 금속 크롬 · 덧색 dark brown |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; prominent defined nose; straight even lips.
@@ -39658,6 +42456,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly bright lime green, with pink as a secondary colour, bright chrome trim and a touch of dark brown.
 ```
 
 ### 652 · 브리가론 (Chesnaught)
@@ -39706,6 +42508,7 @@ HAIR: long asymmetric cut, choppy bangs.
 | 인상 | 20대 중반 · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 white, pink · 금속 옅은 금 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; almond eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; full lips.
@@ -39721,6 +42524,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; slim temple sensors.
+```
+
+```text
+Colours: mostly deep forest green, with white and pink as secondary colours, pale gold trim and a touch of beige.
 ```
 
 ### 653 · 푸호꼬 (Fennekin)
@@ -39769,6 +42576,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 인상 | 열아홉(성인) · 당찬 · 눈 silver · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 pale yellow, white, dark orange · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, average spacing; heavy upper lids; angled brows; balanced nose; cat-like mouth.
@@ -39784,6 +42592,10 @@ HAIR COLOR: her hair is dark orange, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a slim headband.
+```
+
+```text
+Colours: mostly crimson red, with pale yellow, white and dark orange as secondary colours, polished silver trim and a touch of black.
 ```
 
 ### 654 · 테르나 (Braixen)
@@ -39832,6 +42644,7 @@ HAIR: long wolf cut, swept-back fringe.
 | 인상 | 동안 · 도발 · 눈 copper · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 black, white · 금속 옅은 금 · 덧색 dark orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; angular defined jaw; high prominent cheekbones; almond eyes, small size, level outer corners, average spacing; feathered full brows; short nose with upturned tip; bow-shaped upper lip.
@@ -39847,6 +42660,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly bright scarlet red, with black and white as secondary colours, pale gold trim and a touch of dark orange.
 ```
 
 ### 655 · 마폭시 (Delphox)
@@ -39895,6 +42712,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 인상 | 20대 중반 · 영리함 · 눈 pale ice-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 white · 금속 놋쇠 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; heavy upper lids; feathered full brows; short snub nose; straight even lips.
@@ -39910,6 +42728,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly cherry red, with white as a secondary colour, brass trim and a touch of gray.
 ```
 
 ### 656 · 개구마르 (Froakie)
@@ -39958,6 +42780,7 @@ HAIR: short finger waves, long side bangs.
 | 인상 | 열아홉(성인) · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 없음 · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; doe eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
@@ -39973,6 +42796,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly cerulean blue, with polished silver trim and a touch of white.
 ```
 
 ### 657 · 개굴반장 (Frogadier)
@@ -40021,6 +42848,7 @@ HAIR: medium spiky hair (big, gravity-defying spikes standing out in sharp point
 | 인상 | 동안 · 쿨함 · 눈 pale ice-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 white · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, close-set; long thick lashes; angled brows; prominent defined nose; straight even lips.
@@ -40036,6 +42864,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly azure blue, with white as a secondary colour, pale gold trim and a touch of warm cream.
 ```
 
 ### 658 · 개굴닌자 (Greninja)
@@ -40084,6 +42916,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 20대 중반 · 여우 · 눈 silver · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 yellow · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; balanced jawline; fox eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; broad low bridge nose; wide mouth.
@@ -40099,6 +42932,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with yellow as a secondary colour, polished silver trim and a touch of white.
 ```
 
 ### 659 · 파르빗 (Bunnelby)
@@ -40145,6 +42982,7 @@ HAIR: short twin tail, swept-back fringe.
 | 인상 | 열아홉(성인) · 새침 · 애교 · 눈 pale ice-blue · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 gray · 금속 청동 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; wide heavy chin; soft full cheeks; almond eyes, large size, downturned outer corners, wide-set; thin straight brows; balanced nose; medium lips.
@@ -40160,6 +42998,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly mocha brown, with gray as a secondary colour, bronze trim and a touch of pink.
 ```
 
 ### 660 · 파르토 (Diggersby)
@@ -40206,6 +43048,7 @@ HAIR: long lopsided twin tails (twin tails tied unevenly, one high and one low),
 | 인상 | 20대 후반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 gray · 금속 놋쇠 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; narrow tapered chin; high prominent cheekbones; fox eyes, small size, upturned outer corners, close-set; long thick lashes; feathered full brows; balanced nose; cat-like mouth.
@@ -40221,6 +43064,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly cinnamon brown, with gray as a secondary colour, brass trim and a touch of sandy ochre.
 ```
 
 ### 661 · 화살꼬빈 (Fletchling)
@@ -40267,6 +43114,7 @@ HAIR: short windswept, side-swept bangs.
 | 인상 | 동안 · 새침 · 애교 · 눈 copper · a soft flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 gray, white, orange · 금속 놋쇠 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; cat eyes, small size, level outer corners, average spacing; feathered full brows; prominent defined nose; cat-like mouth.
@@ -40282,6 +43130,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; round-toed armored boots.
+```
+
+```text
+Colours: mostly crimson red, with gray, white and orange as secondary colours, brass trim and a touch of black.
 ```
 
 ### 662 · 불화살빈 (Fletchinder)
@@ -40328,6 +43180,7 @@ HAIR: medium windswept, side-swept bangs.
 | 인상 | 20대 초반 · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 black · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; prominent defined nose; small mouth.
@@ -40343,6 +43196,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly deep ruby red, with black as a secondary colour, bronze trim and a touch of silver grey.
 ```
 
 ### 663 · 파이어로 (Talonflame)
@@ -40389,6 +43246,7 @@ HAIR: long windswept, side-swept bangs.
 | 인상 | 20대 후반 · 당찬 · 눈 deep black-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 black · 금속 로즈골드 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; almond eyes, large size, level outer corners, average spacing; angled brows; straight slender bridge nose; cat-like mouth.
@@ -40404,6 +43262,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly soft coral red, with black as a secondary colour, rose gold trim and a touch of yellow.
 ```
 
 ### 664 · 분이벌레 (Scatterbug)
@@ -40452,6 +43314,7 @@ HAIR: bob, straight bangs.
 | 인상 | 동안 · 수줍음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 white · 금속 구리 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; doe eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; long nose with low tip; full lips.
@@ -40467,6 +43330,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; compact thrusters on her back.
+```
+
+```text
+Colours: mostly soft matte black, with white as a secondary colour, copper trim and a touch of beige.
 ```
 
 ### 665 · 분떠도리 (Spewpa)
@@ -40513,6 +43380,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), wispy see-through b
 | 인상 | 20대 초반 · 여우 · 눈 jade green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 gray · 금속 로즈골드 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; high prominent cheekbones; fox eyes, small size, upturned outer corners, wide-set; long thick lashes; fine soft arches; rounded soft tip nose; small mouth.
@@ -40528,6 +43396,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly ink black, with gray as a secondary colour, rose gold trim and a touch of beige.
 ```
 
 ### 666 · 비비용 (Vivillon)
@@ -40576,6 +43448,7 @@ HAIR: medium afro, no bangs.
 | 인상 | 20대 후반 · 우아함 · 눈 emerald green · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 black · 금속 은 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; phoenix eyes, upturned outer corners, wide-set; long thick lashes; short rounded brows; short nose with upturned tip; full lips.
@@ -40591,6 +43464,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly pearl white, with black as a secondary colour, polished silver trim and a touch of lime green.
 ```
 
 ### 667 · 레오꼬 (Litleo)
@@ -40637,6 +43514,7 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 | 인상 | 동안 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 없음 · 금속 구리 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; soft full cheeks; almond eyes, small size, level outer corners, average spacing; long thick lashes; angled brows; broad low bridge nose; small mouth.
@@ -40652,6 +43530,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; compact thrusters on her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with copper trim and a touch of orange.
 ```
 
 ### 668 · 화염레오 (Pyroar)
@@ -40698,6 +43580,7 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 | 인상 | 20대 후반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 red · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, level outer corners, wide-set; heavy upper lids; straight medium brows; balanced nose; medium lips.
@@ -40713,6 +43596,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; compact thrusters on her back.
+```
+
+```text
+Colours: mostly chestnut brown, with red as a secondary colour, gunmetal trim and a touch of warm cream.
 ```
 
 ### 669 · 플라베베 (Flabébé)
@@ -40759,6 +43646,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), curtai
 | 인상 | 동안 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; high prominent cheekbones; peach-blossom eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; prominent defined nose; small mouth.
@@ -40774,6 +43662,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly moonlight white, with gunmetal trim and a touch of silver grey.
 ```
 
 ### 670 · 플라엣테 (Floette)
@@ -40820,6 +43712,7 @@ HAIR: short petal curls (soft curls opening like petals around her face), straig
 | 인상 | 동안 · 섹시 · 눈 soft magenta · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 yellow, black · 금속 크롬 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; receding soft chin; high prominent cheekbones; peach-blossom eyes, large size, downturned outer corners, wide-set; fine soft arches; balanced nose; full lips.
@@ -40835,6 +43728,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly cool silver-white, with yellow and black as secondary colours, bright chrome trim and a touch of pastel pink.
 ```
 
 ### 671 · 플라제스 (Florges)
@@ -40881,6 +43778,7 @@ HAIR: long ringlet curls, straight bangs.
 | 인상 | 20대 중반 · 섹시 · 눈 charcoal grey · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 black · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, close-set; heavy upper lids; fine soft arches; straight slender bridge nose; bow-shaped upper lip.
@@ -40896,6 +43794,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly soft cream white, with black as a secondary colour, polished gold trim and a touch of silver grey.
 ```
 
 ### 672 · 메이클 (Skiddo)
@@ -40942,6 +43844,7 @@ HAIR: medium shaggy, parted bangs.
 | 인상 | 열아홉(성인) · 나른함 · 눈 pale ice-blue · a soft smudged liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 black, green, white · 금속 로즈골드 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; feathered full brows; broad low bridge nose; thin lips.
@@ -40957,6 +43860,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly warm caramel brown, with black, green and white as secondary colours, rose gold trim and a touch of orange.
 ```
 
 ### 673 · 고고트 (Gogoat)
@@ -41003,6 +43910,7 @@ HAIR: long shaggy, parted bangs.
 | 인상 | 20대 중반 · 나른함 · 눈 charcoal grey · a soft smudged liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 black, orange · 금속 건메탈 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; sharp eyes, small size, upturned outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; thin lips.
@@ -41018,6 +43926,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly light tan brown, with black and orange as secondary colours, gunmetal trim and a touch of green.
 ```
 
 ### 674 · 판짱 (Pancham)
@@ -41064,6 +43976,7 @@ HAIR: medium high ponytail, no bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 dark violet-grey · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 black · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; high prominent cheekbones; almond eyes, small size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short straight brows; balanced nose; softly downturned lips.
@@ -41079,6 +43992,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly moonlight white, with black as a secondary colour, polished silver trim and a touch of soft black.
 ```
 
 ### 675 · 부란다 (Pangoro)
@@ -41125,6 +44042,7 @@ HAIR: long spiky ponytail (a long high ponytail flaring into spiky points), no b
 | 인상 | 20대 중반 · 당당 · 눈 crimson red · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 black · 금속 크롬 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; soft rounded jaw; cat eyes, large size, upturned outer corners, average spacing; short rounded brows; short nose with upturned tip; small mouth.
@@ -41140,6 +44058,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly snow white, with black as a secondary colour, bright chrome trim and a touch of deep crimson.
 ```
 
 ### 676 · 트리미앙 (Furfrou)
@@ -41188,6 +44110,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 인상 | 20대 초반 · 당찬 · 눈 garnet red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 black, light blue · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; narrow tapered chin; soft full cheeks; fox eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; cat-like mouth.
@@ -41203,6 +44126,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly cool silver-white, with black and light blue as secondary colours, copper trim and a touch of silver grey.
 ```
 
 ### 677 · 냐스퍼 (Espurr)
@@ -41249,6 +44176,7 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), parted bangs.
 | 인상 | 열아홉(성인) · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 없음 · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; balanced jawline; almond eyes, small size, upturned outer corners, close-set; feathered full brows; straight slender bridge nose; medium lips.
@@ -41264,6 +44192,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; slim temple sensors.
+```
+
+```text
+Colours: mostly pale dove grey, with copper trim and a touch of white.
 ```
 
 ### 678 · 냐오닉스 (Meowstic)
@@ -41310,6 +44242,7 @@ HAIR: very long triple ponytails (three high ponytails fanning out), parted bang
 | 인상 | 20대 중반 · 우아함 · 눈 rose pink · a fine winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 white · 금속 건메탈 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; receding soft chin; soft full cheeks; hooded eyes, small size, downturned outer corners, close-set; long thick lashes; angled brows; balanced nose; cat-like mouth.
@@ -41325,6 +44258,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly deep cobalt blue, with white as a secondary colour, gunmetal trim and a touch of magenta pink.
 ```
 
 ### 679 · 단칼빙 (Honedge)
@@ -41373,6 +44310,7 @@ HAIR: medium razor-cut points (razor-straight hair cut into sharp angled points)
 | 인상 | 열아홉(성인) · 쿨함 · 눈 deep navy-blue · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 silver, blue · 금속 흑강 · 덧색 dark blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length; receding soft chin; drooping eyes, small size, downturned outer corners, average spacing; long thick lashes; short straight brows; straight slender bridge nose; softly downturned lips.
@@ -41388,6 +44326,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with silver and blue as secondary colours, blackened steel trim and a touch of dark blue.
 ```
 
 ### 680 · 쌍검킬 (Doublade)
@@ -41436,6 +44378,7 @@ HAIR: long razor-cut points (razor-straight hair cut into sharp angled points), 
 | 인상 | 20대 초반 · 우수 · 눈 violet · a soft dark liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 silver, pink · 금속 윤낸 금 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; sleepy half-lidded eyes, small size, upturned outer corners, average spacing; thin straight brows; straight slender bridge nose; straight even lips.
@@ -41451,6 +44394,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly chestnut brown, with silver and pink as secondary colours, polished gold trim and a touch of dusky purple.
 ```
 
 ### 681 · 킬가르도 (Aegislash)
@@ -41497,6 +44444,7 @@ HAIR: side-shaved long hair, asymmetric bangs.
 | 인상 | 20대 후반 · 쿨함 · 눈 silver grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 gold · 금속 건메탈 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; hooded eyes, small size, upturned outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; thin lips.
@@ -41512,6 +44460,10 @@ HAIR COLOR: her hair is gold, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly mocha brown, with gold as a secondary colour, gunmetal trim and a touch of silver.
 ```
 
 ### 682 · 슈쁘 (Spritzee)
@@ -41567,6 +44519,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; slim fin plates
 | 인상 | 동안 · 우아함 · 눈 crimson red · a fine winged eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 pale blue-gray · 금속 옅은 금 · 덧색 red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; high prominent cheekbones; peach-blossom eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; bow-shaped upper lip.
@@ -41582,6 +44535,10 @@ HAIR COLOR: her hair is pale blue-gray, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly dusty rose pink, with pale blue-gray as a secondary colour, pale gold trim and a touch of red-orange.
 ```
 
 ### 683 · 프레프티르 (Aromatisse)
@@ -41635,6 +44592,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; several joi
 | 인상 | 20대 후반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 purple, black, yellow · 금속 윤낸 금 · 덧색 pale blue-gray |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; soft full cheeks; peach-blossom eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; prominent defined nose; bow-shaped upper lip.
@@ -41650,6 +44608,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly dusty rose pink, with purple, black and yellow as secondary colours, polished gold trim and a touch of pale blue-gray.
 ```
 
 ### 684 · 나룸퍼프 (Swirlix)
@@ -41703,6 +44665,7 @@ Costume details: short articulated side skirt plates; armored thigh-high boots w
 | 인상 | 동안 · 몽환 · 눈 soft magenta · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 bronze |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 light pink, pink · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; doe eyes, large size, downturned outer corners, average spacing; short rounded brows; rounded soft tip nose; bow-shaped upper lip.
@@ -41718,6 +44681,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly warm ivory white, with light pink and pink as secondary colours, blackened steel trim and a touch of soft black.
 ```
 
 ### 685 · 나루림 (Slurpuff)
@@ -41771,6 +44738,7 @@ Costume details: compact rounded shoulder plates; a pair of tall, slim antennae 
 | 인상 | 20대 후반 · 섹시 · 눈 soft magenta · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 bronze |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 pink, red · 금속 로즈골드 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face; soft rounded jaw; high prominent cheekbones; open rounded eyes, upturned outer corners, wide-set; short rounded brows; rounded soft tip nose; straight even lips.
@@ -41786,6 +44754,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly soft cream white, with pink and red as secondary colours, rose gold trim and a touch of pastel pink.
 ```
 
 ### 686 · 오케이징 (Inkay)
@@ -41839,6 +44811,7 @@ Costume details: armored boots with large pointed knee guards; a thin visor ring
 | 인상 | 동안 · 도발 · 눈 taupe grey-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 pale |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 pink, yellow · 금속 건메탈 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, close-set; thin straight brows; rounded soft tip nose; full lips.
@@ -41854,6 +44827,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly deep cobalt blue, with pink and yellow as secondary colours, gunmetal trim and a touch of pearl white.
 ```
 
 ### 687 · 칼라마네로 (Malamar)
@@ -41907,6 +44884,7 @@ Costume details: two hanging tasset plates at the front of the hips; long shin p
 | 인상 | 20대 후반 · 몽환 · 눈 silver · a soft shimmer liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 yellow · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; soft rounded jaw; cat eyes, small size, upturned outer corners, close-set; angled brows; straight slender bridge nose; fuller lower lip.
@@ -41922,6 +44900,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly cerulean blue, with yellow as a secondary colour, gunmetal trim and a touch of white.
 ```
 
 ### 688 · 거북손손 (Binacle)
@@ -41977,6 +44959,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a small rin
 | 인상 | 동안 · 당당 · 눈 pale ice-blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 orange · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; high prominent cheekbones; double-lidded eyes, upturned outer corners, average spacing; heavy upper lids; thin straight brows; broad low bridge nose; fuller lower lip.
@@ -41992,6 +44975,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cinnamon brown, with orange as a secondary colour, copper trim and a touch of white.
 ```
 
 ### 689 · 거북손데스 (Barbaracle)
@@ -42043,6 +45030,7 @@ Costume details: small upswept winglet plates on the shoulders; a pair of small 
 | 인상 | 20대 후반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 gray · 금속 옅은 금 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; soft full cheeks; hooded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; broad low bridge nose; wide mouth.
@@ -42058,6 +45046,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly deep chocolate brown, with gray as a secondary colour, pale gold trim and a touch of ocean blue.
 ```
 
 ### 690 · 수레기 (Skrelp)
@@ -42111,6 +45103,7 @@ Costume details: a small round buckler plate on one forearm; mechanical goggles 
 | 인상 | 열아홉(성인) · 퇴폐 · 눈 amethyst purple · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 purple, light blue · 금속 청동 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; receding soft chin; high prominent cheekbones; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; thick low brows; prominent defined nose; straight even lips.
@@ -42126,6 +45119,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly mocha brown, with purple and light blue as secondary colours, bronze trim and a touch of violet.
 ```
 
 ### 691 · 드래캄 (Dragalge)
@@ -42177,6 +45174,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; compac
 | 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 tan |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 red, light purple · 금속 윤낸 금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; long thick lashes; thick low brows; prominent defined nose; full lips.
@@ -42192,6 +45190,10 @@ HAIR COLOR: her hair is light purple, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with red and light purple as secondary colours, polished gold trim and a touch of indigo blue.
 ```
 
 ### 692 · 완철포 (Clauncher)
@@ -42245,6 +45247,7 @@ Costume details: stacked ring cuffs around the forearms; a slim headband.
 | 인상 | 열아홉(성인) · 우아함 · 눈 silver grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 black, light gray · 금속 백금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, wide-set; angled brows; straight slender bridge nose; thin lips.
@@ -42260,6 +45263,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly powder blue, with black and light gray as secondary colours, platinum trim and a touch of yellow.
 ```
 
 ### 693 · 블로스터 (Clawitzer)
@@ -42313,6 +45320,7 @@ Costume details: large rounded balloon-like pauldrons; fin-shaped plates over he
 | 인상 | 20대 중반 · 쿨함 · 눈 charcoal grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black, yellow · 금속 구리 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; balanced jawline; high prominent cheekbones; narrow eyes, small size, upturned outer corners, wide-set; thick low brows; prominent defined nose; thin lips.
@@ -42328,6 +45336,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly sky blue, with black and yellow as secondary colours, copper trim and a touch of warm cream.
 ```
 
 ### 694 · 목도리키텔 (Helioptile)
@@ -42383,6 +45395,7 @@ Costume details: segmented arm armor from shoulder to wrist; a fan of short plat
 | 인상 | 열아홉(성인) · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 black · 금속 흑강 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; balanced jawline; fox eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; medium lips.
@@ -42398,6 +45411,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly pale butter yellow, with black as a secondary colour, blackened steel trim and a touch of blue.
 ```
 
 ### 695 · 일레도리자드 (Heliolisk)
@@ -42453,6 +45470,7 @@ Costume details: long rigid panels falling from the hips to the calves; armored 
 | 인상 | 20대 중반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 black, orange · 금속 크롬 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, average spacing; thick low brows; balanced nose; cat-like mouth.
@@ -42468,6 +45486,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly golden yellow, with black and orange as secondary colours, bright chrome trim and a touch of warm cream.
 ```
 
 ### 696 · 티고라스 (Tyrunt)
@@ -42521,6 +45543,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; s
 | 인상 | 열아홉(성인) · 당당 · 눈 deep navy-blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 white, orange · 금속 놋쇠 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, average spacing; long thick lashes; angled brows; broad low bridge nose; straight even lips.
@@ -42536,6 +45559,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly warm caramel brown, with white and orange as secondary colours, brass trim and a touch of indigo blue.
 ```
 
 ### 697 · 견고라스 (Tyrantrum)
@@ -42591,6 +45618,7 @@ Costume details: large rounded balloon-like pauldrons; crest- or ear-shaped head
 | 인상 | 20대 중반 · 당당 · 눈 sapphire blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 white, orange · 금속 은 · 덧색 light gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; phoenix eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; aquiline nose with convex bridge; straight even lips.
@@ -42606,6 +45634,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a slim headband.
+```
+
+```text
+Colours: mostly bright scarlet red, with white and orange as secondary colours, polished silver trim and a touch of light gray.
 ```
 
 ### 698 · 아마루스 (Amaura)
@@ -42659,6 +45691,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; slim forear
 | 인상 | 열아홉(성인) · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 white · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, large size, downturned outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; medium lips.
@@ -42674,6 +45707,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly azure blue, with white as a secondary colour, copper trim and a touch of silver grey.
 ```
 
 ### 699 · 아마루르가 (Aurorus)
@@ -42727,6 +45764,7 @@ Costume details: a high mechanical collar over a fitted chest plate; stacked rin
 | 인상 | 20대 중반 · 냉미녀 · 눈 chestnut brown · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 없음 · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; broad low bridge nose; thin lips.
@@ -42742,6 +45780,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly cerulean blue, with platinum trim and a touch of warm cream.
 ```
 
 ### 700 · 님피아 (Sylveon)
@@ -42795,6 +45837,7 @@ Costume details: compact rounded shoulder plates; a pair of small folded wing pl
 | 인상 | 20대 중반 · 섹시 · 눈 sapphire blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 light |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 pale cream, cream · 금속 은 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; soft rounded jaw; soft full cheeks; peach-blossom eyes, downturned outer corners, average spacing; heavy upper lids; fine soft arches; balanced nose; thin lips.
@@ -42810,6 +45853,10 @@ HAIR COLOR: her hair is pale cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly bubblegum pink, with pale cream and cream as secondary colours, polished silver trim and a touch of blue.
 ```
 
 ### 701 · 루차불 (Hawlucha)
@@ -42865,6 +45912,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; short articulat
 | 인상 | 20대 초반 · 당당 · 눈 tangerine orange · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 red, yellow · 금속 청동 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; thin lips.
@@ -42880,6 +45928,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly deep forest green, with red and yellow as secondary colours, bronze trim and a touch of orange.
 ```
 
 ### 702 · 데덴네 (Dedenne)
@@ -42935,6 +45987,7 @@ Costume details: sharp shoulder plates swept up and back; a small round buckler 
 | 인상 | 20대 초반 · 당찬 · 눈 charcoal grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 black · 금속 청동 · 덧색 dark orange |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; wide heavy chin; high prominent cheekbones; cat eyes, upturned outer corners, close-set; straight medium brows; balanced nose; cat-like mouth.
@@ -42950,6 +46003,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly honey yellow, with black as a secondary colour, bronze trim and a touch of dark orange.
 ```
 
 ### 703 · 멜리시 (Carbink)
@@ -43003,6 +46060,7 @@ Costume details: two hanging tasset plates at the front of the hips; round-toed 
 | 인상 | 20대 초반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 light blue · 금속 놋쇠 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, wide width; soft rounded jaw; high prominent cheekbones; double-lidded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; broad low bridge nose; medium lips.
@@ -43018,6 +46076,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly ash grey, with light blue as a secondary colour, brass trim and a touch of white.
 ```
 
 ### 704 · 미끄메라 (Goomy)
@@ -43071,6 +46133,7 @@ Costume details: several jointed skirt plates flaring from the waist; armored th
 | 인상 | 열아홉(성인) · 위엄 · 눈 emerald green · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 green · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, wide-set; long thick lashes; thick low brows; straight slender bridge nose; thin lips.
@@ -43086,6 +46149,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly lavender purple, with green as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 705 · 미끄네일 (Sliggoo)
@@ -43137,6 +46204,7 @@ Costume details: a chest of overlapping layered plates; armored boots with small
 | 인상 | 동안 · 도도 · 눈 deep navy-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 pale green · 금속 백금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; straight even lips.
@@ -43152,6 +46220,10 @@ HAIR COLOR: her hair is pale green, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly violet purple, with pale green as a secondary colour, platinum trim and a touch of indigo blue.
 ```
 
 ### 706 · 미끄래곤 (Goodra)
@@ -43205,6 +46277,7 @@ Costume details: forearm bracers with short fin blades; long shin plates over sl
 | 인상 | 20대 중반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 pale green, green · 금속 윤낸 금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, close-set; long arched brows; straight slender bridge nose; thin lips.
@@ -43220,6 +46293,10 @@ HAIR COLOR: her hair is pale green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly orchid purple, with pale green and green as secondary colours, polished gold trim and a touch of indigo blue.
 ```
 
 ### 707 · 클레피 (Klefki)
@@ -43275,6 +46352,7 @@ Costume details: small upswept winglet plates on the shoulders; a fan of short p
 | 인상 | 20대 초반 · 쿨함 · 눈 rose pink · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 pink, white · 금속 흑강 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; high prominent cheekbones; peach-blossom eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; medium lips.
@@ -43290,6 +46368,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly silver grey, with pink and white as secondary colours, blackened steel trim and a touch of pastel pink.
 ```
 
 ### 708 · 나목령 (Phantump)
@@ -43343,6 +46425,7 @@ Costume details: long rigid panels falling from the hips to the calves; a thin v
 | 인상 | 열아홉(성인) · 신비 · 눈 jade green · a dark smoky liner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 black · 금속 흑강 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; hooded eyes, large size, upturned outer corners, average spacing; fine soft arches; small delicate nose; softly downturned lips.
@@ -43358,6 +46441,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly warm caramel brown, with black as a secondary colour, blackened steel trim and a touch of green.
 ```
 
 ### 709 · 대로트 (Trevenant)
@@ -43411,6 +46498,7 @@ Costume details: compact thrusters on her back; mechanical goggles pushed up on 
 | 인상 | 20대 중반 · 아련함 · 눈 charcoal grey · a soft liner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 black · 금속 청동 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; soft rounded jaw; soft full cheeks; drooping eyes, large size, downturned outer corners, wide-set; fine soft arches; balanced nose; softly downturned lips.
@@ -43426,6 +46514,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly chestnut brown, with black as a secondary colour, bronze trim and a touch of green.
 ```
 
 ### 710 · 호바귀 (Pumpkaboo)
@@ -43481,6 +46573,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; a slim
 | 인상 | 열아홉(성인) · 몽환 · 눈 jade green · a soft shimmer liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 없음 · 금속 옅은 금 · 덧색 leaf green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; soft full cheeks; hooded eyes, upturned outer corners, average spacing; feathered full brows; balanced nose; M-shaped upper lip.
@@ -43496,6 +46589,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly light tan brown, with pale gold trim and a touch of leaf green.
 ```
 
 ### 711 · 펌킨인 (Gourgeist)
@@ -43551,6 +46648,7 @@ Costume details: long rigid panels falling from the hips to the calves; slim fin
 | 인상 | 20대 중반 · 우수 · 눈 violet · a soft dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 yellow-orange, light pink · 금속 로즈골드 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, large size, upturned outer corners, average spacing; angled brows; slim nose with a pointed tip; softly downturned lips.
@@ -43566,6 +46664,10 @@ HAIR COLOR: her hair is light pink, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a slim headband.
+```
+
+```text
+Colours: mostly light tan brown, with yellow-orange and light pink as secondary colours, rose gold trim and a touch of dusky purple.
 ```
 
 ### 712 · 꽁어름 (Bergmite)
@@ -43621,6 +46723,7 @@ Costume details: a pair of small tanks or cores on her back; a thin visor ring f
 | 인상 | 열아홉(성인) · 쿨함 · 눈 violet · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 white · 금속 크롬 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; thin lips.
@@ -43636,6 +46739,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly deep cobalt blue, with white as a secondary colour, bright chrome trim and a touch of purple.
 ```
 
 ### 713 · 크레베이스 (Avalugg)
@@ -43689,6 +46796,7 @@ Costume details: layered overlapping shoulder plates; a pair of tall, slim anten
 | 인상 | 20대 중반 · 쿨함 · 눈 taupe grey-brown · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 없음 · 금속 윤낸 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, upturned outer corners, average spacing; heavy upper lids; thin straight brows; broad low bridge nose; softly downturned lips.
@@ -43704,6 +46812,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly navy blue, with polished gold trim and a touch of soft black.
 ```
 
 ### 714 · 음뱃 (Noibat)
@@ -43757,6 +46869,7 @@ Costume details: sharp shoulder plates swept up and back; segmented arm armor fr
 | 인상 | 열아홉(성인) · 위엄 · 눈 sapphire blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 black · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; small mouth.
@@ -43772,6 +46885,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly deep plum purple, with black as a secondary colour, polished silver trim and a touch of white.
 ```
 
 ### 715 · 음번 (Noivern)
@@ -43825,6 +46942,7 @@ Costume details: armored boots with large pointed knee guards; slim temple senso
 | 인상 | 20대 중반 · 우아함 · 눈 deep navy-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 turquoise, black · 금속 건메탈 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; small mouth.
@@ -43840,6 +46958,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly pale lilac purple, with turquoise and black as secondary colours, gunmetal trim and a touch of red.
 ```
 
 ### 716 · 제르네아스 (Xerneas)
@@ -43895,6 +47017,7 @@ Costume details: large rounded balloon-like pauldrons; a chest plate with a soft
 | 인상 | 20대 초반 · 섹시 · 눈 rose pink · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 없음 · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, upturned outer corners, wide-set; angled brows; broad low bridge nose; thin lips.
@@ -43910,6 +47033,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly navy blue, with polished silver trim and a touch of soft black.
 ```
 
 ### 717 · 이벨타르 (Yveltal)
@@ -43965,6 +47092,7 @@ Costume details: a chest plate with twin cooling vents; pointed high-heel armore
 | 인상 | 20대 초반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 black, white · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, large size, level outer corners, average spacing; long thick lashes; thick low brows; straight slender bridge nose; straight even lips.
@@ -43980,6 +47108,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly brick red, with black and white as secondary colours, blackened steel trim and a touch of silver grey.
 ```
 
 ### 718 · 지가르데 (Zygarde)
@@ -44035,6 +47167,7 @@ Costume details: stacked ring cuffs around the forearms; a fan of short plates s
 | 인상 | 20대 초반 · 도도 · 눈 sapphire blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 black · 금속 은 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; softly downturned lips.
@@ -44050,6 +47183,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly bright lime green, with black as a secondary colour, polished silver trim and a touch of sandy ochre.
 ```
 
 ### 719 · 디안시 (Diancie)
@@ -44103,6 +47240,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; compact thr
 | 인상 | 20대 초반 · 도도 · 눈 silver grey · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 gray · 금속 건메탈 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, wide-set; long thick lashes; long arched brows; prominent defined nose; bow-shaped upper lip.
@@ -44118,6 +47256,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly bubblegum pink, with gray as a secondary colour, gunmetal trim and a touch of purple.
 ```
 
 ### 720 · 후파 (Hoopa)
@@ -44173,6 +47315,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; r
 | 인상 | 20대 초반 · 영리함 · 눈 steel blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 dark gray, dark pink, gold, yellow · 금속 윤낸 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; narrow eyes, small size, level outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; thin lips.
@@ -44188,6 +47331,10 @@ HAIR COLOR: her hair is gold, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly orchid purple, with dark gray, dark pink, gold and yellow as secondary colours, polished gold trim and a touch of pink.
 ```
 
 ### 721 · 볼케니온 (Volcanion)
@@ -44241,6 +47388,7 @@ Costume details: forearm bracers with short fin blades; slim temple sensors.
 | 인상 | 20대 초반 · 위엄 · 눈 crimson red · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 어깨 겹친 어깨판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 yellow · 금속 로즈골드 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; feathered full brows; balanced nose; straight even lips.
@@ -44256,6 +47404,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cinnamon brown, with yellow as a secondary colour, rose gold trim and a touch of flame red-orange.
 ```
 
 ## 7세대 · 88종
@@ -44306,6 +47458,7 @@ HAIR: medium leaf-layered hair (layered hair whose tips fan out like leaves — 
 | 인상 | 동안 · 아련함 · 눈 silver · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 white · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, average spacing; short rounded brows; prominent defined nose; full lips.
@@ -44321,6 +47474,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly chestnut brown, with white as a secondary colour, brass trim and a touch of soft black.
 ```
 
 ### 723 · 빼미스로우 (Dartrix)
@@ -44369,6 +47526,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), swept-bac
 | 인상 | 20대 초반 · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 green, orange-brown · 금속 윤낸 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; receding soft chin; soft full cheeks; doe eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; prominent defined nose; softly downturned lips.
@@ -44384,6 +47542,10 @@ HAIR COLOR: her hair is orange-brown, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cinnamon brown, with green and orange-brown as secondary colours, polished gold trim and a touch of white.
 ```
 
 ### 724 · 모크나이퍼 (Decidueye)
@@ -44432,6 +47594,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 후반 · 나른함 · 눈 violet · a soft smudged liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 white, orange, dark green · 금속 옅은 금 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; sleepy half-lidded eyes, small size, upturned outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; thin lips.
@@ -44447,6 +47610,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly cinnamon brown, with white, orange and dark green as secondary colours, pale gold trim and a touch of green.
 ```
 
 ### 725 · 냐오불 (Litten)
@@ -44495,6 +47662,7 @@ HAIR: medium animal-ear buns (two buns on top of her head shaped like small anim
 | 인상 | 동안 · 열정 · 눈 charcoal grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 red · 주색 체리 · 나머지 black · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; high prominent cheekbones; almond eyes, small size, level outer corners, wide-set; feathered full brows; balanced nose; medium lips.
@@ -44510,6 +47678,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly cherry red, with black as a secondary colour, pale gold trim and a touch of pearl white.
 ```
 
 ### 726 · 냐오히트 (Torracat)
@@ -44556,6 +47728,7 @@ HAIR: medium messy bun, choppy bangs.
 | 인상 | 20대 초반 · 열정 · 눈 silver grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 dark gray, white · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; small delicate nose; thin lips.
@@ -44571,6 +47744,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly deep ruby red, with dark gray and white as secondary colours, rose gold trim and a touch of black.
 ```
 
 ### 727 · 어흥염 (Incineroar)
@@ -44619,6 +47796,7 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 | 인상 | 20대 후반 · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 black, white · 금속 로즈골드 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; soft full cheeks; cat eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; small delicate nose; cat-like mouth.
@@ -44634,6 +47812,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; compact thrusters on her back.
+```
+
+```text
+Colours: mostly bright scarlet red, with black and white as secondary colours, rose gold trim and a touch of silver grey.
 ```
 
 ### 728 · 누리공 (Popplio)
@@ -44682,6 +47864,7 @@ HAIR: short wolf cut, curtain bangs.
 | 인상 | 동안 · 쿨함 · 눈 dark violet-grey · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black, white, pink · 금속 윤낸 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, close-set; straight medium brows; aquiline nose with convex bridge; softly downturned lips.
@@ -44697,6 +47880,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with black, white and pink as secondary colours, polished gold trim and a touch of pearl white.
 ```
 
 ### 729 · 키요공 (Brionne)
@@ -44745,6 +47932,7 @@ HAIR: medium wavy, curtain bangs.
 | 인상 | 20대 초반 · 쿨함 · 눈 soft magenta · a thin, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 white · 금속 백금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, large size, downturned outer corners, average spacing; short straight brows; small delicate nose; fuller lower lip.
@@ -44760,6 +47948,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly navy blue, with white as a secondary colour, platinum trim and a touch of pink.
 ```
 
 ### 730 · 누리레느 (Primarina)
@@ -44808,6 +48000,7 @@ HAIR: very long wavy, curtain bangs.
 | 인상 | 20대 중반 · 몽환 · 눈 silver · a soft shimmer liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 pink · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, narrow width; balanced jawline; soft full cheeks; doe eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; short snub nose; bow-shaped upper lip.
@@ -44823,6 +48016,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly powder blue, with pink as a secondary colour, copper trim and a touch of white.
 ```
 
 ### 731 · 콕코구리 (Pikipek)
@@ -44869,6 +48066,7 @@ HAIR: short layered, side-swept bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 white, gray · 금속 옅은 금 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, level outer corners, wide-set; fine soft arches; prominent defined nose; medium lips.
@@ -44884,6 +48082,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly glossy onyx black, with white and gray as secondary colours, pale gold trim and a touch of blue.
 ```
 
 ### 732 · 크라파 (Trumbeak)
@@ -44930,6 +48132,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 동안 · 당찬 · 눈 silver grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 white · 금속 은 · 덧색 pale gray |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; balanced jawline; soft full cheeks; fox eyes, small size, level outer corners, close-set; long thick lashes; thick arched brows; straight slender bridge nose; medium lips.
@@ -44945,6 +48148,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly obsidian black, with white as a secondary colour, polished silver trim and a touch of pale gray.
 ```
 
 ### 733 · 왕큰부리 (Toucannon)
@@ -44991,6 +48198,7 @@ HAIR: very long wind-wing hair (long hair streaming back like a pair of swept wi
 | 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 없음 · 금속 청동 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; soft full cheeks; hooded eyes, large size, level outer corners, average spacing; long thick lashes; thin straight brows; prominent defined nose; small mouth.
@@ -45006,6 +48214,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; slim forearm bracers.
+```
+
+```text
+Colours: mostly obsidian black, with bronze trim and a touch of silver grey.
 ```
 
 ### 734 · 영구스 (Yungoos)
@@ -45054,6 +48266,7 @@ HAIR: short cornrows, no bangs.
 | 인상 | 열아홉(성인) · 당찬 · 눈 rose pink · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 pink, black · 금속 청동 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face; angular defined jaw; high prominent cheekbones; fox eyes, small size, upturned outer corners, close-set; long thick lashes; straight medium brows; balanced nose; medium lips.
@@ -45069,6 +48282,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly mocha brown, with pink and black as secondary colours, bronze trim and a touch of yellow.
 ```
 
 ### 735 · 형사구스 (Gumshoos)
@@ -45115,6 +48332,7 @@ HAIR: medium twin braids, no bangs.
 | 인상 | 20대 중반 · 우아함 · 눈 charcoal grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 bronze |
 | 의상 디테일 | 다리·부츠 둥근 발끝 장갑 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 yellow, black · 금속 윤낸 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; soft full cheeks; doe eyes, large size, level outer corners, average spacing; short rounded brows; short nose with upturned tip; medium lips.
@@ -45130,6 +48348,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: round-toed armored boots; a slim headband.
+```
+
+```text
+Colours: mostly chestnut brown, with yellow and black as secondary colours, polished gold trim and a touch of pink.
 ```
 
 ### 736 · 턱지충이 (Grubbin)
@@ -45178,6 +48400,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 인상 | 열아홉(성인) · 여우 · 눈 soft medium-brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 white, orange · 금속 청동 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; fox eyes, small size, upturned outer corners, close-set; long thick lashes; thick low brows; slim nose with a pointed tip; cat-like mouth.
@@ -45193,6 +48416,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly steel grey, with white and orange as secondary colours, bronze trim and a touch of yellow.
 ```
 
 ### 737 · 전지충이 (Charjabug)
@@ -45241,6 +48468,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 동안 · 수줍음 · 눈 chestnut brown · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 yellow · 금속 흑강 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width; narrow tapered chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -45256,6 +48484,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly emerald green, with yellow as a secondary colour, blackened steel trim and a touch of brown.
 ```
 
 ### 738 · 투구뿌논 (Vikavolt)
@@ -45302,6 +48534,7 @@ HAIR: very long side ponytail, choppy bangs.
 | 인상 | 20대 중반 · 우아함 · 눈 jade green · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 orange, yellow · 금속 건메탈 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; narrow eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; straight even lips.
@@ -45317,6 +48550,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly deep cobalt blue, with orange and yellow as secondary colours, gunmetal trim and a touch of lime green.
 ```
 
 ### 739 · 오기지게 (Crabrawler)
@@ -45365,6 +48602,7 @@ HAIR: medium undercut, no bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 crimson red · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 yellow · 금속 놋쇠 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; lean cheeks with a slight hollow beneath the cheekbones; upturned eyes, upturned outer corners, average spacing; straight medium brows; balanced nose; medium lips.
@@ -45380,6 +48618,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly deep plum purple, with yellow as a secondary colour, brass trim and a touch of deep crimson.
 ```
 
 ### 740 · 모단단게 (Crabominable)
@@ -45426,6 +48668,7 @@ HAIR: long pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 인상 | 20대 후반 · 당당 · 눈 deep navy-blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 윤낸 금 · 덧색 light blue |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; balanced jawline; narrow eyes, small size, upturned outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; thin lips.
@@ -45441,6 +48684,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly moonlight white, with polished gold trim and a touch of light blue.
 ```
 
 ### 741 · 춤추새 (Oricorio)
@@ -45489,6 +48736,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 초반 · 도발 · 눈 silver · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 없음 · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; angled brows; balanced nose; cat-like mouth.
@@ -45504,6 +48752,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly soft coral red, with gunmetal trim and a touch of soft black.
 ```
 
 ### 742 · 에블리 (Cutiefly)
@@ -45552,6 +48804,7 @@ HAIR: short feathered, straight bangs.
 | 인상 | 동안 · 수줍음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 white · 금속 흑강 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; square broad jaw; soft full cheeks; doe eyes, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; feathered full brows; slim nose with a pointed tip; bow-shaped upper lip.
@@ -45567,6 +48820,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly deep mustard yellow, with white as a secondary colour, blackened steel trim and a touch of brown.
 ```
 
 ### 743 · 에리본 (Ribombee)
@@ -45613,6 +48870,7 @@ HAIR: short layered, straight bangs.
 | 인상 | 20대 후반 · 수줍음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 white, black · 금속 백금 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; drooping eyes, downturned outer corners, close-set; long arched brows; prominent defined nose; medium lips.
@@ -45628,6 +48886,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly golden yellow, with white and black as secondary colours, platinum trim and a touch of pastel pink.
 ```
 
 ### 744 · 암멍이 (Rockruff)
@@ -45674,6 +48936,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), no bangs.
 | 인상 | 동안 · 당당 · 눈 rose pink · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 white · 금속 흑강 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; wide heavy chin; high prominent cheekbones; almond eyes, small size, downturned outer corners, average spacing; long thick lashes; straight medium brows; balanced nose; bow-shaped upper lip.
@@ -45689,6 +48952,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly cinnamon brown, with white as a secondary colour, blackened steel trim and a touch of pink.
 ```
 
 ### 745 · 루가루암 (Lycanroc)
@@ -45740,6 +49007,7 @@ Costume details: short articulated side skirt plates; fin-shaped plates over her
 | 인상 | 20대 후반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 white · 금속 옅은 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; M-shaped upper lip.
@@ -45755,6 +49023,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly chestnut brown, with white as a secondary colour, pale gold trim and a touch of soft black.
 ```
 
 ### 746 · 약어리 (Wishiwashi)
@@ -45808,6 +49080,7 @@ Costume details: layered overlapping shoulder plates; slim fin plates rising fro
 | 인상 | 20대 초반 · 섹시 · 눈 pale ice-blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; open rounded eyes, upturned outer corners, average spacing; feathered full brows; balanced nose; fuller lower lip.
@@ -45823,6 +49096,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, polished gold trim and a touch of silver grey.
 ```
 
 ### 747 · 시마사리 (Mareanie)
@@ -45878,6 +49155,7 @@ Costume details: a chest plate with twin cooling vents; a small ring-shaped fram
 | 인상 | 동안 · 섹시 · 눈 dark brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 purple · 금속 구리 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; receding soft chin; high prominent cheekbones; almond eyes, small size, level outer corners, average spacing; heavy upper lids; long arched brows; long nose with low tip; full lips.
@@ -45893,6 +49171,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly cerulean blue, with purple as a secondary colour, copper trim and a touch of yellow.
 ```
 
 ### 748 · 더시마사리 (Toxapex)
@@ -45946,6 +49228,7 @@ Costume details: segmented arm armor from shoulder to wrist; mechanical goggles 
 | 인상 | 20대 후반 · 섹시 · 눈 rose pink · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 pale |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 orange · 금속 옅은 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, wide width; wide heavy chin; narrow eyes, small size, upturned outer corners, wide-set; long thick lashes; fine soft arches; prominent defined nose; small mouth.
@@ -45961,6 +49244,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly azure blue, with orange as a secondary colour, pale gold trim and a touch of pink.
 ```
 
 ### 749 · 머드나기 (Mudbray)
@@ -46014,6 +49301,7 @@ Costume details: a high mechanical collar over a fitted chest plate; long shin p
 | 인상 | 동안 · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 없음 · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; open rounded eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; balanced nose; medium lips.
@@ -46029,6 +49317,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly light tan brown, with rose gold trim and a touch of black.
 ```
 
 ### 750 · 만마드 (Mudsdale)
@@ -46084,6 +49376,7 @@ Costume details: two hanging tasset plates at the front of the hips; armored boo
 | 인상 | 20대 후반 · 위엄 · 눈 garnet red · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 black · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, wide width; balanced jawline; high prominent cheekbones; almond eyes, small size, upturned outer corners, average spacing; long arched brows; slim nose with a pointed tip; medium lips.
@@ -46099,6 +49392,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly deep chocolate brown, with black as a secondary colour, blackened steel trim and a touch of red.
 ```
 
 ### 751 · 물거미 (Dewpider)
@@ -46154,6 +49451,7 @@ Costume details: a chest of overlapping layered plates; a slim headband.
 | 인상 | 동안 · 아련함 · 눈 steel blue · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 blue · 금속 흑강 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; receding soft chin; open rounded eyes, downturned outer corners, average spacing; faint pale brows; balanced nose; medium lips.
@@ -46169,6 +49467,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly mint green, with blue as a secondary colour, blackened steel trim and a touch of gray.
 ```
 
 ### 752 · 깨비물거미 (Araquanid)
@@ -46220,6 +49522,7 @@ Costume details: armored boots with small fin plates at the ankles; slim fin pla
 | 인상 | 20대 후반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 light brown · 금속 청동 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, downturned outer corners, wide-set; straight medium brows; balanced nose; fuller lower lip.
@@ -46235,6 +49538,10 @@ HAIR COLOR: her hair is light brown, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly jade green, with light brown as a secondary colour, bronze trim and a touch of blue.
 ```
 
 ### 753 · 짜랑랑 (Fomantis)
@@ -46288,6 +49595,7 @@ Costume details: slim forearm bracers; several jointed skirt plates flaring from
 | 인상 | 동안 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 light green, white · 금속 백금 · 덧색 leaf green |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, wide width; soft rounded jaw; soft full cheeks; peach-blossom eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thin straight brows; short nose with upturned tip; medium lips.
@@ -46303,6 +49611,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly rose pink, with light green and white as secondary colours, platinum trim and a touch of leaf green.
 ```
 
 ### 754 · 라란티스 (Lurantis)
@@ -46352,6 +49664,7 @@ Costume details: small upswept winglet plates on the shoulders; long rigid panel
 | 인상 | 20대 후반 · 섹시 · 눈 crimson red · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 green · 금속 로즈골드 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; receding soft chin; soft full cheeks; fox eyes, small size, upturned outer corners, average spacing; long thick lashes; fine soft arches; broad low bridge nose; full lips.
@@ -46367,6 +49680,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly rose pink, with green as a secondary colour, rose gold trim and a touch of red.
 ```
 
 ### 755 · 자마슈 (Morelull)
@@ -46420,6 +49737,7 @@ Costume details: several jointed skirt plates flaring from the waist; a pair of 
 | 인상 | 동안 · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 pale green · 금속 로즈골드 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; peach-blossom eyes, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; long nose with low tip; full lips.
@@ -46435,6 +49753,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly amethyst purple, with pale green as a secondary colour, rose gold trim and a touch of white.
 ```
 
 ### 756 · 마셰이드 (Shiinotic)
@@ -46488,6 +49810,7 @@ Costume details: long rigid panels falling from the hips to the calves; a pair o
 | 인상 | 20대 후반 · 몽환 · 눈 pale ice-blue · a soft shimmer liner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 white, pink · 금속 백금 · 덧색 pale green |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; high prominent cheekbones; peach-blossom eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; full lips.
@@ -46503,6 +49826,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly violet purple, with white and pink as secondary colours, platinum trim and a touch of pale green.
 ```
 
 ### 757 · 야도뇽 (Salandit)
@@ -46556,6 +49883,7 @@ Costume details: compact thrusters on her back; fin-shaped plates over her ears.
 | 인상 | 동안 · 팜파탈 · 눈 violet · a long winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 gray, orange-red · 금속 로즈골드 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, upturned outer corners, average spacing; straight medium brows; balanced nose; medium lips.
@@ -46571,6 +49899,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly jet black, with gray and orange-red as secondary colours, rose gold trim and a touch of violet.
 ```
 
 ### 758 · 염뉴트 (Salazzle)
@@ -46624,6 +49956,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; a small ring-sh
 | 인상 | 20대 후반 · 팜파탈 · 눈 garnet red · a long winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 dark pink · 금속 크롬 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, upturned outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; medium lips.
@@ -46639,6 +49972,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly jet black, with dark pink as a secondary colour, bright chrome trim and a touch of flame red-orange.
 ```
 
 ### 759 · 포곰곰 (Stufful)
@@ -46694,6 +50031,7 @@ Costume details: compact rounded shoulder plates; a small round buckler plate on
 | 인상 | 동안 · 당찬 · 눈 crimson red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 white · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; fox eyes, small size, level outer corners, average spacing; heavy upper lids; thick low brows; balanced nose; medium lips.
@@ -46709,6 +50047,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; round-toed armored boots.
+```
+
+```text
+Colours: mostly dusty rose pink, with white as a secondary colour, rose gold trim and a touch of black.
 ```
 
 ### 760 · 이븐곰 (Bewear)
@@ -46762,6 +50104,7 @@ Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
 | 인상 | 20대 후반 · 우아함 · 눈 charcoal grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 white · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, small size, upturned outer corners, wide-set; long thick lashes; faint pale brows; prominent defined nose; thin lips.
@@ -46777,6 +50120,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly salmon pink, with white as a secondary colour, polished silver trim and a touch of black.
 ```
 
 ### 761 · 달콤아 (Bounsweet)
@@ -46832,6 +50179,7 @@ Costume details: a pair of small folded wing plates on her back; crest- or ear-s
 | 인상 | 동안 · 섹시 · 눈 emerald green · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 white · 금속 윤낸 금 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; long thick lashes; thick arched brows; aquiline nose with convex bridge; M-shaped upper lip.
@@ -46847,6 +50195,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly amethyst purple, with white as a secondary colour, polished gold trim and a touch of green.
 ```
 
 ### 762 · 달무리나 (Steenee)
@@ -46898,6 +50250,7 @@ Costume details: several jointed skirt plates flaring from the waist; mechanical
 | 인상 | 20대 초반 · 나른함 · 눈 jade green · a soft smudged liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 light green, green · 금속 놋쇠 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; cat eyes, large size, upturned outer corners, average spacing; fine soft arches; balanced nose; thin lips.
@@ -46913,6 +50266,10 @@ HAIR COLOR: her hair is light green, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly amethyst purple, with light green and green as secondary colours, brass trim and a touch of pearl white.
 ```
 
 ### 763 · 달코퀸 (Tsareena)
@@ -46966,6 +50323,7 @@ Costume details: compact rounded shoulder plates; armored thigh-high boots with 
 | 인상 | 20대 후반 · 섹시 · 눈 emerald green · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 yellow · 금속 흑강 · 덧색 light green |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; balanced jawline; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, wide-set; fine soft arches; prominent defined nose; fuller lower lip.
@@ -46981,6 +50339,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly lavender purple, with yellow as a secondary colour, blackened steel trim and a touch of light green.
 ```
 
 ### 764 · 큐아링 (Comfey)
@@ -47034,6 +50396,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; s
 | 인상 | 20대 초반 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 yellow, orange · 금속 윤낸 금 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, downturned outer corners, average spacing; long thick lashes; short rounded brows; straight slender bridge nose; bow-shaped upper lip.
@@ -47049,6 +50412,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly emerald green, with yellow and orange as secondary colours, polished gold trim and a touch of pastel pink.
 ```
 
 ### 765 · 하랑우탄 (Oranguru)
@@ -47104,6 +50471,7 @@ Costume details: compact rounded shoulder plates; round-toed armored boots.
 | 인상 | 20대 초반 · 우아함 · 눈 steel blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 light gray · 금속 건메탈 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; balanced jawline; high prominent cheekbones; almond eyes, small size, level outer corners, close-set; long thick lashes; thick low brows; balanced nose; medium lips.
@@ -47119,6 +50487,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly warm ivory white, with light gray as a secondary colour, gunmetal trim and a touch of yellow.
 ```
 
 ### 766 · 내던숭이 (Passimian)
@@ -47170,6 +50542,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; a pair of small
 | 인상 | 20대 초반 · 당당 · 눈 charcoal grey · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 black · 금속 윤낸 금 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; balanced jawline; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; long nose with low tip; wide mouth.
@@ -47185,6 +50558,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly cool silver-white, with black as a secondary colour, polished gold trim and a touch of deep crimson.
 ```
 
 ### 767 · 꼬시레 (Wimpod)
@@ -47240,6 +50617,7 @@ Costume details: segmented arm armor from shoulder to wrist; fin-shaped plates o
 | 인상 | 동안 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 없음 · 금속 로즈골드 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; narrow eyes, upturned outer corners, close-set; angled brows; straight slender bridge nose; straight even lips.
@@ -47255,6 +50633,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly silver grey, with rose gold trim and a touch of lime green.
 ```
 
 ### 768 · 갑주무사 (Golisopod)
@@ -47310,6 +50692,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 후반 · 도도 · 눈 jade green · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 pale purple, black · 금속 옅은 금 · 덧색 bright purple |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; thin lips.
@@ -47325,6 +50708,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly slate grey, with pale purple and black as secondary colours, pale gold trim and a touch of bright purple.
 ```
 
 ### 769 · 모래꿍 (Sandygast)
@@ -47380,6 +50767,7 @@ Costume details: a chest of overlapping layered plates; a slim headband.
 | 인상 | 동안 · 신비 · 눈 silver · a dark smoky liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 red · 금속 청동 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, upturned outer corners, wide-set; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -47395,6 +50783,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small tanks or cores on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly warm caramel brown, with red as a secondary colour, bronze trim and a touch of white.
 ```
 
 ### 770 · 모래성이당 (Palossand)
@@ -47450,6 +50842,7 @@ Costume details: a pair of tall, slim antennae rising from her back; crest- or e
 | 인상 | 20대 후반 · 신비 · 눈 amethyst purple · a dark smoky liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 없음 · 금속 구리 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; hooded eyes, small size, level outer corners, wide-set; thick arched brows; broad low bridge nose; softly downturned lips.
@@ -47465,6 +50858,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a slim headband.
+```
+
+```text
+Colours: mostly mocha brown, with copper trim and a touch of dusky purple.
 ```
 
 ### 771 · 해무기 (Pyukumuku)
@@ -47520,6 +50917,7 @@ Costume details: armored boots with large pointed knee guards; slim fin plates r
 | 인상 | 20대 초반 · 아련함 · 눈 soft magenta · a soft liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 white · 금속 구리 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; open rounded eyes, upturned outer corners, wide-set; angled brows; rounded soft tip nose; thin lips.
@@ -47535,6 +50933,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly charcoal black, with white as a secondary colour, copper trim and a touch of pink.
 ```
 
 ### 772 · 타입:널 (Type: Null)
@@ -47588,6 +50990,7 @@ Costume details: a small ring-shaped frame floating behind her shoulders; a thin
 | 인상 | 동안 · 나른함 · 눈 emerald green · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy · 피부 olive |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 green, dark blue, light blue · 금속 놋쇠 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, average spacing; straight medium brows; prominent defined nose; medium lips.
@@ -47603,6 +51006,10 @@ HAIR COLOR: her hair is dark blue, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; round-toed armored boots.
+```
+
+```text
+Colours: mostly pale dove grey, with green, dark blue and light blue as secondary colours, brass trim and a touch of warm cream.
 ```
 
 ### 773 · 실버디 (Silvally)
@@ -47656,6 +51063,7 @@ Costume details: small upswept winglet plates on the shoulders; armored boots wi
 | 인상 | 20대 후반 · 도도 · 눈 silver · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 olive |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 black · 금속 청동 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; receding soft chin; phoenix eyes, small size, upturned outer corners, average spacing; long thick lashes; long arched brows; short nose with upturned tip; medium lips.
@@ -47671,6 +51079,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly pale dove grey, with black as a secondary colour, bronze trim and a touch of warm cream.
 ```
 
 ### 774 · 메테노 (Minior)
@@ -47724,6 +51136,7 @@ Costume details: sharp shoulder plates swept up and back; a high mechanical coll
 | 인상 | 20대 초반 · 당당 · 눈 pale ice-blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 white · 금속 건메탈 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, level outer corners, average spacing; long thick lashes; thick low brows; straight slender bridge nose; thin lips.
@@ -47739,6 +51152,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a slim headband.
+```
+
+```text
+Colours: mostly warm caramel brown, with white as a secondary colour, gunmetal trim and a touch of silver grey.
 ```
 
 ### 775 · 자말라 (Komala)
@@ -47792,6 +51209,7 @@ Costume details: a chest plate with twin cooling vents; round-toed armored boots
 | 인상 | 20대 초반 · 당당 · 눈 dark violet-grey · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 light orange, white · 금속 건메탈 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; short nose with upturned tip; medium lips.
@@ -47807,6 +51225,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly azure blue, with light orange and white as secondary colours, gunmetal trim and a touch of black.
 ```
 
 ### 776 · 폭거북스 (Turtonator)
@@ -47860,6 +51282,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; compact thr
 | 인상 | 20대 초반 · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 green, yellow · 금속 크롬 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; narrow eyes, small size, level outer corners, wide-set; heavy upper lids; thick low brows; prominent defined nose; thin lips.
@@ -47875,6 +51298,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly brick red, with green and yellow as secondary colours, bright chrome trim and a touch of black.
 ```
 
 ### 777 · 토게데마루 (Togedemaru)
@@ -47930,6 +51357,7 @@ Costume details: a high mechanical collar over a fitted chest plate; slim forear
 | 인상 | 20대 초반 · 여우 · 눈 amber gold · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 golden beige |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 black · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; fox eyes, upturned outer corners, close-set; heavy upper lids; thick low brows; short nose with upturned tip; straight even lips.
@@ -47945,6 +51373,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly ash grey, with black as a secondary colour, pale gold trim and a touch of yellow.
 ```
 
 ### 778 · 따라큐 (Mimikyu)
@@ -48000,6 +51432,7 @@ Costume details: stacked ring cuffs around the forearms; a fan of short plates s
 | 인상 | 20대 초반 · 아련함 · 눈 soft magenta · a soft liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 black · 금속 은 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, close-set; straight medium brows; straight slender bridge nose; bow-shaped upper lip.
@@ -48015,6 +51448,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly sunflower yellow, with black as a secondary colour, polished silver trim and a touch of dusky purple.
 ```
 
 ### 779 · 치갈기 (Bruxish)
@@ -48068,6 +51505,7 @@ Costume details: layered overlapping shoulder plates; slim fin plates rising fro
 | 인상 | 20대 초반 · 몽환 · 눈 soft medium-brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 pale |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 yellow, dark purple · 금속 흑강 · 덧색 light blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, upturned outer corners, average spacing; straight medium brows; broad low bridge nose; fuller lower lip.
@@ -48083,6 +51521,10 @@ HAIR COLOR: her hair is dark purple, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly rose pink, with yellow and dark purple as secondary colours, blackened steel trim and a touch of light blue.
 ```
 
 ### 780 · 할비롱 (Drampa)
@@ -48136,6 +51578,7 @@ Costume details: large rounded balloon-like pauldrons; long shin plates over sli
 | 인상 | 20대 초반 · 당찬 · 눈 deep black-brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 없음 · 금속 로즈골드 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; thin lips.
@@ -48151,6 +51594,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly warm ivory white, with rose gold trim and a touch of yellow.
 ```
 
 ### 781 · 타타륜 (Dhelmise)
@@ -48204,6 +51651,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; a thin
 | 인상 | 20대 초반 · 아련함 · 눈 taupe grey-brown · a soft liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 yellow · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; drooping eyes, downturned outer corners, wide-set; fine soft arches; straight slender bridge nose; softly downturned lips.
@@ -48219,6 +51667,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; compact thrusters on her back.
+```
+
+```text
+Colours: mostly bright lime green, with yellow as a secondary colour, gunmetal trim and a touch of warm cream.
 ```
 
 ### 782 · 짜랑꼬 (Jangmo-o)
@@ -48272,6 +51724,7 @@ Costume details: two hanging tasset plates at the front of the hips; crest- or e
 | 인상 | 열아홉(성인) · 당당 · 눈 deep black-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 yellow · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; high prominent cheekbones; narrow eyes, small size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; thin lips.
@@ -48287,6 +51740,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly silver grey, with yellow as a secondary colour, blackened steel trim and a touch of soft black.
 ```
 
 ### 783 · 짜랑고우 (Hakamo-o)
@@ -48340,6 +51797,7 @@ Costume details: segmented arm armor from shoulder to wrist; armored thigh-high 
 | 인상 | 동안 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 white, yellow · 금속 구리 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, wide-set; thick low brows; prominent defined nose; bow-shaped upper lip.
@@ -48355,6 +51813,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly silver grey, with white and yellow as secondary colours, copper trim and a touch of indigo blue.
 ```
 
 ### 784 · 짜랑고우거 (Kommo-o)
@@ -48408,6 +51870,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; crest- or ear-s
 | 인상 | 20대 중반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 yellow, red · 금속 흑강 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; prominent defined nose; straight even lips.
@@ -48423,6 +51886,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly slate grey, with yellow and red as secondary colours, blackened steel trim and a touch of deep crimson.
 ```
 
 ### 785 · 카푸꼬꼬꼭 (Tapu Koko)
@@ -48476,6 +51943,7 @@ Costume details: a small round buckler plate on one forearm; a pair of small tan
 | 인상 | 20대 초반 · 당찬 · 눈 rose pink · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 white · 금속 건메탈 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; bow-shaped upper lip.
@@ -48491,6 +51959,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly honey yellow, with white as a secondary colour, gunmetal trim and a touch of orange.
 ```
 
 ### 786 · 카푸나비나 (Tapu Lele)
@@ -48544,6 +52016,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; a
 | 인상 | 20대 초반 · 신비 · 눈 pale ice-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 deep |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 black · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; almond eyes, large size, downturned outer corners, wide-set; thin straight brows; straight slender bridge nose; bow-shaped upper lip.
@@ -48559,6 +52032,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a slim headband.
+```
+
+```text
+Colours: mostly bubblegum pink, with black as a secondary colour, pale gold trim and a touch of white.
 ```
 
 ### 787 · 카푸브루루 (Tapu Bulu)
@@ -48614,6 +52091,7 @@ Costume details: sharp shoulder plates swept up and back; long rigid panels fall
 | 인상 | 20대 초반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 black, yellow, orange, white · 금속 흑강 · 덧색 gold |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, close-set; angled brows; short snub nose; straight even lips.
@@ -48629,6 +52107,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly bright scarlet red, with black, yellow, orange and white as secondary colours, blackened steel trim and a touch of gold.
 ```
 
 ### 788 · 카푸느지느 (Tapu Fini)
@@ -48682,6 +52164,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 초반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 등 유닛 등에서 솟은 핀 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 black, white · 금속 옅은 금 · 덧색 light blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; straight slender bridge nose; thin lips.
@@ -48697,6 +52180,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim fin plates rising from her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly pale lilac purple, with black and white as secondary colours, pale gold trim and a touch of light blue.
 ```
 
 ### 789 · 코스모그 (Cosmog)
@@ -48752,6 +52239,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; slim temple
 | 인상 | 열아홉(성인) · 신비 · 눈 rose pink · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 없음 · 금속 건메탈 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, downturned outer corners, average spacing; thin straight brows; straight slender bridge nose; softly downturned lips.
@@ -48767,6 +52255,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly powder blue, with gunmetal trim and a touch of magenta pink.
 ```
 
 ### 790 · 코스모움 (Cosmoem)
@@ -48822,6 +52314,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; s
 | 인상 | 동안 · 당찬 · 눈 rose pink · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 black · 금속 건메탈 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; soft full cheeks; almond eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -48837,6 +52330,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly sky blue, with black as a secondary colour, gunmetal trim and a touch of magenta pink.
 ```
 
 ### 791 · 솔가레오 (Solgaleo)
@@ -48892,6 +52389,7 @@ Costume details: small upswept winglet plates on the shoulders; fin-shaped plate
 | 인상 | 20대 중반 · 위엄 · 눈 rose pink · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 blue-gray, dark orange, black · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, small size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; straight even lips.
@@ -48907,6 +52405,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly snow white, with blue-gray, dark orange and black as secondary colours, pale gold trim and a touch of yellow.
 ```
 
 ### 792 · 루나아라 (Lunala)
@@ -48962,6 +52464,7 @@ Costume details: slim forearm bracers; long shin plates over slim boots.
 | 인상 | 20대 중반 · 위엄 · 눈 soft magenta · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 pale yellow, yellow · 금속 놋쇠 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; short nose with upturned tip; straight even lips.
@@ -48977,6 +52480,10 @@ HAIR COLOR: her hair is pale yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; slim temple sensors.
+```
+
+```text
+Colours: mostly amethyst purple, with pale yellow and yellow as secondary colours, brass trim and a touch of magenta pink.
 ```
 
 ### 793 · 텅비드 (Nihilego)
@@ -49032,6 +52539,7 @@ Costume details: a pair of small folded wing plates on her back; mechanical gogg
 | 인상 | 20대 초반 · 섹시 · 눈 violet · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 없음 · 금속 구리 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, wide width; soft rounded jaw; soft full cheeks; fox eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; broad low bridge nose; medium lips.
@@ -49047,6 +52555,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly snow white, with copper trim and a touch of violet.
 ```
 
 ### 794 · 매시붕 (Buzzwole)
@@ -49102,6 +52614,7 @@ Costume details: stacked ring cuffs around the forearms; a fan of short plates s
 | 인상 | 20대 초반 · 열정 · 눈 tangerine orange · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 silver, black · 금속 윤낸 금 · 덧색 pale orange |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; small mouth.
@@ -49117,6 +52630,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly crimson red, with silver and black as secondary colours, polished gold trim and a touch of pale orange.
 ```
 
 ### 795 · 페로코체 (Pheromosa)
@@ -49170,6 +52687,7 @@ Costume details: a chest plate with twin cooling vents; thick mechanical gauntle
 | 인상 | 20대 초반 · 당찬 · 눈 crimson red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 tan |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 yellow, gold · 금속 옅은 금 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; cat-like mouth.
@@ -49185,6 +52703,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly pearl white, with yellow and gold as secondary colours, pale gold trim and a touch of deep crimson.
 ```
 
 ### 796 · 전수목 (Xurkitree)
@@ -49238,6 +52760,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; a pair
 | 인상 | 20대 초반 · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 white, copper · 금속 청동 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; almond eyes, small size, upturned outer corners, close-set; long thick lashes; straight medium brows; balanced nose; cat-like mouth.
@@ -49253,6 +52776,10 @@ HAIR COLOR: her hair is copper, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly soft matte black, with white and copper as secondary colours, bronze trim and a touch of bright yellow.
 ```
 
 ### 797 · 철화구야 (Celesteela)
@@ -49308,6 +52835,7 @@ Costume details: sharp shoulder plates swept up and back; a high mechanical coll
 | 인상 | 20대 초반 · 영리함 · 눈 pale ice-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 olive |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 white, black, light gray · 금속 청동 · 덧색 gray |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, wide width; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -49323,6 +52851,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly moss green, with white, black and light gray as secondary colours, bronze trim and a touch of gray.
 ```
 
 ### 798 · 종이신도 (Kartana)
@@ -49378,6 +52910,7 @@ Costume details: a high mechanical collar over a fitted chest plate; several joi
 | 인상 | 20대 초반 · 당당 · 눈 emerald green · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 red · 금속 은 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; almond eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; straight even lips.
@@ -49393,6 +52926,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly cool silver-white, with red as a secondary colour, polished silver trim and a touch of yellow.
 ```
 
 ### 799 · 악식킹 (Guzzlord)
@@ -49446,6 +52983,7 @@ Costume details: small upswept winglet plates on the shoulders; a fan of short p
 | 인상 | 20대 초반 · 팜파탈 · 눈 soft medium-brown · a long winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 black · 주색 흑요석 · 나머지 yellow · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, level outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; thin lips.
@@ -49461,6 +52999,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly obsidian black, with yellow as a secondary colour, pale gold trim and a touch of silver grey.
 ```
 
 ### 800 · 네크로즈마 (Necrozma)
@@ -49516,6 +53058,7 @@ Costume details: stacked ring cuffs around the forearms; a pair of tall, slim an
 | 인상 | 20대 초반 · 위엄 · 눈 soft magenta · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 없음 · 금속 윤낸 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; prominent defined nose; straight even lips.
@@ -49531,6 +53074,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly charcoal black, with polished gold trim and a touch of warm cream.
 ```
 
 ### 801 · 마기아나 (Magearna)
@@ -49586,6 +53133,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a small rin
 | 인상 | 20대 초반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 blue, gold · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; almond eyes, large size, downturned outer corners, close-set; long thick lashes; fine soft arches; balanced nose; bow-shaped upper lip.
@@ -49601,6 +53149,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly pale dove grey, with blue and gold as secondary colours, copper trim and a touch of black.
 ```
 
 ### 802 · 마샤도 (Marshadow)
@@ -49654,6 +53206,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; armored thigh-h
 | 인상 | 20대 초반 · 수줍음 · 눈 garnet red · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 yellow · 금속 놋쇠 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, wide-set; angled brows; straight slender bridge nose; small mouth.
@@ -49669,6 +53222,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly steel grey, with yellow as a secondary colour, brass trim and a touch of deep crimson.
 ```
 
 ### 803 · 베베놈 (Poipole)
@@ -49724,6 +53281,7 @@ Costume details: long shin plates over slim boots; mechanical goggles pushed up 
 | 인상 | 동안 · 신비 · 눈 steel blue · a dark smoky liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 gray · 금속 흑강 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; open rounded eyes, small size, level outer corners, wide-set; straight medium brows; prominent defined nose; thin lips.
@@ -49739,6 +53297,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly amethyst purple, with gray as a secondary colour, blackened steel trim and a touch of pearl white.
 ```
 
 ### 804 · 아고용 (Naganadel)
@@ -49794,6 +53356,7 @@ Costume details: slim forearm bracers; armored boots with large pointed knee gua
 | 인상 | 20대 후반 · 퇴폐 · 눈 steel blue · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 gray · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, small size, level outer corners, average spacing; long arched brows; straight slender bridge nose; full lips.
@@ -49809,6 +53372,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly lavender purple, with gray as a secondary colour, polished silver trim and a touch of warm cream.
 ```
 
 ### 805 · 차곡차곡 (Stakataka)
@@ -49862,6 +53429,7 @@ Costume details: a small round buckler plate on one forearm; a small ring-shaped
 | 인상 | 20대 초반 · 신비 · 눈 dark brown · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 black · 금속 로즈골드 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; almond eyes, large size, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; straight even lips.
@@ -49877,6 +53445,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly pewter grey, with black as a secondary colour, rose gold trim and a touch of khaki brown.
 ```
 
 ### 806 · 두파팡 (Blacephalon)
@@ -49932,6 +53504,7 @@ Costume details: forearm bracers with short fin blades; armored boots with small
 | 인상 | 20대 초반 · 신비 · 눈 amethyst purple · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 pink · 금속 흑강 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; almond eyes, upturned outer corners, close-set; angled brows; straight slender bridge nose; softly downturned lips.
@@ -49947,6 +53520,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pearl white, with pink as a secondary colour, blackened steel trim and a touch of blue.
 ```
 
 ### 807 · 제라오라 (Zeraora)
@@ -50002,6 +53579,7 @@ Costume details: a chest plate with twin cooling vents; two hanging tasset plate
 | 인상 | 20대 초반 · 위엄 · 눈 dark violet-grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 olive |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 blue · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, large size, downturned outer corners, close-set; long thick lashes; straight medium brows; short nose with upturned tip; medium lips.
@@ -50017,6 +53595,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly lemon yellow, with blue as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 808 · 멜탄 (Meltan)
@@ -50072,6 +53654,7 @@ Costume details: compact rounded shoulder plates; a chest of overlapping layered
 | 인상 | 동안 · 냉미녀 · 눈 garnet red · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 red, black · 금속 흑강 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; high prominent cheekbones; almond eyes, large size, upturned outer corners, wide-set; thin straight brows; balanced nose; softly downturned lips.
@@ -50087,6 +53670,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly ash grey, with red and black as secondary colours, blackened steel trim and a touch of pearl white.
 ```
 
 ### 809 · 멜메탈 (Melmetal)
@@ -50142,6 +53729,7 @@ Costume details: a high mechanical collar over a fitted chest plate; armored boo
 | 인상 | 20대 후반 · 도도 · 눈 garnet red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 red · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; fox eyes, small size, upturned outer corners, close-set; long thick lashes; long arched brows; straight slender bridge nose; straight even lips.
@@ -50157,6 +53745,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly ash grey, with red as a secondary colour, pale gold trim and a touch of pearl white.
 ```
 
 ## 8세대 · 96종
@@ -50207,6 +53799,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), no bangs.
 | 인상 | 동안 · 수줍음 · 눈 dark brown · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 orange · 금속 은 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; wide heavy chin; doe eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; broad low bridge nose; fuller lower lip.
@@ -50222,6 +53815,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly deep forest green, with orange as a secondary colour, polished silver trim and a touch of brown.
 ```
 
 ### 811 · 채키몽 (Thwackey)
@@ -50268,6 +53865,7 @@ HAIR: medium pompadour (a tall, sculpted pompadour swept up and back), no bangs.
 | 인상 | 20대 초반 · 나른함 · 눈 chestnut brown · a soft smudged liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 brown · 금속 옅은 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; high prominent cheekbones; sleepy half-lidded eyes, small size, downturned outer corners, average spacing; long thick lashes; fine soft arches; balanced nose; straight even lips.
@@ -50283,6 +53881,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly deep forest green, with brown as a secondary colour, pale gold trim and a touch of soft black.
 ```
 
 ### 812 · 고릴타 (Rillaboom)
@@ -50329,6 +53931,7 @@ HAIR: long leaf-layered hair (layered hair whose tips fan out like leaves — re
 | 인상 | 20대 후반 · 섹시 · 눈 tangerine orange · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 orange · 금속 크롬 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, close-set; short rounded brows; short nose with upturned tip; softly downturned lips.
@@ -50344,6 +53947,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly mint green, with orange as a secondary colour, bright chrome trim and a touch of pearl white.
 ```
 
 ### 813 · 염버니 (Scorbunny)
@@ -50390,6 +53997,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 인상 | 동안 · 도발 · 눈 soft medium-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 orange · 금속 구리 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; soft full cheeks; phoenix eyes, upturned outer corners, close-set; long thick lashes; angled brows; slim nose with a pointed tip; medium lips.
@@ -50405,6 +54013,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly snow white, with orange as a secondary colour, copper trim and a touch of yellow.
 ```
 
 ### 814 · 래비풋 (Raboot)
@@ -50453,6 +54065,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 인상 | 20대 초반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 yellow · 금속 청동 · 덧색 flame red-orange |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, close-set; long arched brows; rounded soft tip nose; full lips.
@@ -50468,6 +54081,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; slim forearm bracers.
+```
+
+```text
+Colours: mostly slate grey, with yellow as a secondary colour, bronze trim and a touch of flame red-orange.
 ```
 
 ### 815 · 에이스번 (Cinderace)
@@ -50514,6 +54131,7 @@ HAIR: giant twin tails (two huge, voluminous tails tied high and reaching past t
 | 인상 | 20대 후반 · 열정 · 눈 taupe grey-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 deep navy, red-orange, navy · 금속 크롬 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; broad low bridge nose; bow-shaped upper lip.
@@ -50529,6 +54147,10 @@ HAIR COLOR: her hair is flame red-orange, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly soft cream white, with deep navy, red-orange and navy as secondary colours, bright chrome trim and a touch of yellow.
 ```
 
 ### 816 · 울머기 (Sobble)
@@ -50577,6 +54199,7 @@ HAIR: short finger waves, long side bangs.
 | 인상 | 동안 · 영리함 · 눈 soft medium-brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 yellow · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; high prominent cheekbones; fox eyes, upturned outer corners, average spacing; long thick lashes; long arched brows; balanced nose; fuller lower lip.
@@ -50592,6 +54215,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a slim headband.
+```
+
+```text
+Colours: mostly navy blue, with yellow as a secondary colour, platinum trim and a touch of pearl white.
 ```
 
 ### 817 · 누겔레온 (Drizzile)
@@ -50638,6 +54265,7 @@ HAIR: medium finger waves, long side bangs.
 | 인상 | 20대 초반 · 영리함 · 눈 pale ice-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 white · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; soft rounded jaw; high prominent cheekbones; fox eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; short rounded brows; prominent defined nose; cat-like mouth.
@@ -50653,6 +54281,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly sky blue, with white as a secondary colour, copper trim and a touch of soft black.
 ```
 
 ### 818 · 인텔리레온 (Inteleon)
@@ -50701,6 +54333,7 @@ HAIR: long wave-crest hair (long hair curling at the ends like breaking waves �
 | 인상 | 20대 후반 · 몽환 · 눈 taupe grey-brown · a soft shimmer liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 white, black · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; phoenix eyes, upturned outer corners, wide-set; straight medium brows; straight slender bridge nose; wide mouth.
@@ -50716,6 +54349,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly cerulean blue, with white and black as secondary colours, pale gold trim and a touch of yellow.
 ```
 
 ### 819 · 탐리스 (Skwovet)
@@ -50762,6 +54399,7 @@ HAIR: short cloud hair (a huge, fluffy cloud of soft, airy hair), long side bang
 | 인상 | 동안 · 당찬 · 눈 tangerine orange · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 orange · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; faint pale brows; rounded soft tip nose; cat-like mouth.
@@ -50777,6 +54415,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly light tan brown, with orange as a secondary colour, brass trim and a touch of soft black.
 ```
 
 ### 820 · 요씽리스 (Greedent)
@@ -50823,6 +54465,7 @@ HAIR: medium cloud hair (a huge, fluffy cloud of soft, airy hair), long side ban
 | 인상 | 20대 중반 · 위엄 · 눈 pale ice-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 tan · 금속 건메탈 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, average spacing; fine soft arches; short nose with upturned tip; medium lips.
@@ -50838,6 +54481,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly mocha brown, with tan as a secondary colour, gunmetal trim and a touch of orange.
 ```
 
 ### 821 · 파라꼬 (Rookidee)
@@ -50884,6 +54531,7 @@ HAIR: short feathered, side-swept bangs.
 | 인상 | 열아홉(성인) · 당당 · 눈 pale ice-blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 팔 얇은 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 black, gray · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; almond eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; softly downturned lips.
@@ -50899,6 +54547,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim forearm bracers.
+```
+
+```text
+Colours: mostly deep cobalt blue, with black and gray as secondary colours, polished silver trim and a touch of white.
 ```
 
 ### 822 · 파크로우 (Corvisquire)
@@ -50945,6 +54597,7 @@ HAIR: medium winged sidelocks (side locks swept out like small wings), side-swep
 | 인상 | 동안 · 당당 · 눈 steel blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 gray, black · 금속 옅은 금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; high prominent cheekbones; cat eyes, large size, level outer corners, average spacing; thick low brows; prominent defined nose; small mouth.
@@ -50960,6 +54613,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly sky blue, with gray and black as secondary colours, pale gold trim and a touch of white.
 ```
 
 ### 823 · 아머까오 (Corviknight)
@@ -51006,6 +54663,7 @@ HAIR: long wind-wing hair (long hair streaming back like a pair of swept wings),
 | 인상 | 20대 중반 · 우아함 · 눈 steel blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 흉부 V자 능선 흉갑 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 없음 · 금속 로즈골드 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, level outer corners, average spacing; angled brows; prominent defined nose; cat-like mouth.
@@ -51021,6 +54679,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a chest plate with a raised V-shaped chevron ridge.
+```
+
+```text
+Colours: mostly deep plum purple, with rose gold trim and a touch of silver.
 ```
 
 ### 824 · 두루지벌레 (Blipbug)
@@ -51069,6 +54731,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), straight bangs.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 tan |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 없음 · 금속 윤낸 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; doe eyes, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; medium lips.
@@ -51084,6 +54747,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly powder blue, with polished gold trim and a touch of warm cream.
 ```
 
 ### 825 · 레돔벌레 (Dottler)
@@ -51130,6 +54797,7 @@ HAIR: short twin tail, straight bangs.
 | 인상 | 동안 · 여우 · 눈 aqua blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 orange · 금속 건메탈 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; open rounded eyes, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; straight slender bridge nose; straight even lips.
@@ -51145,6 +54813,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly pale butter yellow, with orange as a secondary colour, gunmetal trim and a touch of blue.
 ```
 
 ### 826 · 이올브 (Orbeetle)
@@ -51193,6 +54865,7 @@ HAIR: segmented tail (a single very long tail bound at intervals by several hair
 | 인상 | 20대 중반 · 수줍음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 tan |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 black, yellow, white · 금속 흑강 · 덧색 dark blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; wide heavy chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; straight slender bridge nose; medium lips.
@@ -51208,6 +54881,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly deep ruby red, with black, yellow and white as secondary colours, blackened steel trim and a touch of dark blue.
 ```
 
 ### 827 · 훔처우 (Nickit)
@@ -51254,6 +54931,7 @@ HAIR: medium ponytail, asymmetric bangs.
 | 인상 | 열아홉(성인) · 도발 · 눈 silver · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 deep |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 white, black · 금속 놋쇠 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; almond eyes, large size, upturned outer corners, wide-set; long thick lashes; feathered full brows; straight slender bridge nose; cat-like mouth.
@@ -51269,6 +54947,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly warm caramel brown, with white and black as secondary colours, brass trim and a touch of silver grey.
 ```
 
 ### 828 · 폭슬라이 (Thievul)
@@ -51315,6 +54997,7 @@ HAIR: long ponytail, asymmetric bangs.
 | 인상 | 20대 중반 · 퇴폐 · 눈 charcoal grey · a smudged dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 deep |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 white · 금속 청동 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; almond eyes, small size, upturned outer corners, wide-set; heavy upper lids; angled brows; balanced nose; medium lips.
@@ -51330,6 +55013,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly light tan brown, with white as a secondary colour, bronze trim and a touch of black.
 ```
 
 ### 829 · 꼬모카 (Gossifleur)
@@ -51376,6 +55063,7 @@ HAIR: long braid, curtain bangs.
 | 인상 | 열아홉(성인) · 나른함 · 눈 silver · a soft smudged liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 cream · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; soft full cheeks; almond eyes, small size, downturned outer corners, wide-set; heavy upper lids; faint pale brows; small delicate nose; medium lips.
@@ -51391,6 +55079,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly moss green, with cream as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 830 · 백솜모카 (Eldegoss)
@@ -51444,6 +55136,7 @@ Costume details: long rigid panels falling from the hips to the calves; armored 
 | 인상 | 20대 중반 · 아련함 · 눈 chestnut brown · a soft liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 없음 · 금속 크롬 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; phoenix eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; feathered full brows; balanced nose; softly downturned lips.
@@ -51459,6 +55152,10 @@ HAIR COLOR: her hair is amber, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly bright lime green, with bright chrome trim and a touch of brown.
 ```
 
 ### 831 · 우르 (Wooloo)
@@ -51514,6 +55211,7 @@ Costume details: large rounded balloon-like pauldrons; short articulated side sk
 | 인상 | 열아홉(성인) · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 없음 · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face; soft rounded jaw; fox eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -51529,6 +55227,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pearl white, with polished gold trim and a touch of silver grey.
 ```
 
 ### 832 · 배우르 (Dubwool)
@@ -51584,6 +55286,7 @@ Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
 | 인상 | 20대 중반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 black, gray · 금속 옅은 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; almond eyes, large size, upturned outer corners, average spacing; angled brows; balanced nose; thin lips.
@@ -51599,6 +55302,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly snow white, with black and gray as secondary colours, pale gold trim and a touch of soft black.
 ```
 
 ### 833 · 깨물부기 (Chewtle)
@@ -51650,6 +55357,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 열아홉(성인) · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 orange · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; straight even lips.
@@ -51665,6 +55373,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly mint green, with orange as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 834 · 갈가부기 (Drednaw)
@@ -51718,6 +55430,7 @@ Costume details: a small round buckler plate on one forearm; a pair of tall, sli
 | 인상 | 20대 중반 · 당당 · 눈 sapphire blue · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 yellow, brown · 금속 백금 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; thick low brows; straight slender bridge nose; straight even lips.
@@ -51733,6 +55446,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly jade green, with yellow and brown as secondary colours, platinum trim and a touch of ocean blue.
 ```
 
 ### 835 · 멍파치 (Yamper)
@@ -51786,6 +55503,7 @@ Costume details: a chest of overlapping layered plates; a fan of short plates sp
 | 인상 | 열아홉(성인) · 여우 · 눈 taupe grey-brown · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 brown · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; high prominent cheekbones; doe eyes, large size, upturned outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; cat-like mouth.
@@ -51801,6 +55519,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly deep mustard yellow, with brown as a secondary colour, gunmetal trim and a touch of soft black.
 ```
 
 ### 836 · 펄스멍 (Boltund)
@@ -51854,6 +55576,7 @@ Costume details: segmented arm armor from shoulder to wrist; crest- or ear-shape
 | 인상 | 20대 중반 · 당찬 · 눈 silver · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 white · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, small size, level outer corners, wide-set; heavy upper lids; thick low brows; prominent defined nose; M-shaped upper lip.
@@ -51869,6 +55592,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly deep mustard yellow, with white as a secondary colour, blackened steel trim and a touch of soft black.
 ```
 
 ### 837 · 탄동 (Rolycoly)
@@ -51922,6 +55649,7 @@ Costume details: two hanging tasset plates at the front of the hips; pointed hig
 | 인상 | 열아홉(성인) · 당당 · 눈 soft medium-brown · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 없음 · 금속 놋쇠 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; almond eyes, large size, upturned outer corners, average spacing; short straight brows; balanced nose; bow-shaped upper lip.
@@ -51937,6 +55665,10 @@ HAIR COLOR: her hair is orange-red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; slim temple sensors.
+```
+
+```text
+Colours: mostly ink black, with brass trim and a touch of khaki brown.
 ```
 
 ### 838 · 탄차곤 (Carkol)
@@ -51990,6 +55722,7 @@ Costume details: sharp shoulder plates swept up and back; a thin visor ring floa
 | 인상 | 동안 · 당찬 · 눈 crimson red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 orange · 금속 크롬 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; straight even lips.
@@ -52005,6 +55738,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly glossy onyx black, with orange as a secondary colour, bright chrome trim and a touch of khaki brown.
 ```
 
 ### 839 · 석탄산 (Coalossal)
@@ -52058,6 +55795,7 @@ Costume details: compact thrusters on her back; a slim headband.
 | 인상 | 20대 중반 · 도도 · 눈 crimson red · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 없음 · 금속 놋쇠 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, close-set; heavy upper lids; straight medium brows; broad low bridge nose; straight even lips.
@@ -52073,6 +55811,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly glossy onyx black, with brass trim and a touch of khaki brown.
 ```
 
 ### 840 · 과사삭벌레 (Applin)
@@ -52126,6 +55868,7 @@ Costume details: long rigid panels falling from the hips to the calves; slim tem
 | 인상 | 열아홉(성인) · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 없음 · 금속 놋쇠 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; phoenix eyes, small size, upturned outer corners, close-set; fine soft arches; short nose with upturned tip; full lips.
@@ -52141,6 +55884,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly moss green, with brass trim and a touch of pearl white.
 ```
 
 ### 841 · 애프룡 (Flapple)
@@ -52194,6 +55941,7 @@ Costume details: several jointed skirt plates flaring from the waist; a pair of 
 | 인상 | 20대 중반 · 도도 · 눈 soft medium-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 없음 · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; high prominent cheekbones; peach-blossom eyes, small size, level outer corners, average spacing; short rounded brows; straight slender bridge nose; softly downturned lips.
@@ -52209,6 +55957,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly deep forest green, with pale gold trim and a touch of warm cream.
 ```
 
 ### 842 · 단지래플 (Appletun)
@@ -52260,6 +56012,7 @@ Costume details: several jointed skirt plates flaring from the waist; armored bo
 | 인상 | 20대 중반 · 위엄 · 눈 copper · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 yellow, red · 금속 윤낸 금 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; double-lidded eyes, large size, downturned outer corners, average spacing; long thick lashes; fine soft arches; balanced nose; medium lips.
@@ -52275,6 +56028,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly mint green, with yellow and red as secondary colours, polished gold trim and a touch of orange.
 ```
 
 ### 843 · 모래뱀 (Silicobra)
@@ -52328,6 +56085,7 @@ Costume details: short articulated side skirt plates; a pair of small folded win
 | 인상 | 열아홉(성인) · 수줍음 · 눈 pale ice-blue · no eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 olive |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 white, brown · 금속 구리 · 덧색 dark yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; doe eyes, large size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; broad low bridge nose; medium lips.
@@ -52343,6 +56101,10 @@ HAIR COLOR: her hair is brown, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly emerald green, with white and brown as secondary colours, copper trim and a touch of dark yellow.
 ```
 
 ### 844 · 사다이사 (Sandaconda)
@@ -52396,6 +56158,7 @@ Costume details: a chest plate with twin cooling vents; pointed high-heel armore
 | 인상 | 20대 중반 · 도도 · 눈 soft medium-brown · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 black, brown · 금속 윤낸 금 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, upturned outer corners, wide-set; heavy upper lids; thin straight brows; balanced nose; medium lips.
@@ -52411,6 +56174,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly jade green, with black and brown as secondary colours, polished gold trim and a touch of tan.
 ```
 
 ### 845 · 윽우지 (Cramorant)
@@ -52464,6 +56231,7 @@ Costume details: slim fin plates rising from her back; a slim headband.
 | 인상 | 20대 초반 · 당당 · 눈 silver · a clean, defined eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 light gray · 금속 크롬 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; open rounded eyes, upturned outer corners, average spacing; short straight brows; straight slender bridge nose; small mouth.
@@ -52479,6 +56247,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim temple sensors.
+```
+
+```text
+Colours: mostly azure blue, with light gray as a secondary colour, bright chrome trim and a touch of yellow.
 ```
 
 ### 846 · 찌로꼬치 (Arrokuda)
@@ -52532,6 +56304,7 @@ Costume details: forearm bracers with short fin blades; slim fin plates rising f
 | 인상 | 열아홉(성인) · 아련함 · 눈 silver · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 white, red · 금속 건메탈 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; open rounded eyes, upturned outer corners, average spacing; straight medium brows; short nose with upturned tip; fuller lower lip.
@@ -52547,6 +56320,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a slim headband.
+```
+
+```text
+Colours: mostly deep chocolate brown, with white and red as secondary colours, gunmetal trim and a touch of tan.
 ```
 
 ### 847 · 꼬치조 (Barraskewda)
@@ -52600,6 +56377,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 중반 · 우아함 · 눈 pale ice-blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 golden beige |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 white · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; almond eyes, small size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; wide mouth.
@@ -52615,6 +56393,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly light tan brown, with white as a secondary colour, copper trim and a touch of soft black.
 ```
 
 ### 848 · 일레즌 (Toxel)
@@ -52670,6 +56452,7 @@ Costume details: stacked ring cuffs around the forearms; crest- or ear-shaped he
 | 인상 | 열아홉(성인) · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 관자 센서 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 없음 · 금속 건메탈 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; narrow eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; thin lips.
@@ -52685,6 +56468,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; slim temple sensors.
+```
+
+```text
+Colours: mostly lavender purple, with gunmetal trim and a touch of bright yellow.
 ```
 
 ### 849 · 스트린더 (Toxtricity)
@@ -52740,6 +56527,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; armored boo
 | 인상 | 20대 중반 · 팜파탈 · 눈 amber gold · a long winged eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 yellow · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; narrow eyes, small size, level outer corners, close-set; heavy upper lids; thick low brows; straight slender bridge nose; straight even lips.
@@ -52755,6 +56543,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly violet purple, with yellow as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 850 · 태우지네 (Sizzlipede)
@@ -52810,6 +56602,7 @@ Costume details: a chest of overlapping layered plates; compact thrusters on her
 | 인상 | 동안 · 도발 · 눈 taupe grey-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 yellow · 금속 건메탈 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; phoenix eyes, upturned outer corners, average spacing; heavy upper lids; long arched brows; straight slender bridge nose; medium lips.
@@ -52825,6 +56618,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly crimson red, with yellow as a secondary colour, gunmetal trim and a touch of pearl white.
 ```
 
 ### 851 · 다태우지네 (Centiskorch)
@@ -52880,6 +56677,7 @@ Costume details: long shin plates over slim boots; compact thrusters on her back
 | 인상 | 20대 후반 · 열정 · 눈 tangerine orange · a short flick of eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 orange-yellow · 금속 옅은 금 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, wide width; soft rounded jaw; soft full cheeks; almond eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; rounded soft tip nose; small mouth.
@@ -52895,6 +56693,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small tanks or cores on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly soft coral red, with orange-yellow as a secondary colour, pale gold trim and a touch of lime green.
 ```
 
 ### 852 · 때때무노 (Clobbopus)
@@ -52950,6 +56752,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; fin-shaped plat
 | 인상 | 동안 · 영리함 · 눈 tangerine orange · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 orange · 금속 윤낸 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; fox eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; long nose with low tip; small mouth.
@@ -52965,6 +56768,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cinnamon brown, with orange as a secondary colour, polished gold trim and a touch of warm cream.
 ```
 
 ### 853 · 케오퍼스 (Grapploct)
@@ -53020,6 +56827,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; thick mecha
 | 인상 | 20대 후반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 tan |
 | 의상 디테일 | 등 유닛 작은 추진기 · 머리 관자 센서 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 yellow · 금속 건메탈 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; drooping eyes, small size, downturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short straight brows; broad low bridge nose; small mouth.
@@ -53035,6 +56843,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: compact thrusters on her back; slim temple sensors.
+```
+
+```text
+Colours: mostly navy blue, with yellow as a secondary colour, gunmetal trim and a touch of deep crimson.
 ```
 
 ### 854 · 데인차 (Sinistea)
@@ -53090,6 +56902,7 @@ Costume details: two hanging tasset plates at the front of the hips; slim temple
 | 인상 | 동안 · 신비 · 눈 dark brown · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 purple · 주색 라벤더 · 나머지 green · 금속 흑강 · 덧색 gold |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; high prominent cheekbones; hooded eyes, large size, level outer corners, average spacing; straight medium brows; short snub nose; softly downturned lips.
@@ -53105,6 +56918,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly lavender purple, with green as a secondary colour, blackened steel trim and a touch of gold.
 ```
 
 ### 855 · 포트데스 (Polteageist)
@@ -53160,6 +56977,7 @@ Costume details: pointed high-heel armored boots with round ankle joints; mechan
 | 인상 | 20대 후반 · 퇴폐 · 눈 soft medium-brown · a smudged dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 purple · 주색 짙은 자두 · 나머지 light blue · 금속 놋쇠 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; double-lidded eyes, large size, level outer corners, close-set; straight medium brows; small delicate nose; wide mouth.
@@ -53175,6 +56993,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep plum purple, with light blue as a secondary colour, brass trim and a touch of yellow.
 ```
 
 ### 856 · 몸지브림 (Hatenna)
@@ -53230,6 +57052,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; a
 | 인상 | 동안 · 신비 · 눈 pale ice-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 white · 금속 흑강 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; open rounded eyes, large size, level outer corners, average spacing; thin straight brows; rounded soft tip nose; full lips.
@@ -53245,6 +57068,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pale blush pink, with white as a secondary colour, blackened steel trim and a touch of silver grey.
 ```
 
 ### 857 · 손지브림 (Hattrem)
@@ -53300,6 +57127,7 @@ Costume details: sharp shoulder plates swept up and back; a chest plate with a s
 | 인상 | 20대 초반 · 신비 · 눈 pale ice-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 없음 · 금속 백금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thin straight brows; balanced nose; bow-shaped upper lip.
@@ -53315,6 +57143,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly deep magenta pink, with platinum trim and a touch of soft black.
 ```
 
 ### 858 · 브리무음 (Hatterene)
@@ -53370,6 +57202,7 @@ Costume details: compact rounded shoulder plates; a chest plate with a softly gl
 | 인상 | 20대 후반 · 우아함 · 눈 silver · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 관자 센서 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 white · 금속 백금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; cat eyes, large size, level outer corners, wide-set; long thick lashes; thin straight brows; straight slender bridge nose; full lips.
@@ -53385,6 +57218,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; slim temple sensors.
+```
+
+```text
+Colours: mostly bubblegum pink, with white as a secondary colour, platinum trim and a touch of soft black.
 ```
 
 ### 859 · 메롱꿍 (Impidimp)
@@ -53438,6 +57275,7 @@ Costume details: small upswept winglet plates on the shoulders; slim forearm bra
 | 인상 | 동안 · 신비 · 눈 charcoal grey · a dark smoky liner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 purple · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, upturned outer corners, close-set; long arched brows; short nose with upturned tip; softly downturned lips.
@@ -53453,6 +57291,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly salmon pink, with purple as a secondary colour, polished gold trim and a touch of black.
 ```
 
 ### 860 · 쏘겨모 (Morgrem)
@@ -53506,6 +57348,7 @@ Costume details: a pair of tall, slim antennae rising from her back; a thin viso
 | 인상 | 20대 초반 · 퇴폐 · 눈 pale ice-blue · a smudged dark liner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 pink · 주색 연분홍 · 나머지 black · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; angled brows; short nose with upturned tip; medium lips.
@@ -53521,6 +57364,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pale blush pink, with black as a secondary colour, polished silver trim and a touch of white.
 ```
 
 ### 861 · 오롱털 (Grimmsnarl)
@@ -53576,6 +57423,7 @@ Costume details: segmented arm armor from shoulder to wrist; a small ring-shaped
 | 인상 | 20대 후반 · 여우 · 눈 rose pink · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 pale |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 purple · 주색 난초 · 나머지 red · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length; wide heavy chin; peach-blossom eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; medium lips.
@@ -53591,6 +57439,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly orchid purple, with red as a secondary colour, polished gold trim and a touch of black.
 ```
 
 ### 862 · 가로막구리 (Obstagoon)
@@ -53644,6 +57496,7 @@ Costume details: round-toed armored boots; a slim headband.
 | 인상 | 20대 후반 · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 black-white · 금속 옅은 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; feathered full brows; straight slender bridge nose; medium lips.
@@ -53659,6 +57512,10 @@ HAIR COLOR: her hair is black-white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pewter grey, with black-white as a secondary colour, pale gold trim and a touch of warm cream.
 ```
 
 ### 863 · 나이킹 (Perrserker)
@@ -53710,6 +57567,7 @@ Costume details: long shin plates over slim boots; a pair of small tanks or core
 | 인상 | 20대 후반 · 도도 · 눈 steel blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 없음 · 금속 구리 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
@@ -53725,6 +57583,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly light tan brown, with copper trim and a touch of pearl white.
 ```
 
 ### 864 · 산호르곤 (Cursola)
@@ -53778,6 +57640,7 @@ Costume details: small upswept winglet plates on the shoulders; armored thigh-hi
 | 인상 | 20대 후반 · 퇴폐 · 눈 violet · a smudged dark liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 light |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 흑강 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; high prominent cheekbones; hooded eyes, small size, downturned outer corners, wide-set; short rounded brows; short nose with upturned tip; M-shaped upper lip.
@@ -53793,6 +57656,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly moonlight white, with blackened steel trim and a touch of soft black.
 ```
 
 ### 865 · 창파나이트 (Sirfetch’d)
@@ -53844,6 +57711,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; a fan of short 
 | 인상 | 20대 후반 · 열정 · 눈 deep black-brown · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 yellow · 금속 로즈골드 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, small size, upturned outer corners, average spacing; thick low brows; straight slender bridge nose; wide mouth.
@@ -53859,6 +57727,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly warm ivory white, with yellow as a secondary colour, rose gold trim and a touch of soft black.
 ```
 
 ### 866 · 마임꽁꽁 (Mr. Rime)
@@ -53912,6 +57784,7 @@ Costume details: a pair of small tanks or cores on her back; a thin visor ring f
 | 인상 | 20대 후반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 black, red, blue · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, level outer corners, close-set; thin straight brows; straight slender bridge nose; small mouth.
@@ -53927,6 +57800,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pale lilac purple, with black, red and blue as secondary colours, gunmetal trim and a touch of white.
 ```
 
 ### 867 · 데스판 (Runerigus)
@@ -53980,6 +57857,7 @@ Costume details: a pair of tall, slim antennae rising from her back; fin-shaped 
 | 인상 | 20대 후반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 black · 금속 구리 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length; soft rounded jaw; high prominent cheekbones; sleepy half-lidded eyes, downturned outer corners, wide-set; long thick lashes; faint pale brows; broad low bridge nose; small mouth.
@@ -53995,6 +57873,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly pewter grey, with black as a secondary colour, copper trim and a touch of sandy ochre.
 ```
 
 ### 868 · 마빌크 (Milcery)
@@ -54048,6 +57930,7 @@ Costume details: a chest of overlapping layered plates; a slim headband.
 | 인상 | 동안 · 우아함 · 눈 soft magenta · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 deep |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 없음 · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face; soft rounded jaw; drooping eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; prominent defined nose; straight even lips.
@@ -54063,6 +57946,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly warm ivory white, with gunmetal trim and a touch of soft black.
 ```
 
 ### 869 · 마휘핑 (Alcremie)
@@ -54118,6 +58005,7 @@ Costume details: two hanging tasset plates at the front of the hips; armored boo
 | 인상 | 20대 후반 · 섹시 · 눈 soft magenta · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 deep |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 없음 · 금속 크롬 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; drooping eyes, downturned outer corners, average spacing; short straight brows; balanced nose; bow-shaped upper lip.
@@ -54133,6 +58021,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cool silver-white, with bright chrome trim and a touch of silver grey.
 ```
 
 ### 870 · 대여르 (Falinks)
@@ -54188,6 +58080,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; a pair of small
 | 인상 | 20대 초반 · 열정 · 눈 crimson red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 black · 금속 청동 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; angled brows; rounded soft tip nose; straight even lips.
@@ -54203,6 +58096,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly pale butter yellow, with black as a secondary colour, bronze trim and a touch of red.
 ```
 
 ### 871 · 찌르성게 (Pincurchin)
@@ -54256,6 +58153,7 @@ Costume details: slim fin plates rising from her back; crest- or ear-shaped head
 | 인상 | 20대 초반 · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 golden beige |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 black, yellow · 금속 백금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, wide-set; thick low brows; straight slender bridge nose; small mouth.
@@ -54271,6 +58169,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pale lilac purple, with black and yellow as secondary colours, platinum trim and a touch of pearl white.
 ```
 
 ### 872 · 누니머기 (Snom)
@@ -54324,6 +58226,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; a thin viso
 | 인상 | 동안 · 냉미녀 · 눈 dark violet-grey · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 없음 · 금속 은 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, close-set; long thick lashes; angled brows; straight slender bridge nose; thin lips.
@@ -54339,6 +58242,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a slim headband.
+```
+
+```text
+Colours: mostly soft cream white, with polished silver trim and a touch of lime green.
 ```
 
 ### 873 · 모스노우 (Frosmoth)
@@ -54392,6 +58299,7 @@ Costume details: a chest plate with twin cooling vents; a small round buckler pl
 | 인상 | 20대 후반 · 우아함 · 눈 sapphire blue · a fine winged eyeliner |
 | 체형 · 피부 | 체형 busty_slender · 피부 olive |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 blue · 금속 윤낸 금 · 덧색 icy pale blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; short nose with upturned tip; thin lips.
@@ -54407,6 +58315,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly pearl white, with blue as a secondary colour, polished gold trim and a touch of icy pale blue.
 ```
 
 ### 874 · 돌헨진 (Stonjourner)
@@ -54460,6 +58372,7 @@ Costume details: armored boots with large pointed knee guards; a small ring-shap
 | 인상 | 20대 초반 · 도도 · 눈 pale ice-blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 청동 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; straight slender bridge nose; straight even lips.
@@ -54475,6 +58388,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly slate grey, with bronze trim and a touch of soft black.
 ```
 
 ### 875 · 빙큐보 (Eiscue)
@@ -54528,6 +58445,7 @@ Costume details: large rounded balloon-like pauldrons; slim temple sensors.
 | 인상 | 20대 초반 · 우수 · 눈 deep black-brown · a soft dark liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 medium |
 | 의상 디테일 | 등 유닛 작은 탱크·코어 한 쌍 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 white, black · 금속 윤낸 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; soft rounded jaw; sleepy half-lidded eyes, small size, level outer corners, close-set; straight medium brows; straight slender bridge nose; small mouth.
@@ -54543,6 +58461,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small tanks or cores on her back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly cerulean blue, with white and black as secondary colours, polished gold trim and a touch of yellow.
 ```
 
 ### 876 · 에써르 (Indeedee)
@@ -54598,6 +58520,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; a
 | 인상 | 20대 초반 · 신비 · 눈 soft magenta · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 pale |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 purple · 주색 제비꽃 · 나머지 navy, blue · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; open rounded eyes, small size, level outer corners, wide-set; long thick lashes; angled brows; straight slender bridge nose; medium lips.
@@ -54613,6 +58536,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; compact thrusters on her back.
+```
+
+```text
+Colours: mostly violet purple, with navy and blue as secondary colours, polished silver trim and a touch of white.
 ```
 
 ### 877 · 모르페코 (Morpeko)
@@ -54666,6 +58593,7 @@ Costume details: segmented arm armor from shoulder to wrist; armored thigh-high 
 | 인상 | 20대 초반 · 당찬 · 눈 rose pink · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 deep |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 pink · 금속 크롬 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): oval face, short length, narrow width; angular defined jaw; high prominent cheekbones; almond eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; small delicate nose; small mouth.
@@ -54681,6 +58609,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly golden yellow, with pink as a secondary colour, bright chrome trim and a touch of pearl white.
 ```
 
 ### 878 · 끼리동 (Cufant)
@@ -54732,6 +58664,7 @@ Costume details: compact rounded shoulder plates; armored boots with small fin p
 | 인상 | 동안 · 영리함 · 눈 silver grey · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 green · 금속 은 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; fox eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; straight even lips.
@@ -54747,6 +58680,10 @@ HAIR COLOR: her hair is green, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly sunflower yellow, with green as a secondary colour, polished silver trim and a touch of warm cream.
 ```
 
 ### 879 · 대왕끼리동 (Copperajah)
@@ -54798,6 +58735,7 @@ Costume details: a high mechanical collar over a fitted chest plate; slim forear
 | 인상 | 20대 후반 · 도도 · 눈 steel blue · a fine, sharp eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 white · 금속 청동 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, average spacing; feathered full brows; straight slender bridge nose; straight even lips.
@@ -54813,6 +58751,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; a slim headband.
+```
+
+```text
+Colours: mostly bright lime green, with white as a secondary colour, bronze trim and a touch of silver.
 ```
 
 ### 880 · 파치래곤 (Dracozolt)
@@ -54868,6 +58810,7 @@ Costume details: armored boots with small fin plates at the ankles; crest- or ea
 | 인상 | 20대 초반 · 열정 · 눈 rose pink · a short flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 yellow, red · 금속 구리 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; hooded eyes, small size, level outer corners, average spacing; long thick lashes; long arched brows; straight slender bridge nose; medium lips.
@@ -54883,6 +58826,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly jade green, with yellow and red as secondary colours, copper trim and a touch of pink.
 ```
 
 ### 881 · 파치르돈 (Arctozolt)
@@ -54936,6 +58883,7 @@ Costume details: segmented arm armor from shoulder to wrist; a slim headband.
 | 인상 | 20대 초반 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 yellow · 금속 크롬 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; high prominent cheekbones; sharp eyes, large size, level outer corners, wide-set; long thick lashes; angled brows; long nose with low tip; softly downturned lips.
@@ -54951,6 +58899,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly cerulean blue, with yellow as a secondary colour, bright chrome trim and a touch of white.
 ```
 
 ### 882 · 어래곤 (Dracovish)
@@ -55004,6 +58956,7 @@ Costume details: slim fin plates rising from her back; slim temple sensors.
 | 인상 | 20대 초반 · 아련함 · 눈 crimson red · a soft liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 pink · 금속 흑강 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; short rounded brows; prominent defined nose; straight even lips.
@@ -55019,6 +58972,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly jade green, with pink as a secondary colour, blackened steel trim and a touch of red.
 ```
 
 ### 883 · 어치르돈 (Arctovish)
@@ -55072,6 +59029,7 @@ Costume details: layered overlapping shoulder plates; long rigid panels falling 
 | 인상 | 20대 초반 · 냉미녀 · 눈 charcoal grey · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 white · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, level outer corners, average spacing; thin straight brows; rounded soft tip nose; fuller lower lip.
@@ -55087,6 +59045,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly navy blue, with white as a secondary colour, bright chrome trim and a touch of soft black.
 ```
 
 ### 884 · 두랄루돈 (Duraludon)
@@ -55138,6 +59100,7 @@ Costume details: round-toed armored boots; crest- or ear-shaped head ornaments.
 | 인상 | 동안 · 영리함 · 눈 deep navy-blue · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 gray · 금속 크롬 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; doe eyes, large size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; straight even lips.
@@ -55153,6 +59116,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; slim temple sensors.
+```
+
+```text
+Colours: mostly cool silver-white, with gray as a secondary colour, bright chrome trim and a touch of indigo blue.
 ```
 
 ### 885 · 드라꼰 (Dreepy)
@@ -55206,6 +59173,7 @@ Costume details: stacked ring cuffs around the forearms; mechanical goggles push
 | 인상 | 동안 · 신비 · 눈 deep navy-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 없음 · 금속 은 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, close-set; long arched brows; straight slender bridge nose; softly downturned lips.
@@ -55221,6 +59189,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly bright lime green, with polished silver trim and a touch of indigo blue.
 ```
 
 ### 886 · 드래런치 (Drakloak)
@@ -55274,6 +59246,7 @@ Costume details: short articulated side skirt plates; armored thigh-high boots w
 | 인상 | 20대 초반 · 우수 · 눈 deep navy-blue · a soft dark liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 흉부 쌍 통풍구 흉갑 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 blue, red · 금속 놋쇠 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; prominent defined nose; straight even lips.
@@ -55289,6 +59262,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a chest plate with twin cooling vents.
+```
+
+```text
+Colours: mostly bright lime green, with blue and red as secondary colours, brass trim and a touch of black.
 ```
 
 ### 887 · 드래펄트 (Dragapult)
@@ -55344,6 +59321,7 @@ Costume details: long shin plates over slim boots; a small ring-shaped frame flo
 | 인상 | 20대 후반 · 우아함 · 눈 amethyst purple · a fine winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 다리·부츠 뾰족한 하이힐 장갑 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 teal · 금속 백금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; high prominent cheekbones; phoenix eyes, upturned outer corners, close-set; angled brows; balanced nose; small mouth.
@@ -55359,6 +59337,10 @@ HAIR COLOR: her hair is teal, one of the creature's own colours.
 
 ```text
 Costume details: pointed high-heel armored boots with round ankle joints; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly mint green, with teal as a secondary colour, platinum trim and a touch of indigo blue.
 ```
 
 ### 888 · 자시안 (Zacian)
@@ -55414,6 +59396,7 @@ Costume details: small upswept winglet plates on the shoulders; a chest plate wi
 | 인상 | 20대 초반 · 위엄 · 눈 taupe grey-brown · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 tan, pink · 금속 옅은 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; drooping eyes, large size, downturned outer corners, wide-set; long thick lashes; fine soft arches; aquiline nose with convex bridge; bow-shaped upper lip.
@@ -55429,6 +59412,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly deep cobalt blue, with tan and pink as secondary colours, pale gold trim and a touch of yellow.
 ```
 
 ### 889 · 자마젠타 (Zamazenta)
@@ -55484,6 +59471,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; short articulat
 | 인상 | 20대 초반 · 위엄 · 눈 deep navy-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 red · 주색 다홍 · 나머지 magenta, deep blue · 금속 윤낸 금 · 덧색 tan |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; lean cheeks with a slight hollow beneath the cheekbones; upturned eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; thin lips.
@@ -55499,6 +59487,10 @@ HAIR COLOR: her hair is magenta, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly bright scarlet red, with magenta and deep blue as secondary colours, polished gold trim and a touch of tan.
 ```
 
 ### 890 · 무한다이노 (Eternatus)
@@ -55554,6 +59546,7 @@ Costume details: small upswept winglet plates on the shoulders; a chest plate wi
 | 인상 | 20대 초반 · 위엄 · 눈 pale ice-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 white, pink · 금속 로즈골드 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; narrow eyes, upturned outer corners, average spacing; heavy upper lids; long arched brows; straight slender bridge nose; straight even lips.
@@ -55569,6 +59562,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly amethyst purple, with white and pink as secondary colours, rose gold trim and a touch of indigo blue.
 ```
 
 ### 891 · 치고마 (Kubfu)
@@ -55624,6 +59621,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; slim temple sen
 | 인상 | 동안 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 white, yellow · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; cat eyes, large size, upturned outer corners, average spacing; straight medium brows; balanced nose; medium lips.
@@ -55639,6 +59637,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly pale dove grey, with white and yellow as secondary colours, rose gold trim and a touch of black.
 ```
 
 ### 892 · 우라오스 (Urshifu)
@@ -55694,6 +59696,7 @@ Costume details: a chest of overlapping layered plates; thick mechanical gauntle
 | 인상 | 20대 후반 · 위엄 · 눈 crimson red · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 gray-black, white, yellow · 금속 놋쇠 · 덧색 black-white |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; straight medium brows; straight slender bridge nose; small mouth.
@@ -55709,6 +59712,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly steel grey, with gray-black, white and yellow as secondary colours, brass trim and a touch of black-white.
 ```
 
 ### 893 · 자루도 (Zarude)
@@ -55764,6 +59771,7 @@ Costume details: several jointed skirt plates flaring from the waist; compact th
 | 인상 | 20대 초반 · 위엄 · 눈 dark violet-grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 deep |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 black · 금속 구리 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; sharp eyes, upturned outer corners, average spacing; angled brows; slim nose with a pointed tip; medium lips.
@@ -55779,6 +59787,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly deep forest green, with black as a secondary colour, copper trim and a touch of pearl white.
 ```
 
 ### 894 · 레지에레키 (Regieleki)
@@ -55834,6 +59846,7 @@ Costume details: slim fin plates rising from her back; crest- or ear-shaped head
 | 인상 | 20대 초반 · 위엄 · 눈 rose pink · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 medium |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 blue · 금속 백금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; sharp eyes, level outer corners, close-set; heavy upper lids; short rounded brows; straight slender bridge nose; small mouth.
@@ -55849,6 +59862,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a slim headband.
+```
+
+```text
+Colours: mostly deep mustard yellow, with blue as a secondary colour, platinum trim and a touch of pink.
 ```
 
 ### 895 · 레지드래고 (Regidrago)
@@ -55902,6 +59919,7 @@ Costume details: forearm bracers with short fin blades; several jointed skirt pl
 | 인상 | 20대 초반 · 신비 · 눈 garnet red · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 dark red, blue, black · 금속 옅은 금 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; fox eyes, small size, level outer corners, wide-set; heavy upper lids; short straight brows; balanced nose; softly downturned lips.
@@ -55917,6 +59935,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly emerald green, with dark red, blue and black as secondary colours, pale gold trim and a touch of red.
 ```
 
 ### 896 · 블리자포스 (Glastrier)
@@ -55968,6 +59990,7 @@ Costume details: large rounded balloon-like pauldrons; a thin visor ring floatin
 | 인상 | 20대 초반 · 위엄 · 눈 sapphire blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 deep |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 건메탈 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, average spacing; long thick lashes; thin straight brows; prominent defined nose; thin lips.
@@ -55983,6 +60006,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly moonlight white, with gunmetal trim and a touch of soft black.
 ```
 
 ### 897 · 레이스포스 (Spectrier)
@@ -56036,6 +60063,7 @@ Costume details: compact rounded shoulder plates; fin-shaped plates over her ear
 | 인상 | 20대 초반 · 나른함 · 눈 amethyst purple · a soft smudged liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 pale |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 black · 주색 부드러운 검정 · 나머지 purple · 금속 백금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, large size, upturned outer corners, average spacing; feathered full brows; prominent defined nose; small mouth.
@@ -56051,6 +60079,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; a slim headband.
+```
+
+```text
+Colours: mostly soft matte black, with purple as a secondary colour, platinum trim and a touch of warm cream.
 ```
 
 ### 898 · 버드렉스 (Calyrex)
@@ -56106,6 +60138,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; l
 | 인상 | 20대 초반 · 위엄 · 눈 soft magenta · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 pale |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; aquiline nose with convex bridge; medium lips.
@@ -56121,6 +60154,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly mint green, with gunmetal trim and a touch of warm cream.
 ```
 
 ### 899 · 신비록 (Wyrdeer)
@@ -56174,6 +60211,7 @@ Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
 | 인상 | 20대 후반 · 영리함 · 눈 chestnut brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 light |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 흉부 가운데 발광 코어 흉갑 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 white, gold, brown · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; wide heavy chin; phoenix eyes, small size, upturned outer corners, wide-set; heavy upper lids; thin straight brows; slim nose with a pointed tip; cat-like mouth.
@@ -56189,6 +60227,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a chest plate with a softly glowing round core at its centre.
+```
+
+```text
+Colours: mostly ash grey, with white, gold and brown as secondary colours, pale gold trim and a touch of black.
 ```
 
 ### 900 · 사마자르 (Kleavor)
@@ -56240,6 +60282,7 @@ Costume details: stacked ring cuffs around the forearms; pointed high-heel armor
 | 인상 | 20대 중반 · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 beige, black · 금속 로즈골드 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, level outer corners, wide-set; angled brows; prominent defined nose; straight even lips.
@@ -56255,6 +60298,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly deep chocolate brown, with beige and black as secondary colours, rose gold trim and a touch of white.
 ```
 
 ### 901 · 다투곰 (Ursaluna)
@@ -56306,6 +60353,7 @@ Costume details: sharp shoulder plates swept up and back; a pair of tall, slim a
 | 인상 | 20대 중반 · 당찬 · 눈 pale ice-blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 gray, black · 금속 옅은 금 · 덧색 light yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; straight even lips.
@@ -56321,6 +60369,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly light tan brown, with gray and black as secondary colours, pale gold trim and a touch of light yellow.
 ```
 
 ### 902 · 대쓰여너 (Basculegion)
@@ -56374,6 +60426,7 @@ Costume details: layered overlapping shoulder plates; a pair of small tanks or c
 | 인상 | 20대 중반 · 섹시 · 눈 violet · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 red · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; balanced nose; fuller lower lip.
@@ -56389,6 +60442,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly deep forest green, with red as a secondary colour, blackened steel trim and a touch of white.
 ```
 
 ### 903 · 포푸니크 (Sneasler)
@@ -56442,6 +60499,7 @@ Costume details: slim forearm bracers; a pair of small folded wing plates on her
 | 인상 | 20대 중반 · 열정 · 눈 charcoal grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 머리 관자 센서 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 black, red · 금속 옅은 금 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; narrow eyes, small size, level outer corners, close-set; heavy upper lids; thick low brows; long nose with low tip; full lips.
@@ -56457,6 +60515,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; slim temple sensors.
+```
+
+```text
+Colours: mostly pewter grey, with black and red as secondary colours, pale gold trim and a touch of deep crimson.
 ```
 
 ### 904 · 장침바루 (Overqwil)
@@ -56510,6 +60572,7 @@ Costume details: a small round buckler plate on one forearm; compact thrusters o
 | 인상 | 20대 중반 · 퇴폐 · 눈 dark brown · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 purple · 금속 은 · 덧색 light yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; thin straight brows; prominent defined nose; straight even lips.
@@ -56525,6 +60588,10 @@ HAIR COLOR: her hair is purple, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly glossy onyx black, with purple as a secondary colour, polished silver trim and a touch of light yellow.
 ```
 
 ### 905 · 러브로스 (Enamorus)
@@ -56580,6 +60647,7 @@ Costume details: sharp shoulder plates swept up and back; armored thigh-high boo
 | 인상 | 20대 초반 · 위엄 · 눈 pale ice-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 white · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, large size, level outer corners, close-set; long thick lashes; angled brows; prominent defined nose; bow-shaped upper lip.
@@ -56595,6 +60663,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly deep magenta pink, with white as a secondary colour, polished gold trim and a touch of silver grey.
 ```
 
 ## 9세대 · 120종
@@ -56645,6 +60717,7 @@ HAIR: short fauxhawk (a sharp fauxhawk with a raised central ridge), no bangs.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 soft magenta · no eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 deep |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 없음 · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; wide heavy chin; hooded eyes, small size, upturned outer corners, average spacing; fine soft arches; balanced nose; small mouth.
@@ -56660,6 +60733,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly moss green, with copper trim and a touch of soft black.
 ```
 
 ### 907 · 나로테 (Floragato)
@@ -56708,6 +60785,7 @@ HAIR: medium half-up, curtain bangs.
 | 인상 | 동안 · 당찬 · 눈 soft magenta · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 deep |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 pink · 금속 청동 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; high prominent cheekbones; open rounded eyes, large size, upturned outer corners, close-set; long thick lashes; thin straight brows; long nose with low tip; cat-like mouth.
@@ -56723,6 +60801,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly deep forest green, with pink as a secondary colour, bronze trim and a touch of warm cream.
 ```
 
 ### 908 · 마스카나 (Meowscarada)
@@ -56771,6 +60853,7 @@ HAIR: long messy bun, curtain bangs.
 | 인상 | 20대 중반 · 팜파탈 · 눈 dark violet-grey · a long winged eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 deep |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 없음 · 금속 건메탈 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; receding soft chin; fox eyes, small size, level outer corners, wide-set; long thick lashes; angled brows; small delicate nose; small mouth.
@@ -56786,6 +60869,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly emerald green, with gunmetal trim and a touch of warm cream.
 ```
 
 ### 909 · 뜨아거 (Fuecoco)
@@ -56834,6 +60921,7 @@ HAIR: short flame-tipped hair (hair fanning upward in points like rising flames 
 | 인상 | 열아홉(성인) · 도발 · 눈 taupe grey-brown · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 bright yellow · 금속 로즈골드 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, small size, level outer corners, wide-set; long thick lashes; feathered full brows; slim nose with a pointed tip; cat-like mouth.
@@ -56849,6 +60937,10 @@ HAIR COLOR: her hair is bright yellow, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly deep ruby red, with bright yellow as a secondary colour, rose gold trim and a touch of warm cream.
 ```
 
 ### 910 · 악뜨거 (Crocalor)
@@ -56897,6 +60989,7 @@ HAIR: medium windswept, side-swept bangs.
 | 인상 | 동안 · 당찬 · 눈 dark violet-grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 white, black, yellow · 금속 은 · 덧색 black-yellow |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; soft rounded jaw; soft full cheeks; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; short rounded brows; rounded soft tip nose; small mouth.
@@ -56912,6 +61005,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly soft coral red, with white, black and yellow as secondary colours, polished silver trim and a touch of black-yellow.
 ```
 
 ### 911 · 라우드본 (Skeledirge)
@@ -56960,6 +61057,7 @@ HAIR: long flame-tipped hair (hair fanning upward in points like rising flames �
 | 인상 | 20대 중반 · 도발 · 눈 dark violet-grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 black, orange-yellow · 금속 건메탈 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, average spacing; heavy upper lids; angled brows; prominent defined nose; medium lips.
@@ -56975,6 +61073,10 @@ HAIR COLOR: her hair is orange-yellow, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; compact thrusters on her back.
+```
+
+```text
+Colours: mostly brick red, with black and orange-yellow as secondary colours, gunmetal trim and a touch of white.
 ```
 
 ### 912 · 꾸왁스 (Quaxly)
@@ -57023,6 +61125,7 @@ HAIR: very long wave-crest hair (long hair curling at the ends like breaking wav
 | 인상 | 열아홉(성인) · 아련함 · 눈 teal · a soft liner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 날 달린 팔뚝 판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 teal · 금속 로즈골드 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; lean cheeks with a slight hollow beneath the cheekbones; doe eyes, large size, level outer corners, wide-set; straight medium brows; prominent defined nose; thin lips.
@@ -57038,6 +61141,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: forearm bracers with short fin blades; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly moonlight white, with teal as a secondary colour, rose gold trim and a touch of yellow.
 ```
 
 ### 913 · 아꾸왁 (Quaxwell)
@@ -57086,6 +61193,7 @@ HAIR: very long beach waves, side-swept bangs.
 | 인상 | 동안 · 섹시 · 눈 soft medium-brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 날 달린 팔뚝 판 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 teal, yellow · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; high prominent cheekbones; phoenix eyes, small size, upturned outer corners, wide-set; short rounded brows; prominent defined nose; small mouth.
@@ -57101,6 +61209,10 @@ HAIR COLOR: her hair is teal, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; forearm bracers with short fin blades.
+```
+
+```text
+Colours: mostly powder blue, with teal and yellow as secondary colours, bright chrome trim and a touch of soft black.
 ```
 
 ### 914 · 웨이니발 (Quaquaval)
@@ -57149,6 +61261,7 @@ HAIR: mermaid waves (loose mermaid waves to the waist), side-swept bangs.
 | 인상 | 20대 중반 · 섹시 · 눈 crimson red · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 blue · 주색 짙은 코발트 · 나머지 yellow · 금속 백금 · 덧색 orange-red |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, level outer corners, wide-set; heavy upper lids; thick low brows; straight slender bridge nose; fuller lower lip.
@@ -57164,6 +61277,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly deep cobalt blue, with yellow as a secondary colour, platinum trim and a touch of orange-red.
 ```
 
 ### 915 · 맛보돈 (Lechonk)
@@ -57212,6 +61329,7 @@ HAIR: medium low bun, curtain bangs.
 | 인상 | 열아홉(성인) · 여우 · 눈 silver · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 black · 금속 흑강 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; fox eyes, level outer corners, average spacing; thin straight brows; balanced nose; cat-like mouth.
@@ -57227,6 +61345,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
+```
+
+```text
+Colours: mostly pale dove grey, with black as a secondary colour, blackened steel trim and a touch of pink.
 ```
 
 ### 916 · 퍼퓨돈 (Oinkologne)
@@ -57275,6 +61397,7 @@ HAIR: long animal-ear buns (two buns on top of her head shaped like small animal
 | 인상 | 20대 중반 · 우아함 · 눈 dark violet-grey · a fine winged eyeliner |
 | 체형 · 피부 | 체형 soft_plush · 피부 olive |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 허벅지까지 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 black · 금속 놋쇠 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, narrow width; receding soft chin; soft full cheeks; fox eyes, small size, level outer corners, average spacing; long thick lashes; thick arched brows; balanced nose; wide mouth.
@@ -57290,6 +61413,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored thigh-high boots with precise knee and ankle joints.
+```
+
+```text
+Colours: mostly silver grey, with black as a secondary colour, brass trim and a touch of soft black.
 ```
 
 ### 917 · 타랜툴라 (Tarountula)
@@ -57334,6 +61461,7 @@ HAIR: flared bob (a short bob flaring out wide at the tips), long side bangs.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 lime-green · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; medium lips.
@@ -57349,6 +61477,10 @@ HAIR COLOR: her hair is lime-green, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly moonlight white, with lime-green as a secondary colour, polished gold trim and a touch of silver grey.
 ```
 
 ### 918 · 트래피더 (Spidops)
@@ -57395,6 +61527,7 @@ HAIR: medium undercut, long side bangs.
 | 인상 | 20대 중반 · 위엄 · 눈 charcoal grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 golden beige |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; cat eyes, upturned outer corners, close-set; heavy upper lids; straight medium brows; long nose with low tip; medium lips.
@@ -57410,6 +61543,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; compact thrusters on her back.
+```
+
+```text
+Colours: mostly mint green, with polished gold trim and a touch of silver grey.
 ```
 
 ### 919 · 콩알뚜기 (Nymble)
@@ -57454,6 +61591,7 @@ HAIR: short cornrows, no bangs.
 | 인상 | 열아홉(성인) · 수줍음 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 없음 · 금속 청동 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; cat eyes, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; short nose with upturned tip; thin lips.
@@ -57469,6 +61607,10 @@ HAIR COLOR: her hair is lime green, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly steel grey, with bronze trim and a touch of soft black.
 ```
 
 ### 920 · 엑스레그 (Lokix)
@@ -57513,6 +61655,7 @@ HAIR: long twin braids, no bangs.
 | 인상 | 20대 중반 · 도발 · 눈 jade green · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 medium |
 | 의상 디테일 | 흉부 겹판 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 white, black · 금속 흑강 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, close-set; thick low brows; balanced nose; straight even lips.
@@ -57528,6 +61671,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly silver grey, with white and black as secondary colours, blackened steel trim and a touch of orange.
 ```
 
 ### 921 · 빠모 (Pawmi)
@@ -57574,6 +61721,7 @@ HAIR: short zigzag spikes (spiky locks bent in sharp zigzags like lightning), as
 | 인상 | 열아홉(성인) · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 orange, cream · 금속 은 · 덧색 green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; wide heavy chin; high prominent cheekbones; peach-blossom eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; cat-like mouth.
@@ -57589,6 +61737,10 @@ HAIR COLOR: her hair is cream, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly golden yellow, with orange and cream as secondary colours, polished silver trim and a touch of green.
 ```
 
 ### 922 · 빠모트 (Pawmo)
@@ -57635,6 +61787,7 @@ HAIR: short windswept, asymmetric bangs.
 | 인상 | 동안 · 여우 · 눈 garnet red · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 orange · 금속 흑강 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): sharp face; square broad jaw; fox eyes, small size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; thick low brows; balanced nose; cat-like mouth.
@@ -57650,6 +61803,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly golden yellow, with orange as a secondary colour, blackened steel trim and a touch of deep crimson.
 ```
 
 ### 923 · 빠르모트 (Pawmot)
@@ -57696,6 +61853,7 @@ HAIR: medium wild flare (wild, untamed hair flaring out in every direction), cho
 | 인상 | 20대 중반 · 열정 · 눈 crimson red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 없음 · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; receding soft chin; upturned eyes, small size, upturned outer corners, average spacing; heavy upper lids; thick low brows; short nose with upturned tip; medium lips.
@@ -57711,6 +61869,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly lemon yellow, with bronze trim and a touch of pearl white.
 ```
 
 ### 924 · 두리쥐 (Tandemaus)
@@ -57764,6 +61926,7 @@ Costume details: compact rounded shoulder plates; round-toed armored boots.
 | 인상 | 열아홉(성인) · 당찬 · 눈 steel blue · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 white · 주색 진주 · 나머지 light gray, black · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; fox eyes, level outer corners, average spacing; heavy upper lids; fine soft arches; rounded soft tip nose; medium lips.
@@ -57779,6 +61942,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly pearl white, with light gray and black as secondary colours, copper trim and a touch of silver grey.
 ```
 
 ### 925 · 파밀리쥐 (Maushold)
@@ -57832,6 +61999,7 @@ Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
 | 인상 | 20대 중반 · 당찬 · 눈 dark violet-grey · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 흉부 겹판 흉갑 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 light gray · 금속 구리 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; fox eyes, level outer corners, average spacing; heavy upper lids; short rounded brows; small delicate nose; medium lips.
@@ -57847,6 +62015,10 @@ HAIR COLOR: her hair is light gray, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a chest of overlapping layered plates.
+```
+
+```text
+Colours: mostly soft cream white, with light gray as a secondary colour, copper trim and a touch of black.
 ```
 
 ### 926 · 쫀도기 (Fidough)
@@ -57900,6 +62072,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; f
 | 인상 | 열아홉(성인) · 우아함 · 눈 rose pink · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 없음 · 금속 크롬 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; high prominent cheekbones; hooded eyes, large size, downturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; M-shaped upper lip.
@@ -57915,6 +62088,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; compact thrusters on her back.
+```
+
+```text
+Colours: mostly lemon yellow, with bright chrome trim and a touch of soft black.
 ```
 
 ### 927 · 바우첼 (Dachsbun)
@@ -57966,6 +62143,7 @@ Costume details: long shin plates over slim boots; a slim headband.
 | 인상 | 20대 중반 · 섹시 · 눈 rose pink · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 bronze |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 yellow · 금속 로즈골드 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; fox eyes, small size, upturned outer corners, average spacing; fine soft arches; balanced nose; bow-shaped upper lip.
@@ -57981,6 +62159,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly cinnamon brown, with yellow as a secondary colour, rose gold trim and a touch of pastel pink.
 ```
 
 ### 928 · 미니브 (Smoliv)
@@ -58034,6 +62216,7 @@ Costume details: compact rounded shoulder plates; long rigid panels falling from
 | 인상 | 열아홉(성인) · 나른함 · 눈 dark violet-grey · a soft smudged liner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 없음 · 금속 건메탈 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; high prominent cheekbones; narrow eyes, upturned outer corners, wide-set; heavy upper lids; fine soft arches; short nose with upturned tip; full lips.
@@ -58049,6 +62232,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly moss green, with gunmetal trim and a touch of black.
 ```
 
 ### 929 · 올리뇨 (Dolliv)
@@ -58102,6 +62289,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; several joi
 | 인상 | 동안 · 수줍음 · 눈 charcoal grey · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 백금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; narrow eyes, downturned outer corners, close-set; straight medium brows; broad low bridge nose; medium lips.
@@ -58117,6 +62305,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly mint green, with platinum trim and a touch of silver grey.
 ```
 
 ### 930 · 올리르바 (Arboliva)
@@ -58168,6 +62360,7 @@ Costume details: a small round buckler plate on one forearm; long rigid panels f
 | 인상 | 20대 후반 · 수줍음 · 눈 violet · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 white · 금속 놋쇠 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; receding soft chin; soft full cheeks; doe eyes, large size, downturned outer corners, wide-set; straight medium brows; straight slender bridge nose; medium lips.
@@ -58183,6 +62376,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly emerald green, with white as a secondary colour, brass trim and a touch of purple.
 ```
 
 ### 931 · 시비꼬 (Squawkabilly)
@@ -58236,6 +62433,7 @@ Costume details: large rounded balloon-like pauldrons; stacked ring cuffs around
 | 인상 | 20대 초반 · 열정 · 눈 pale ice-blue · a short flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 에메랄드 · 나머지 white, black, tan · 금속 크롬 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; soft full cheeks; phoenix eyes, small size, upturned outer corners, average spacing; thick arched brows; straight slender bridge nose; small mouth.
@@ -58251,6 +62449,10 @@ HAIR COLOR: her hair is tan, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; round-toed armored boots.
+```
+
+```text
+Colours: mostly emerald green, with white, black and tan as secondary colours, bright chrome trim and a touch of yellow.
 ```
 
 ### 932 · 베베솔트 (Nacli)
@@ -58304,6 +62506,7 @@ Costume details: a chest plate with twin cooling vents; two hanging tasset plate
 | 인상 | 동안 · 냉미녀 · 눈 pale ice-blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 등 유닛 접힌 작은 날개판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 brown · 주색 짙은 초콜릿 · 나머지 white · 금속 옅은 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, wide width; soft rounded jaw; high prominent cheekbones; cat eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; broad low bridge nose; bow-shaped upper lip.
@@ -58319,6 +62522,10 @@ HAIR COLOR: her hair is orange-yellow, one of the creature's own colours.
 
 ```text
 Costume details: a pair of small folded wing plates on her back; a slim headband.
+```
+
+```text
+Colours: mostly deep chocolate brown, with white as a secondary colour, pale gold trim and a touch of soft black.
 ```
 
 ### 933 · 스태솔트 (Naclstack)
@@ -58372,6 +62579,7 @@ Costume details: a chest of overlapping layered plates; pointed high-heel armore
 | 인상 | 20대 초반 · 당찬 · 눈 chestnut brown · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 없음 · 금속 청동 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; fox eyes, small size, level outer corners, average spacing; long thick lashes; feathered full brows; balanced nose; cat-like mouth.
@@ -58387,6 +62595,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly light tan brown, with bronze trim and a touch of pearl white.
 ```
 
 ### 934 · 콜로솔트 (Garganacl)
@@ -58440,6 +62652,7 @@ Costume details: short articulated side skirt plates; mechanical goggles pushed 
 | 인상 | 20대 후반 · 우아함 · 눈 chestnut brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 없음 · 금속 흑강 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; sharp eyes, large size, upturned outer corners, close-set; long thick lashes; straight medium brows; broad low bridge nose; cat-like mouth.
@@ -58455,6 +62668,10 @@ HAIR COLOR: her hair is deep brown, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly mocha brown, with blackened steel trim and a touch of pearl white.
 ```
 
 ### 935 · 카르본 (Charcadet)
@@ -58510,6 +62727,7 @@ Costume details: long shin plates over slim boots; slim temple sensors.
 | 인상 | 동안 · 도발 · 눈 charcoal grey · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 진홍 · 나머지 black, orange · 금속 놋쇠 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; phoenix eyes, upturned outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; medium lips.
@@ -58525,6 +62743,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; a slim headband.
+```
+
+```text
+Colours: mostly crimson red, with black and orange as secondary colours, brass trim and a touch of silver grey.
 ```
 
 ### 936 · 카디나르마 (Armarouge)
@@ -58580,6 +62802,7 @@ Costume details: armored boots with small fin plates at the ankles; compact thru
 | 인상 | 20대 후반 · 영리함 · 눈 soft medium-brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 black · 금속 청동 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -58595,6 +62818,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly brick red, with black as a secondary colour, bronze trim and a touch of yellow.
 ```
 
 ### 937 · 파라블레이즈 (Ceruledge)
@@ -58650,6 +62877,7 @@ Costume details: compact thrusters on her back; mechanical goggles pushed up on 
 | 인상 | 20대 후반 · 도발 · 눈 teal · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 black · 금속 은 · 덧색 purple-cyan |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, upturned outer corners, close-set; heavy upper lids; straight medium brows; prominent defined nose; straight even lips.
@@ -58665,6 +62893,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; a slim headband.
+```
+
+```text
+Colours: mostly cerulean blue, with black as a secondary colour, polished silver trim and a touch of purple-cyan.
 ```
 
 ### 938 · 빈나두 (Tadbulb)
@@ -58718,6 +62950,7 @@ Costume details: slim fin plates rising from her back; crest- or ear-shaped head
 | 인상 | 동안 · 열정 · 눈 pale ice-blue · a short flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 copper, orange · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; high prominent cheekbones; open rounded eyes, large size, level outer corners, average spacing; long thick lashes; fine soft arches; rounded soft tip nose; small mouth.
@@ -58733,6 +62966,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a slim headband.
+```
+
+```text
+Colours: mostly deep mustard yellow, with copper and orange as secondary colours, polished silver trim and a touch of white.
 ```
 
 ### 939 · 찌리배리 (Bellibolt)
@@ -58782,6 +63019,7 @@ Costume details: a small ring-shaped frame floating behind her shoulders; a thin
 | 인상 | 20대 후반 · 열정 · 눈 silver · a short flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 olive |
 | 의상 디테일 | 등 유닛 등에서 솟은 핀 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 orange, yellow · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, wide width; receding soft chin; high prominent cheekbones; cat eyes, small size, level outer corners, close-set; soft plump aegyo-sal fold under the eyes; thick low brows; short nose with upturned tip; M-shaped upper lip.
@@ -58797,6 +63035,10 @@ HAIR COLOR: her hair is orange, one of the creature's own colours.
 
 ```text
 Costume details: slim fin plates rising from her back; a slim headband.
+```
+
+```text
+Colours: mostly jade green, with orange and yellow as secondary colours, polished silver trim and a touch of white.
 ```
 
 ### 940 · 찌리비 (Wattrel)
@@ -58850,6 +63092,7 @@ Costume details: sharp shoulder plates swept up and back; crest- or ear-shaped h
 | 인상 | 동안 · 당찬 · 눈 honey-gold · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 light blue · 금속 로즈골드 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; double-lidded eyes, large size, level outer corners, close-set; long thick lashes; angled brows; prominent defined nose; small mouth.
@@ -58865,6 +63108,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly jet black, with light blue as a secondary colour, rose gold trim and a touch of orange.
 ```
 
 ### 941 · 찌리비크 (Kilowattrel)
@@ -58918,6 +63165,7 @@ Costume details: slim fin plates rising from her back; fin-shaped plates over he
 | 인상 | 20대 후반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 dark blue · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; soft full cheeks; sharp eyes, small size, level outer corners, average spacing; thick arched brows; straight slender bridge nose; cat-like mouth.
@@ -58933,6 +63181,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly sunflower yellow, with dark blue as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 942 · 오라티프 (Maschiff)
@@ -58988,6 +63240,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; a fan of sh
 | 인상 | 동안 · 여우 · 눈 tangerine orange · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 deep |
 | 의상 디테일 | 다리·부츠 뾰족한 무릎 보호대 부츠 · 머리 관자 센서 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 yellow · 금속 놋쇠 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; wide heavy chin; soft full cheeks; sharp eyes, large size, level outer corners, average spacing; long thick lashes; angled brows; balanced nose; straight even lips.
@@ -59003,6 +63256,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with large pointed knee guards; slim temple sensors.
+```
+
+```text
+Colours: mostly mocha brown, with yellow as a secondary colour, brass trim and a touch of orange.
 ```
 
 ### 943 · 마피티프 (Mabosstiff)
@@ -59058,6 +63315,7 @@ Costume details: stacked ring cuffs around the forearms; armored boots with larg
 | 인상 | 20대 후반 · 팜파탈 · 눈 dark violet-grey · a long winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 deep |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 로즈골드 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; receding soft chin; high prominent cheekbones; fox eyes, small size, level outer corners, average spacing; heavy upper lids; long arched brows; balanced nose; straight even lips.
@@ -59073,6 +63331,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly slate grey, with rose gold trim and a touch of pearl white.
 ```
 
 ### 944 · 땃쭈르 (Shroodle)
@@ -59126,6 +63388,7 @@ Costume details: compact rounded shoulder plates; a fan of short plates spreadin
 | 인상 | 동안 · 신비 · 눈 deep black-brown · a dark smoky liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 white · 금속 로즈골드 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, downturned outer corners, average spacing; heavy upper lids; fine soft arches; slim nose with a pointed tip; full lips.
@@ -59141,6 +63404,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly slate grey, with white as a secondary colour, rose gold trim and a touch of black.
 ```
 
 ### 945 · 태깅구르 (Grafaiai)
@@ -59194,6 +63461,7 @@ Costume details: sharp shoulder plates swept up and back; armored boots with sma
 | 인상 | 20대 후반 · 퇴폐 · 눈 amethyst purple · a smudged dark liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 white · 금속 놋쇠 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, upturned outer corners, wide-set; heavy upper lids; straight medium brows; short nose with upturned tip; medium lips.
@@ -59209,6 +63477,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly steel grey, with white as a secondary colour, brass trim and a touch of violet.
 ```
 
 ### 946 · 그푸리 (Bramblin)
@@ -59262,6 +63534,7 @@ Costume details: slim forearm bracers; several jointed skirt plates flaring from
 | 인상 | 동안 · 수줍음 · 눈 dark violet-grey · no eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 yellow · 금속 옅은 금 · 덧색 leaf green |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; narrow eyes, upturned outer corners, average spacing; fine soft arches; straight slender bridge nose; medium lips.
@@ -59277,6 +63550,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly mocha brown, with yellow as a secondary colour, pale gold trim and a touch of leaf green.
 ```
 
 ### 947 · 공푸리 (Brambleghast)
@@ -59330,6 +63607,7 @@ Costume details: a fan of short plates spreading from the back of the waist; a p
 | 인상 | 20대 후반 · 우수 · 눈 garnet red · a soft dark liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 light purple · 금속 구리 · 덧색 red |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, wide width; soft rounded jaw; high prominent cheekbones; narrow eyes, upturned outer corners, average spacing; heavy upper lids; fine soft arches; rounded soft tip nose; full lips.
@@ -59345,6 +63623,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly chestnut brown, with light purple as a secondary colour, copper trim and a touch of red.
 ```
 
 ### 948 · 들눈해 (Toedscool)
@@ -59396,6 +63678,7 @@ Costume details: long rigid panels falling from the hips to the calves; a pair o
 | 인상 | 동안 · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 yellow · 주색 버터 · 나머지 pink · 금속 크롬 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; open rounded eyes, large size, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; broad low bridge nose; thin lips.
@@ -59411,6 +63694,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly pale butter yellow, with pink as a secondary colour, bright chrome trim and a touch of white.
 ```
 
 ### 949 · 육파리 (Toedscruel)
@@ -59464,6 +63751,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a small rou
 | 인상 | 20대 후반 · 우아함 · 눈 taupe grey-brown · a fine winged eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 beige, yellow · 금속 옅은 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, small size, downturned outer corners, close-set; long thick lashes; fine soft arches; balanced nose; straight even lips.
@@ -59479,6 +63767,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly ink black, with beige and yellow as secondary colours, pale gold trim and a touch of pink.
 ```
 
 ### 950 · 절벼게 (Klawf)
@@ -59534,6 +63826,7 @@ Costume details: two hanging tasset plates at the front of the hips; mechanical 
 | 인상 | 20대 초반 · 퇴폐 · 눈 chestnut brown · a smudged dark liner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 등 유닛 어깨 뒤 떠 있는 작은 고리 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 없음 · 금속 윤낸 금 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; lean cheeks with a slight hollow beneath the cheekbones; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; thick low brows; broad low bridge nose; medium lips.
@@ -59549,6 +63842,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: a small ring-shaped frame floating behind her shoulders; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly soft coral red, with polished gold trim and a touch of warm cream.
 ```
 
 ### 951 · 캡싸이 (Capsakid)
@@ -59602,6 +63899,7 @@ Costume details: small upswept winglet plates on the shoulders; a pair of small 
 | 인상 | 동안 · 수줍음 · 눈 silver · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 허리에서 퍼지는 치마판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 없음 · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, wide-set; soft plump aegyo-sal fold under the eyes; fine soft arches; rounded soft tip nose; small mouth.
@@ -59617,6 +63915,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; several jointed skirt plates flaring from the waist.
+```
+
+```text
+Colours: mostly jade green, with blackened steel trim and a touch of white.
 ```
 
 ### 952 · 스코빌런 (Scovillain)
@@ -59668,6 +63970,7 @@ Costume details: several jointed skirt plates flaring from the waist; mechanical
 | 인상 | 20대 후반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; phoenix eyes, small size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; medium lips.
@@ -59683,6 +63986,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly mint green, with polished silver trim and a touch of white.
 ```
 
 ### 953 · 구르데 (Rellor)
@@ -59736,6 +64043,7 @@ Costume details: layered overlapping shoulder plates; short articulated side ski
 | 인상 | 동안 · 여우 · 눈 emerald green · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 brown · 주색 모카 · 나머지 black · 금속 놋쇠 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; broad low bridge nose; straight even lips.
@@ -59751,6 +64059,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly mocha brown, with black as a secondary colour, brass trim and a touch of yellow.
 ```
 
 ### 954 · 베라카스 (Rabsca)
@@ -59804,6 +64116,7 @@ Costume details: armored thigh-high boots with precise knee and ankle joints; a 
 | 인상 | 20대 후반 · 우아함 · 눈 silver · a fine winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 green · 주색 짙은 숲 · 나머지 red · 금속 백금 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; phoenix eyes, small size, upturned outer corners, close-set; heavy upper lids; thin straight brows; rounded soft tip nose; medium lips.
@@ -59819,6 +64132,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly deep forest green, with red as a secondary colour, platinum trim and a touch of white.
 ```
 
 ### 955 · 하느라기 (Flittle)
@@ -59874,6 +64191,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; t
 | 인상 | 동안 · 신비 · 눈 pale ice-blue · a dark smoky liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 yellow · 주색 짙은 겨자 · 나머지 white · 금속 청동 · 덧색 lavender |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; open rounded eyes, upturned outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; small mouth.
@@ -59889,6 +64207,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly deep mustard yellow, with white as a secondary colour, bronze trim and a touch of lavender.
 ```
 
 ### 956 · 클레스퍼트라 (Espathra)
@@ -59944,6 +64266,7 @@ Costume details: segmented arm armor from shoulder to wrist; fin-shaped plates o
 | 인상 | 20대 후반 · 신비 · 눈 chestnut brown · a dark smoky liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 두꺼운 건틀릿 |
+| 갑옷색 | 계열 yellow · 주색 금빛 · 나머지 white · 금속 건메탈 · 덧색 brown |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; narrow tapered chin; cat eyes, upturned outer corners, average spacing; thin straight brows; straight slender bridge nose; medium lips.
@@ -59959,6 +64282,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; thick mechanical gauntlets ending at the wrist.
+```
+
+```text
+Colours: mostly golden yellow, with white as a secondary colour, gunmetal trim and a touch of brown.
 ```
 
 ### 957 · 어리짱 (Tinkatink)
@@ -60012,6 +64339,7 @@ Costume details: segmented arm armor from shoulder to wrist; a pair of tall, sli
 | 인상 | 동안 · 수줍음 · 눈 steel blue · no eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 pink · 주색 먼지 장미 · 나머지 white · 금속 옅은 금 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, upturned outer corners, close-set; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; bow-shaped upper lip.
@@ -60027,6 +64355,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly dusty rose pink, with white as a secondary colour, pale gold trim and a touch of silver.
 ```
 
 ### 958 · 벼리짱 (Tinkatuff)
@@ -60080,6 +64412,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; a
 | 인상 | 20대 초반 · 냉미녀 · 눈 silver grey · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 없음 · 금속 로즈골드 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; balanced nose; straight even lips.
@@ -60095,6 +64428,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly rose pink, with rose gold trim and a touch of warm cream.
 ```
 
 ### 959 · 두드리짱 (Tinkaton)
@@ -60150,6 +64487,7 @@ Costume details: a high mechanical collar over a fitted chest plate; slim temple
 | 인상 | 20대 후반 · 섹시 · 눈 silver grey · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 pale |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 pink · 주색 짙은 자홍 · 나머지 white · 금속 은 · 덧색 beige |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
@@ -60165,6 +64503,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly deep magenta pink, with white as a secondary colour, polished silver trim and a touch of beige.
 ```
 
 ### 960 · 바다그다 (Wiglett)
@@ -60218,6 +64560,7 @@ Costume details: layered overlapping shoulder plates; slim fin plates rising fro
 | 인상 | 동안 · 아련함 · 눈 rose pink · a soft liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 겹판 흉갑 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 없음 · 금속 흑강 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face; soft rounded jaw; doe eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; long arched brows; straight slender bridge nose; fuller lower lip.
@@ -60233,6 +64576,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly snow white, with blackened steel trim and a touch of pink.
 ```
 
 ### 961 · 바닥트리오 (Wugtrio)
@@ -60286,6 +64633,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 후반 · 섹시 · 눈 deep navy-blue · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 golden beige |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 white · 금속 크롬 · 덧색 ocean blue |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length; soft rounded jaw; high prominent cheekbones; fox eyes, level outer corners, average spacing; heavy upper lids; short straight brows; balanced nose; full lips.
@@ -60301,6 +64649,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly brick red, with white as a secondary colour, bright chrome trim and a touch of ocean blue.
 ```
 
 ### 962 · 떨구새 (Bombirdier)
@@ -60354,6 +64706,7 @@ Costume details: sharp shoulder plates swept up and back; armored boots with lar
 | 인상 | 20대 초반 · 퇴폐 · 눈 rose pink · a smudged dark liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 deep |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 black · 금속 윤낸 금 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; cat eyes, small size, level outer corners, average spacing; long thick lashes; thick low brows; prominent defined nose; small mouth.
@@ -60369,6 +64722,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly warm ivory white, with black as a secondary colour, polished gold trim and a touch of pink.
 ```
 
 ### 963 · 맨돌핀 (Finizen)
@@ -60422,6 +64779,7 @@ Costume details: a chest plate with twin cooling vents; forearm bracers with sho
 | 인상 | 동안 · 아련함 · 눈 soft magenta · a soft liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 white · 금속 구리 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; doe eyes, large size, downturned outer corners, average spacing; fine soft arches; short nose with upturned tip; fuller lower lip.
@@ -60437,6 +64795,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly navy blue, with white as a secondary colour, copper trim and a touch of pink.
 ```
 
 ### 964 · 돌핀맨 (Palafin)
@@ -60490,6 +64852,7 @@ Costume details: forearm bracers with short fin blades; fin-shaped plates over h
 | 인상 | 20대 후반 · 아련함 · 눈 pale ice-blue · a soft liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 팔 겹친 고리 팔찌 장갑 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 pink, white · 금속 윤낸 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; narrow eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; bow-shaped upper lip.
@@ -60505,6 +64868,10 @@ HAIR COLOR: her hair is pink, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; stacked ring cuffs around the forearms.
+```
+
+```text
+Colours: mostly cerulean blue, with pink and white as secondary colours, polished gold trim and a touch of silver grey.
 ```
 
 ### 965 · 부르롱 (Varoom)
@@ -60558,6 +64925,7 @@ Costume details: a high mechanical collar over a fitted chest plate; armored boo
 | 인상 | 동안 · 냉미녀 · 눈 violet · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 purple, black · 금속 구리 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; narrow tapered chin; narrow eyes, small size, upturned outer corners, average spacing; heavy upper lids; straight medium brows; prominent defined nose; straight even lips.
@@ -60573,6 +64941,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly pewter grey, with purple and black as secondary colours, copper trim and a touch of yellow.
 ```
 
 ### 966 · 부르르룸 (Revavroom)
@@ -60626,6 +64998,7 @@ Costume details: a small round buckler plate on one forearm; a small ring-shaped
 | 인상 | 20대 후반 · 퇴폐 · 눈 taupe grey-brown · a smudged dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 관자 센서 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 없음 · 금속 청동 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; long thick lashes; angled brows; straight slender bridge nose; straight even lips.
@@ -60641,6 +65014,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; slim temple sensors.
+```
+
+```text
+Colours: mostly slate grey, with bronze trim and a touch of yellow.
 ```
 
 ### 967 · 모토마 (Cyclizar)
@@ -60696,6 +65073,7 @@ Costume details: compact rounded shoulder plates; crest- or ear-shaped head orna
 | 인상 | 20대 초반 · 도발 · 눈 deep navy-blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 black, white · 금속 옅은 금 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, level outer corners, wide-set; heavy upper lids; long arched brows; straight slender bridge nose; cat-like mouth.
@@ -60711,6 +65089,10 @@ HAIR COLOR: her hair is warm cream, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; compact thrusters on her back.
+```
+
+```text
+Colours: mostly bright lime green, with black and white as secondary colours, pale gold trim and a touch of indigo blue.
 ```
 
 ### 968 · 꿈트렁 (Orthworm)
@@ -60762,6 +65144,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a slim head
 | 인상 | 20대 초반 · 영리함 · 눈 silver grey · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 pale |
 | 의상 디테일 | 흉부 겹판 흉갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 없음 · 금속 옅은 금 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; fox eyes, level outer corners, close-set; long thick lashes; thick low brows; prominent defined nose; straight even lips.
@@ -60777,6 +65160,10 @@ HAIR COLOR: her hair is pale blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly salmon pink, with pale gold trim and a touch of silver.
 ```
 
 ### 969 · 초롱순 (Glimmet)
@@ -60830,6 +65217,7 @@ Costume details: a fan of short plates spreading from the back of the waist; poi
 | 인상 | 동안 · 신비 · 눈 amethyst purple · a dark smoky liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 black · 금속 은 · 덧색 khaki brown |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length, wide width; soft rounded jaw; peach-blossom eyes, large size, downturned outer corners, average spacing; long thick lashes; thin straight brows; broad low bridge nose; full lips.
@@ -60845,6 +65233,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly cerulean blue, with black as a secondary colour, polished silver trim and a touch of khaki brown.
 ```
 
 ### 970 · 킬라플로르 (Glimmora)
@@ -60900,6 +65292,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; a slim head
 | 인상 | 20대 후반 · 섹시 · 눈 soft medium-brown · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 black · 금속 크롬 · 덧색 light green |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; soft full cheeks; fox eyes, small size, level outer corners, average spacing; heavy upper lids; thick arched brows; broad low bridge nose; softly downturned lips.
@@ -60915,6 +65308,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly azure blue, with black as a secondary colour, bright chrome trim and a touch of light green.
 ```
 
 ### 971 · 망망이 (Greavard)
@@ -60968,6 +65365,7 @@ Costume details: a chest of overlapping layered plates; short articulated side s
 | 인상 | 동안 · 신비 · 눈 charcoal grey · a dark smoky liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 white · 주색 크림 · 나머지 pale gray · 금속 건메탈 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; soft full cheeks; drooping eyes, small size, downturned outer corners, wide-set; long thick lashes; straight medium brows; balanced nose; small mouth.
@@ -60983,6 +65381,10 @@ HAIR COLOR: her hair is pale gray, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly soft cream white, with pale gray as a secondary colour, gunmetal trim and a touch of black.
 ```
 
 ### 972 · 묘두기 (Houndstone)
@@ -61036,6 +65438,7 @@ Costume details: large rounded balloon-like pauldrons; armored thigh-high boots 
 | 인상 | 20대 후반 · 우수 · 눈 amethyst purple · a soft dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 tan |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 white · 주색 달빛 · 나머지 없음 · 금속 구리 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; hooded eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; slim nose with a pointed tip; small mouth.
@@ -61051,6 +65454,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly moonlight white, with copper trim and a touch of soft black.
 ```
 
 ### 973 · 꼬이밍고 (Flamigo)
@@ -61104,6 +65511,7 @@ Costume details: sharp shoulder plates swept up and back; segmented arm armor fr
 | 인상 | 20대 초반 · 열정 · 눈 dark violet-grey · a short flick of eyeliner |
 | 체형 · 피부 | 체형 muscular_curvy · 피부 pale |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 pink · 주색 풍선껌 · 나머지 white · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; high prominent cheekbones; open rounded eyes, downturned outer corners, average spacing; long arched brows; rounded soft tip nose; small mouth.
@@ -61119,6 +65527,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly bubblegum pink, with white as a secondary colour, platinum trim and a touch of black.
 ```
 
 ### 974 · 터벅고래 (Cetoddle)
@@ -61174,6 +65586,7 @@ Costume details: a chest of overlapping layered plates; slim forearm bracers.
 | 인상 | 동안 · 우수 · 눈 deep navy-blue · a soft dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 허리·골반 짧은 분절 옆 치마판 |
+| 갑옷색 | 계열 white · 주색 상아 · 나머지 없음 · 금속 은 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; angular defined jaw; open rounded eyes, level outer corners, wide-set; feathered full brows; straight slender bridge nose; thin lips.
@@ -61189,6 +65602,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; short articulated side skirt plates.
+```
+
+```text
+Colours: mostly warm ivory white, with polished silver trim and a touch of soft black.
 ```
 
 ### 975 · 우락고래 (Cetitan)
@@ -61244,6 +65661,7 @@ Costume details: slim forearm bracers; a pair of small folded wing plates on her
 | 인상 | 20대 후반 · 우수 · 눈 sapphire blue · a soft dark liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 gray · 금속 옅은 금 · 덧색 icy pale blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, level outer corners, wide-set; heavy upper lids; angled brows; straight slender bridge nose; softly downturned lips.
@@ -61259,6 +65677,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly cool silver-white, with gray as a secondary colour, pale gold trim and a touch of icy pale blue.
 ```
 
 ### 976 · 가비루사 (Veluza)
@@ -61312,6 +65734,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 초반 · 섹시 · 눈 crimson red · a smoky winged eyeliner |
 | 체형 · 피부 | 체형 hourglass · 피부 olive |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 grey · 주색 청회색 · 나머지 blue · 금속 로즈골드 · 덧색 bright magenta |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, upturned outer corners, average spacing; long thick lashes; thin straight brows; prominent defined nose; fuller lower lip.
@@ -61327,6 +65750,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly slate grey, with blue as a secondary colour, rose gold trim and a touch of bright magenta.
 ```
 
 ### 977 · 어써러셔 (Dondozo)
@@ -61380,6 +65807,7 @@ Costume details: small upswept winglet plates on the shoulders; forearm bracers 
 | 인상 | 20대 초반 · 아련함 · 눈 deep navy-blue · a soft liner |
 | 체형 · 피부 | 체형 hourglass · 피부 medium |
 | 의상 디테일 | 어깨 겹친 어깨판 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 없음 · 금속 구리 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; double-lidded eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; softly downturned lips.
@@ -61395,6 +65823,10 @@ HAIR COLOR: her hair is pale blue, one of the creature's own colours.
 
 ```text
 Costume details: layered overlapping shoulder plates; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly sky blue, with copper trim and a touch of silver grey.
 ```
 
 ### 978 · 싸리용 (Tatsugiri)
@@ -61450,6 +65882,7 @@ Costume details: layered overlapping shoulder plates; crest- or ear-shaped head 
 | 인상 | 20대 초반 · 도발 · 눈 tangerine orange · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 등 유닛 등에서 솟은 가는 안테나 한 쌍 · 머리 관자 센서 |
+| 갑옷색 | 계열 pink · 주색 장미 · 나머지 orange, white · 금속 흑강 · 덧색 dark orange |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; narrow tapered chin; cat eyes, large size, level outer corners, average spacing; long thick lashes; angled brows; slim nose with a pointed tip; fuller lower lip.
@@ -61465,6 +65898,10 @@ HAIR COLOR: her hair is ocean blue, one of the creature's own colours.
 
 ```text
 Costume details: a pair of tall, slim antennae rising from her back; slim temple sensors.
+```
+
+```text
+Colours: mostly rose pink, with orange and white as secondary colours, blackened steel trim and a touch of dark orange.
 ```
 
 ### 979 · 저승갓숭 (Annihilape)
@@ -61514,6 +65951,7 @@ Costume details: two hanging tasset plates at the front of the hips; armored boo
 | 인상 | 20대 후반 · 열정 · 눈 violet · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 tan |
 | 의상 디테일 | 흉부 겹판 흉갑 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 없음 · 금속 로즈골드 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, short length; soft rounded jaw; open rounded eyes, large size, upturned outer corners, wide-set; thick low brows; short nose with upturned tip; full lips.
@@ -61529,6 +65967,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly silver grey, with rose gold trim and a touch of pink.
 ```
 
 ### 980 · 토오 (Clodsire)
@@ -61580,6 +66022,7 @@ Costume details: small upswept winglet plates on the shoulders; two hanging tass
 | 인상 | 20대 중반 · 퇴폐 · 눈 dark violet-grey · a smudged dark liner |
 | 체형 · 피부 | 체형 voluptuous · 피부 tan |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 light purple · 금속 건메탈 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; narrow eyes, upturned outer corners, wide-set; fine soft arches; rounded soft tip nose; full lips.
@@ -61595,6 +66038,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly light tan brown, with light purple as a secondary colour, gunmetal trim and a touch of sandy ochre.
 ```
 
 ### 981 · 키키링 (Farigiraf)
@@ -61648,6 +66095,7 @@ Costume details: compact rounded shoulder plates; round-toed armored boots.
 | 인상 | 20대 중반 · 영리함 · 눈 silver · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 light |
 | 의상 디테일 | 어깨 풍선형 큰 어깨판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 brown · 주색 캐러멜 · 나머지 black · 금속 윤낸 금 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thin straight brows; balanced nose; thin lips.
@@ -61663,6 +66111,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: large rounded balloon-like pauldrons; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly warm caramel brown, with black as a secondary colour, polished gold trim and a touch of yellow.
 ```
 
 ### 982 · 노고고치 (Dudunsparce)
@@ -61716,6 +66168,7 @@ Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
 | 인상 | 20대 중반 · 여우 · 눈 pale ice-blue · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 머리 관자 센서 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 blue, dark blue · 금속 백금 · 덧색 cream |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; straight medium brows; balanced nose; cat-like mouth.
@@ -61731,6 +66184,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; slim temple sensors.
+```
+
+```text
+Colours: mostly lemon yellow, with blue and dark blue as secondary colours, platinum trim and a touch of cream.
 ```
 
 ### 983 · 대도각참 (Kingambit)
@@ -61786,6 +66243,7 @@ Costume details: a high mechanical collar over a fitted chest plate; stacked rin
 | 인상 | 20대 중반 · 팜파탈 · 눈 silver grey · a long winged eyeliner |
 | 체형 · 피부 | 체형 athletic_hourglass · 피부 bronze |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 허리·골반 허리 뒤 부채꼴 판 |
+| 갑옷색 | 계열 black · 주색 숯 · 나머지 red · 금속 구리 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, upturned outer corners, close-set; heavy upper lids; angled brows; long nose with low tip; straight even lips.
@@ -61801,6 +66259,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; a fan of short plates spreading from the back of the waist.
+```
+
+```text
+Colours: mostly charcoal black, with red as a secondary colour, copper trim and a touch of silver.
 ```
 
 ### 984 · 위대한엄니 (Great Tusk)
@@ -61856,6 +66318,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; long shin p
 | 인상 | 20대 초반 · 당찬 · 눈 garnet red · a short, crisp flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 tan |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 purple · 주색 자수정 · 나머지 red · 금속 건메탈 · 덧색 sandy ochre |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, wide-set; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
@@ -61871,6 +66334,10 @@ HAIR COLOR: her hair is deep crimson, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly amethyst purple, with red as a secondary colour, gunmetal trim and a touch of sandy ochre.
 ```
 
 ### 985 · 우렁찬꼬리 (Scream Tail)
@@ -61926,6 +66393,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; f
 | 인상 | 20대 초반 · 영리함 · 눈 dark brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 golden beige |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 관자 센서 |
+| 갑옷색 | 계열 pink · 주색 연어 · 나머지 없음 · 금속 윤낸 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, downturned outer corners, average spacing; long thick lashes; short rounded brows; short nose with upturned tip; full lips.
@@ -61941,6 +66409,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; slim temple sensors.
+```
+
+```text
+Colours: mostly salmon pink, with polished gold trim and a touch of pearl white.
 ```
 
 ### 986 · 사나운버섯 (Brute Bonnet)
@@ -61996,6 +66468,7 @@ Costume details: several jointed skirt plates flaring from the waist; pointed hi
 | 인상 | 20대 초반 · 수줍음 · 눈 soft medium-brown · no eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 medium |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 green, brown · 금속 로즈골드 · 덧색 pink |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; soft rounded jaw; soft full cheeks; sharp eyes, upturned outer corners, average spacing; short rounded brows; rounded soft tip nose; small mouth.
@@ -62011,6 +66484,10 @@ HAIR COLOR: her hair is leaf green, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly pale dove grey, with green and brown as secondary colours, rose gold trim and a touch of pink.
 ```
 
 ### 987 · 날개치는머리 (Flutter Mane)
@@ -62066,6 +66543,7 @@ Costume details: armored thigh-high boots with precise knee and ankle joints; a 
 | 인상 | 20대 초반 · 우수 · 눈 amethyst purple · a soft dark liner |
 | 체형 · 피부 | 체형 busty_slender · 피부 medium |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 red · 금속 구리 · 덧색 pastel pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; open rounded eyes, upturned outer corners, average spacing; feathered full brows; straight slender bridge nose; straight even lips.
@@ -62081,6 +66559,10 @@ HAIR COLOR: her hair is red, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly ash grey, with red as a secondary colour, copper trim and a touch of pastel pink.
 ```
 
 ### 988 · 땅을기는날개 (Slither Wing)
@@ -62134,6 +66616,7 @@ Costume details: a small ring-shaped frame floating behind her shoulders; a thin
 | 인상 | 20대 초반 · 수줍음 · 눈 jade green · no eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 black · 금속 놋쇠 · 덧색 lime green |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; doe eyes, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; short nose with upturned tip; straight even lips.
@@ -62149,6 +66632,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a slim headband.
+```
+
+```text
+Colours: mostly deep ruby red, with black as a secondary colour, brass trim and a touch of lime green.
 ```
 
 ### 989 · 모래털가죽 (Sandy Shocks)
@@ -62204,6 +66691,7 @@ Costume details: stacked ring cuffs around the forearms; short articulated side 
 | 인상 | 20대 초반 · 열정 · 눈 amber gold · a short flick of eyeliner |
 | 체형 · 피부 | 체형 lean_toned · 피부 golden beige |
 | 의상 디테일 | 허리·골반 허리 뒤 부채꼴 판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 없음 · 금속 청동 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, wide-set; heavy upper lids; angled brows; broad low bridge nose; thin lips.
@@ -62219,6 +66707,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a fan of short plates spreading from the back of the waist; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly pale dove grey, with bronze trim and a touch of bright yellow.
 ```
 
 ### 990 · 무쇠바퀴 (Iron Treads)
@@ -62274,6 +66766,7 @@ Costume details: a small round buckler plate on one forearm; armored boots with 
 | 인상 | 20대 초반 · 냉미녀 · 눈 crimson red · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 grey · 주색 비둘기 회색 · 나머지 black · 금속 청동 · 덧색 bright red |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, average spacing; heavy upper lids; angled brows; rounded soft tip nose; straight even lips.
@@ -62289,6 +66782,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly pale dove grey, with black as a secondary colour, bronze trim and a touch of bright red.
 ```
 
 ### 991 · 무쇠보따리 (Iron Bundle)
@@ -62344,6 +66841,7 @@ Costume details: a pair of tall, slim antennae rising from her back; a thin viso
 | 인상 | 20대 초반 · 우수 · 눈 sapphire blue · a soft dark liner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 medium |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 red · 주색 짙은 루비 · 나머지 black, light yellow · 금속 옅은 금 · 덧색 blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, wide width; receding soft chin; high prominent cheekbones; sleepy half-lidded eyes, small size, downturned outer corners, wide-set; thin straight brows; prominent defined nose; small mouth.
@@ -62359,6 +66857,10 @@ HAIR COLOR: her hair is light yellow, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly deep ruby red, with black and light yellow as secondary colours, pale gold trim and a touch of blue.
 ```
 
 ### 992 · 무쇠손 (Iron Hands)
@@ -62414,6 +66916,7 @@ Costume details: a chest of overlapping layered plates; a pair of small tanks or
 | 인상 | 20대 초반 · 열정 · 눈 pale ice-blue · a short flick of eyeliner |
 | 체형 · 피부 | 체형 voluptuous · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 grey · 주색 잿빛 · 나머지 black, white · 금속 흑강 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): inverted triangle face, wide width; angular defined jaw; open rounded eyes, small size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; short nose with upturned tip; wide mouth.
@@ -62429,6 +66932,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly ash grey, with black and white as secondary colours, blackened steel trim and a touch of bright yellow.
 ```
 
 ### 993 · 무쇠머리 (Iron Jugulis)
@@ -62484,6 +66991,7 @@ Costume details: segmented arm armor from shoulder to wrist; long shin plates ov
 | 인상 | 20대 초반 · 팜파탈 · 눈 silver · a long winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 pale |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 blue · 주색 남색 · 나머지 black, white · 금속 옅은 금 · 덧색 silver grey |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, upturned outer corners, average spacing; heavy upper lids; angled brows; straight slender bridge nose; medium lips.
@@ -62499,6 +67007,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; a slim headband.
+```
+
+```text
+Colours: mostly navy blue, with black and white as secondary colours, pale gold trim and a touch of silver grey.
 ```
 
 ### 994 · 무쇠독나방 (Iron Moth)
@@ -62554,6 +67066,7 @@ Costume details: compact rounded shoulder plates; pointed high-heel armored boot
 | 인상 | 20대 초반 · 열정 · 눈 amethyst purple · a short flick of eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 tan |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 yellow · 주색 해바라기 · 나머지 red, black · 금속 은 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; sharp eyes, large size, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; full lips.
@@ -62569,6 +67082,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly sunflower yellow, with red and black as secondary colours, polished silver trim and a touch of violet.
 ```
 
 ### 995 · 무쇠가시 (Iron Thorns)
@@ -62624,6 +67141,7 @@ Costume details: slim fin plates rising from her back; slim temple sensors.
 | 인상 | 20대 초반 · 열정 · 눈 honey-gold · a short flick of eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 허리·골반 짧은 분절 옆 치마판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 green · 주색 비취 · 나머지 black · 금속 흑강 · 덧색 bright yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; sharp eyes, level outer corners, wide-set; heavy upper lids; angled brows; broad low bridge nose; thin lips.
@@ -62639,6 +67157,10 @@ HAIR COLOR: her hair is khaki brown, one of the creature's own colours.
 
 ```text
 Costume details: short articulated side skirt plates; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly jade green, with black as a secondary colour, blackened steel trim and a touch of bright yellow.
 ```
 
 ### 996 · 드니차 (Frigibax)
@@ -62692,6 +67214,7 @@ Costume details: slim forearm bracers; armored boots with small fin plates at th
 | 인상 | 열아홉(성인) · 위엄 · 눈 dark violet-grey · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 허리·골반 앞으로 늘어진 두 장 허리판 |
+| 갑옷색 | 계열 grey · 주색 은회색 · 나머지 없음 · 금속 옅은 금 · 덧색 soft black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; double-lidded eyes, large size, level outer corners, wide-set; angled brows; straight slender bridge nose; medium lips.
@@ -62707,6 +67230,10 @@ HAIR COLOR: her hair is icy pale blue, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; two hanging tasset plates at the front of the hips.
+```
+
+```text
+Colours: mostly silver grey, with pale gold trim and a touch of soft black.
 ```
 
 ### 997 · 드니꽁 (Arctibax)
@@ -62760,6 +67287,7 @@ Costume details: a chest plate with twin cooling vents; armored thigh-high boots
 | 인상 | 동안 · 위엄 · 눈 silver · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 light blue · 금속 구리 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, large size, level outer corners, average spacing; long thick lashes; straight medium brows; straight slender bridge nose; straight even lips.
@@ -62775,6 +67303,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly pewter grey, with light blue as a secondary colour, copper trim and a touch of white.
 ```
 
 ### 998 · 드닐레이브 (Baxcalibur)
@@ -62828,6 +67360,7 @@ Costume details: a pair of small folded wing plates on her back; crest- or ear-s
 | 인상 | 20대 중반 · 위엄 · 눈 pale ice-blue · a bold, defined eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 olive |
 | 의상 디테일 | 다리·부츠 발목 핀 부츠 · 머리 머리 위 떠 있는 바이저 링 |
+| 갑옷색 | 계열 grey · 주색 강철 회색 · 나머지 light blue · 금속 놋쇠 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; angular defined jaw; cat eyes, small size, level outer corners, close-set; heavy upper lids; feathered full brows; straight slender bridge nose; medium lips.
@@ -62843,6 +67376,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: armored boots with small fin plates at the ankles; a thin visor ring floating above her head.
+```
+
+```text
+Colours: mostly steel grey, with light blue as a secondary colour, brass trim and a touch of white.
 ```
 
 ### 999 · 모으령 (Gimmighoul)
@@ -62898,6 +67435,7 @@ Costume details: a chest of overlapping layered plates; armored boots with large
 | 인상 | 열아홉(성인) · 우수 · 눈 violet · a soft dark liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 golden beige |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 black · 금속 구리 · 덧색 dusky purple |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; open rounded eyes, large size, upturned outer corners, wide-set; long thick lashes; short rounded brows; short snub nose; softly downturned lips.
@@ -62913,6 +67451,10 @@ HAIR COLOR: her hair is gold, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly chestnut brown, with black as a secondary colour, copper trim and a touch of dusky purple.
 ```
 
 ### 1000 · 타부자고 (Gholdengo)
@@ -62964,6 +67506,7 @@ Costume details: a fan of short plates spreading from the back of the waist; a p
 | 인상 | 20대 중반 · 신비 · 눈 steel blue · a dark smoky liner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 golden beige |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 yellow · 주색 레몬 · 나머지 없음 · 금속 백금 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; soft rounded jaw; open rounded eyes, large size, upturned outer corners, wide-set; faint pale brows; small delicate nose; straight even lips.
@@ -62979,6 +67522,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly lemon yellow, with platinum trim and a touch of silver.
 ```
 
 ### 1001 · 총지엔 (Wo-Chien)
@@ -63032,6 +67579,7 @@ Costume details: compact thrusters on her back; slim temple sensors.
 | 인상 | 20대 초반 · 팜파탈 · 눈 jade green · a long winged eyeliner |
 | 체형 · 피부 | 체형 wasp_waist · 피부 tan |
 | 의상 디테일 | 허리·골반 앞으로 늘어진 두 장 허리판 · 다리·부츠 긴 정강이판 |
+| 갑옷색 | 계열 brown · 주색 밤색 · 나머지 green, yellow · 금속 옅은 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face, narrow width; soft rounded jaw; lean cheeks with a slight hollow beneath the cheekbones; fox eyes, small size, upturned outer corners, average spacing; long thick lashes; fine soft arches; balanced nose; medium lips.
@@ -63047,6 +67595,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: two hanging tasset plates at the front of the hips; long shin plates over slim boots.
+```
+
+```text
+Colours: mostly chestnut brown, with green and yellow as secondary colours, pale gold trim and a touch of black.
 ```
 
 ### 1002 · 파오젠 (Chien-Pao)
@@ -63100,6 +67652,7 @@ Costume details: a chest plate with a raised V-shaped chevron ridge; a pair of s
 | 인상 | 20대 초반 · 신비 · 눈 sapphire blue · a dark smoky liner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 deep |
 | 의상 디테일 | 팔 어깨부터 손목까지 분절 팔 장갑 · 다리·부츠 발목 핀 부츠 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 없음 · 금속 옅은 금 · 덧색 icy pale blue |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; sharp eyes, small size, upturned outer corners, average spacing; heavy upper lids; thin straight brows; straight slender bridge nose; straight even lips.
@@ -63115,6 +67668,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: segmented arm armor from shoulder to wrist; armored boots with small fin plates at the ankles.
+```
+
+```text
+Colours: mostly snow white, with pale gold trim and a touch of icy pale blue.
 ```
 
 ### 1003 · 딩루 (Ting-Lu)
@@ -63168,6 +67725,7 @@ Costume details: a small round buckler plate on one forearm; a pair of tall, sli
 | 인상 | 20대 초반 · 신비 · 눈 garnet red · a dark smoky liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 tan |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 brown · 주색 계피 · 나머지 red · 금속 흑강 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): softly elongated face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; high prominent cheekbones; narrow eyes, downturned outer corners, average spacing; angled brows; balanced nose; medium lips.
@@ -63183,6 +67741,10 @@ HAIR COLOR: her hair is sandy ochre, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly cinnamon brown, with red as a secondary colour, blackened steel trim and a touch of black.
 ```
 
 ### 1004 · 위유이 (Chi-Yu)
@@ -63236,6 +67798,7 @@ Costume details: compact thrusters on her back; mechanical goggles pushed up on 
 | 인상 | 20대 초반 · 퇴폐 · 눈 silver · a smudged dark liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 tan |
 | 의상 디테일 | 어깨 위로 솟은 작은 날개판 어깨 · 등 유닛 작은 탱크·코어 한 쌍 |
+| 갑옷색 | 계열 red · 주색 산호 빨강 · 나머지 없음 · 금속 흑강 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; soft full cheeks; phoenix eyes, small size, upturned outer corners, close-set; straight medium brows; straight slender bridge nose; fuller lower lip.
@@ -63251,6 +67814,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: small upswept winglet plates on the shoulders; a pair of small tanks or cores on her back.
+```
+
+```text
+Colours: mostly soft coral red, with blackened steel trim and a touch of white.
 ```
 
 ### 1005 · 고동치는달 (Roaring Moon)
@@ -63306,6 +67873,7 @@ Costume details: a chest plate with twin cooling vents; fin-shaped plates over h
 | 인상 | 20대 초반 · 열정 · 눈 garnet red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 red, yellow, light blue, blue · 금속 은 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; angular defined jaw; sharp eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; thick low brows; broad low bridge nose; straight even lips.
@@ -63321,6 +67889,10 @@ HAIR COLOR: her hair is blue, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly bright lime green, with red, yellow, light blue and blue as secondary colours, polished silver trim and a touch of black.
 ```
 
 ### 1006 · 무쇠무인 (Iron Valiant)
@@ -63376,6 +67948,7 @@ Costume details: segmented arm armor from shoulder to wrist; armored boots with 
 | 인상 | 20대 초반 · 열정 · 눈 crimson red · a short flick of eyeliner |
 | 체형 · 피부 | 체형 petite_voluptuous · 피부 tan |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 팔 한쪽 팔뚝 작은 원형 방패 |
+| 갑옷색 | 계열 white · 주색 눈빛 · 나머지 magenta · 금속 윤낸 금 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): heart-shaped face, short length, wide width; soft rounded jaw; soft full cheeks; hooded eyes, large size, downturned outer corners, close-set; thick low brows; long nose with low tip; medium lips.
@@ -63391,6 +67964,10 @@ HAIR COLOR: her hair is magenta, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; a small round buckler plate on one forearm.
+```
+
+```text
+Colours: mostly snow white, with magenta as a secondary colour, polished gold trim and a touch of deep crimson.
 ```
 
 ### 1007 · 코라이돈 (Koraidon)
@@ -63446,6 +68023,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; two hanging tas
 | 인상 | 20대 초반 · 열정 · 눈 tangerine orange · a short flick of eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 medium |
 | 의상 디테일 | 흉부 V자 능선 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 red · 주색 벽돌 · 나머지 blue · 금속 크롬 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, average spacing; angled brows; broad low bridge nose; medium lips.
@@ -63461,6 +68039,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a raised V-shaped chevron ridge; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly brick red, with blue as a secondary colour, bright chrome trim and a touch of white.
 ```
 
 ### 1008 · 미라이돈 (Miraidon)
@@ -63516,6 +68098,7 @@ Costume details: slim fin plates rising from her back; crest- or ear-shaped head
 | 인상 | 20대 초반 · 여우 · 눈 charcoal grey · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 golden beige |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 등 유닛 어깨 뒤 떠 있는 작은 고리 |
+| 갑옷색 | 계열 blue · 주색 하늘 · 나머지 violet, purple, silver · 금속 윤낸 금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, small size, level outer corners, average spacing; faint pale brows; prominent defined nose; straight even lips.
@@ -63531,6 +68114,10 @@ HAIR COLOR: her hair is silver, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a small ring-shaped frame floating behind her shoulders.
+```
+
+```text
+Colours: mostly sky blue, with violet, purple and silver as secondary colours, polished gold trim and a touch of black.
 ```
 
 ### 1009 · 굽이치는물결 (Walking Wake)
@@ -63586,6 +68173,7 @@ Costume details: layered overlapping shoulder plates; forearm bracers with short
 | 인상 | 20대 초반 · 아련함 · 눈 violet · a soft liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 등 유닛 등에서 솟은 핀 |
+| 갑옷색 | 계열 blue · 주색 분말 파랑 · 나머지 white · 금속 은 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, large size, level outer corners, wide-set; thick low brows; prominent defined nose; thin lips.
@@ -63601,6 +68189,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; slim fin plates rising from her back.
+```
+
+```text
+Colours: mostly powder blue, with white as a secondary colour, polished silver trim and a touch of purple.
 ```
 
 ### 1010 · 무쇠잎새 (Iron Leaves)
@@ -63656,6 +68248,7 @@ Costume details: a chest of overlapping layered plates; several jointed skirt pl
 | 인상 | 20대 초반 · 수줍음 · 눈 rose pink · no eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 medium |
 | 의상 디테일 | 흉부 쌍 통풍구 흉갑 · 허리·골반 종아리까지 긴 판 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 white · 금속 청동 · 덧색 silver |
 
 ```text
 FACE (her own structure, not the style's default face): angular face; square broad jaw; sharp eyes, large size, upturned outer corners, average spacing; angled brows; straight slender bridge nose; straight even lips.
@@ -63671,6 +68264,10 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with twin cooling vents; long rigid panels falling from the hips to the calves.
+```
+
+```text
+Colours: mostly moss green, with white as a secondary colour, bronze trim and a touch of silver.
 ```
 
 ### 1011 · 과미르 (Dipplin)
@@ -63724,6 +68321,7 @@ Costume details: slim forearm bracers; long rigid panels falling from the hips t
 | 인상 | 동안 · 수줍음 · 눈 sapphire blue · no eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 겹판 흉갑 · 팔 어깨부터 손목까지 분절 팔 장갑 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 yellow-green · 금속 놋쇠 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; narrow tapered chin; phoenix eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; straight slender bridge nose; cat-like mouth.
@@ -63739,6 +68337,10 @@ HAIR COLOR: her hair is yellow-green, one of the creature's own colours.
 
 ```text
 Costume details: a chest of overlapping layered plates; segmented arm armor from shoulder to wrist.
+```
+
+```text
+Colours: mostly bright lime green, with yellow-green as a secondary colour, brass trim and a touch of indigo blue.
 ```
 
 ### 1012 · 차데스 (Poltchageist)
@@ -63794,6 +68396,7 @@ Costume details: small upswept winglet plates on the shoulders; long rigid panel
 | 인상 | 열아홉(성인) · 아련함 · 눈 silver · a soft liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 허리·골반 허리에서 퍼지는 치마판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 yellow · 금속 은 · 덧색 white |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, narrow width; soft rounded jaw; soft full cheeks; hooded eyes, large size, level outer corners, average spacing; fine soft arches; balanced nose; softly downturned lips.
@@ -63809,6 +68412,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: several jointed skirt plates flaring from the waist; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly moss green, with yellow as a secondary colour, polished silver trim and a touch of white.
 ```
 
 ### 1013 · 그우린차 (Sinistcha)
@@ -63864,6 +68471,7 @@ Costume details: several jointed skirt plates flaring from the waist; a pair of 
 | 인상 | 20대 중반 · 아련함 · 눈 amethyst purple · a soft liner |
 | 체형 · 피부 | 체형 soft_plush · 피부 pale |
 | 의상 디테일 | 팔 한쪽 팔뚝 작은 원형 방패 · 머리 관자 센서 |
+| 갑옷색 | 계열 green · 주색 밝은 라임 · 나머지 없음 · 금속 크롬 · 덧색 warm cream |
 
 ```text
 FACE (her own structure, not the style's default face): softly rounded face, short length, narrow width; soft rounded jaw; hooded eyes, large size, level outer corners, average spacing; soft plump aegyo-sal fold under the eyes; straight medium brows; balanced nose; softly downturned lips.
@@ -63879,6 +68487,10 @@ HAIR COLOR: her hair is dusky purple, one of the creature's own colours.
 
 ```text
 Costume details: a small round buckler plate on one forearm; slim temple sensors.
+```
+
+```text
+Colours: mostly bright lime green, with bright chrome trim and a touch of warm cream.
 ```
 
 ### 1014 · 조타구 (Okidogi)
@@ -63934,6 +68546,7 @@ Costume details: a fan of short plates spreading from the back of the waist; rou
 | 인상 | 20대 초반 · 신비 · 눈 soft magenta · a dark smoky liner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 bronze |
 | 의상 디테일 | 팔 두꺼운 건틀릿 · 다리·부츠 뾰족한 하이힐 장갑 부츠 |
+| 갑옷색 | 계열 black · 주색 먹 · 나머지 magenta · 금속 크롬 · 덧색 deep crimson |
 
 ```text
 FACE (her own structure, not the style's default face): v-line face; narrow tapered chin; lean cheeks with a slight hollow beneath the cheekbones; peach-blossom eyes, small size, downturned outer corners, average spacing; heavy upper lids; straight medium brows; broad low bridge nose; softly downturned lips.
@@ -63949,6 +68562,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: thick mechanical gauntlets ending at the wrist; pointed high-heel armored boots with round ankle joints.
+```
+
+```text
+Colours: mostly ink black, with magenta as a secondary colour, bright chrome trim and a touch of deep crimson.
 ```
 
 ### 1015 · 이야후 (Munkidori)
@@ -64004,6 +68621,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; s
 | 인상 | 20대 초반 · 팜파탈 · 눈 rose pink · a long winged eyeliner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 다리·부츠 허벅지까지 장갑 부츠 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 black · 주색 칠흑 · 나머지 없음 · 금속 청동 · 덧색 magenta pink |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, level outer corners, wide-set; heavy upper lids; thin straight brows; straight slender bridge nose; straight even lips.
@@ -64019,6 +68637,10 @@ HAIR COLOR: her hair is violet, one of the creature's own colours.
 
 ```text
 Costume details: armored thigh-high boots with precise knee and ankle joints; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly jet black, with bronze trim and a touch of magenta pink.
 ```
 
 ### 1016 · 기로치 (Fezandipiti)
@@ -64074,6 +68696,7 @@ Costume details: stacked ring cuffs around the forearms; compact thrusters on he
 | 인상 | 20대 초반 · 신비 · 눈 amethyst purple · a dark smoky liner |
 | 체형 · 피부 | 체형 top_heavy_slim · 피부 bronze |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 머리 귀를 덮는 지느러미판 |
+| 갑옷색 | 계열 black · 주색 윤기 오닉스 · 나머지 magenta · 금속 윤낸 금 · 덧색 violet |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, narrow width — only gently longer than average, never stretched or gaunt; angular defined jaw; peach-blossom eyes, large size, level outer corners, average spacing; thin straight brows; straight slender bridge nose; small mouth.
@@ -64089,6 +68712,10 @@ HAIR COLOR: her hair is pastel pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; fin-shaped plates over her ears.
+```
+
+```text
+Colours: mostly glossy onyx black, with magenta as a secondary colour, polished gold trim and a touch of violet.
 ```
 
 ### 1017 · 오거폰 (Ogerpon)
@@ -64142,6 +68769,7 @@ Costume details: thick mechanical gauntlets ending at the wrist; several jointed
 | 인상 | 20대 초반 · 수줍음 · 눈 emerald green · no eyeliner |
 | 체형 · 피부 | 체형 curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 다리·부츠 둥근 발끝 장갑 부츠 |
+| 갑옷색 | 계열 green · 주색 민트 · 나머지 없음 · 금속 옅은 금 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): youthful baby-cheeked face, short length, wide width; soft rounded jaw; narrow eyes, downturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; fine soft arches; balanced nose; M-shaped upper lip.
@@ -64157,6 +68785,10 @@ HAIR COLOR: her hair is pale green, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; round-toed armored boots.
+```
+
+```text
+Colours: mostly mint green, with pale gold trim and a touch of pearl white.
 ```
 
 ### 1018 · 브리두라스 (Archaludon)
@@ -64212,6 +68844,7 @@ Costume details: a high mechanical collar over a fitted chest plate; a slim head
 | 인상 | 20대 중반 · 냉미녀 · 눈 steel blue · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 long_legged_curvy · 피부 medium |
 | 의상 디테일 | 허리·골반 종아리까지 긴 판 · 머리 이마 위로 올린 기계 고글 |
+| 갑옷색 | 계열 white · 주색 은백 · 나머지 copper · 금속 건메탈 · 덧색 indigo blue |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; wide heavy chin; open rounded eyes, small size, level outer corners, close-set; long thick lashes; short rounded brows; balanced nose; straight even lips.
@@ -64227,6 +68860,10 @@ HAIR COLOR: her hair is yellow, one of the creature's own colours.
 
 ```text
 Costume details: long rigid panels falling from the hips to the calves; mechanical goggles pushed up on her forehead.
+```
+
+```text
+Colours: mostly cool silver-white, with copper as a secondary colour, gunmetal trim and a touch of indigo blue.
 ```
 
 ### 1019 · 과미드라 (Hydrapple)
@@ -64282,6 +68919,7 @@ Costume details: several jointed skirt plates flaring from the waist; a pair of 
 | 인상 | 20대 중반 · 영리함 · 눈 deep black-brown · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 willowy_curvy · 피부 medium |
 | 의상 디테일 | 흉부 높은 칼라 흉갑 · 머리 볏·귀 모양 머리 장식 |
+| 갑옷색 | 계열 green · 주색 이끼 · 나머지 없음 · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width — only gently longer than average, never stretched or gaunt; defined jaw with a slightly longer chin; fox eyes, small size, level outer corners, average spacing; long thick lashes; thin straight brows; straight slender bridge nose; cat-like mouth.
@@ -64297,6 +68935,10 @@ HAIR COLOR: her hair is indigo blue, one of the creature's own colours.
 
 ```text
 Costume details: a high mechanical collar over a fitted chest plate; crest- or ear-shaped head ornaments.
+```
+
+```text
+Colours: mostly moss green, with blackened steel trim and a touch of yellow.
 ```
 
 ### 1020 · 꿰뚫는화염 (Gouging Fire)
@@ -64352,6 +68994,7 @@ Costume details: long shin plates over slim boots; compact thrusters on her back
 | 인상 | 20대 초반 · 도발 · 눈 emerald green · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 curvy_athletic · 피부 bronze |
 | 의상 디테일 | 팔 겹친 고리 팔찌 장갑 · 등 유닛 등에서 솟은 가는 안테나 한 쌍 |
+| 갑옷색 | 계열 brown · 주색 옅은 황갈 · 나머지 gray, light gray, gold · 금속 흑강 · 덧색 yellow |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, small size, level outer corners, average spacing; heavy upper lids; thick low brows; straight slender bridge nose; thin lips.
@@ -64367,6 +69010,10 @@ HAIR COLOR: her hair is gray, one of the creature's own colours.
 
 ```text
 Costume details: stacked ring cuffs around the forearms; a pair of tall, slim antennae rising from her back.
+```
+
+```text
+Colours: mostly light tan brown, with gray, light gray and gold as secondary colours, blackened steel trim and a touch of yellow.
 ```
 
 ### 1021 · 날뛰는우레 (Raging Bolt)
@@ -64422,6 +69069,7 @@ Costume details: long shin plates over slim boots; crest- or ear-shaped head orn
 | 인상 | 20대 초반 · 도발 · 눈 pale ice-blue · a sharp winged eyeliner |
 | 체형 · 피부 | 체형 tall_curvy · 피부 olive |
 | 의상 디테일 | 어깨 뒤로 뻗은 날카로운 어깨판 · 머리 얇은 머리띠 |
+| 갑옷색 | 계열 yellow · 주색 꿀 · 나머지 white, black, light blue, blue · 금속 은 · 덧색 purple |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; fox eyes, small size, upturned outer corners, average spacing; angled brows; balanced nose; straight even lips.
@@ -64437,6 +69085,10 @@ HAIR COLOR: her hair is light blue, one of the creature's own colours.
 
 ```text
 Costume details: sharp shoulder plates swept up and back; a slim headband.
+```
+
+```text
+Colours: mostly honey yellow, with white, black, light blue and blue as secondary colours, polished silver trim and a touch of purple.
 ```
 
 ### 1022 · 무쇠암석 (Iron Boulder)
@@ -64492,6 +69144,7 @@ Costume details: a chest plate with a softly glowing round core at its centre; s
 | 인상 | 20대 초반 · 영리함 · 눈 copper · a thin, neat eyeliner |
 | 체형 · 피부 | 체형 pear_curvy · 피부 bronze |
 | 의상 디테일 | 팔 얇은 팔뚝 판 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 grey · 주색 백랍 · 나머지 brown, black · 금속 옅은 금 · 덧색 orange |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, slightly long length, wide width — only gently longer than average, never stretched or gaunt; square broad jaw; sharp eyes, upturned outer corners, average spacing; soft plump aegyo-sal fold under the eyes; angled brows; broad low bridge nose; straight even lips.
@@ -64507,6 +69160,10 @@ HAIR COLOR: her hair is black, one of the creature's own colours.
 
 ```text
 Costume details: slim forearm bracers; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly pewter grey, with brown and black as secondary colours, pale gold trim and a touch of orange.
 ```
 
 ### 1023 · 무쇠감투 (Iron Crown)
@@ -64562,6 +69219,7 @@ Costume details: sharp shoulder plates swept up and back; a high mechanical coll
 | 인상 | 20대 초반 · 냉미녀 · 눈 soft medium-brown · a thin, cold eyeliner |
 | 체형 · 피부 | 체형 strong_curvy · 피부 medium |
 | 의상 디테일 | 흉부 가운데 발광 코어 흉갑 · 다리·부츠 뾰족한 무릎 보호대 부츠 |
+| 갑옷색 | 계열 blue · 주색 세룰리안 · 나머지 yellow · 금속 백금 · 덧색 dark gray |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, wide width; square broad jaw; sharp eyes, small size, level outer corners, average spacing; heavy upper lids; angled brows; prominent defined nose; straight even lips.
@@ -64577,6 +69235,10 @@ HAIR COLOR: her hair is magenta pink, one of the creature's own colours.
 
 ```text
 Costume details: a chest plate with a softly glowing round core at its centre; armored boots with large pointed knee guards.
+```
+
+```text
+Colours: mostly cerulean blue, with yellow as a secondary colour, platinum trim and a touch of dark gray.
 ```
 
 ### 1024 · 테라파고스 (Terapagos)
@@ -64632,6 +69294,7 @@ Costume details: large rounded balloon-like pauldrons; round-toed armored boots.
 | 인상 | 20대 초반 · 여우 · 눈 silver · a small upturned flick of eyeliner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 medium |
 | 의상 디테일 | 어깨 작은 둥근 어깨판 · 등 유닛 접힌 작은 날개판 |
+| 갑옷색 | 계열 blue · 주색 하늘빛 청 · 나머지 cyan · 금속 은 · 덧색 pearl white |
 
 ```text
 FACE (her own structure, not the style's default face): angular face, narrow width; angular defined jaw; phoenix eyes, upturned outer corners, average spacing; heavy upper lids; thick low brows; balanced nose; medium lips.
@@ -64647,6 +69310,10 @@ HAIR COLOR: her hair is cyan, one of the creature's own colours.
 
 ```text
 Costume details: compact rounded shoulder plates; a pair of small folded wing plates on her back.
+```
+
+```text
+Colours: mostly azure blue, with cyan as a secondary colour, polished silver trim and a touch of pearl white.
 ```
 
 ### 1025 · 복숭악동 (Pecharunt)
@@ -64702,6 +69369,7 @@ Costume details: compact rounded shoulder plates; a chest plate with a raised V-
 | 인상 | 20대 초반 · 퇴폐 · 눈 charcoal grey · a smudged dark liner |
 | 체형 · 피부 | 체형 petite_curvy · 피부 olive |
 | 의상 디테일 | 다리·부츠 긴 정강이판 · 등 유닛 작은 추진기 |
+| 갑옷색 | 계열 purple · 주색 연보라 · 나머지 없음 · 금속 백금 · 덧색 black |
 
 ```text
 FACE (her own structure, not the style's default face): compact face, narrow width; soft rounded jaw; soft full cheeks; double-lidded eyes, large size, level outer corners, average spacing; straight medium brows; balanced nose; full lips.
@@ -64717,4 +69385,8 @@ HAIR COLOR: her hair is white, one of the creature's own colours.
 
 ```text
 Costume details: long shin plates over slim boots; compact thrusters on her back.
+```
+
+```text
+Colours: mostly pale lilac purple, with platinum trim and a touch of black.
 ```

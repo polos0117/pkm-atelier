@@ -489,6 +489,35 @@ const ST = require('../lib/prompt-state.js');
   assert(dBad.some(x => /그림이 있는 종의 1안은 그대로/.test(x)) && dBad.some(x => /1안과 겹친다/.test(x)), '도구 검사가 디테일 위반을 건다: ' + (pyd.stderr || '').slice(-300));
   console.log(`PASS 의상 디테일: 1안 ${n1}종(그림 없는 종) · 2안 ${n2}종 · 부위 둘 · 2안은 1안과 안 겹침 · 실루엣 줄 바로 뒤 · 쥔 부위 빠짐 · 끄면 · 이어가기 · 그림 있는 1안 없음 · 문서=엔진 · 도구 검사가 위반을 건다`);
 }
+/* 9. 2안 갑옷색 짜임(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」)
+   - alt.palette 는 새 판에 그림이 없는 2안 전부 · 그린 종(2안 잠금) · 고른 안 2 · 1안엔 없다 · 계열 = 메인 hue · shade 는 그 계열 · 덧색 hue ≠ 계열 · 2안 머리색
+   - 지시문 — 2안 Colours 줄만 「mostly <shade>, … trim and a touch of …」, 1안은 그 종의 색 그대로 · 문서 = 엔진 */
+{
+  const T = S.PALETTE_ALT, newDrawn = c => !!((img[c.name] || {}).byStyle || {})[S.DEFAULT_STYLE];
+  let np = 0;
+  for (const c of cards) {
+    const f = F[c.no], a = (f.alt || {}).palette;
+    assert(!f.palette, c.name + ' 1안엔 갑옷색 짜임 없음');
+    if (newDrawn(c) || (f.pick || {}).light === 2) { assert(!a, c.name + ' 그린 종 · 고른 안 2 는 2안 갑옷색을 안 받는다'); continue; }
+    assert(a, c.name + ' 2안 갑옷색 없음'); np++;
+    const st = { sourceAppearance: app[c.no], cardColor: c.color, series: [c.element, c.element2].filter(Boolean).join(' / ') };
+    assert.equal(a.family, P.mainHue(st), c.name + ' 계열 = 메인 hue');
+    const sh = (T.shades[a.family] || []).find(x => x.key === a.lead); assert(sh && P.hueOfHair(sh.en) === a.family, c.name + ' shade 는 그 계열');
+    assert(!P.palette(st).includes(sh.en), c.name + ' shade 는 1안 색 낱말이 아니다');
+    assert(T.metals.find(m => m.key === a.metal && m.fit.includes(a.family)), c.name + ' 금속');
+    const ah = P.hueOfHair(a.accent); assert(ah !== a.family && a.accent !== f.alt.hair_color && (!P.hueOfHair(f.alt.hair_color) || ah !== P.hueOfHair(f.alt.hair_color)), c.name + ' 덧색 hue ≠ 계열 · 머리색');
+  }
+  const one = cards.find(c => (F[c.no].alt || {}).palette && F[c.no].alt.palette.rest.length > 1);
+  const t1 = P.buildPrompt(input(one.name, { faceDesign: ST.designOf(F[one.no], 1), style: S.DEFAULT_STYLE })), t2 = P.buildPrompt(input(one.name, { faceDesign: ST.designOf(F[one.no], 2), style: S.DEFAULT_STYLE }));
+  const col = t => (t.split('\n').find(l => /^Colours: /.test(l)) || '');
+  const st1 = { sourceAppearance: app[one.no], cardColor: one.color, series: one.element };
+  assert.equal(col(t1), 'Colours: ' + P.palette(st1).join(', ') + '.', '1안 Colours 는 그 종의 색 그대로');
+  assert(/^Colours: mostly .+, with .+ as secondary colours, .+ trim and a touch of .+\.$/.test(col(t2)), '2안 Colours 는 짜임 글 — ' + col(t2));
+  assert.equal(t1.split('\n').filter(l => !/^(Colours|Face|Hair|Impression|Silhouette|Costume details|body type|Age):/.test(l) && !/^Hair color:/.test(l)).length > 0, true);
+  assert(doc.includes('```text\n' + col(t2) + '\n```'), one.name + ' 2안 갑옷색 문서 = 엔진');
+  assert.equal(P.buildPrompt(input(one.name, { faceDesign: ST.designOf(F[one.no], 2), faceDesignOn: false, style: S.DEFAULT_STYLE })).includes('mostly '), false, '설계를 끄면 1안 색');
+  console.log(`PASS 2안 갑옷색: ${np}종(그린 종 · 고른 안 2 는 그대로) · 계열 안 shade · 금속 · 덧색 · 1안 Colours 그대로 · 문서=엔진`);
+}
 const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => s + ' ' + k).join(', ');
 console.log(`PASS 얼굴 설계: 1025종 서로 다름 · 계열 ${Object.values(lines).filter(x => x.length > 1).length}개 ${pairs}쌍 셋 이상 다름 · 전체 둘 이상 다름 · 새 인물에만 FACE · 직접 고른 항목 우선 · 문서=엔진 · 칸 꼴 2칸에 같은 줄 ${secN}종 · 최대 ${most[0]}낱말(${most[1]})`);
 console.log(`PASS 머리 설계: 헤어스타일 ${Object.keys(count).length}가지(많은 순 ${top}) · 4%·보브 3% 상한 · 계열 잇기 · 옆 번호 다름 · 잠금 ${locked}(기록값 ${lockedWith}, 기록 대조 ${checkedRecords}) · 새 인물에만 HAIR · 직접 고른 머리 우선`);

@@ -24,11 +24,15 @@ assert.deepEqual(C.fx.map(f => f.key), ['hand', 'seams', 'aura', 'hair', 'orbit'
 assert.deepEqual(Object.keys(C.type_fx).sort(), Object.keys(C.types).sort(), '타입 표현 낱말 = 타입 추천 타입');
 for (const [t, w] of Object.entries(C.type_fx)) for (const k of ['glow', 'motes', 'ground']) assert(w[k], t + ' ' + k);
 for (const k of SLOTS) { const o = k === 'silhouette' ? C.silhouettes : C.parts[k]; assert(o.length >= 3, k); assert.equal(new Set(o.map(x => x.key)).size, o.length, k + ' 열쇠 겹침'); o.forEach(x => assert(x.ko, k + ' ' + x.key + ' 한글')); }
-assert.equal(C.silhouettes.length, 27, '삼국지 공방 메카 실루엣 18 + 없음 + 2026-11-29 여덟');
-assert.equal(C.silhouettes.filter(s => s.added).length, 8, '더한 실루엣 여덟(added)'); assert(C.silhouettes.slice(0, 19).every(s => !s.added), '옛 열아홉은 앞에 그대로');
-/* 타입 추천 여섯(2026-11-29) — 서로 다르고, 앞 셋(1안 잠금 lock.types_n)은 옛 실루엣, 더한 실루엣마다 추천하는 타입이 있다 */
-assert.equal(C.lock.types_n, 3);
-for (const [t, p] of Object.entries(C.types)) { assert.equal(p.silhouette.length, 6, t + ' 추천 여섯'); assert.equal(new Set(p.silhouette).size, 6, t + ' 추천 겹침'); assert(p.silhouette.slice(0, 3).every(k => !C.silhouettes.find(s => s.key === k).added), t + ' 앞 셋은 옛 실루엣'); }
+assert.equal(C.silhouettes.length, 39, '삼국지 공방 메카 실루엣 18 + 없음 + 2026-11-29 여덟 + 2026-12-07 열둘');
+assert.equal(C.silhouettes.filter(s => s.added).length, 20, '더한 실루엣 스물(added)'); assert(C.silhouettes.slice(0, 19).every(s => !s.added), '옛 열아홉은 앞에 그대로');
+assert.equal(C.silhouettes.filter(s => s.added === '2026-12-07').length, 12, '2026-12-07 열둘'); assert(C.silhouettes.slice(0, 27).every(s => s.added !== '2026-12-07'), '11-29 까지 스물일곱은 앞에 그대로');
+/* 타입 추천 여덟(2026-11-29 여섯 → 2026-12-07 여덟) — 서로 다르고, 앞 셋(1안 잠금 lock.types_n)은 옛 실루엣, 앞 여섯(2안 잠금 lock.alt_types_n)엔 12-07 실루엣이 없고, 더한 실루엣마다 추천하는 타입이 있다 */
+assert.equal(C.lock.types_n, 3); assert.equal(C.lock.alt_types_n, 6); assert.equal(C.lock.alt_before, '2026-12-07');
+for (const [t, p] of Object.entries(C.types)) { assert.equal(p.silhouette.length, 8, t + ' 추천 여덟'); assert.equal(new Set(p.silhouette).size, 8, t + ' 추천 겹침'); assert(p.silhouette.slice(0, 3).every(k => !C.silhouettes.find(s => s.key === k).added), t + ' 앞 셋은 옛 실루엣');
+  assert(p.silhouette.slice(0, 6).every(k => !(C.silhouettes.find(s => s.key === k).added >= C.lock.alt_before)), t + ' 앞 여섯은 12-07 전 실루엣'); assert(p.silhouette.slice(6).every(k => C.silhouettes.find(s => s.key === k).added === '2026-12-07'), t + ' 뒤 둘은 12-07 실루엣'); }
+/* 2026-12-07 열둘 — 타입 셋씩 추천, 글 길이는 옛 실루엣 만큼 */
+for (const s of C.silhouettes.filter(s => s.added === '2026-12-07')) { assert.equal(Object.values(C.types).filter(p => p.silhouette.includes(s.key)).length, 3, s.key + ' 추천 타입 셋'); const w = s.en.split(/\s+/).length; assert(w >= 20 && w <= 45, s.key + ' 낱말 ' + w); }
 for (const s of C.silhouettes.filter(s => s.added)) assert(Object.values(C.types).some(p => p.silhouette.includes(s.key)), s.key + ' 를 추천하는 타입');
 /* 의상 디테일 칸(2026-11-29) — 부위 일곱(무게 빼고), 부위마다 디테일 값 다섯 이상(skin 값 빼고), not_with 는 있는 실루엣 */
 assert.deepEqual(C.detail.parts, ['shoulders', 'chest', 'arms', 'hips', 'legs', 'back', 'head']); assert.equal(C.detail.n, 2);
@@ -151,3 +155,19 @@ assert(na > 1000, '자동 초안 ' + na);
   assert.equal(nz({ mode: 'concept', concept: { set: {} } }).mode, 'action', '잠깐 있던 갈래는 액션으로');
 }
 console.log('PASS 메카 옵션: 칸 ' + SLOTS.length + ' · 큰 실루엣 ' + C.silhouettes.length + ' · 손글 종 ' + Object.keys(C.species).length + ' × 자동 ' + n + ' · 자동 초안 ' + na + ' · 직접 고르기 · 겹치는 칸 · 타입 표현 · 배치 안 겹침 · 옵션 줄 자리 · 명령줄 도구 없음');
+/* 2안 잠금(2026-12-07) — 맨 끝에(지시문 묶음 도구를 부르면 다른 조립부도 window 에 실린다) — 새 판에 그린 종의 2안 실루엣(tools/prompt-pack.cjs altMecha)은 넓히기 전 표(추천 여섯 · 실루엣 스물일곱)와 같다 */
+{
+  const PP = require(path.join(ROOT, 'tools', 'prompt-pack.cjs')), d = PP.data(), S = W.AtelierSpec;
+  const oldTypes = JSON.parse(JSON.stringify(C.types)); for (const p of Object.values(oldTypes)) p.silhouette = p.silhouette.slice(0, 6);
+  const d0 = Object.assign({}, d, { concept: Object.assign({}, d.concept, { types: oldTypes, silhouettes: d.concept.silhouettes.filter(s => s.added !== '2026-12-07') }) });
+  let na2 = 0, nn = 0;
+  for (const c of d.cards) {
+    if (!(((d.img[c.name] || {}).byStyle || {})[S.DEFAULT_STYLE])) continue;
+    const m1 = PP.autoMecha(d, c, []);
+    for (const used of [[], ['slim_suit', 'hover_rings']]) assert.deepEqual(PP.altMecha(d, c, m1, used), PP.altMecha(d0, c, m1, used), c.name + ' 2안 잠금 실루엣');
+    na2++;
+  }
+  for (const c of d.cards.filter(c => !d.img[c.name]).slice(0, 300)) if (C.silhouettes.find(s => s.key === PP.altMecha(d, c, PP.autoMecha(d, c, []), []).set.silhouette).added === '2026-12-07') nn++;
+  assert(na2 > 0 && nn > 0, '2안 잠금 ' + na2 + ' · 그림 없는 종 새 실루엣 ' + nn);
+  console.log('  2안 잠금 ' + na2 + '종 같음 · 그림 없는 300종 가운데 2안 새 실루엣 ' + nn);
+}

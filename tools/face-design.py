@@ -963,7 +963,7 @@ def parting(names=None, redo=False):
     print(f'[가르마] 1안 {made[1]} · 2안 {made[2]} · 그대로 {kept} · 쓴 수 ' + ' · '.join(f'{p} {sum(n for (b, q), n in cnt.items() if q == p)}' for p in PARTS))
 
 
-DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt).'
+DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt). alt.palette(2026-12-07)는 2안 갑옷색 짜임 {family, lead, rest, metal, accent, why} — 계열(메인 hue) 안 shade · 나머지 색 · 금속 · 덧색(lib/prompt-spec.js PALETTE_ALT), 2안 PALETTE(Colours) 줄을 lib/prompt-anthro.js paletteAlt 가 짓는다 · 1안엔 없다 · 그린 종은 건너뛴다(tools/face-design.py palette — alt 뒤에).'
 
 
 def hair_rules():
@@ -1501,6 +1501,7 @@ def check(data=None, quiet=False):
     bad += check_look(faces, cards, img, quiet)
     bad += check_alt(faces, cards, img, keys, opts, quiet)
     bad += check_detail(faces, cards, img, quiet)
+    bad += check_palette(faces, cards, img, quiet)
     bad += check_eyes(faces, cards, img, hair_spec(), quiet)
     if not quiet:
         print(f'[검사] {len(faces)}종 · 서로 다른 얼굴 {len(set(G.values()))} · 넷 이상 같은 쌍 {near} · 문제 {len(bad)}')
@@ -2117,7 +2118,7 @@ def merged(f):
     out['face'] = {**f['face'], **(a.get('face') or {})}
     if a.get('hair'): out['hair'] = dict(a['hair'])
     out['impression'] = {**(f.get('impression') or {}), **(a.get('impression') or {})}
-    for k in ('skin', 'body', 'hair_color', DETAIL_KEY, 'age'):
+    for k in ('skin', 'body', 'hair_color', DETAIL_KEY, 'age', 'palette'):   # palette — 2안 갑옷색 짜임(2026-12-07)
         if a.get(k): out[k] = a[k]
     return out
 
@@ -2508,6 +2509,189 @@ def check_detail(faces, cards, img, quiet=False, M=None):
     return bad
 
 
+# ── 2안 갑옷색 짜임(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) ──────────────
+# 삼국 공방 palette_personal(계열 · shade · 금속 · 덧색 — 2안은 세 칸 모두 1안과 다르다)의 포켓몬 판. 1안 PALETTE 줄(그 종의 색, 몸 색 먼저)은 그대로 두고
+# 2안 alt.palette = {family, lead, rest, metal, accent, why}: family = 그 종의 메인색 hue(도감 색 — 「같은 계열」), lead = 그 계열 shade(1안 첫 색과 다른 결 — 같은 hue 면 밝기를 바꾼다),
+# rest = 1안 색 가운데 계열 hue · 덧색이 아닌 것(1안 차례 — 1안 첫 색이 다른 hue 면 둘째 색으로 내려간다), metal = 계열에 어울리는 금속,
+# accent = 그 종의 색(creatureColours — 원작 · 타입색 · 결) 또는 무채색 결 가운데 계열 · 2안 머리색 hue 가 아니고 1안 첫 색이 아닌 것.
+# 계열 안에서 (lead, metal, accent) 짝은 겹치지 않고, 같은 진화 계열의 (lead, metal) 은 되도록 다르게. 그린 종(drawn_new — 2안 잠금)은 건너뛴다(--card 로 부를 때만).
+PAL_KEY = 'palette'
+PAL_DATE = '2026-12-07'
+PAL_TONE = {'l': re.compile(r'\b(pale|light|pastel|soft)\b'), 'd': re.compile(r'\b(dark|deep)\b')}
+PAL_SHADE_V = {   # shade 의 밝기(l 밝음 · m 중간 · d 어두움) — 1안 첫 색과 같은 hue 면 다른 밝기를 먼저
+    'red': {'crimson': 'm', 'scarlet': 'm', 'ruby': 'd', 'cherry': 'm', 'brick': 'd', 'coral_red': 'l'},
+    'pink': {'rose': 'm', 'blush': 'l', 'magenta': 'd', 'bubblegum': 'm', 'dusty_rose': 'm', 'salmon': 'l'},
+    'yellow': {'lemon': 'l', 'golden': 'm', 'mustard': 'd', 'sunflower': 'm', 'butter': 'l', 'honey': 'm'},
+    'green': {'emerald': 'm', 'forest': 'd', 'mint': 'l', 'moss': 'd', 'jade': 'm', 'lime': 'l'},
+    'blue': {'sky': 'l', 'cobalt': 'd', 'azure': 'm', 'navy': 'd', 'powder': 'l', 'cerulean': 'm'},
+    'purple': {'violet': 'm', 'plum': 'd', 'lavender': 'l', 'amethyst': 'm', 'orchid': 'm', 'lilac': 'l'},
+    'brown': {'chestnut': 'm', 'caramel': 'l', 'chocolate': 'd', 'cinnamon': 'm', 'mocha': 'd', 'tan_brown': 'l'},
+    'white': {'pearl': 'l', 'snow': 'l', 'ivory': 'l', 'cream': 'l', 'silver_white': 'l', 'moon': 'l'},
+    'black': {'jet': 'd', 'onyx': 'd', 'charcoal': 'd', 'ink': 'd', 'obsidian': 'd', 'soft_black': 'd'},
+    'grey': {'slate': 'd', 'steel_grey': 'm', 'ash': 'm', 'silver_grey': 'l', 'dove': 'l', 'pewter': 'm'}}
+PAL_METAL_WORDS = {'silver', 'gold', 'golden', 'bronze', 'copper', 'brass', 'steel', 'chrome', 'platinum', 'gunmetal'}
+
+
+def pal_clash(T, metal, accent):
+    """덧색 낱말이 금속 낱말과 겹치나(「polished silver trim and a touch of silver」)"""
+    mt = next((y for y in T['metals'] if y['key'] == metal), {'en': ''})
+    return bool(set(str(accent).lower().replace('-', ' ').split()) & set(mt['en'].split()) & PAL_METAL_WORDS)
+
+
+PAL_W = {'hash': 1.0, 'bal': 1.2, 'value': 1.0, 'own': 1.0, 'type': .6, 'echo': .8}
+
+
+def palette_spec(cards, app):
+    """종마다 1안 색(lib/prompt-anthro.js palette) · 그 종의 색(creatureColours) · 메인 hue(mainHue)와 표(S.PALETTE_ALT · HAIR_HUES)"""
+    rows = [{'no': c['no'], 'color': c.get('color') or '', 'series': ' / '.join(t for t in [c.get('element'), c.get('element2')] if t)} for c in cards]
+    js = ("global.window=global;require('./lib/prompt-spec.js');require('./lib/prompt-anthro.js');const P=window.AtelierPrompt,S=window.AtelierSpec;"
+          "const R=JSON.parse(require('fs').readFileSync(0,'utf8'));const out={};"
+          "for(const r of R.rows){const st={sourceAppearance:R.app[r.no],cardColor:r.color,series:r.series};out[r.no]={pal:P.palette(st),pool:P.creatureColours(st),main:P.mainHue(st)};}"
+          "process.stdout.write(JSON.stringify({sp:out,T:S.PALETTE_ALT,hues:S.HAIR_HUES,types:S.TYPE_HAIR}))")
+    got = subprocess.run(['node', '-e', js], cwd=ROOT, input=json.dumps({'rows': rows, 'app': {str(c['no']): app.get(str(c['no'])) for c in cards}}),
+                         capture_output=True, text=True, check=True).stdout
+    j = json.loads(got)
+    hues = [(h, re.compile(r'\b(' + r + r')\b')) for h, r in j['hues']]
+    j['hue'] = lambda t: next((h for h, rx in hues if rx.search(str(t or '').lower())), '')
+    return j
+
+
+def pal_value(word):
+    w = str(word or '').lower()
+    return 'l' if PAL_TONE['l'].search(w) else 'd' if PAL_TONE['d'].search(w) else 'm'
+
+
+def pal_parts(PS, c, f):
+    """한 종의 2안 갑옷색 재료 — (계열, 1안 색, shade 후보, 금속 후보, 덧색 후보[(글, 점수)], 2안 머리 hue)"""
+    sp = PS['sp'][str(c['no'])]; T = PS['T']; hue = PS['hue']
+    fam = sp['main']
+    if fam not in T['shades']: return None
+    p1 = sp['pal']
+    hc = ((f.get('alt') or {}).get('hair_color')) or ''
+    hair = hue(hc)
+    shades = [x['key'] for x in T['shades'][fam] if x['en'] not in p1]
+    metals = [m['key'] for m in T['metals'] if fam in m['fit']]
+    types = {str(PS['types'].get(str(t).lower(), '')) for t in [c.get('element'), c.get('element2')] if t}
+    first = p1[0] if p1 else ''
+    acc = []
+    for x in [y['en'] for y in sp['pool']] + list(T['neutrals']):
+        h = hue(x)
+        if x in [a for a, _ in acc] or x == first or x == hc or h == fam or (hair and h == hair): continue
+        acc.append((x, PAL_W['own'] if x in p1 else PAL_W['type'] if x in types else .3 if x not in T['neutrals'] else 0))
+    return fam, p1, shades, metals, acc, hair
+
+
+def pal_rest(PS, fam, p1, accent):
+    return [x for x in p1 if PS['hue'](x) != fam and x != accent]
+
+
+def palette(names=None, redo=False):
+    """2안 갑옷색 짜임 — 2안이 있고 그린 종(drawn_new)이 아닌 종마다(--card 면 그 종 — 그린 종도). 이미 있으면 그대로(--redo 면 다시). 1안은 손대지 않는다"""
+    cards, app, img = load_inputs()
+    H = hair_spec()
+    data = json.load(open(DATA)); faces = data['faces']
+    PS = palette_spec(cards, app); T = PS['T']
+    by = {c['name']: c for c in cards}
+    drawn = drawn_new(img, H)
+    root = lines_of(cards)
+    want = [by[n] for n in names] if names else [c for c in sorted(cards, key=lambda c: c['no']) if c['name'] not in drawn]
+    if redo:
+        for c in want: (faces[str(c['no'])].get('alt') or {}).pop(PAL_KEY, None)
+    used, cnt_l, cnt_m, cnt_a, line_pairs = set(), {}, {}, {}, {}
+    for c in cards:
+        a = (faces[str(c['no'])].get('alt') or {}).get(PAL_KEY)
+        if a:
+            used.add((a['family'], a['lead'], a['metal'], a['accent'])); cnt_l[(a['family'], a['lead'])] = cnt_l.get((a['family'], a['lead']), 0) + 1
+            cnt_m[(a['family'], a['metal'])] = cnt_m.get((a['family'], a['metal']), 0) + 1; cnt_a[a['accent']] = cnt_a.get(a['accent'], 0) + 1; line_pairs.setdefault(root[c['name']], set()).add((a['lead'], a['metal']))
+    made, skip = 0, []
+    for c in want:
+        f = faces[str(c['no'])]
+        if not f.get('alt') or f['alt'].get(PAL_KEY): continue
+        parts = pal_parts(PS, c, f)
+        if not parts or not parts[2] or not parts[3] or not parts[4]: skip.append(c['name']); continue
+        fam, p1, shades, metals, acc, hair = parts
+        v1 = pal_value(p1[0]) if p1 and PS['hue'](p1[0]) == fam else ''
+        nf = sum(1 for x in faces.values() if (x.get('alt') or {}).get(PAL_KEY, {}).get('family') == fam) + 1
+        seed = c['name'] + '|' + ALT_WORLD + '|palette'
+        sl = sorted(shades, key=lambda k: -(h01(seed + '|l|' + k) * PAL_W['hash'] - PAL_W['bal'] * cnt_l.get((fam, k), 0) * len(shades) / nf
+                                            + (PAL_W['value'] if v1 and PAL_SHADE_V[fam].get(k) != v1 else 0)))
+        ml = sorted(metals, key=lambda k: -(h01(seed + '|m|' + k) * PAL_W['hash'] - PAL_W['bal'] * cnt_m.get((fam, k), 0) * len(metals) / nf))
+        rest_hues = lambda x: {PS['hue'](y) for y in pal_rest(PS, fam, p1, x)}
+        nn = (sum(cnt_a.get(y, 0) for y in T['neutrals']) + 1) / len(T['neutrals'])   # 무채색 결은 고르게
+        al = sorted(acc, key=lambda xs: -(xs[1] + h01(seed + '|a|' + xs[0]) * .5 - (PAL_W['echo'] if xs[0] not in p1 and PS['hue'](xs[0]) in rest_hues(xs[0]) else 0)
+                                          - (PAL_W['bal'] * cnt_a.get(xs[0], 0) / nn * .5 if xs[0] in T['neutrals'] else 0)))
+        got = None
+        for strict in (True, False):
+            for k in sl:
+                for m in ml:
+                    if strict and (k, m) in line_pairs.get(root[c['name']], set()): continue
+                    for x, _ in al:
+                        if (fam, k, m, x) in used or pal_clash(T, m, x): continue
+                        got = (k, m, x); break
+                    if got: break
+                if got: break
+            if got: break
+        if not got: skip.append(c['name']); continue
+        k, m, x = got
+        rest = pal_rest(PS, fam, p1, x)
+        sh = next(y for y in T['shades'][fam] if y['key'] == k); mt = next(y for y in T['metals'] if y['key'] == m)
+        moved = f" · 1안 첫 색 {p1[0]} 은 둘째 색으로" if p1 and PS['hue'](p1[0]) != fam and p1[0] in rest else ''
+        f['alt'][PAL_KEY] = {'family': fam, 'lead': k, 'rest': rest, 'metal': m, 'accent': x,
+                             'why': f'2안 갑옷색({PAL_DATE}) — 계열 {fam} · 주색 {sh["ko"]}({sh["en"]}) · 금속 {mt["ko"]} · 덧색 {x}{moved}'}
+        used.add((fam, k, m, x)); cnt_l[(fam, k)] = cnt_l.get((fam, k), 0) + 1; cnt_m[(fam, m)] = cnt_m.get((fam, m), 0) + 1; cnt_a[x] = cnt_a.get(x, 0) + 1
+        line_pairs.setdefault(root[c['name']], set()).add((k, m)); made += 1
+    data['note'] = DATA_NOTE
+    with open(DATA, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+    have = sum(1 for x in faces.values() if (x.get('alt') or {}).get(PAL_KEY))
+    print(f'[2안 갑옷색] 새로 {made} · 가진 2안 {have} · 못 정한 종 {len(skip)}' + (' — ' + ', '.join(skip[:20]) if skip else ''))
+
+
+def pal_text(T, a):
+    """lib/prompt-anthro.js paletteAlt 와 같은 글(문서용)"""
+    sh = next((y for y in T['shades'].get(a.get('family'), []) if y['key'] == a.get('lead')), None)
+    mt = next((y for y in T['metals'] if y['key'] == a.get('metal')), None)
+    if not sh or not mt or not a.get('accent'): return ''
+    r = [x for x in a.get('rest') or [] if x]
+    rs = ', '.join(r[:-1]) + ' and ' + r[-1] if len(r) > 1 else (r[0] if r else '')
+    return (T['tpl'] if len(r) > 1 else T['tplRest1'] if r else T['tplOne']).replace('{lead}', sh['en']).replace('{rest}', rs).replace('{metal}', mt['en']).replace('{accent}', a['accent'])
+
+
+def check_palette(faces, cards, img, quiet=False, PS=None):
+    """2안 갑옷색 — 그린 종이 아닌 2안은 다 있다 · 계열 = 메인 hue · shade 는 그 계열 표에 있고 1안 색 낱말이 아니다 · 금속은 계열에 어울린다 ·
+    덧색은 그 종의 색 · 무채색 결이고 계열 · 2안 머리색 hue 가 아니며 1안 첫 색이 아니다 · rest 는 1안 색에서 정한 그대로 · 계열 안 (shade, 금속, 덧색) 겹침 없음 · 1안엔 없다"""
+    bad = []
+    app = json.load(open(os.path.join(ROOT, 'data', 'source-appearance.json')))['entries']
+    PS = PS or palette_spec(cards, app); T = PS['T']
+    drawn = drawn_new(img, hair_spec())
+    seen = {}
+    for c in cards:
+        f = faces[str(c['no'])]
+        tag = f"{c['name']} 2안 갑옷색"
+        if f.get(PAL_KEY): bad.append(f"{c['name']} 1안에 갑옷색 짜임이 있다 — 1안은 그 종의 색 그대로")
+        a = (f.get('alt') or {}).get(PAL_KEY)
+        if not a:
+            if f.get('alt') and c['name'] not in drawn: bad.append(tag + ' 없음 — python3 tools/face-design.py palette')
+            continue
+        parts = pal_parts(PS, c, f)
+        if not parts: bad.append(tag + ' — 계열 hue 를 못 읽었다'); continue
+        fam, p1, shades, metals, acc, hair = parts
+        if a.get('family') != fam: bad.append(tag + f" 계열 {a.get('family')} ≠ 메인 hue {fam}")
+        if a.get('lead') not in shades: bad.append(tag + f" 주색 {a.get('lead')} 은 {fam} 계열 shade 가 아니거나 1안 색 낱말")
+        if a.get('metal') not in metals: bad.append(tag + f" 금속 {a.get('metal')} 은 {fam} 계열에 안 어울린다")
+        if a.get('accent') not in [x for x, _ in acc]: bad.append(tag + f" 덧색 {a.get('accent')} — 그 종의 색 · 무채색 결이 아니거나 계열 · 머리색 hue · 1안 첫 색")
+        if a.get('rest') != pal_rest(PS, fam, p1, a.get('accent')): bad.append(tag + f" 나머지 색 {a.get('rest')} ≠ 1안 색에서 정한 것 {pal_rest(PS, fam, p1, a.get('accent'))}")
+        if not pal_text(T, a): bad.append(tag + ' — 글을 못 만든다')
+        if pal_clash(T, a.get('metal'), a.get('accent')): bad.append(tag + f" 덧색 {a.get('accent')} 이 금속 {a.get('metal')} 과 같은 낱말")
+        k = (a.get('family'), a.get('lead'), a.get('metal'), a.get('accent'))
+        if k in seen: bad.append(tag + f' — 계열 안 짝이 {seen[k]} 과 같다 {k[1:]}')
+        seen.setdefault(k, c['name'])
+    if not quiet:
+        n = sum(1 for f in faces.values() if (f.get('alt') or {}).get(PAL_KEY))
+        print(f'[2안 갑옷색] {n}종(그린 종 {len(drawn)} 은 2안 잠금) · 문제 {len(bad)}')
+    return bad
+
+
 # ── core v11 새 값을 그림 없는 종의 1안에도(2026-11-29 — v9 reface · v10 parting 과 같이 그림 없는 종만) ──────────────────────
 # 체형: 그림 없는 진화 가족(손으로 정한 CARD_BODY 가족 빼고) 가운데 가족 이름 해시 V11_BODY_SHARE 몫이 새 체형 여섯 가운데 가장 맞는 것으로(근육 굴곡형은 muscle_ok · MUSCLE_CAP).
 # 머리: 그림 없는 종 가운데 종 이름 해시 V11_HAIR_SHARE 몫이 같은 묶음의 새 머리 여덟 가운데 하나로 — 길이 · 앞머리 · 가르마 · 계열 잇기 · 같은 계열 · 옆 번호 · 상한 규칙을 다 지킬 때만.
@@ -2767,6 +2951,9 @@ def render():
     M = mecha_spec(cards_, app_, faces)   # 의상 디테일 한글(2026-11-29)
     dko = lambda det: ' · '.join(f"{M['ko_part'][pt]} {M['ko'][pt][k]}" for pt, k in (det or {}).items())
     DET_LINE_EN = lambda det: 'Costume details: ' + '; '.join(next(o['en'] for o in M['opts'][pt] if o['key'] == k) for pt, k in det.items()) + '.'
+    PT = palette_spec(cards_, app_)['T']   # 2안 갑옷색(2026-12-07) — 지시문 Colours 줄과 같은 글
+    pko = lambda a: ' · '.join([f"계열 {a['family']}", '주색 ' + next(y['ko'] for y in PT['shades'][a['family']] if y['key'] == a['lead']),
+                                '나머지 ' + (', '.join(a['rest']) or '없음'), '금속 ' + next(y['ko'] for y in PT['metals'] if y['key'] == a['metal']), '덧색 ' + a['accent']])
     H = hair_spec()
     J = imp_spec()
     hcount = {}
@@ -2847,8 +3034,9 @@ def render():
         '2안은 같은 종의 둘째 설계다. `python3 tools/face-design.py alt` 가 **그린 종(새 판 기본 화풍 `' + H['style'] + '` 에 그림이 있는 종)이 아닌 종**마다 — 그림 없는 종과 옛 판 그림만 있는 종 — 규칙으로 정해 `faces[번호].alt` 에 1안과 다른 값만 적는다(1안은 그대로).',
         '2026-11-29 다시 그리기(사용자 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」) — 기본 화풍 2판을 열고, 옛 판 그림만 있던 737종에도 2안을 더했다. 그래서 지금은 1,025종 모두 세계컷이 여섯 장이다.',
         '',
-        '- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt` — 타입 추천 여섯 가운데 1안이 아니고 2안 디테일과 맞는 것) · 의상 디테일(1안 값과 안 겹침). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.',
+        '- 다른 것 — 얼굴 열세 칸 모두(빈 광대 · 눈매 디테일은 비어도 된다) · 헤어스타일(1안과 다른 묶음) · 앞머리 · 머리색 · 분위기 · 눈색 · 피부 · 체형 · 장갑 실루엣(지시문 묶음 settings `light.mecha_alt` — 타입 추천 여덟(2026-12-07 — 그린 종은 넓히기 전 여섯) 가운데 1안이 아니고 2안 디테일과 맞는 것) · 의상 디테일(1안 값과 안 겹침) · 갑옷색 짜임(2026-12-07 — 아래). 같은 것 — 나이 · 화풍 · 원작 특징 · 노출 · 구도 · 자세 · 타입 효과.',
         '- 2026-11-29 세계컷 확장(실루엣 27 · 타입 추천 여섯 · 체형 열여덟 · 머리 여덟 더함 · 의상 디테일)으로 1,025종의 2안을 모두 다시 골랐다(`alt --redo` — 아직 아무도 2안을 고르지 않았다, pick 0).',
+        '- **갑옷색 짜임**(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」) — 1안 `Colours:` 줄은 그 종의 색 그대로(몸 색 먼저). 2안은 `alt.palette` 로 짠다: 계열(도감 색 hue) 안의 주색 shade(1안 첫 색과 다른 결 — 같은 hue 면 밝기를 바꾼다) · 나머지 그 종의 색(1안 차례 — 1안 첫 색이 다른 hue 면 둘째로 내려간다) · 테두리 금속 · 덧색 하나(그 종의 색 · 타입색 · 무채색 결, 계열 · 2안 머리색 hue 와 다르게). 계열 안 (주색, 금속, 덧색) 짝은 겹치지 않는다. 지시문은 `Colours: mostly <주색>, with <나머지> as secondary colours, <금속> trim and a touch of <덧색>.`(`lib/prompt-spec.js` PALETTE_ALT · `lib/prompt-anthro.js` paletteAlt). 그린 종(2안 잠금)은 받지 않는다 — `palette`(새 2안 · `alt --redo` 뒤에 꼭 다시).',
         '- 머리색 · 눈색은 **그 종의 색 안에서**(원소 공방과 같은 A2) — 원작 특징 글의 색 · 타입색 · 도감 색의 옅은 · 짙은 결(`lib/prompt-anthro.js` creatureColours) 가운데 1안 메인색(도감 색) hue 가 아닌 것. 2안 지시문엔 `HAIR COLOR: her hair is …` 줄이 실린다(1안은 지금처럼 종의 메인색).',
         '- 1안 규칙을 그대로 지킨다 — 어울리지 않는 조합 · 긴 얼굴 · 광대(얼굴형 · 분위기) · 눈매 디테일(분위기) · 분위기에 안 맞는 눈 · 입 · 머리 길이와 앞머리 · 남성 전용 머리 · 상한. 2안 얼굴도 「다른 얼굴」 로 센다 — 1안 + 2안 어느 둘도 같지 않고 넷 이상 같지 않으며, 같은 계열(1안 · 2안)끼리는 셋 이상 다르다. 같은 진화 가족의 2안은 같은 체형 · 피부.',
         '- 새 판에 그린 종은 사용자가 다시 그리자고 할 때만 `alt --card <이름>`(2안만). 사용자가 여섯 장에서 2안(3 · 4번)을 고르면 고른 안 `pick: {light: 2}` — 그림 등록 워크플로가 ① 기록의 `generation.design`(ours2)으로 적는다(`picks --repos …`, GPT 세션은 이 표를 손대지 않는다 · Claude 세션은 `pick <이름> 2`). 생성기 · 지시문 묶음 · 일상컷(BODY TYPE 줄) · 비슷한 등록작 찾기가 그 안을 쓴다(`lib/prompt-state.js` designOf).',
@@ -2860,6 +3048,7 @@ def render():
         f'- 그림이 이미 있는 종(①이 정본) {sum(1 for f in faces.values() if f["registered"])}',
         f'- 2안 {sum(1 for f in faces.values() if f.get("alt"))}종 · 2안을 고른 종 {sum(1 for f in faces.values() if f.get("pick"))}',
         f'- 의상 디테일: 1안 {sum(1 for f in faces.values() if f.get(DETAIL_KEY))}종(그림 없는 종) · 2안 {sum(1 for f in faces.values() if (f.get("alt") or {}).get(DETAIL_KEY))}종',
+        f'- 2안 갑옷색 짜임: {sum(1 for f in faces.values() if (f.get("alt") or {}).get(PAL_KEY))}종(그린 종은 2안 잠금 — 1안 색 그대로)',
         '- 체형 분포(1안 설계 · 2안): ' + ' · '.join(f"{b} {sum(1 for f in faces.values() if f.get('body') == b)}/{sum(1 for f in faces.values() if (f.get('alt') or {}).get('body') == b)}" for b in BODIES),
         '- 항목별로 쓰인 값의 수: ' + ' · '.join(f"{name[k]} {len({f['face'][k] for f in faces.values()})}/{len(opts[k])}" for k in keys),
         f'- 머리: 확정 그림으로 잠근 종 {sum(1 for f in faces.values() if f.get("hair_locked"))}(기록값 있음 {sum(1 for f in faces.values() if f.get("hair_locked") and f["hair"])}) · 새로 고른 종 {sum(1 for f in faces.values() if not f.get("hair_locked"))}',
@@ -2913,9 +3102,10 @@ def render():
                         f"| 눈썹 · 코 · 입 | {ko['eyebrows'][t2['eyebrows']]} · {ko['nose character'][t2['nose character']]} · {ko['lips'][t2['lips']]} |",
                         '| 머리 | ' + ' · '.join(f"{H['name'][k]} {H['ko'][k][m['hair'][k]]}" for k in HAIR_ALL if m['hair'].get(k)) + f" · 머리색 {m['hair_color']} |",
                         imp_row(m.get('impression'), J, m.get('age')),
-                        f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |"] + ([f"| 의상 디테일 | {dko(m[DETAIL_KEY])} |"] if m.get(DETAIL_KEY) else []) + ['',
+                        f"| 체형 · 피부 | 체형 {m['body']} · 피부 {m['skin']} |"] + ([f"| 의상 디테일 | {dko(m[DETAIL_KEY])} |"] if m.get(DETAIL_KEY) else []) + ([f"| 갑옷색 | {pko(m[PAL_KEY])} |"] if m.get(PAL_KEY) else []) + ['',
                         '```text', face_line(m, keys, opts), '```', '', '```text', hair_line(m['hair'], H['limits'], H['bold']), '```', '',
-                        '```text', HAIR_COLOR.format(color=m['hair_color']), '```', ''] + (['```text', DET_LINE_EN(m[DETAIL_KEY]), '```', ''] if m.get(DETAIL_KEY) else [])
+                        '```text', HAIR_COLOR.format(color=m['hair_color']), '```', ''] + (['```text', DET_LINE_EN(m[DETAIL_KEY]), '```', ''] if m.get(DETAIL_KEY) else []) + \
+                       (['```text', 'Colours: ' + pal_text(PT, m[PAL_KEY]) + '.', '```', ''] if m.get(PAL_KEY) else [])
     with open(DOC, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(out))
     print(f'[문서] {DOC} · {len(faces)}종')
@@ -2923,7 +3113,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'age', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'v11', 'eyes'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'age', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'palette', 'v11', 'eyes'])
     ap.add_argument('--repos')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('rest', nargs='*')
@@ -2945,6 +3135,7 @@ if __name__ == '__main__':
     elif a.cmd == 'alt': alt(a.card, a.redo)
     elif a.cmd == 'parting': parting(a.card, a.redo)
     elif a.cmd == 'detail': detail(a.card, a.redo)
+    elif a.cmd == 'palette': palette(a.card, a.redo)
     elif a.cmd == 'v11': v11()
     elif a.cmd == 'eyes': eyes(a.dry, a.unlock_drawn)
     elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)

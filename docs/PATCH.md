@@ -12,6 +12,19 @@
 
 
 
+## 2026-12-07 · claude · 메카 실루엣 39 · 2안 갑옷색 짜임
+- 왜 — 사용자 「실루엣을 많이 늘려줘」 · 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」. 앞서 넣은 의상 구조 · 마감 문장은 그림에서 거의 안 보여 되돌렸으니, 전신 크기에서 읽히는 큰 외곽과 색 짜임으로 차이를 낸다.
+- data/concept-mecha.json — 큰 실루엣 열둘 더(27 → 39, added 2026-12-07): 종 후프 치마 bell_hoop · 인어 꼬리치마 fishtail_skirt · 끌리는 자락 gown_train · 높은 깃 칼라 tall_collar · 장갑 후드 hood_cowl · 긴 소매판 furisode_sleeves · 등지느러미 볏 dorsal_fins · 갑주 휘장 tabard_panels · 나선 띠 spiral_bands · 결정 돌기 crystal_shards · 골반 포드 hip_pods · 장갑 머플러 scarf_plates. 타입 추천 여섯 → 여덟(끝에 둘씩, 실루엣마다 세 타입), 맞지 않는 부품 not_with, 2안 잠금 lock.alt_types_n 6 · alt_before.
+- tools/prompt-pack.cjs — altMecha: 새 판에 그린 종(91)은 넓히기 전 추천 여섯 · 실루엣 스물일곱에서만(2안 글 그대로).
+- lib/prompt-spec.js — PALETTE_ALT(2안 갑옷색 어휘 — 계열 열 hue 마다 shade 여섯 · 금속 열하나(어울리는 계열) · 무채색 덧색 넷 · 글 틀). 삼국 공방 PALETTE(계열 · shade · 금속 · 덧색)의 포켓몬 판. tools/guard-check.cjs SEGMENTED protect 에 더함.
+- lib/prompt-anthro.js — paletteAlt(한 손): 2안 설계에 palette 가 있으면 PALETTE(Colours) 줄을 「mostly <shade>, with <나머지> as secondary colours, <금속> trim and a touch of <덧색>」 로, 아니면 1안 줄 그대로. lib/prompt-state.js designOf 가 alt.palette 를 싣는다.
+- tools/face-design.py — palette 명령 · check_palette · 문서 렌더(2안 「갑옷색」 칸 · Colours 줄). 계열 = 메인 hue(도감 색), 주색 shade 는 1안 색 낱말이 아니고 같은 hue 면 밝기를 바꾸고, 1안 첫 색이 다른 hue 면 둘째 색으로 내린다. 덧색은 그 종의 색 · 타입색 · 무채색 결 가운데 계열 · 2안 머리색 hue · 1안 첫 색 · 금속 낱말이 아닌 것. 계열 안 (주색, 금속, 덧색) 짝 겹침 없음 · 같은 진화 계열 (주색, 금속) 되도록 다름.
+- data/face-design.json · docs/CHARACTER_FACE_DESIGNS.md — 2안 갑옷색 934종(새 판에 안 그린 2안 전부). 그린 종 91(고른 안 2 인 15종 포함)은 건너뜀. 1안엔 없다.
+- 대조(tools/prompt-snapshot.cjs, 화풍 여덟) — 그림 있는 737종 1안 글자 그대로(바뀜 0) · 새 판에 그린 91종 2안 그대로(바뀜 0) · 일상컷 견본 바뀜 0. 바뀐 것: 안 그린 1안 187종(실루엣) · 2안 934종(갑옷색 · 실루엣) · GPT 주문(추천 목록). 새 실루엣은 그림 없는 1안 288 가운데 77종 · 2안 934 가운데 254종.
+- 예: 귀뚤뚜기 1안 「Colours: pale yellow, black, dark red.」 → 2안 「Colours: mostly bright scarlet red, with pale yellow as a secondary colour, bronze trim and a touch of black.」
+- tests/concept-mecha.cjs · tests/face-design.cjs — 실루엣 39 · 추천 여덟 · 2안 잠금 견주기, 2안 갑옷색 규칙 · 1안 Colours 그대로 · 문서=엔진. prompt.html 스크립트 ?v=palalt1. AGENTS.md · IMAGE_RULES.md · docs/CONCEPT_MECHA.md · design-expand 스킬에 한 줄씩.
+- 검사 — concept-mecha · face-design(+ face-design.py --check 문제 0) · prompt-sections · prompt-engine · prompt-action · source-appearance · words · guard · patch 통과. prompt-pack 은 전부터 깨진 코스프레 칸 단언(456줄)에서 같은 자리로 멈춘다(2안 실루엣 단언은 그 앞에서 통과). 못 한 것 — 브라우저 검사(concept-mecha-screen · prompt-screen)는 이 환경에서 안 돌렸다.
+
 ## 2026-12-07 · claude · 세계 의상 변형 · 일상컷 의상 꾸밈 되돌림
 
 - lib/prompt-anthro.js · lib/prompt-ui.js · tools/prompt-pack.cjs · prompt.html · IMAGE_RULES.md · tests/world-wardrobe-screen.cjs — 세계 의상 변형 빼기, data/casual-tree-v2.json · lib/casual-tree-v2.js · lib/casual-plan.js · tests/outfit-variations-screen.cjs · casual-expand — 옛 꾸밈으로

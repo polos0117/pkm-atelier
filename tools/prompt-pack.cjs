@@ -140,11 +140,14 @@ function figureOf(d, c) { const k = (S.CARD_BODY || {})[c.name] || ((d.faces || 
 /* 우리 2안의 큰 실루엣(2026-11-29) — 그 종 타입 추천 안에서 1안 실루엣이 아닌 것(최근 ① 이 안 쓴 것 먼저), 종 이름 해시. 타입 표현은 1안 그대로 */
 const fnv = t => { let h = 2166136261; t = String(t); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
 /* 2026-11-29 세계컷 확장 — 추천은 타입마다 여섯, 2안 의상 디테일(설계표 alt.outfit_detail)과 맞는 실루엣만(맞는 것이 없으면 거르지 않는다) */
+/* 2026-12-07 실루엣 39 — 2안 잠금: 새 판 기본 화풍에 그림이 있는 종(그린 종)은 넓히기 전 추천(앞 lock.alt_types_n) · 실루엣(added 가 lock.alt_before 보다 앞)에서만 — 그 종의 2안 글은 그대로 */
+const drawnNew = (d, c) => !!((((d.img || {})[c.name] || {}).byStyle || {})[S.DEFAULT_STYLE]);
 function altMecha(d, c, mecha, used) {
   const C = d.concept; if (!C) return null;
+  const LK = C.lock || {}, lock = drawnNew(d, c) && LK.alt_types_n ? LK : null;
   const sil1 = ((mecha || {}).set || {}).silhouette || '', pref = [], det = (((faceRec(d, c) || {}).alt) || {}).outfit_detail || null;
-  [c.element, c.element2].filter(Boolean).map(t => String(t).toLowerCase()).forEach(t => ((C.types[t] || {}).silhouette || []).forEach(k => { if (!pref.includes(k)) pref.push(k); }));
-  const all = C.silhouettes.map(x => x.key).filter(k => k !== 'none');
+  [c.element, c.element2].filter(Boolean).map(t => String(t).toLowerCase()).forEach(t => ((C.types[t] || {}).silhouette || []).slice(0, lock ? lock.alt_types_n : undefined).forEach(k => { if (!pref.includes(k)) pref.push(k); }));
+  const all = C.silhouettes.filter(x => !(lock && x.added && x.added >= lock.alt_before)).map(x => x.key).filter(k => k !== 'none');
   let pool = pref.filter(k => k !== sil1 && all.includes(k)); if (!pool.length) pool = all.filter(k => k !== sil1);
   if (det && CML.fits) { const ok = pool.filter(k => CML.fits(C, k, det)); if (ok.length) pool = ok; }
   const fresh = pool.filter(k => !(used || []).includes(k)); if (fresh.length) pool = fresh;
