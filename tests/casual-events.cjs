@@ -292,7 +292,7 @@ let realN = 0;
   }
   /* 무늬(2026-11-29 「1~5 다 해줘」 4) — 옷 색 줄에 「with <무늬>」(민무늬 · 색 줄 없는 컷엔 없음) */
   for (const x of cuts) { const p = text(x.cut), o = x.ostyle && tree2.outfit_style.axes.pattern.options.find(y => y.key === x.ostyle.pattern), ln = (p.match(/^Outfit colours: .*$/m) || [''])[0];
-    if (ln && o && o.en) assert(ln.includes(' with ' + o.en + ' — ') || ln.includes(' and ' + o.en + ' — '), x.cut + '번 옷 색 줄에 무늬 — ' + ln);
+    if (ln && o && o.en) assert([' — ', ', '].some(e => ln.includes(' with ' + o.en + e) || ln.includes(' and ' + o.en + e)), x.cut + '번 옷 색 줄에 무늬 — ' + ln);   /* 여러 색 묶음(2026-12-07)은 「<색들> with <무늬>, <묶음 글> — 」 */
     if (o && !o.en) assert(!/ with (a|an|small|soft|delicate) [^—]*— her own colour/.test(ln), x.cut + '번 민무늬엔 무늬 글 없음 — ' + ln); }
   for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p) && !/her eyes are on whatever the event/.test(p) && (!/^EXPRESSION: /m.test(p) || /Show it mildly/.test(p)), x.cut + '번 보통 컷은 그대로'); }
 }

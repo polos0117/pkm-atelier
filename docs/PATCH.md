@@ -12,6 +12,12 @@
 
 
 
+## 2026-12-07 · claude · 종 특징 사건 몫 — 첫 캐릭터 사건도 종 특징 쪽으로 조금
+- 왜 — 사용자 「포켓몬 casual-events도 고쳐줘」. tests/casual-events.cjs 「종 특징 사건이 캐릭터 셋에 하나는 — 3」(5191583 부터). 커밋마다 돌려 보면 9fecdf3 · c8f0109 통과, f723033 은 타입 쪽(5)에서, 5191583 은 특징 쪽(3)에서 실패 — 열두 명 견본이 기준에 걸쳐 난수 흐름만 바뀌어도 뒤집혔다. 36 명 견본으로 세면 종 특징 사건 12 / 36(딱 셋에 하나) · 타입 32: 타입 사건 줄(72)이 종 특징 사건 줄(37)의 두 배라 쓰임만으로 고르면 종 특징이 적고, 「둘째 장은 종 특징 쪽으로」 는 캐릭터 사건이 둘인 묶음(열둘에 하나)에서만 듦
+- lib/casual-plan.js — 사건 고르기 점수에 첫 캐릭터 사건도 종 특징 사건을 0.25 먼저. 36 명 견본 0 · 0.25 · 0.5 · 0.75 → 특징 12 · 17 · 20 · 22 / 타입 32 · 26 · 25 · 23 — 0.25(둘 다 기준에 여유). prompt.html casual-plan.js ?v=traitfirst1
+- tests/casual-events.cjs — 무늬 단언이 여러 색 묶음(2026-12-07) 줄 꼴 「<색들> with <무늬>, <묶음 글> — 」 도 받게(앞 단언에 가려 있던 것)
+- 검사: casual-events(타입 10 · 특징 6) · casual-plan · casual-plan-v2 · prompt-pack 통과. casual-plan-screen · prompt-pack-screen 은 esm.sh 가 막힌 곳에서 ESM_DIR(Preact 사본) 없이 돌려 시간 초과 — 바꾸기 전도 같고, ESM_DIR 을 주면 둘 다 통과
+
 ## 2026-12-07 · claude · 깨진 검사 넷 + DOM 검사 — 코스튬 의상 후보 꼴 따라가기 · 덧손 되풀이 · --own 기질 앞 컷
 - 왜 — prompt-pack · prompt-casual-v2 · casual-plan · casual-own 이 c8f0109(코스튬 재단 ↔ 실제 의상 후보) 뒤로 실패(f723033 에서는 통과, fb455c1 · 5191583 에서 실패 — prompt-pack 은 fb455c1 에서 앞 단언, 5191583 뒤로 483줄). 둘은 검사가 새 꼴을 못 따라온 것, 둘은 c8f0109 가 바꾼 트리로 씨앗이 달라져 드러난 코드 구멍.
 - tests/prompt-pack.cjs — assigned 칸은 이제 cosplay.outfit 을 실어 text.variant(「<캐릭터> from Overwatch, reinterpreted as <후보>; …」)를 쓴다. 옷 칸 = outfit.key, Outfit 줄 = cosplayText 그대로를 본다.
