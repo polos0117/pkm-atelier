@@ -269,7 +269,7 @@ function evExprOk(c, v) {
   return !!r && (r.exprs || []).includes(v) && v !== 'laughing' && EXPR_KEYS.includes(v);
 }
 function planBatch(o, S, entries, look, cards, attempt) {
-  const batch = [], owns = {}, only = [];
+  const batch = [], owns = {}, only = [], ownBefore = {};
   for (const card of o.cards) {
     const refill = o.refill.includes(card);
     /* 등록된 일상컷 — 새 판 기본 화풍(S.DEFAULT_STYLE) 것과 옛 판(그 밖의 화풍) 것. 2026-11-29 다시 그리기 — 옛 판만 있는 카드는 --redraw 로 열 장 새로 */
@@ -280,6 +280,7 @@ function planBatch(o, S, entries, look, cards, attempt) {
     if (o.ownOnly) {   /* --own — 90번 한 장만. 일상 묶음은 안 건드린다(이미 등록된 카드도 된다) */
       if (!owns[card].cut) throw new Error(card + ' — ' + owns[card].note);
       only.push({ card, species: (mine || mineOld) ? (mine || mineOld).species : speciesOf(cards, card), own_only: true, cuts: [] });
+      ownBefore[card] = ((mine || mineOld) || {}).cuts || [];   /* 기질 반응은 등록된 묶음을 앞 컷으로 본다(2026-12-07 — 묶음과 같이 정한 90번과 같게: 묶음이 쓴 행 · 표정은 피한다) */
       continue;
     }
     if (!refill && mine) throw new Error(card + ' 는 이미 일상컷이 등록됐다 — 빈 컷을 채우려면 --refill, 캐릭터만의 컷(90번) 한 장만이면 --own');
@@ -324,7 +325,7 @@ function planBatch(o, S, entries, look, cards, attempt) {
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
   return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', characters: batch.concat(only).map(ch => {
     const own = owns[ch.card];
-    if (own.cut && o.v2) temperCuts(ch.card, [own.cut], [o.seed || o.session || 'plan', ch.card, 'own', 'temper'].join('|'), [], ch.cuts);   /* 캐릭터만의 컷도 기질 반응(익숙한 일 — familiar) */
+    if (own.cut && o.v2) temperCuts(ch.card, [own.cut], [o.seed || o.session || 'plan', ch.card, 'own', 'temper'].join('|'), [], ch.own_only ? ownBefore[ch.card] : ch.cuts);   /* 캐릭터만의 컷도 기질 반응(익숙한 일 — familiar) */
     return own.cut ? { ...ch, cuts: ch.cuts.concat([own.cut]) } : { ...ch, own_note: own.note };
   }) };
 }

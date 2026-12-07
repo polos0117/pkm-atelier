@@ -480,7 +480,10 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     r = run('init', '피카츄', '--dir', da, '--plan', planA, '--repos', repoG); assert.equal(r.status, 0, r.stderr);
     assert.equal(JSON.parse(fs.readFileSync(path.join(da, 'settings.json'), 'utf8')).slots[aslot].guide.cosplay.kind, 'assigned', '안내 kind assigned');
     r = run('build', '--dir', da); assert.equal(r.status, 0, r.stderr);
-    assert(fs.readFileSync(path.join(da, aslot + '-prompt.txt'), 'utf8').includes('\nOutfit: a daring adult cosplay of ' + aname + ' from Overwatch — the costume') && !fs.readdirSync(da).some(f => /-again-prompt\.txt$/.test(f)), 'assigned 지시문 · again 없음');
+    /* 새 계획은 재단의 실제 의상 후보(cosplay.outfit — 2026-12-07 c8f0109)를 싣는다: 그 캐릭터 이름 + 「reinterpreted as <후보>」(text.variant) */
+    const atxt = fs.readFileSync(path.join(da, aslot + '-prompt.txt'), 'utf8');
+    assert(acut.cosplay.outfit && acut.item === acut.cosplay.outfit.key && atxt.includes('\nOutfit: a daring adult cosplay of ' + aname + ' from Overwatch, reinterpreted as ' + acut.cosplay.outfit.en + '; ')
+      && atxt.includes('\nOutfit: ' + G.cosplayText(ow, acut.cosplay)) && !fs.readdirSync(da).some(f => /-again-prompt\.txt$/.test(f)), 'assigned 지시문 · again 없음 ' + JSON.stringify(acut.cosplay));
     { const ako = (G.charOf(ow, 'overwatch', aname) || {}).ko;   /* 등장인물 많은 게임도 캐릭터 한글(2026-12-01) */
       assert(fs.readFileSync(path.join(da, 'INDEX.md'), 'utf8').includes(aname + (ako ? '(' + ako + ')' : '') + '(계획기가 정함)'), '차례표 — 계획기가 정함'); }
     /* 옛 pick 묶음을 다시 짜기 — --recosplay --plan --dir: 계획 파일 · 그 자리 지시문을 다시 쓰고 옛 again 파일을 지운다 */

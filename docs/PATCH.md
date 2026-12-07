@@ -12,6 +12,16 @@
 
 
 
+## 2026-12-07 · claude · 깨진 검사 넷 + DOM 검사 — 코스튬 의상 후보 꼴 따라가기 · 덧손 되풀이 · --own 기질 앞 컷
+- 왜 — prompt-pack · prompt-casual-v2 · casual-plan · casual-own 이 c8f0109(코스튬 재단 ↔ 실제 의상 후보) 뒤로 실패(f723033 에서는 통과, fb455c1 · 5191583 에서 실패 — prompt-pack 은 fb455c1 에서 앞 단언, 5191583 뒤로 483줄). 둘은 검사가 새 꼴을 못 따라온 것, 둘은 c8f0109 가 바꾼 트리로 씨앗이 달라져 드러난 코드 구멍.
+- tests/prompt-pack.cjs — assigned 칸은 이제 cosplay.outfit 을 실어 text.variant(「<캐릭터> from Overwatch, reinterpreted as <후보>; …」)를 쓴다. 옷 칸 = outfit.key, Outfit 줄 = cosplayText 그대로를 본다.
+- tests/casual-plan.cjs — 버전1 코스프레 컷의 옷 칸은 gc_<재단> 이 아니라 의상 후보 열쇠(gc_<재단>__<후보>): item = outfit.key = itemOf, cutOfItem(item) = cosplay.cut.
+- lib/temper.js — 덧손(둘째 기질 accent, 기질마다 한 줄)이 한 묶음에 두 번 붙던 것(묶음 열에 하나 꼴 — 300 묶음 시험에서 35)을 막는다. 「한 묶음 안 같은 행 되풀이 없음」 규칙대로 이미 쓴 덧손이면 안 붙인다. 씨앗 차례(R())는 그대로라 다른 고르기는 안 바뀐다. prompt.html ?v=accentonce1. **sam · element · city 사본은 아직 옛 글** — 다른 세션이 그 공방에서 작업 중(element 는 prompt.html 을 stage 해 둠)이라 건드리지 않았다. 이 파일을 그대로 복사하고 ?v=accentonce1 로 올리면 된다(새 사본으로 세 공방 casual-events · 원소 prompt-temper 를 돌려 통과를 확인해 뒀다).
+- tools/casual-plan.cjs — --own(90번 한 장)이 기질 반응을 고를 때 등록된 묶음 컷을 앞 컷으로 넘긴다(묶음과 같이 정한 90번과 같게 — 묶음이 쓴 행 · 표정을 피함). 전에는 빈 목록이라 표정(relieved)이 달라졌다.
+- tests/prompt-casual-dom.cjs(jsdom 24.1.3 · preact 10.24.3 을 NODE_PATH 로) — 한 명 줄은 figureCasual(2026-11-23), 게임을 안 고른 코스프레 칸은 상황도 막힘(생성기 · 조립부가 같은 조건 — f723033 에서 뒤집힌 단언을 되돌림), 재단 옷 칸은 gc_leotard__dance_leotard · variant 글.
+- 대조 — 그림 저장소 기록 10,590장(일상 7,094 · 반응 있는 238)의 storage 로 다시 지은 지시문, 예약 계획 6,122컷의 지시문 — 바꾸기 전(5191583) 코드와 바뀜 0.
+- 검사: prompt-pack · prompt-casual-v2 · casual-plan · casual-own · prompt-casual-dom · patch 통과. tests/casual-events.cjs 는 바꾸기 전(5191583)에도 「종 특징 사건이 캐릭터 셋에 하나는 — 3」 에서 실패 — 이번 일과 따로.
+
 ## 2026-12-07 · claude · 일상컷 여러 색 조합 — 투톤 · 톤온톤 · 포인트 · 컬러 블록
 - 왜 — 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」. 새로 짜는 계획에서 옷 색 붙는 컷의 절반쯤이 여러 색이 되게(공통 명세 2판 — 무게 대신 한 묶음 안 반반). 그린 기록 · 있는 계획은 그대로.
 - lib/prompt-spec.js OUTFIT_COLORS — 끝에 여러 색 묶음 넷(twotone 8 · tonal 6 · pop 7 · block 5 shade, multi: true, words 빈 목록, line). shade 에 hues(든 색 갈래 전부, 첫 갈래 = hue). 이 공방은 무늬 묶음이 없다(무늬는 옷 꾸밈 축 — 그대로). 기존 묶음 · shade 글은 한 글자도 안 바꿨다.

@@ -43,7 +43,8 @@ const fixture=JSON.stringify({last:'피카츄',cards:{
   await set('era','now');await set('place','street_park');await set('act','stroll');
   assert(!Array.from(get('orientation').options).some(o=>['back','back_to_camera','walking_away'].includes(o.value)),'banned orients hidden');
   assert(!Array.from(get('frame').options).some(o=>o.value==='detail'),'detail hidden');
-  assert(!get('companion-note')&&output().includes('no creature beside her'),'one figure again');
+  /* 2026-11-23 — 일상컷 한 명 줄은 figureCasual(동료 묶음은 figureCompanion) */
+  assert(!get('companion-note')&&output().includes(S.PROMPT_LINES.figureCasual)&&!output().includes(S.PROMPT_LINES.figureCompanion),'one figure again');
   /* 필수 갈래(수영복 등) 컷엔 얼굴 클로즈업이 없다 */
   await set('era','now');await set('place','water_pool');
   const fams=Array.from(get('ofam').options).map(o=>o.value);
@@ -93,14 +94,16 @@ const fixture=JSON.stringify({last:'피카츄',cards:{
    assert(g('cosplay-game'),'게임 고르개');assert.equal(g('cosplay-game').options.length,JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/game-cosplay.json'),'utf8')).games.length+1+JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/anime-cosplay.json'),'utf8')).games.length,'고르지 않음 + 목록의 게임 수 + 애니 · 만화 작품 수(2026-12-01)');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 게임이 늘면 박아 둔 20 이 깨졌다) */
    assert(a.output().includes('Outfit: a daring adult cosplay of a video-game character, cut as a bikini'),'게임 없음 — 옷 칸 글');
    assert(a.output().includes(a.w.AtelierSpec.PROMPT_LINES.casualOutputCosplay),'코스프레 OUTPUT');
-   assert(g('ocolor').disabled&&!g('situ').disabled,'옷 색 · 상황은 막힌다');
+   /* 게임을 안 고른 칸은 입을 캐릭터가 없어 상황도 막힌다(생성기 situSelect · 조립부 situLine 이 같은 조건 — 캐릭터를 고르면 아래에서 열린다) */
+   assert(g('ocolor').disabled&&g('situ').disabled,'옷 색 · 상황은 막힌다');
    await a.set('cosplay-game','legend_of_zelda');
    assert(!g('cosplay-character'),'주인공 하나 게임은 캐릭터 칸 없음');
    assert(a.output().includes("Outfit: a daring adult cosplay of Link from The Legend of Zelda — Link's outfit")&&a.output().includes('cut as a bikini with a sheer sarong'),'주인공 하나 글');
-   await a.set('item','gc_leotard');assert(a.output().includes('from The Legend of Zelda')&&a.output().includes('cut as a gymnastic leotard'),'재단은 옷 칸');
+   /* 재단 옷 칸은 실제 의상 후보(gc_<재단>__<후보> — 2026-12-07 c8f0109): 「reinterpreted as <후보>」(text.variant) */
+   await a.set('item','gc_leotard__dance_leotard');assert(g('item').value==='gc_leotard__dance_leotard'&&a.output().includes('Outfit: a daring adult cosplay of Link from The Legend of Zelda, reinterpreted as a leotard with a wrap skirt; '),'재단은 옷 칸');
    await a.set('cosplay-game','overwatch');assert(g('cosplay-character')&&g('cosplay-character').tagName==='SELECT'&&g('cosplay-character').options.length===39,'등장인물 많은 게임은 캐릭터 고르개(비움 + 목록 서른여덟 — 2026-11-16)');
    assert(/Outfit: … \(a daring adult cosplay of one character of your choice from Overwatch — not any of these already used: none yet;/.test(a.output()),'비우면 그리는 쪽이 고르는 자리');
-   await a.set('cosplay-character','Mercy');assert(a.output().includes('Outfit: a daring adult cosplay of Mercy from Overwatch — the costume'),'캐릭터를 고르면 그 캐릭터(assigned 글)');
+   await a.set('cosplay-character','Mercy');assert(a.output().includes('Outfit: a daring adult cosplay of Mercy from Overwatch, reinterpreted as a leotard with a wrap skirt; '),'캐릭터를 고르면 그 캐릭터(의상 후보가 있으면 variant 글)');
    assert(g('cosplay-text').textContent.includes('Mercy'),'Outfit 줄 미리보기');
    assert(!g('situ').disabled,'어른 캐릭터 코스프레 — 상황 고르개가 열린다(2026-12-01)');
    assert(a.output().includes("Signature item: whatever the cut, keep Mercy's"),'상징 소품 줄');
