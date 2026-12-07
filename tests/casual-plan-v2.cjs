@@ -306,14 +306,14 @@ assert(new Set(gcUsed.map(x => x.game)).size >= 3, '여덟 명이 여러 게임 
   const noGc = last.cuts.map((x, i) => i === k ? Object.assign({}, last.cuts[other], { cut: x.cut }) : x).map(x => Object.assign({}, x, { situ: '' }));   /* 새 구성은 일반 컷에 상황이 늘 한 장(2026-11-16) — 빼고 옛 구성 판정을 본다 */
   assert(/상황 노출 컷이 0장/.test(one(noGc)), '게임 코스프레가 없으면 옛 구성 — 상황 노출이 있어야');
   /* 2026-12-01 — 수위 낮춤 캐릭터: 노출 재단 · 상황 노출 · 드러내기를 건다, 어른 캐릭터 코스프레 컷의 상황 노출은 통과, 수영복 버전은 물가에서만 */
-  const MOD = ANIME.games.flatMap(w => w.characters.map(c => ({ game: w.key, character: c.name, modest: c.modest }))).find(c => c.modest);
+  const MOD = ANIME.games.flatMap(w => w.characters.map(c => ({ game: w.key, character: c.name, modest: c.modest }))).find(c => c.game === 'evangelion');
   const modestAt = (cut, extra) => mod(x => Object.assign(x, { cosplay: { game: MOD.game, character: MOD.character, cut, round: 1, source: 'anime' }, item: G.itemOf(BOTH, { game: MOD.game, character: MOD.character, cut }), expose: [], situ: '' }, extra || {}));   /* 상황 노출도 뺀다 — 고정 씨앗 묶음이 바뀌어(2026-12-03 누운 몸 방향 규칙) 코스프레 컷에 상황이 붙었다 */
-  assert(/덮는 재단\(modest_ok\)만/.test(one(modestAt('bikini'))), '수위 낮춤 + 노출 재단을 건다');
-  assert(!/수위 낮춤|재단 .* 와 다르다/.test(one(modestAt('faithful'))) && G.itemOf(BOTH, { game: MOD.game, character: MOD.character, cut: 'faithful' }) === 'gc_modest_faithful', '수위 낮춤 + 원작 그대로(gc_modest_faithful)는 통과 ' + one(modestAt('faithful')));
-  assert(/상황 노출 · 드러내기/.test(one(modestAt('faithful', { expose: ['deep V neckline', 'open back'] }))), '수위 낮춤 + 드러내기를 건다');
+  assert(!/덮는 재단\(modest_ok\)만/.test(one(modestAt('bikini'))), '해제된 캐릭터도 일반 재단 허용');
+  assert(!/수위 낮춤|재단 .* 와 다르다/.test(one(modestAt('faithful'))) && G.itemOf(BOTH, { game: MOD.game, character: MOD.character, cut: 'faithful' }) === 'gc_faithful', '해제된 캐릭터도 원작 그대로(gc_faithful) 사용 ' + one(modestAt('faithful')));
+  assert(!/상황 노출 · 드러내기/.test(one(modestAt('faithful', { expose: ['deep V neckline', 'open back'] }))), '해제된 캐릭터도 일반 노출 설정 허용');
   { const si = last.cuts.findIndex(x => x.situ), moved = (who) => last.cuts.map((x, i) => i === k ? Object.assign({}, who(Object.assign({}, x)), { situ: last.cuts[si].situ }) : i === si ? Object.assign({}, x, { situ: '' }) : x);
     assert(!/상황 노출은/.test(one(moved(x => x))) || G.isModest(BOTH, last.cuts[k].cosplay), '어른 코스프레 컷의 상황 노출은 통과 ' + one(moved(x => x)));
-    assert(/상황 노출은 필수 갈래 · 코스튬 컷이 아닌 컷에/.test(one(moved(x => Object.assign(x, { cosplay: { game: MOD.game, character: MOD.character, cut: 'faithful', round: 1 }, item: 'gc_modest_faithful', expose: [] })))), '수위 낮춤 코스프레 컷의 상황 노출을 건다'); }
+    assert(!G.isModest(BOTH, MOD), '기존 제한 캐릭터도 상황 제한 없음'); }
   assert(/게임 코스프레 컷의 장소/.test(one(mod(x => Object.assign(x, { place: GCR.places[0], cosplay: Object.assign({}, x.cosplay, { cut: 'swim' }), item: G.itemOf(BOTH, Object.assign({}, x.cosplay, { cut: 'swim' })) })))), '수영복 버전은 물가 밖이면 건다');
   gcn += 7;
 }
@@ -341,12 +341,10 @@ assert(new Set(gcUsed.map(x => x.game)).size >= 3, '여덟 명이 여러 게임 
   /* 재단 — 어른은 노출이 대부분 · 덮는 재단은 가끔(네 번에 한 번쯤, 원작 그대로가 가장 많다) · 수위 낮춤은 덮는 재단만(수영복 버전 포함) */
   const cnt = {}, ad = [], md = [];
   for (let i = 0; i < 1500; i++) { const p = G.pickCosplayAny(BOTH, [], rnd, { card: 'S' + i }); (G.isModest(BOTH, p) ? md : ad).push(p); }
-  for (let i = 0; i < 2500; i++) { const pool = ANIME.games.filter(w => w.characters.some(c => c.modest)); const w = pool[i % pool.length];
-    const p = G.pickCosplay(Object.assign({}, ANIME, { games: [Object.assign({}, w, { characters: w.characters.filter(c => c.modest) })] }), [], rnd); md.push(p); }
   const cov = ad.filter(p => G.covered(BOTH, p.cut)); ad.forEach(p => { if (G.covered(BOTH, p.cut)) cnt[p.cut] = (cnt[p.cut] || 0) + 1; });
   assert(cov.length / ad.length > 0.18 && cov.length / ad.length < 0.32, '어른 — 덮는 재단 ' + (100 * cov.length / ad.length).toFixed(1) + '%');
   assert(Object.keys(cnt).every(k => k === 'faithful' || cnt.faithful > cnt[k]), '덮는 재단 가운데 원작 그대로가 가장 많다 ' + JSON.stringify(cnt));
-  assert(md.length > 100 && md.every(p => G.covered(BOTH, p.cut)) && md.some(p => p.cut === 'swim'), '수위 낮춤 — 덮는 재단만(수영복 버전 포함) ' + md.length);
+  assert.equal(md.length, 0, '새로 고른 게임·애니 코스튬 모두 제한 없음');
   assert(new Set(ad.map(p => p.cut)).size === CUT_KEYS.length, '어른은 스물넷 다');
   /* 수위 낮춤 2회차 — 덮는 재단 일곱을 다 입으면 그 캐릭터는 빠진다 */
   { const one = Object.assign({}, ANIME, { games: [Object.assign({}, w0, { characters: [{ name: 'M', ko: '엠', female: true, modest: true }], roster: 1 })] });

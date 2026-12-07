@@ -176,7 +176,7 @@ assert.equal(JSON.parse(text).rows.length, 14);
 /* 애니 · 만화 코스프레(2026-12-01) — 실제 표(X.tables — 게임 + 애니 목록)로: 작품 · 캐릭터 한글은 애니 목록에서, 수위 낮춤 옷(gc_modest_<재단>)도 재단 한글, 옛 게임 기록(source 없음)은 그대로 */
 {
   const T0 = X.tables(ROOT), AN = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'anime-cosplay.json'), 'utf8'));
-  const w = AN.games.find((g) => g.characters.some((c) => c.modest)), mc = w.characters.find((c) => c.modest), ac = AN.games[0].characters.find((c) => !c.modest);
+  const w = AN.games.find(g => g.key === 'evangelion'), mc = w.characters[0], ac = AN.games[0].characters.find((c) => !c.modest);
   const C = path.join(tmp, 'img-c'), D = 'pikachu-20261201/';
   put(C, D + 'casual4-ui.json', rec(BU, ST, { ofam: 'game_cosplay', item: 'gc_modest_faithful', cosplay: { game: w.key, character: mc.name, cut: 'faithful', round: 1, source: 'anime' } }));
   put(C, D + 'casual5-ui.json', rec(BU, ST, { ofam: 'game_cosplay', item: 'gc_bunny', cosplay: { game: AN.games[0].key, character: '', cut: 'bunny', round: 1 } },

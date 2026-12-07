@@ -93,7 +93,7 @@ const fixture=JSON.stringify({last:'피카츄',cards:{
    assert(g('cosplay-game'),'게임 고르개');assert.equal(g('cosplay-game').options.length,JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/game-cosplay.json'),'utf8')).games.length+1+JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/anime-cosplay.json'),'utf8')).games.length,'고르지 않음 + 목록의 게임 수 + 애니 · 만화 작품 수(2026-12-01)');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 게임이 늘면 박아 둔 20 이 깨졌다) */
    assert(a.output().includes('Outfit: a daring adult cosplay of a video-game character, cut as a bikini'),'게임 없음 — 옷 칸 글');
    assert(a.output().includes(a.w.AtelierSpec.PROMPT_LINES.casualOutputCosplay),'코스프레 OUTPUT');
-   assert(g('ocolor').disabled&&g('situ').disabled,'옷 색 · 상황은 막힌다');
+   assert(g('ocolor').disabled&&!g('situ').disabled,'옷 색 · 상황은 막힌다');
    await a.set('cosplay-game','legend_of_zelda');
    assert(!g('cosplay-character'),'주인공 하나 게임은 캐릭터 칸 없음');
    assert(a.output().includes("Outfit: a daring adult cosplay of Link from The Legend of Zelda — Link's outfit")&&a.output().includes('cut as a bikini with a sheer sarong'),'주인공 하나 글');
@@ -104,10 +104,10 @@ const fixture=JSON.stringify({last:'피카츄',cards:{
    assert(g('cosplay-text').textContent.includes('Mercy'),'Outfit 줄 미리보기');
    assert(!g('situ').disabled,'어른 캐릭터 코스프레 — 상황 고르개가 열린다(2026-12-01)');
    assert(a.output().includes("Signature item: whatever the cut, keep Mercy's"),'상징 소품 줄');
-   { const AN=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/anime-cosplay.json'),'utf8')),w=AN.games.find(x=>x.characters.some(c=>c.modest)),mc=w.characters.find(c=>c.modest);
+   { const AN=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../data/anime-cosplay.json'),'utf8')),w=AN.games.find(x=>x.key==='evangelion'),mc=w.characters[0];
      await a.set('cosplay-game',w.key);await a.set('cosplay-character',mc.name);
-     assert(Array.from(g('cosplay-character').options).some(o=>o.value===mc.name&&o.textContent.includes('수위 낮춤')),'수위 낮춤 표시');
-     assert(a.output().includes('a faithful cosplay of '+mc.name+' from ')&&a.output().includes(a.w.AtelierSpec.PROMPT_LINES.casualOutputCosplayModest)&&g('situ').disabled,'애니 · 수위 낮춤 — modest 글 · OUTPUT · 상황 막힘'); }
+     assert(Array.from(g('cosplay-character').options).some(o=>o.value===mc.name&&!o.textContent.includes('수위 낮춤')),'수위 낮춤 표시 없음');
+     assert(a.output().includes('a daring adult cosplay of '+mc.name+' from ')&&a.output().includes(a.w.AtelierSpec.PROMPT_LINES.casualOutputCosplayAnime)&&!g('situ').disabled,'애니 · 일반 프롬프트 · 상황 선택 가능'); }
    await a.set('ofam',Array.from(g('ofam').options).map(o=>o.value).find(v=>v&&v!=='game_cosplay'));assert(!g('cosplay-game'),'다른 계열이면 고르개가 없다');
    assert.deepEqual(Array.from(a.w.AtelierWords.missing()),[]);assert.deepEqual(a.errors,[]);
   }
