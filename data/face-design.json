@@ -9870,7 +9870,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 금빛(golden yellow) · 금속 크롬 · 덧색 black · 1안 첫 색 brown 은 둘째 색으로"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"pick":{
+"light":2
+}
 },
 "104":{
 "name":"탕구리",
