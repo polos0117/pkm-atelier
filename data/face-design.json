@@ -1,6 +1,6 @@
 {
 "version":1,
-"note":"tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt). alt.palette(2026-12-07)는 2안 갑옷색 짜임 {family, lead, rest, metal, accent, why} — 계열(메인 hue) 안 shade · 나머지 색 · 금속 · 덧색(lib/prompt-spec.js PALETTE_ALT), 2안 PALETTE(Colours) 줄을 lib/prompt-anthro.js paletteAlt 가 짓는다 · 1안엔 없다 · 그린 종은 건너뛴다(tools/face-design.py palette — alt 뒤에).",
+"note":"tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt). alt.palette(2026-12-07)는 2안 갑옷색 짜임 {family, lead, rest, metal, accent, why} — 계열(메인 hue) 안 shade · 나머지 색 · 금속 · 덧색(lib/prompt-spec.js PALETTE_ALT), 2안 PALETTE(Colours) 줄을 lib/prompt-anthro.js paletteAlt 가 짓는다 · 1안엔 없다 · 그린 종은 건너뛴다(tools/face-design.py palette — alt 뒤에). chest · alt.chest(2026-12-09)는 세계컷 가슴 재단 underboob · sideboob(비면 cleavage — lib/prompt-spec.js CHEST) — 메카 노출 줄의 가슴 창이 열린 종의 그림 없는 설계만, 노출 줄의 cleavage 마디를 바꾼다(lib/prompt-anthro.js chestCut · tools/face-design.py chest).",
 "rules":{
 "lineMin":3,
 "globalMin":2,
@@ -10069,7 +10069,8 @@
 "metal":"brass",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 밤색(chestnut brown) · 금속 놋쇠 · 덧색 soft black"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s",
 "pick":{
@@ -10166,7 +10167,8 @@
 "metal":"blackened_steel",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 흑강 · 덧색 pearl white"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -10743,7 +10745,8 @@
 "metal":"bronze",
 "accent":"cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 청동 · 덧색 cream · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -10834,7 +10837,8 @@
 "metal":"blackened_steel",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 먼지 장미(dusty rose pink) · 금속 흑강 · 덧색 silver grey"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -11203,7 +11207,8 @@
 "metal":"polished_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 윤낸 금 · 덧색 soft black · 1안 첫 색 cream 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -11298,7 +11303,8 @@
 "metal":"polished_gold",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 다홍(bright scarlet red) · 금속 윤낸 금 · 덧색 pink · 1안 첫 색 orange 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -11879,7 +11885,8 @@
 "metal":"blackened_steel",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 짙은 루비(deep ruby red) · 금속 흑강 · 덧색 pink · 1안 첫 색 purple 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -12074,7 +12081,8 @@
 "metal":"chrome",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 벽돌(brick red) · 금속 크롬 · 덧색 pearl white"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -12560,7 +12568,8 @@
 "metal":"chrome",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 크롬 · 덧색 soft black · 1안 첫 색 gray 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -12849,7 +12858,8 @@
 "metal":"gunmetal",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 건메탈 · 덧색 white"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -13711,7 +13721,8 @@
 "metal":"copper",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 부드러운 검정(soft matte black) · 금속 구리 · 덧색 silver grey · 1안 첫 색 cream 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -13811,7 +13822,8 @@
 "metal":"gunmetal",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 건메탈 · 덧색 red"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -14494,7 +14506,8 @@
 "metal":"platinum",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 연분홍(pale blush pink) · 금속 백금 · 덧색 pearl white"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -14685,7 +14698,8 @@
 "metal":"polished_gold",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 에메랄드(emerald green) · 금속 윤낸 금 · 덧색 red · 1안 첫 색 pale yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -15271,7 +15285,8 @@
 "metal":"pale_gold",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 옅은 금 · 덧색 red · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -15367,7 +15382,8 @@
 "metal":"platinum",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 백금 · 덧색 red"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -15854,7 +15870,8 @@
 "metal":"gunmetal",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 산호 빨강(soft coral red) · 금속 건메탈 · 덧색 white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -16046,7 +16063,8 @@
 "metal":"copper",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 밝은 라임(bright lime green) · 금속 구리 · 덧색 black · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -16820,7 +16838,8 @@
 "metal":"gunmetal",
 "accent":"pastel pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 은백(cool silver-white) · 금속 건메탈 · 덧색 pastel pink"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -17219,7 +17238,8 @@
 "metal":"rose_gold",
 "accent":"orange",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 상아(warm ivory white) · 금속 로즈골드 · 덧색 orange · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -17877,7 +17897,8 @@
 "metal":"silver",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 은 · 덧색 warm cream · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -17969,7 +17990,8 @@
 "metal":"rose_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 먼지 장미(dusty rose pink) · 금속 로즈골드 · 덧색 silver grey · 1안 첫 색 green 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -19020,7 +19042,8 @@
 "metal":"polished_gold",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 먹(ink black) · 금속 윤낸 금 · 덧색 white"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -19325,7 +19348,8 @@
 "metal":"brass",
 "accent":"magenta pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 흑요석(obsidian black) · 금속 놋쇠 · 덧색 magenta pink"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -19868,7 +19892,8 @@
 "metal":"gunmetal",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 버터(pale butter yellow) · 금속 건메탈 · 덧색 soft black"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -19974,7 +19999,8 @@
 "metal":"silver",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 연보라(pale lilac purple) · 금속 은 · 덧색 soft black"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -20597,7 +20623,8 @@
 "metal":"bronze",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 레몬(lemon yellow) · 금속 청동 · 덧색 lime green · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -20700,7 +20727,8 @@
 "metal":"silver",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 은 · 덧색 lime green"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -21219,7 +21247,8 @@
 "metal":"rose_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 짙은 루비(deep ruby red) · 금속 로즈골드 · 덧색 silver grey"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -21431,7 +21460,8 @@
 "metal":"gunmetal",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 캐러멜(warm caramel brown) · 금속 건메탈 · 덧색 soft black"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -22381,7 +22411,8 @@
 "metal":"gunmetal",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 짙은 코발트(deep cobalt blue) · 금속 건메탈 · 덧색 soft black"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -22487,7 +22518,8 @@
 "metal":"pale_gold",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 짙은 코발트(deep cobalt blue) · 금속 옅은 금 · 덧색 warm cream"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -23383,7 +23415,8 @@
 "metal":"blackened_steel",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 벽돌(brick red) · 금속 흑강 · 덧색 yellow"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -23580,7 +23613,8 @@
 "metal":"polished_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 짙은 자홍(deep magenta pink) · 금속 윤낸 금 · 덧색 soft black"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -25322,7 +25356,8 @@
 "metal":"platinum",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 백금 · 덧색 black"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -25649,7 +25684,8 @@
 "metal":"blackened_steel",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 청회색(slate grey) · 금속 흑강 · 덧색 red"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -26732,7 +26768,8 @@
 "metal":"copper",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 구리 · 덧색 red · 1안 첫 색 light blue 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -26839,7 +26876,8 @@
 "metal":"blackened_steel",
 "accent":"brown",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 비취(jade green) · 금속 흑강 · 덧색 brown · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -27890,7 +27928,8 @@
 "metal":"silver",
 "accent":"pastel pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 상아(warm ivory white) · 금속 은 · 덧색 pastel pink"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -27998,7 +28037,8 @@
 "metal":"gunmetal",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 분말 파랑(powder blue) · 금속 건메탈 · 덧색 lime green · 1안 첫 색 pink 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -28729,7 +28769,8 @@
 "metal":"pale_gold",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 백랍(pewter grey) · 금속 옅은 금 · 덧색 pearl white · 1안 첫 색 green 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -28833,7 +28874,8 @@
 "metal":"gunmetal",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 금빛(golden yellow) · 금속 건메탈 · 덧색 white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -29871,7 +29913,8 @@
 "metal":"gunmetal",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 난초(orchid purple) · 금속 건메탈 · 덧색 soft black · 1안 첫 색 tan 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -30374,7 +30417,8 @@
 "metal":"rose_gold",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 로즈골드 · 덧색 pearl white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -31458,7 +31502,8 @@
 "metal":"brass",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 연보라(pale lilac purple) · 금속 놋쇠 · 덧색 black · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -31659,7 +31704,8 @@
 "metal":"copper",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 짙은 코발트(deep cobalt blue) · 금속 구리 · 덧색 silver grey"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -32155,7 +32201,8 @@
 "metal":"brass",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 계피(cinnamon brown) · 금속 놋쇠 · 덧색 warm cream · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -32451,7 +32498,8 @@
 "metal":"rose_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 밤색(chestnut brown) · 금속 로즈골드 · 덧색 silver grey · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -32850,7 +32898,8 @@
 "metal":"polished_gold",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 밝은 라임(bright lime green) · 금속 윤낸 금 · 덧색 warm cream · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -32949,7 +32998,8 @@
 "metal":"blackened_steel",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 밝은 라임(bright lime green) · 금속 흑강 · 덧색 silver grey"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -34065,7 +34115,8 @@
 "metal":"polished_gold",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 캐러멜(warm caramel brown) · 금속 윤낸 금 · 덧색 red · 1안 첫 색 tan 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -34266,7 +34317,8 @@
 "metal":"rose_gold",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 라벤더(lavender purple) · 금속 로즈골드 · 덧색 yellow"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -34968,7 +35020,8 @@
 "metal":"silver",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 은 · 덧색 red · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -35072,7 +35125,8 @@
 "metal":"rose_gold",
 "accent":"dusky purple",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 윤기 오닉스(glossy onyx black) · 금속 로즈골드 · 덧색 dusky purple · 1안 첫 색 gray 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -35670,7 +35724,8 @@
 "metal":"pale_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 눈빛(snow white) · 금속 옅은 금 · 덧색 silver grey"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -35771,7 +35826,8 @@
 "metal":"pale_gold",
 "accent":"magenta pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 분말 파랑(powder blue) · 금속 옅은 금 · 덧색 magenta pink · 1안 첫 색 turquoise 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -36371,7 +36427,8 @@
 "metal":"silver",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 은 · 덧색 white"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -36470,7 +36527,8 @@
 "metal":"chrome",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 크롬 · 덧색 pearl white · 1안 첫 색 orange 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -37571,7 +37629,8 @@
 "metal":"gunmetal",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 건메탈 · 덧색 pearl white · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -37669,7 +37728,8 @@
 "metal":"bronze",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 강철 회색(steel grey) · 금속 청동 · 덧색 black · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -38568,7 +38628,8 @@
 "metal":"gunmetal",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 건메탈 · 덧색 warm cream"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -38767,7 +38828,8 @@
 "metal":"bronze",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 청동 · 덧색 pearl white · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -39368,7 +39430,8 @@
 "metal":"rose_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 계피(cinnamon brown) · 금속 로즈골드 · 덧색 black · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -39567,7 +39630,8 @@
 "metal":"rose_gold",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 캐러멜(warm caramel brown) · 금속 로즈골드 · 덧색 red · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -40357,7 +40421,8 @@
 "metal":"chrome",
 "accent":"blue",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 크롬 · 덧색 blue · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -40854,7 +40919,8 @@
 "metal":"blackened_steel",
 "accent":"cream-yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 백랍(pewter grey) · 금속 흑강 · 덧색 cream-yellow"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -41261,7 +41327,8 @@
 "metal":"silver",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 해바라기(sunflower yellow) · 금속 은 · 덧색 white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -41358,7 +41425,8 @@
 "metal":"silver",
 "accent":"orange",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 레몬(lemon yellow) · 금속 은 · 덧색 orange"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -42738,7 +42806,8 @@
 "metal":"silver",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 숯(charcoal black) · 금속 은 · 덧색 yellow · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -43032,7 +43101,8 @@
 "metal":"blackened_steel",
 "accent":"magenta pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 꿀(honey yellow) · 금속 흑강 · 덧색 magenta pink · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -43614,7 +43684,8 @@
 "metal":"gunmetal",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 풍선껌(bubblegum pink) · 금속 건메탈 · 덧색 warm cream · 1안 첫 색 dark blue 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -43706,7 +43777,8 @@
 "metal":"pale_gold",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 장미(rose pink) · 금속 옅은 금 · 덧색 red"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -44391,7 +44463,8 @@
 "metal":"pale_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 옅은 금 · 덧색 black"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -44689,7 +44762,8 @@
 "metal":"rose_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 밤색(chestnut brown) · 금속 로즈골드 · 덧색 black"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -45390,7 +45464,8 @@
 "metal":"copper",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 구리 · 덧색 pearl white"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -45491,7 +45566,8 @@
 "metal":"pale_gold",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 옅은 금 · 덧색 white · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -45881,7 +45957,8 @@
 "metal":"blackened_steel",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 비둘기 회색(pale dove grey) · 금속 흑강 · 덧색 red"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -46246,7 +46323,8 @@
 "metal":"blackened_steel",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 짙은 겨자(deep mustard yellow) · 금속 흑강 · 덧색 silver grey"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -46617,7 +46695,8 @@
 "metal":"polished_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 윤낸 금 · 덧색 soft black · 1안 첫 색 tan 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -46709,7 +46788,8 @@
 "metal":"silver",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 은 · 덧색 warm cream"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -47399,7 +47479,8 @@
 "metal":"copper",
 "accent":"dusky purple",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 크림(soft cream white) · 금속 구리 · 덧색 dusky purple"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -47600,7 +47681,8 @@
 "metal":"platinum",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 짙은 겨자(deep mustard yellow) · 금속 백금 · 덧색 red"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -48202,7 +48284,8 @@
 "metal":"pale_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 달빛(moonlight white) · 금속 옅은 금 · 덧색 silver grey · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -48409,7 +48492,8 @@
 "metal":"bronze",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 버터(pale butter yellow) · 금속 청동 · 덧색 silver grey · 1안 첫 색 blue 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -49210,7 +49294,8 @@
 "metal":"bronze",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 청동 · 덧색 silver grey · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -49310,7 +49395,8 @@
 "metal":"blackened_steel",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 비취(jade green) · 금속 흑강 · 덧색 silver grey · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -49911,7 +49997,8 @@
 "metal":"gunmetal",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 건메탈 · 덧색 soft black · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -50312,7 +50399,8 @@
 "metal":"copper",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 구리 · 덧색 black · 1안 첫 색 cream 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -51287,7 +51375,8 @@
 "metal":"platinum",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 짙은 자홍(deep magenta pink) · 금속 백금 · 덧색 warm cream"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -51379,7 +51468,8 @@
 "metal":"silver",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 연분홍(pale blush pink) · 금속 은 · 덧색 warm cream"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -52287,7 +52377,8 @@
 "metal":"platinum",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 백금 · 덧색 white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -52485,7 +52576,8 @@
 "metal":"copper",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 청회색(slate grey) · 금속 구리 · 덧색 white · 1안 첫 색 navy-blue 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -53475,7 +53567,8 @@
 "metal":"chrome",
 "accent":"deep crimson",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 크롬 · 덧색 deep crimson"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -53774,7 +53867,8 @@
 "metal":"gunmetal",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 버터(pale butter yellow) · 금속 건메탈 · 덧색 warm cream · 1안 첫 색 green 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -54672,7 +54766,8 @@
 "metal":"copper",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 밤색(chestnut brown) · 금속 구리 · 덧색 warm cream · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -54977,7 +55072,8 @@
 "metal":"rose_gold",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 체리(cherry red) · 금속 로즈골드 · 덧색 warm cream · 1안 첫 색 orange 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -55975,7 +56071,8 @@
 "metal":"platinum",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 백금 · 덧색 warm cream · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -56075,7 +56172,8 @@
 "metal":"pale_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 옅은 금 · 덧색 silver grey"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -56976,7 +57074,8 @@
 "metal":"blackened_steel",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 제비꽃(violet purple) · 금속 흑강 · 덧색 red · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -57072,7 +57171,8 @@
 "metal":"pale_gold",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 난초(orchid purple) · 금속 옅은 금 · 덧색 red · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -57668,7 +57768,8 @@
 "metal":"silver",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 진주(pearl white) · 금속 은 · 덧색 soft black"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -57970,7 +58071,8 @@
 "metal":"copper",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 은백(cool silver-white) · 금속 구리 · 덧색 soft black · 1안 첫 색 light blue 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -58462,7 +58564,8 @@
 "metal":"brass",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 놋쇠 · 덧색 lime green · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -58559,7 +58662,8 @@
 "metal":"pale_gold",
 "accent":"violet",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 상아(warm ivory white) · 금속 옅은 금 · 덧색 violet · 1안 첫 색 pink 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -59361,7 +59465,8 @@
 "metal":"rose_gold",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 강철 회색(steel grey) · 금속 로즈골드 · 덧색 pearl white · 1안 첫 색 green 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -59550,7 +59655,8 @@
 "metal":"bronze",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 청회색(slate grey) · 금속 청동 · 덧색 warm cream"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -60144,7 +60250,8 @@
 "metal":"pale_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 옅은 금 · 덧색 black"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -60345,7 +60452,8 @@
 "metal":"polished_gold",
 "accent":"purple",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 윤기 오닉스(glossy onyx black) · 금속 윤낸 금 · 덧색 purple"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -61336,7 +61444,8 @@
 "metal":"brass",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 놋쇠 · 덧색 pearl white"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -61527,7 +61636,8 @@
 "metal":"blackened_steel",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 라벤더(lavender purple) · 금속 흑강 · 덧색 yellow"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -62431,7 +62541,8 @@
 "metal":"gunmetal",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 계피(cinnamon brown) · 금속 건메탈 · 덧색 pink · 1안 첫 색 dark gray 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -62531,7 +62642,8 @@
 "metal":"brass",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 놋쇠 · 덧색 pink · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -63027,7 +63139,8 @@
 "metal":"gunmetal",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 건메탈 · 덧색 pearl white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -63544,7 +63657,8 @@
 "metal":"chrome",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 민트(mint green) · 금속 크롬 · 덧색 pearl white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -64169,7 +64283,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 청회색(slate grey) · 금속 놋쇠 · 덧색 pearl white"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "647":{
 "name":"케르디오",
@@ -64277,7 +64392,8 @@
 "metal":"platinum",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 금빛(golden yellow) · 금속 백금 · 덧색 red · 1안 첫 색 cream 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -64485,7 +64601,8 @@
 "metal":"pale_gold",
 "accent":"gray",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 연보라(pale lilac purple) · 금속 옅은 금 · 덧색 gray"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -65370,7 +65487,8 @@
 "metal":"silver",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 은 · 덧색 white · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -65470,7 +65588,8 @@
 "metal":"blackened_steel",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 흑강 · 덧색 pink"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -66172,7 +66291,8 @@
 "metal":"silver",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 진주(pearl white) · 금속 은 · 덧색 lime green · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -66271,7 +66391,8 @@
 "metal":"copper",
 "accent":"flame red-orange",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 구리 · 덧색 flame red-orange"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -66969,7 +67090,8 @@
 "metal":"copper",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 달빛(moonlight white) · 금속 구리 · 덧색 silver grey · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -67071,7 +67193,8 @@
 "metal":"chrome",
 "accent":"deep crimson",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 눈빛(snow white) · 금속 크롬 · 덧색 deep crimson"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -67471,7 +67594,8 @@
 "metal":"rose_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 로즈골드 · 덧색 soft black · 1안 첫 색 silver 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -67675,7 +67799,8 @@
 "metal":"blackened_steel",
 "accent":"silver",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 흑강 · 덧색 silver · 1안 첫 색 gold 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -67995,7 +68120,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 상아(warm ivory white) · 금속 흑강 · 덧색 silver grey"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"underboob"
 },
 "685":{
 "name":"나루림",
@@ -68101,7 +68227,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 크림(soft cream white) · 금속 로즈골드 · 덧색 silver grey · 1안 첫 색 pink 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"sideboob"
 },
 "686":{
 "name":"오케이징",
@@ -68209,7 +68336,8 @@
 "metal":"gunmetal",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 짙은 코발트(deep cobalt blue) · 금속 건메탈 · 덧색 pearl white · 1안 첫 색 pink 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -68317,7 +68445,8 @@
 "metal":"gunmetal",
 "accent":"magenta pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 건메탈 · 덧색 magenta pink · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -68638,7 +68767,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 청동 · 덧색 warm cream · 1안 첫 색 purple 은 둘째 색으로"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"chest":"underboob"
 },
 "691":{
 "name":"드래캄",
@@ -68963,7 +69093,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 구리 · 덧색 warm cream · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"chest":"sideboob"
 },
 "694":{
 "name":"목도리키텔",
@@ -69062,7 +69193,8 @@
 "metal":"blackened_steel",
 "accent":"blue",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 버터(pale butter yellow) · 금속 흑강 · 덧색 blue"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -69386,7 +69518,8 @@
 "metal":"silver",
 "accent":"orange",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 다홍(bright scarlet red) · 금속 은 · 덧색 orange · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -69705,7 +69838,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 풍선껌(bubblegum pink) · 금속 은 · 덧색 blue · 1안 첫 색 pale cream 은 둘째 색으로"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"chest":"underboob"
 },
 "701":{
 "name":"루차불",
@@ -69812,7 +69946,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 청동 · 덧색 orange · 1안 첫 색 red 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "702":{
 "name":"데덴네",
@@ -70133,7 +70268,8 @@
 "metal":"platinum",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 라벤더(lavender purple) · 금속 백금 · 덧색 black · 1안 첫 색 green 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -70241,7 +70377,8 @@
 "metal":"platinum",
 "accent":"indigo blue",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 제비꽃(violet purple) · 금속 백금 · 덧색 indigo blue · 1안 첫 색 pale green 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -70668,7 +70805,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 밤색(chestnut brown) · 금속 건메탈 · 덧색 green · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"chest":"underboob"
 },
 "710":{
 "name":"호바귀",
@@ -70991,7 +71129,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 짙은 코발트(deep cobalt blue) · 금속 크롬 · 덧색 purple · 1안 첫 색 white 은 둘째 색으로"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"chest":"sideboob"
 },
 "713":{
 "name":"크레베이스",
@@ -71197,7 +71336,8 @@
 "metal":"silver",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 짙은 자두(deep plum purple) · 금속 은 · 덧색 white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -71307,7 +71447,8 @@
 "metal":"gunmetal",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 연보라(pale lilac purple) · 금속 건메탈 · 덧색 red · 1안 첫 색 turquoise 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -72259,7 +72400,8 @@
 "metal":"pale_gold",
 "accent":"dusky purple",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 계피(cinnamon brown) · 금속 옅은 금 · 덧색 dusky purple · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -72355,7 +72497,8 @@
 "metal":"pale_gold",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 체리(cherry red) · 금속 옅은 금 · 덧색 pearl white · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -73454,7 +73597,8 @@
 "metal":"bronze",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 강철 회색(steel grey) · 금속 청동 · 덧색 yellow · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -73556,7 +73700,8 @@
 "metal":"blackened_steel",
 "accent":"brown",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 에메랄드(emerald green) · 금속 흑강 · 덧색 brown · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -74057,7 +74202,8 @@
 "metal":"blackened_steel",
 "accent":"brown",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 짙은 겨자(deep mustard yellow) · 금속 흑강 · 덧색 brown"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -74160,7 +74306,8 @@
 "metal":"platinum",
 "accent":"pastel pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 금빛(golden yellow) · 금속 백금 · 덧색 pastel pink · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -74471,7 +74618,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 분말 파랑(powder blue) · 금속 백금 · 덧색 soft black"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "747":{
 "name":"시마사리",
@@ -74576,7 +74724,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 구리 · 덧색 yellow · 1안 첫 색 purple 은 둘째 색으로"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"sideboob"
 },
 "748":{
 "name":"더시마사리",
@@ -74678,7 +74827,8 @@
 "metal":"pale_gold",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 옅은 금 · 덧색 pink · 1안 첫 색 orange 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -74782,7 +74932,8 @@
 "metal":"copper",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 옅은 황갈(light tan brown) · 금속 구리 · 덧색 black"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -74996,7 +75147,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 민트(mint green) · 금속 흑강 · 덧색 gray · 1안 첫 색 blue 은 둘째 색으로"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"underboob"
 },
 "752":{
 "name":"깨비물거미",
@@ -75304,7 +75456,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 장미(rose pink) · 금속 로즈골드 · 덧색 red"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"sideboob"
 },
 "755":{
 "name":"자마슈",
@@ -75514,7 +75667,8 @@
 "metal":"platinum",
 "accent":"pale green",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 제비꽃(violet purple) · 금속 백금 · 덧색 pale green · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -75619,7 +75773,8 @@
 "metal":"rose_gold",
 "accent":"violet",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 칠흑(jet black) · 금속 로즈골드 · 덧색 violet · 1안 첫 색 gray 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -76338,7 +76493,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 에메랄드(emerald green) · 금속 윤낸 금 · 덧색 pastel pink · 1안 첫 색 yellow 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "765":{
 "name":"하랑우탄",
@@ -76440,7 +76596,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 상아(warm ivory white) · 금속 건메탈 · 덧색 yellow · 1안 첫 색 light gray 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "766":{
 "name":"내던숭이",
@@ -76543,7 +76700,8 @@
 "metal":"polished_gold",
 "accent":"deep crimson",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 은백(cool silver-white) · 금속 윤낸 금 · 덧색 deep crimson · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -76646,7 +76804,8 @@
 "metal":"rose_gold",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 은회색(silver grey) · 금속 로즈골드 · 덧색 lime green"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -77292,7 +77451,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 비둘기 회색(pale dove grey) · 금속 청동 · 덧색 warm cream · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "774":{
 "name":"메테노",
@@ -77504,7 +77664,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 건메탈 · 덧색 black · 1안 첫 색 light orange 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "776":{
 "name":"폭거북스",
@@ -77717,7 +77878,8 @@
 "metal":"blackened_steel",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 흑강 · 덧색 yellow · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -78141,7 +78303,8 @@
 "metal":"gunmetal",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 밝은 라임(bright lime green) · 금속 건메탈 · 덧색 warm cream · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -78577,7 +78740,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 꿀(honey yellow) · 금속 건메탈 · 덧색 orange · 1안 첫 색 white 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "786":{
 "name":"카푸나비나",
@@ -78898,7 +79062,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 연보라(pale lilac purple) · 금속 옅은 금 · 덧색 light blue · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "789":{
 "name":"코스모그",
@@ -79219,7 +79384,8 @@
 "metal":"pale_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 눈빛(snow white) · 금속 옅은 금 · 덧색 black · 1안 첫 색 blue-gray 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -79330,7 +79496,8 @@
 "metal":"brass",
 "accent":"magenta pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 자수정(amethyst purple) · 금속 놋쇠 · 덧색 magenta pink · 1안 첫 색 pale yellow 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -79866,7 +80033,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 청동 · 덧색 없음(어느 덧색도 묻힌다) · 1안 첫 색 white 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "798":{
 "name":"종이신도",
@@ -79972,7 +80140,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 은백(cool silver-white) · 금속 은 · 덧색 yellow · 1안 첫 색 red 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "799":{
 "name":"악식킹",
@@ -80288,7 +80457,8 @@
 "metal":"copper",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 비둘기 회색(pale dove grey) · 금속 구리 · 덧색 black"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -80500,7 +80670,8 @@
 "metal":"blackened_steel",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 자수정(amethyst purple) · 금속 흑강 · 덧색 pearl white · 1안 첫 색 gray 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -80715,7 +80886,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 백랍(pewter grey) · 금속 로즈골드 · 덧색 khaki brown · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "806":{
 "name":"두파팡",
@@ -80823,7 +80995,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 진주(pearl white) · 금속 흑강 · 덧색 blue"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "807":{
 "name":"제라오라",
@@ -81031,7 +81204,8 @@
 "metal":"blackened_steel",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 흑강 · 덧색 pearl white · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -81136,7 +81310,8 @@
 "metal":"pale_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 잿빛(ash grey) · 금속 옅은 금 · 덧색 soft black · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -81816,7 +81991,8 @@
 "metal":"platinum",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 남색(navy blue) · 금속 백금 · 덧색 pearl white"
-}
+},
+"chest":"underboob"
 },
 "age":"baby_faced"
 },
@@ -82215,7 +82391,8 @@
 "metal":"gunmetal",
 "accent":"orange",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 건메탈 · 덧색 orange · 1안 첫 색 tan 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -82813,7 +82990,8 @@
 "metal":"blackened_steel",
 "accent":"dark blue",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 짙은 루비(deep ruby red) · 금속 흑강 · 덧색 dark blue"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -82919,7 +83097,8 @@
 "metal":"brass",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 캐러멜(warm caramel brown) · 금속 놋쇠 · 덧색 silver grey · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -83542,7 +83721,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 민트(mint green) · 금속 백금 · 덧색 black · 1안 첫 색 orange 은 둘째 색으로"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"chest":"sideboob"
 },
 "834":{
 "name":"갈가부기",
@@ -83963,7 +84143,8 @@
 "metal":"brass",
 "accent":"khaki brown",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 먹(ink black) · 금속 놋쇠 · 덧색 khaki brown"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -84071,7 +84252,8 @@
 "metal":"chrome",
 "accent":"khaki brown",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 윤기 오닉스(glossy onyx black) · 금속 크롬 · 덧색 khaki brown"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -84284,7 +84466,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 놋쇠 · 덧색 pearl white"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"chest":"underboob"
 },
 "841":{
 "name":"애프룡",
@@ -84389,7 +84572,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 옅은 금 · 덧색 warm cream"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"chest":"sideboob"
 },
 "842":{
 "name":"단지래플",
@@ -84812,7 +84996,8 @@
 "metal":"pale_gold",
 "accent":"bright green",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 옅은 금 · 덧색 bright green · 1안 첫 색 light gray 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -86286,7 +86471,8 @@
 "metal":"polished_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 연어(salmon pink) · 금속 윤낸 금 · 덧색 black · 1안 첫 색 purple 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -86503,7 +86689,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 난초(orchid purple) · 금속 윤낸 금 · 덧색 black · 1안 첫 색 red 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "862":{
 "name":"가로막구리",
@@ -86610,7 +86797,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 백랍(pewter grey) · 금속 옅은 금 · 덧색 warm cream · 1안 첫 색 black-white 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"sideboob"
 },
 "863":{
 "name":"나이킹",
@@ -86703,7 +86891,8 @@
 "metal":"copper",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 옅은 황갈(light tan brown) · 금속 구리 · 덧색 pearl white"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -86808,7 +86997,8 @@
 "metal":"rose_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 달빛(moonlight white) · 금속 로즈골드 · 덧색 silver grey"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -87320,7 +87510,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 은백(cool silver-white) · 금속 흑강 · 덧색 silver grey"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "870":{
 "name":"대여르",
@@ -87961,7 +88152,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 옅은 금 · 덧색 black · 1안 첫 색 white 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "876":{
 "name":"에써르",
@@ -88482,7 +88674,8 @@
 "metal":"copper",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 비취(jade green) · 금속 구리 · 덧색 pink · 1안 첫 색 yellow 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -88695,7 +88888,8 @@
 "metal":"blackened_steel",
 "accent":"red",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 비취(jade green) · 금속 흑강 · 덧색 red · 1안 첫 색 pink 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -88908,7 +89102,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 은백(cool silver-white) · 금속 크롬 · 덧색 indigo blue · 1안 첫 색 gray 은 둘째 색으로"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"underboob"
 },
 "885":{
 "name":"드라꼰",
@@ -89013,7 +89208,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 밝은 라임(bright lime green) · 금속 은 · 덧색 dusky purple"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"sideboob"
 },
 "886":{
 "name":"드래런치",
@@ -89333,7 +89529,8 @@
 "metal":"pale_gold",
 "accent":"silver grey",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 짙은 코발트(deep cobalt blue) · 금속 옅은 금 · 덧색 silver grey · 1안 첫 색 tan 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -89558,7 +89755,8 @@
 "metal":"rose_gold",
 "accent":"indigo blue",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 자수정(amethyst purple) · 금속 로즈골드 · 덧색 indigo blue · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -89881,7 +90079,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 구리 · 덧색 pearl white · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "894":{
 "name":"레지에레키",
@@ -90414,7 +90613,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 민트(mint green) · 금속 건메탈 · 덧색 warm cream"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "899":{
 "name":"신비록",
@@ -90617,7 +90817,8 @@
 "metal":"rose_gold",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 로즈골드 · 덧색 white · 1안 첫 색 beige 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -90835,7 +91036,8 @@
 "metal":"blackened_steel",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 흑강 · 덧색 white"
-}
+},
+"chest":"sideboob"
 },
 "age":"mid_20s"
 },
@@ -91755,7 +91957,8 @@
 "metal":"gunmetal",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 벽돌(brick red) · 금속 건메탈 · 덧색 white"
-}
+},
+"chest":"underboob"
 },
 "age":"mid_20s"
 },
@@ -91853,7 +92056,8 @@
 "metal":"gunmetal",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 달빛(moonlight white) · 금속 건메탈 · 덧색 yellow"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -92540,7 +92744,8 @@
 "metal":"pale_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 강철 회색(steel grey) · 금속 옅은 금 · 덧색 soft black"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -92740,7 +92945,8 @@
 "metal":"silver",
 "accent":"green",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 금빛(golden yellow) · 금속 은 · 덧색 green · 1안 첫 색 orange 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"nineteen"
 },
@@ -93564,7 +93770,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 민트(mint green) · 금속 백금 · 덧색 soft black"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"underboob"
 },
 "930":{
 "name":"올리르바",
@@ -93664,7 +93871,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 에메랄드(emerald green) · 금속 놋쇠 · 덧색 purple · 1안 첫 색 white 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"sideboob"
 },
 "931":{
 "name":"시비꼬",
@@ -93770,7 +93978,8 @@
 "metal":"chrome",
 "accent":"yellow",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 에메랄드(emerald green) · 금속 크롬 · 덧색 yellow · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -93876,7 +94085,8 @@
 "metal":"pale_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 짙은 초콜릿(deep chocolate brown) · 금속 옅은 금 · 덧색 soft black · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -94389,7 +94599,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 세룰리안(cerulean blue) · 금속 은 · 덧색 purple-cyan · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "938":{
 "name":"빈나두",
@@ -94498,7 +94709,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 짙은 겨자(deep mustard yellow) · 금속 은 · 덧색 white"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"sideboob"
 },
 "939":{
 "name":"찌리배리",
@@ -94596,7 +94808,8 @@
 "metal":"silver",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 비취(jade green) · 금속 은 · 덧색 white · 1안 첫 색 orange 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -95017,7 +95230,8 @@
 "metal":"copper",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 청회색(slate grey) · 금속 구리 · 덧색 pearl white"
-}
+},
+"chest":"sideboob"
 },
 "age":"late_20s"
 },
@@ -95442,7 +95656,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 밤색(chestnut brown) · 금속 구리 · 덧색 red · 1안 첫 색 light purple 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "948":{
 "name":"들눈해",
@@ -96073,7 +96288,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 구리 · 덧색 lime green · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"sideboob"
 },
 "954":{
 "name":"베라카스",
@@ -96175,7 +96391,8 @@
 "metal":"platinum",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 짙은 숲(deep forest green) · 금속 백금 · 덧색 white · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -96280,7 +96497,8 @@
 "metal":"bronze",
 "accent":"lavender",
 "why":"2안 갑옷색(2026-12-07) — 계열 yellow · 주색 짙은 겨자(deep mustard yellow) · 금속 청동 · 덧색 lavender"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -96695,7 +96913,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 짙은 자홍(deep magenta pink) · 금속 은 · 덧색 soft black"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "960":{
 "name":"바다그다",
@@ -96800,7 +97019,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 눈빛(snow white) · 금속 흑강 · 덧색 pink"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"sideboob"
 },
 "961":{
 "name":"바닥트리오",
@@ -96904,7 +97124,8 @@
 "metal":"chrome",
 "accent":"ocean blue",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 벽돌(brick red) · 금속 크롬 · 덧색 ocean blue"
-}
+},
+"chest":"underboob"
 },
 "age":"late_20s"
 },
@@ -97012,7 +97233,8 @@
 "metal":"polished_gold",
 "accent":"pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 상아(warm ivory white) · 금속 윤낸 금 · 덧색 pink · 1안 첫 색 black 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -97648,7 +97870,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 연어(salmon pink) · 금속 옅은 금 · 덧색 silver"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "969":{
 "name":"초롱순",
@@ -97859,7 +98082,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 크롬 · 덧색 light green"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"sideboob"
 },
 "971":{
 "name":"망망이",
@@ -98175,7 +98399,8 @@
 "metal":"platinum",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 pink · 주색 풍선껌(bubblegum pink) · 금속 백금 · 덧색 black · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -98495,7 +98720,8 @@
 "metal":"rose_gold",
 "accent":"soft black",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 청회색(slate grey) · 금속 로즈골드 · 덧색 soft black"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -98806,7 +99032,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 은회색(silver grey) · 금속 로즈골드 · 덧색 dusky purple"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"chest":"underboob"
 },
 "980":{
 "name":"토오",
@@ -99225,7 +99452,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 숯(charcoal black) · 금속 구리 · 덧색 silver · 1안 첫 색 red 은 둘째 색으로"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"chest":"sideboob"
 },
 "984":{
 "name":"위대한엄니",
@@ -99331,7 +99559,8 @@
 "metal":"gunmetal",
 "accent":"warm cream",
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 자수정(amethyst purple) · 금속 건메탈 · 덧색 warm cream · 1안 첫 색 red 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -99756,7 +99985,8 @@
 "metal":"brass",
 "accent":"lime green",
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 짙은 루비(deep ruby red) · 금속 놋쇠 · 덧색 lime green"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -100076,7 +100306,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 짙은 루비(deep ruby red) · 금속 옅은 금 · 덧색 blue · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "992":{
 "name":"무쇠손",
@@ -100500,7 +100731,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 비취(jade green) · 금속 흑강 · 덧색 bright yellow · 1안 첫 색 black 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "996":{
 "name":"드니차",
@@ -100597,7 +100829,8 @@
 "metal":"pale_gold",
 "accent":"pearl white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 은회색(silver grey) · 금속 옅은 금 · 덧색 pearl white"
-}
+},
+"chest":"underboob"
 },
 "age":"nineteen"
 },
@@ -100704,7 +100937,8 @@
 "metal":"copper",
 "accent":"white",
 "why":"2안 갑옷색(2026-12-07) — 계열 grey · 주색 백랍(pewter grey) · 금속 구리 · 덧색 white"
-}
+},
+"chest":"sideboob"
 },
 "age":"baby_faced"
 },
@@ -101675,7 +101909,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 white · 주색 눈빛(snow white) · 금속 윤낸 금 · 덧색 deep crimson · 1안 첫 색 magenta 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "1007":{
 "name":"코라이돈",
@@ -101782,7 +102017,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 red · 주색 벽돌(brick red) · 금속 크롬 · 덧색 white · 1안 첫 색 blue 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"sideboob"
 },
 "1008":{
 "name":"미라이돈",
@@ -101892,7 +102128,8 @@
 "metal":"polished_gold",
 "accent":"black",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘(sky blue) · 금속 윤낸 금 · 덧색 black · 1안 첫 색 violet 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -102000,7 +102237,8 @@
 "metal":"silver",
 "accent":"purple",
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 분말 파랑(powder blue) · 금속 은 · 덧색 purple · 1안 첫 색 white 은 둘째 색으로"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -102212,7 +102450,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 밝은 라임(bright lime green) · 금속 놋쇠 · 덧색 indigo blue · 1안 첫 색 yellow-green 은 둘째 색으로"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"chest":"underboob"
 },
 "1012":{
 "name":"차데스",
@@ -102319,7 +102558,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 green · 주색 이끼(moss green) · 금속 은 · 덧색 white · 1안 첫 색 yellow 은 둘째 색으로"
 }
 },
-"age":"nineteen"
+"age":"nineteen",
+"chest":"sideboob"
 },
 "1013":{
 "name":"그우린차",
@@ -102525,7 +102765,8 @@
 "metal":"chrome",
 "accent":"deep crimson",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 먹(ink black) · 금속 크롬 · 덧색 deep crimson · 1안 첫 색 magenta 은 둘째 색으로"
-}
+},
+"chest":"underboob"
 },
 "age":"early_20s"
 },
@@ -102629,7 +102870,8 @@
 "metal":"bronze",
 "accent":"magenta pink",
 "why":"2안 갑옷색(2026-12-07) — 계열 black · 주색 칠흑(jet black) · 금속 청동 · 덧색 magenta pink"
-}
+},
+"chest":"sideboob"
 },
 "age":"early_20s"
 },
@@ -103590,7 +103832,8 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 blue · 주색 하늘빛 청(azure blue) · 금속 은 · 덧색 pearl white · 1안 첫 색 cyan 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"chest":"underboob"
 },
 "1025":{
 "name":"복숭악동",

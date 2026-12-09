@@ -181,6 +181,18 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
    assert.equal(await t(),one,'1안으로 돌아오면 그대로');
    await alt.context?.close?.();
   }
+  /* 가슴 재단(2026-12-09) — 2안에 chest 가 있는 종은 2안을 고르면 설계 칸에 「가슴 재단 · 언더붑/사이드붑」, 노출 줄이 CHEST 글. 1안(비어 있음)엔 줄이 없다 */
+  {
+   const FD=JSON.parse(fs.readFileSync('data/face-design.json','utf8')).faces,cn=Object.values(FD).find(f=>f.alt&&f.alt.chest&&!f.chest&&!f.pick);
+   const c=await harness.open('prompt.html?mech='+encodeURIComponent(cn.name),{viewport:FOLD.inner,mobile:true}),q=c.page;
+   await q.waitForSelector('#face-design-variant');
+   assert.equal(await q.locator('#chest-design-list').count(),0,'1안 — 가슴 재단 줄 없음');
+   await q.locator('#face-design-variant input[value="2"]').check();await q.waitForSelector('#chest-design-list');
+   const ch=await q.evaluate(k=>window.AtelierSpec.CHEST[k],cn.alt.chest);
+   assert.equal(await q.locator('#chest-design-list li').innerText(),'가슴 재단 · '+ch.ko,'2안 — 가슴 재단 한 줄');
+   assert((await q.locator('#prompt-output').inputValue()).includes(ch.en),'2안 — 노출 줄이 가슴 재단 글');
+   await c.context?.close?.();
+  }
   const b=await harness.open('prompt.html?mech='+encodeURIComponent('꼬링크'),{viewport:FOLD.inner,mobile:true});
   const q=b.page,qtext=()=>q.locator('#prompt-output').inputValue();
   await q.waitForFunction(()=>document.querySelector('#prompt-output')?.value.includes('\n'+window.AtelierSpec.CORE_FRAME.anatomy));

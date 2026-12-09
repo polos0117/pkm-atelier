@@ -489,6 +489,52 @@ const ST = require('../lib/prompt-state.js');
   assert(dBad.some(x => /그림이 있는 종의 1안은 그대로/.test(x)) && dBad.some(x => /1안과 겹친다/.test(x)), '도구 검사가 디테일 위반을 건다: ' + (pyd.stderr || '').slice(-300));
   console.log(`PASS 의상 디테일: 1안 ${n1}종(그림 없는 종) · 2안 ${n2}종 · 부위 둘 · 2안은 1안과 안 겹침 · 실루엣 줄 바로 뒤 · 쥔 부위 빠짐 · 끄면 · 이어가기 · 그림 있는 1안 없음 · 문서=엔진 · 도구 검사가 위반을 건다`);
 }
+/* 8-2. 세계컷 가슴 재단(2026-12-09 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — 설계표 chest · alt.chest.
+   값은 CHEST 열쇠뿐 · 값이 있으면 그 안의 노출 줄에 cleavage 마디가 있었고 정말 바뀌었다 · 같은 종 두 안이 같은 값 아님 · 그림 있는 설계는 비어 있다 ·
+   값이 없으면 노출 줄 글자 그대로 · 2안은 1안 값을 물려받지 않는다 · GPT 설계 주문의 노출(fixed — ours)도 바뀐 글 · 도구 검사가 틀린 값 · 닫힌 가슴 창을 건다 */
+{
+  const CH = S.CHEST, keys = Object.keys(CH), slot = (f, v) => v === 1 ? f : (f.alt || {});
+  assert.deepEqual(keys, ['underboob', 'sideboob'], 'CHEST 열쇠');
+  const cut = P.chestCut, base = 'a deep neckline window with cleavage';
+  assert.equal(cut(base, ''), base); assert.equal(cut(base, 'cleavage'), base); assert.equal(cut(base, 'nope'), base);
+  assert.equal(cut(base, 'underboob'), CH.underboob.en);
+  assert.equal(cut('her robes open — the collar opened into a deep neckline with natural cleavage and bare shoulders, a high slit', 'sideboob'),
+    'her robes open — ' + CH.sideboob.en + ' and bare shoulders, a high slit', '첫 cleavage 마디만 · 꼬리 살림 · 경계 그대로');
+  assert.equal(cut('bare shoulders; a bare midriff', 'underboob'), 'bare shoulders; a bare midriff', 'cleavage 없는 글은 그대로');
+  const regLight = n => Object.values((img[n] || {}).byStyle || {}).some(b => (b.byForm || {}).light), drawnNew = n => !!(((img[n] || {}).byStyle || {})[S.DEFAULT_STYLE]);
+  const cnt = { underboob: 0, sideboob: 0 }; let plain = 0, freeN = 0;
+  for (const c of cards) {
+    const f = F[c.no], vals = {};
+    for (const v of [1, 2]) {
+      if (v === 2 && !f.alt) continue;
+      const x = slot(f, v).chest, d = ST.designOf(f, v), st = input(c.name, { faceDesign: d }), e = P.mechaExposureCut(st, c.en);
+      if (v === 2) assert.equal(d.chest, f.alt.chest, c.name + ' 2안 chest 는 alt 값만');
+      if (x === undefined) { assert.equal(e.text, e.from, c.name + ' ' + v + '안 가슴 재단 없음 — 노출 줄 그대로'); plain++; continue; }
+      vals[v] = x; assert(keys.includes(x), c.name + ' ' + v + '안 가슴 재단 값 ' + x); cnt[x]++;
+      assert(v === 1 ? !regLight(c.name) : !(drawnNew(c.name) || (f.pick || {}).light === 2), c.name + ' ' + v + '안 — 그림 있는 설계엔 가슴 재단을 넣지 않는다');
+      assert(/cleavage/.test(e.from) && e.swapped && e.text.includes(CH[x].en) && !e.text.includes(base), c.name + ' ' + v + '안 ' + x + ' — 노출 줄의 cleavage 마디가 바뀌어야 한다\n' + e.from);
+      const t = build(st); assert(t.split('\n\n').includes(e.text), c.name + ' ' + v + '안 지시문에 바뀐 노출 줄');
+      assert(!build(input(c.name, { faceDesign: d, faceDesignOn: false })).includes(CH[x].en), c.name + ' 설계를 끄면 가슴 재단도 없다');
+      if (freeN < 4) { const sec = P.buildPrompt(st), fr = P.buildFree(sec, st, read('data/concept-mecha.json'));
+        assert(fr.includes(CH[x].en) && !fr.includes(base), c.name + ' GPT 설계 주문의 노출에도 바뀐 글'); freeN++; }
+    }
+    assert(!(vals[1] && vals[1] === vals[2]), c.name + ' 1안 · 2안이 같은 가슴 재단 ' + vals[1]);
+  }
+  assert(cnt.underboob > 50 && cnt.sideboob > 50 && freeN === 4, '가슴 재단 나눔 ' + JSON.stringify(cnt));
+  /* 도구 검사(사본에서만) — 틀린 값 · 가슴 창이 닫힌 종 · 두 안이 같은 값 */
+  const shut = cards.find(c => !P.mechaOpenings(c.en).some(o => o.key === 'chest') && !F[c.no].chest && !(F[c.no].alt || {}).chest);
+  const open2 = cards.find(c => P.mechaOpenings(c.en).some(o => o.key === 'chest') && F[c.no].alt && !F[c.no].chest && !F[c.no].alt.chest);
+  const py = require('node:child_process').spawnSync('python3', ['-c', [
+    'import importlib.util,sys,json', "spec=importlib.util.spec_from_file_location('fd','tools/face-design.py');m=importlib.util.module_from_spec(spec);sys.argv=['x'];spec.loader.exec_module(m)",
+    "cards,app,img=m.load_inputs();d=json.load(open(m.DATA));F=d['faces']", 's=' + JSON.stringify(String(shut.no)) + ';o=' + JSON.stringify(String(open2.no)),
+    "F[s]['chest']='underboob'", "F[o]['chest']='sideboob';F[o]['alt']['chest']='sideboob'", "F[s]['alt']['chest']='frontboob'",
+    'print(json.dumps(m.check_chest(F,cards,img,quiet=True),ensure_ascii=False))'].join('\n')], { encoding: 'utf8' });
+  const pb = JSON.parse(py.stdout || '[]');
+  assert(pb.some(x => x.startsWith(shut.name + ' 1안') && /cleavage 마디가 없어/.test(x)), '닫힌 가슴 창을 건다 ' + (py.stderr || '').slice(-300) + JSON.stringify(pb));
+  assert(pb.some(x => x.startsWith(shut.name + ' 2안') && /frontboob/.test(x)), '틀린 값을 건다 ' + JSON.stringify(pb));
+  assert(pb.some(x => x.startsWith(open2.name) && /둘 다 sideboob/.test(x)), '두 안 같은 값을 건다 ' + JSON.stringify(pb));
+  console.log(`PASS 가슴 재단: underboob ${cnt.underboob} · sideboob ${cnt.sideboob} · 그대로 ${plain}안 · 노출 줄 cleavage 마디만 바뀜 · 그림 있는 설계 비움 · 두 안 다름 · GPT 주문 노출도 · 도구 검사가 건다`);
+}
 /* 9. 2안 갑옷색 짜임(2026-12-07 사용자 「세계컷 설계 1,2 안의 색상 구성을 다르게 해줘. 삼국공방처럼」 → 「같은 계열 안에서 바꾸기」)
    - alt.palette 는 새 판에 그림이 없는 2안 전부 · 그린 종(2안 잠금) · 고른 안 2 · 1안엔 없다 · 계열 = 메인 hue · shade 는 그 계열 · 덧색 hue ≠ 계열 · 2안 머리색
    - 지시문 — 2안 Colours 줄만 「mostly <shade>, … trim and a touch of …」, 1안은 그 종의 색 그대로 · 문서 = 엔진 */

@@ -12,6 +12,18 @@
 
 
 
+## 2026-12-09 · claude · 세계컷 가슴 재단 — 설계마다 언더붑 · 사이드붑(비면 지금 그대로)
+- 왜 — 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」. 공방 공통 규칙(글 · 바꾸는 법 · 나누기)대로 이 공방 세계컷(① 경장, 우리 1안 · 2안) 몫. 일상컷 옷 목록(data/casual-tree*.json)은 다른 손이 다섯 공방에 같이 넣는다 — 여기선 안 건드렸다.
+- lib/prompt-spec.js — CHEST(underboob 언더붑 · sideboob 사이드붑, 영어 글은 다섯 공방이 같다). tools/guard-check.cjs protect 에도 CHEST.
+- lib/prompt-anthro.js — chestCut(글, 값): 쉼표 · 세미콜론 · 「 — 」 마디 가운데 (natural )cleavage 가 든 첫 마디를 CHEST 글로, 낱말 뒤 꼬리는 살린다(cleavage 없으면 그대로). 이 공방 노출 줄은 메카 노출(네 곳 가운데 두 곳)이라 가슴 창(chest) 마디에만 건다 — mechaExposureCut(from · text · swapped). 다른 줄 · 가슴 창 없는 종은 글자 그대로. GPT 설계 주문의 「Exposure (fixed — ours)」 는 우리 지시문 줄을 그대로 옮기니 바뀐 글이 간다.
+- lib/prompt-state.js — designOf 2안: alt.chest 만 쓴다(비면 1안 값을 물려받지 않고 cleavage).
+- data/face-design.json — 1안 chest · 2안 alt.chest(다른 설계 칸과 같은 자리). tools/face-design.py chest 로 나눴다: 가슴 창이 열린 설계 1,052 안을 번호 · 안 차례로 세며 다섯에 하나 underboob · 하나 sideboob(잠근 설계도 세기만 — 그림이 늘어도 다른 값이 안 바뀐다). 그림 있는 설계(1안 — 경장 ① 등록 종, 2안 — 새 판에 그린 종 · 고른 안 2) 440 안은 그대로. underboob 121(1안 26 · 2안 95) · sideboob 122(1안 27 · 2안 95). 같은 종 두 안이 같은 값 없음 · 낱말 상한(prompt-sections 1200/800 · face-design 1안 700)을 넘는 것 없음.
+- tools/face-design.py — chest 명령 · check_chest(값은 CHEST 열쇠 · 노출 줄에 cleavage 마디가 있어 정말 바뀌나 · 두 안 같은 값 아님) — --check 에 들어간다.
+- lib/prompt-ui.js · lib/words.js — 설계 칸에 「가슴 재단 · 언더붑/사이드붑」 한 줄(값이 있을 때만). prompt.html 다섯 스크립트 ?v=chest1.
+- tests/face-design.cjs — 8-2 가슴 재단(chestCut 낱낱 · 전 종 두 안 · 끄면 없음 · GPT 주문 노출 · 도구 검사가 틀린 값 · 닫힌 가슴 창 · 같은 값을 건다).
+- tests/prompt-screen.cjs — 2안에 가슴 재단이 있는 종: 1안엔 줄 없음 · 2안을 고르면 「가슴 재단 · …」 한 줄과 노출 줄 CHEST 글.
+- 검사: face-design(8-2 까지 통과 — 9 「고오스 그린 종 · 고른 안 2 는 2안 갑옷색을 안 받는다」 는 바꾸기 전에도 실패, 자동 등록으로 새 판에 그린 종이 갑옷색을 쥔 채) · prompt-sections · prompt-engine · prompt-pack · prompt-screen(ESM_DIR Preact 사본) · guard · words · patch 통과. concept-mecha-screen 은 바꾸기 전에도 「두 타입 = lines · 오라는 비행」 에서 실패.
+
 ## 2026-12-07 · claude · 종 특징 사건 몫 — 첫 캐릭터 사건도 종 특징 쪽으로 조금
 - 왜 — 사용자 「포켓몬 casual-events도 고쳐줘」. tests/casual-events.cjs 「종 특징 사건이 캐릭터 셋에 하나는 — 3」(5191583 부터). 커밋마다 돌려 보면 9fecdf3 · c8f0109 통과, f723033 은 타입 쪽(5)에서, 5191583 은 특징 쪽(3)에서 실패 — 열두 명 견본이 기준에 걸쳐 난수 흐름만 바뀌어도 뒤집혔다. 36 명 견본으로 세면 종 특징 사건 12 / 36(딱 셋에 하나) · 타입 32: 타입 사건 줄(72)이 종 특징 사건 줄(37)의 두 배라 쓰임만으로 고르면 종 특징이 적고, 「둘째 장은 종 특징 쪽으로」 는 캐릭터 사건이 둘인 묶음(열둘에 하나)에서만 듦
 - lib/casual-plan.js — 사건 고르기 점수에 첫 캐릭터 사건도 종 특징 사건을 0.25 먼저. 36 명 견본 0 · 0.25 · 0.5 · 0.75 → 특징 12 · 17 · 20 · 22 / 타입 32 · 26 · 25 · 23 — 0.25(둘 다 기준에 여유). prompt.html casual-plan.js ?v=traitfirst1

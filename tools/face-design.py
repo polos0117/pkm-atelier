@@ -963,7 +963,7 @@ def parting(names=None, redo=False):
     print(f'[가르마] 1안 {made[1]} · 2안 {made[2]} · 그대로 {kept} · 쓴 수 ' + ' · '.join(f'{p} {sum(n for (b, q), n in cnt.items() if q == p)}' for p in PARTS))
 
 
-DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt). alt.palette(2026-12-07)는 2안 갑옷색 짜임 {family, lead, rest, metal, accent, why} — 계열(메인 hue) 안 shade · 나머지 색 · 금속 · 덧색(lib/prompt-spec.js PALETTE_ALT), 2안 PALETTE(Colours) 줄을 lib/prompt-anthro.js paletteAlt 가 짓는다 · 1안엔 없다 · 그린 종은 건너뛴다(tools/face-design.py palette — alt 뒤에).'
+DATA_NOTE = 'tools/face-design.py 가 만든다. 값은 생성기 얼굴 항목(lib/prompt-spec.js)의 열쇠 그대로이고, 새 인물(경장 ①)에만 FACE 줄로 실린다. 손으로 고치면 build 를 다시 돌려 겹침 검사를 받는다. faces: 번호 → {name,en,line,how,registered,face:{얼굴 항목: 값},why,cues,adjusted,hair:{hairstyle,hair length,bangs,parting?},hair_locked,hair_why,hair_cues,hair_record?}. hair 는 생성기 머리 항목 열쇠 그대로이고 FACE 뒤 HAIR 줄로 실린다. impression {vibe, eyes, cues}(2026-11-09) 는 HAIR 뒤 IMPRESSION 줄 — 낱말은 lib/prompt-spec.js IMPRESSION_VIBES. age(2026-12-06 — 그 전엔 impression.age early · mid)는 lib/prompt-spec.js FACE_DESIGN.age 의 열쇠(nineteen · baby_faced · early_20s · mid_20s · late_20s — 삼국 · 원소 · 도시 공방과 같은 열쇠 · 같은 글)로 IMPRESSION 줄 바로 앞 AGE 줄 — 모든 종을 어린 차례(옛 나이 · 진화 단계 · 번호 해시)로 19세 20% · 동안 20% · 20대 초반 25% · 중반 20% · 후반 15%(tools/face-design.py age), 2안은 1안 나이를 쓴다(alt.age 가 있으면 그 값). hair_locked 는 기본 화풍의 판(lib/prompt-spec.js DEFAULT_EDITIONS — 옛 판 anime_25d_gloss · 새 판 DEFAULT_STYLE, 2026-11-29) 경장 ①이 등록된 종 — 그림 저장소 기록의 값(없으면 빈 hair)을 따른다. 과장된 2D 머리(HAIR_BOLD)는 HAIR 줄에 괄호 풀이가 붙는다. parting(2026-11-29)은 앞머리가 가르마를 드러낼 때만(rules.hair.parting) 그림 없는 종의 1안 · 2안(alt.hair)에 — HAIR 줄 앞머리 뒤. alt · pick 은 우리 2안 · 고른 안(tools/face-design.py alt · pick) — 2안은 새 판 기본 화풍(DEFAULT_STYLE)에 그림이 없는 종 전부(옛 판 그림만 있는 종도, 2026-11-29 다시 그리기). 그림이 있는 종(어느 판이든)의 1안은 그대로. outfit_detail(2026-11-29 세계컷 확장)은 의상 디테일 {부위: 부품 열쇠} 둘 — 부위 · 열쇠는 data/concept-mecha.json parts(detail.parts), 1안은 그림 없는 종만 · 2안(alt.outfit_detail)은 전부, 지시문엔 실루엣 줄 뒤 Costume details 줄(tools/face-design.py detail · alt). alt.palette(2026-12-07)는 2안 갑옷색 짜임 {family, lead, rest, metal, accent, why} — 계열(메인 hue) 안 shade · 나머지 색 · 금속 · 덧색(lib/prompt-spec.js PALETTE_ALT), 2안 PALETTE(Colours) 줄을 lib/prompt-anthro.js paletteAlt 가 짓는다 · 1안엔 없다 · 그린 종은 건너뛴다(tools/face-design.py palette — alt 뒤에). chest · alt.chest(2026-12-09)는 세계컷 가슴 재단 underboob · sideboob(비면 cleavage — lib/prompt-spec.js CHEST) — 메카 노출 줄의 가슴 창이 열린 종의 그림 없는 설계만, 노출 줄의 cleavage 마디를 바꾼다(lib/prompt-anthro.js chestCut · tools/face-design.py chest).'
 
 
 def hair_rules():
@@ -1503,6 +1503,7 @@ def check(data=None, quiet=False):
     bad += check_detail(faces, cards, img, quiet)
     bad += check_palette(faces, cards, img, quiet)
     bad += check_eyes(faces, cards, img, hair_spec(), quiet)
+    bad += check_chest(faces, cards, img, quiet)
     if not quiet:
         print(f'[검사] {len(faces)}종 · 서로 다른 얼굴 {len(set(G.values()))} · 넷 이상 같은 쌍 {near} · 문제 {len(bad)}')
         for b in bad[:30]: print('  ' + b)
@@ -2713,6 +2714,98 @@ def check_palette(faces, cards, img, quiet=False, PS=None):
     return bad
 
 
+# ── 세계컷 가슴 재단(2026-12-09) ──────────────────────────────────────────────────────────────
+# 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」(공방 공통 규칙). 설계마다 chest — 1안은 설계표 chest, 2안은 alt.chest.
+# 비면 cleavage(지금 글 그대로) · underboob · sideboob(lib/prompt-spec.js CHEST — 글은 다섯 공방이 같다). 지시문은 노출 줄의 cleavage 마디만 바꾼다(lib/prompt-anthro.js chestCut).
+# 이 공방의 노출 줄은 메카 노출(MECHA_EXPOSE — 네 곳 가운데 종 이름 해시로 두 곳)이라 가슴 창(chest)이 열린 종의 설계만 받는다 — 나머지는 가슴을 장갑이 덮는다.
+# 나누기: 그림이 있는 설계는 건드리지 않는다(1안 — data/img.json 에 경장 ① 이 있는 종, 2안 — 새 판에 그린 종 · 고른 안 2). 가슴 창이 열린 설계를
+# 번호 · 안 차례로 세며 다섯에 하나 underboob(0) · 하나 sideboob(2) — 잠근 설계도 세기만 해서 그림이 늘어도 다른 설계의 값이 안 바뀐다.
+# 1안 · 2안이 이웃 자리라 같은 종 두 안이 같은 non-cleavage 가 되지 않는다. 바꾼 지시문이 낱말 상한(CHEST_CAPS — 검사의 상한)을 넘으면 cleavage.
+CHEST_KEY = 'chest'
+CHEST_CYCLE = ['underboob', 'cleavage', 'sideboob', 'cleavage', 'cleavage']
+CHEST_CAPS = {'create': 1200, 'reference': 800, 'line': 700}   # tests/prompt-sections.cjs WORDS(새 인물 · 이어가기) · tests/face-design.cjs 앵커 예산(1안 줄 꼴 glossy_promo — 그 검사의 입력 그대로)
+
+
+def chest_spec(cards, app, faces):
+    """종 · 안마다 — 노출 줄에 cleavage 마디가 있나(from), 가슴 재단 값별 낱말 수 최댓값(caps 종류별), 바뀌었나. 생성기 손(lib/prompt-anthro.js · lib/prompt-state.js) 그대로"""
+    js = ("const fs=require('fs'),vm=require('vm');const ctx={window:{},console};vm.createContext(ctx);"
+          "for(const f of ['prompt-spec','casual-tree','casual-tree-v2','concept-mecha','prompt-anthro','prompt-lifestyle'])vm.runInContext(fs.readFileSync('lib/'+f+'.js','utf8'),ctx);"
+          "const S=ctx.window.AtelierSpec,P=ctx.window.AtelierPrompt,ST=require('./lib/prompt-state.js');const R=JSON.parse(fs.readFileSync(0,'utf8'));"
+          "const concept=JSON.parse(fs.readFileSync('data/concept-mecha.json','utf8')),tree=JSON.parse(fs.readFileSync('data/casual-tree.json','utf8'));"
+          "const W=t=>(t.match(/\\S+/g)||[]).length,out={},cuts=['cleavage'].concat(Object.keys(S.CHEST));"
+          "for(const c of R.cards){const f=R.faces[String(c.no)];if(!f)continue;for(const v of [1,2]){if(v===2&&!f.alt)continue;"
+          "const base=ST.designOf(f,v);const inp=(d,x)=>Object.assign({mech:c.name,sourceName:c.en,series:[c.element,c.element2].filter(Boolean).join(' / '),sourceAppearance:R.app[String(c.no)],faceDesign:d,style:S.DEFAULT_STYLE,params:[],outputMode:'action',identityMode:'create',form:'light',gen:c.gen,mechaTable:concept,tree:tree},x);"
+          "const r={from:'',words:{},swapped:{}};for(const cut of cuts){const d=Object.assign({},base);if(cut==='cleavage')delete d.chest;else d.chest=cut;"
+          "const e=P.mechaExposureCut(inp(d,{}),c.en);r.from=e.from;r.swapped[cut]=e.swapped;if(cut!=='cleavage'&&!/cleavage/.test(e.from))continue;"
+          "const w={create:0,reference:0,line:v===1?W(P.buildPrompt({mech:c.name,sourceName:c.en,series:c.element,sourceAppearance:R.app[String(c.no)],faceDesign:d,style:'glossy_promo',params:[],outputMode:'action',identityMode:'create',form:'light'},{sections:false})):0};"
+          "for(const form of ['light','heavy','mobility'])for(const im of ['create','reference'])w[im]=Math.max(w[im],W(P.buildPrompt(inp(d,{form:form,identityMode:im}))));r.words[cut]=w;}"
+          "out[c.no+'|'+v]=r;}}process.stdout.write(JSON.stringify({keys:Object.keys(S.CHEST),d:out}))")
+    got = subprocess.run(['node', '-e', js], cwd=ROOT, input=json.dumps({'cards': cards, 'app': app, 'faces': faces}), capture_output=True, text=True, check=True).stdout
+    return json.loads(got)
+
+
+def chest_locked(f, v, reg, drawn):
+    """그림이 있는 설계 — 1안: 경장 ① 이 등록된 종(어느 화풍 · 판이든), 2안: 새 판에 그린 종 · 2안을 고른 종"""
+    if v == 1: return f['name'] in reg
+    return f['name'] in drawn or (f.get('pick') or {}).get(ALT_WORLD) == 2
+
+
+def chest_slot(f, v):
+    return f if v == 1 else (f.get('alt') or {})
+
+
+def chest(dry=False):
+    """세계컷 가슴 재단을 나눈다 — 잠근 설계는 그대로, 나머지는 CHEST_CYCLE 자리 값(다시 돌려도 같은 값)"""
+    cards, app, img = load_inputs()
+    H = hair_spec()
+    data = json.load(open(DATA)); faces = data['faces']
+    reg, drawn = light_registered(img), drawn_new(img, H)
+    J = chest_spec(cards, app, faces)
+    i, cnt, over = 0, {}, []
+    for c in sorted(cards, key=lambda c: c['no']):
+        f = faces[str(c['no'])]
+        for v in (1, 2):
+            r = J['d'].get(f"{c['no']}|{v}")
+            if not r or not re.search('cleavage', r['from']): continue
+            want = CHEST_CYCLE[i % len(CHEST_CYCLE)]; i += 1
+            if chest_locked(f, v, reg, drawn): cnt['잠금'] = cnt.get('잠금', 0) + 1; continue
+            if want != 'cleavage':
+                w = r['words'].get(want) or {}
+                if any(w.get(k, 0) > cap for k, cap in CHEST_CAPS.items()): over.append(f"{c['name']} {v}안 {want} {w}"); want = 'cleavage'
+            slot = chest_slot(f, v)
+            if want == 'cleavage': slot.pop(CHEST_KEY, None)
+            else: slot[CHEST_KEY] = want
+            cnt[f'{v}안 {want}'] = cnt.get(f'{v}안 {want}', 0) + 1
+    print(f'[가슴 재단] 가슴 창이 열린 설계 {i} — ' + ' · '.join(f'{k} {n}' for k, n in sorted(cnt.items())))
+    for o in over: print('  [낱말 상한] cleavage 로 —', o)
+    if dry: return
+    data['note'] = DATA_NOTE
+    with open(DATA, 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=0, separators=(',', ':')); fh.write('\n')
+
+
+def check_chest(faces, cards, img, quiet=False):
+    """가슴 재단 — 값은 CHEST 열쇠 · 값이 있으면 그 설계의 노출 줄에 cleavage 마디가 있어 정말 바뀌었나 · 같은 종 두 안이 같은 non-cleavage 가 아닌가"""
+    bad = []
+    if not any(chest_slot(f, v).get(CHEST_KEY) for f in faces.values() for v in (1, 2)): return bad
+    J = chest_spec(cards, app_of(), faces)
+    for c in cards:
+        f = faces[str(c['no'])]; vals = {}
+        for v in (1, 2):
+            x = chest_slot(f, v).get(CHEST_KEY)
+            if x is None: continue
+            vals[v] = x
+            if x not in J['keys']: bad.append(f"{c['name']} {v}안 가슴 재단 {x} — {'/'.join(J['keys'])} 가운데 하나(비우면 cleavage)"); continue
+            r = J['d'].get(f"{c['no']}|{v}") or {}
+            if not re.search('cleavage', r.get('from', '')) or not (r.get('swapped') or {}).get(x): bad.append(f"{c['name']} {v}안 가슴 재단 {x} — 노출 줄에 cleavage 마디가 없어 안 바뀐다(가슴 창이 닫힌 종)")
+        if vals.get(1) and vals.get(1) == vals.get(2): bad.append(f"{c['name']} 1안 · 2안 가슴 재단이 둘 다 {vals[1]}")
+    return bad
+
+
+def app_of():
+    return json.load(open(os.path.join(ROOT, 'data', 'source-appearance.json')))['entries']
+
+
 # ── core v11 새 값을 그림 없는 종의 1안에도(2026-11-29 — v9 reface · v10 parting 과 같이 그림 없는 종만) ──────────────────────
 # 체형: 그림 없는 진화 가족(손으로 정한 CARD_BODY 가족 빼고) 가운데 가족 이름 해시 V11_BODY_SHARE 몫이 새 체형 여섯 가운데 가장 맞는 것으로(근육 굴곡형은 muscle_ok · MUSCLE_CAP).
 # 머리: 그림 없는 종 가운데 종 이름 해시 V11_HAIR_SHARE 몫이 같은 묶음의 새 머리 여덟 가운데 하나로 — 길이 · 앞머리 · 가르마 · 계열 잇기 · 같은 계열 · 옆 번호 · 상한 규칙을 다 지킬 때만.
@@ -3134,7 +3227,7 @@ def render():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'age', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'palette', 'v11', 'eyes'])
+    ap.add_argument('cmd', nargs='?', choices=['build', 'render', 'impression', 'age', 'relong', 'spread', 'reface', 'alt', 'pick', 'picks', 'parting', 'detail', 'palette', 'v11', 'eyes', 'chest'])
     ap.add_argument('--repos')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('rest', nargs='*')
@@ -3159,6 +3252,7 @@ if __name__ == '__main__':
     elif a.cmd == 'palette': palette(a.card, a.redo)
     elif a.cmd == 'v11': v11()
     elif a.cmd == 'eyes': eyes(a.dry, a.unlock_drawn)
+    elif a.cmd == 'chest': chest(a.dry)
     elif a.cmd == 'picks': picks(a.repos.split(',') if a.repos else None, a.dry)
     elif a.cmd == 'pick':
         if len(a.rest) != 2 or a.rest[1] not in ('1', '2'): sys.exit('python3 tools/face-design.py pick <카드> <1|2>')
