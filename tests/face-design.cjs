@@ -497,9 +497,9 @@ const ST = require('../lib/prompt-state.js');
   assert.deepEqual(keys, ['underboob', 'sideboob'], 'CHEST 열쇠');
   const cut = P.chestCut, base = 'a deep neckline window with cleavage';
   assert.equal(cut(base, ''), base); assert.equal(cut(base, 'cleavage'), base); assert.equal(cut(base, 'nope'), base);
-  assert.equal(cut(base, 'underboob'), CH.underboob.en);
+  assert.equal(cut(base, 'underboob'), CH.underboob.window, '가슴 창은 window 글(명사구)');
   assert.equal(cut('her robes open — the collar opened into a deep neckline with natural cleavage and bare shoulders, a high slit', 'sideboob'),
-    'her robes open — ' + CH.sideboob.en + ' and bare shoulders, a high slit', '첫 cleavage 마디만 · 꼬리 살림 · 경계 그대로');
+    'her robes open — ' + CH.sideboob.en + ', bare shoulders, a high slit', '첫 cleavage 마디만 · 꼬리 and 는 쉼표로 · 경계 그대로');
   assert.equal(cut('bare shoulders; a bare midriff', 'underboob'), 'bare shoulders; a bare midriff', 'cleavage 없는 글은 그대로');
   const cnt = { underboob: 0, sideboob: 0 }; let plain = 0, freeN = 0;
   for (const c of cards) {
@@ -511,11 +511,11 @@ const ST = require('../lib/prompt-state.js');
       if (x === undefined) { assert.equal(e.text, e.from, c.name + ' ' + v + '안 가슴 재단 없음 — 노출 줄 그대로'); plain++; continue; }
       vals[v] = x; assert(keys.includes(x), c.name + ' ' + v + '안 가슴 재단 값 ' + x); cnt[x]++;
       /* 그림 있는 설계는 tools/face-design.py chest 가 건드리지 않는다 — 가슴 재단을 받은 뒤 그려진 설계는 그 값 그대로가 맞아서 여기선 안 본다 */
-      assert(/cleavage/.test(e.from) && e.swapped && e.text.includes(CH[x].en) && !e.text.includes(base), c.name + ' ' + v + '안 ' + x + ' — 노출 줄의 cleavage 마디가 바뀌어야 한다\n' + e.from);
+      assert(/cleavage/.test(e.from) && e.swapped && (e.text.includes(CH[x].en) || e.text.includes(CH[x].window)) && !e.text.includes(base), c.name + ' ' + v + '안 ' + x + ' — 노출 줄의 cleavage 마디가 바뀌어야 한다\n' + e.from);
       const t = build(st); assert(t.split('\n\n').includes(e.text), c.name + ' ' + v + '안 지시문에 바뀐 노출 줄');
-      assert(!build(input(c.name, { faceDesign: d, faceDesignOn: false })).includes(CH[x].en), c.name + ' 설계를 끄면 가슴 재단도 없다');
+      assert(!build(input(c.name, { faceDesign: d, faceDesignOn: false })).includes(CH[x].window), c.name + ' 설계를 끄면 가슴 재단도 없다');
       if (freeN < 4) { const sec = P.buildPrompt(st), fr = P.buildFree(sec, st, read('data/concept-mecha.json'));
-        assert(fr.includes(CH[x].en) && !fr.includes(base), c.name + ' GPT 설계 주문의 노출에도 바뀐 글'); freeN++; }
+        assert((fr.includes(CH[x].en) || fr.includes(CH[x].window)) && !fr.includes(base), c.name + ' GPT 설계 주문의 노출에도 바뀐 글'); freeN++; }
     }
     assert(!(vals[1] && vals[1] === vals[2]), c.name + ' 1안 · 2안이 같은 가슴 재단 ' + vals[1]);
   }

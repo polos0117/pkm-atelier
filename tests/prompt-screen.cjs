@@ -190,7 +190,7 @@ const groups=JSON.parse(fs.readFileSync('data/group.json','utf8'));
    await q.locator('#face-design-variant input[value="2"]').check();await q.waitForSelector('#chest-design-list');
    const ch=await q.evaluate(k=>window.AtelierSpec.CHEST[k],cn.alt.chest);
    assert.equal(await q.locator('#chest-design-list li').innerText(),'가슴 재단 · '+ch.ko,'2안 — 가슴 재단 한 줄');
-   assert((await q.locator('#prompt-output').inputValue()).includes(ch.en),'2안 — 노출 줄이 가슴 재단 글');
+   {const out=await q.locator('#prompt-output').inputValue();assert(out.includes(ch.en)||out.includes(ch.window),'2안 — 노출 줄이 가슴 재단 글');}
    await c.context?.close?.();
   }
   const b=await harness.open('prompt.html?mech='+encodeURIComponent('꼬링크'),{viewport:FOLD.inner,mobile:true});
