@@ -17,10 +17,10 @@
 - lib/prompt-spec.js — CHEST(underboob 언더붑 · sideboob 사이드붑, 영어 글은 다섯 공방이 같다). tools/guard-check.cjs protect 에도 CHEST.
 - lib/prompt-anthro.js — chestCut(글, 값): 쉼표 · 세미콜론 · 「 — 」 마디 가운데 (natural )cleavage 가 든 첫 마디를 CHEST 글로, 낱말 뒤 꼬리는 살린다(cleavage 없으면 그대로). 이 공방 노출 줄은 메카 노출(네 곳 가운데 두 곳)이라 가슴 창(chest) 마디에만 건다 — mechaExposureCut(from · text · swapped). 다른 줄 · 가슴 창 없는 종은 글자 그대로. GPT 설계 주문의 「Exposure (fixed — ours)」 는 우리 지시문 줄을 그대로 옮기니 바뀐 글이 간다.
 - lib/prompt-state.js — designOf 2안: alt.chest 만 쓴다(비면 1안 값을 물려받지 않고 cleavage).
-- data/face-design.json — 1안 chest · 2안 alt.chest(다른 설계 칸과 같은 자리). tools/face-design.py chest 로 나눴다: 가슴 창이 열린 설계 1,052 안을 번호 · 안 차례로 세며 다섯에 하나 underboob · 하나 sideboob(잠근 설계도 세기만 — 그림이 늘어도 다른 값이 안 바뀐다). 그림 있는 설계(1안 — 경장 ① 등록 종, 2안 — 새 판에 그린 종 · 고른 안 2) 440 안은 그대로. underboob 121(1안 26 · 2안 95) · sideboob 122(1안 27 · 2안 95). 같은 종 두 안이 같은 값 없음 · 낱말 상한(prompt-sections 1200/800 · face-design 1안 700)을 넘는 것 없음.
+- data/face-design.json — 1안 chest · 2안 alt.chest(다른 설계 칸과 같은 자리). tools/face-design.py chest 로 나눴다: 가슴 창이 열린 설계 1,052 안을 번호 · 안 차례로 세며 다섯에 하나 underboob · 하나 sideboob(잠근 설계도 세기만 — 그림이 늘어도 다른 값이 안 바뀐다). 그림 있는 설계(1안 — 경장 ① 등록 종, 2안 — 새 판에 그린 종 · 고른 안 2) 440 안은 그대로. underboob 120(1안 26 · 2안 94) · sideboob 122(1안 27 · 2안 95) — 나눈 사이 자동 등록이 텅구리 2안을 고른 안으로 적어(그 그림은 가슴 재단 전 지시문) 텅구리 2안은 손으로 비웠다. 같은 종 두 안이 같은 값 없음 · 낱말 상한(prompt-sections 1200/800 · face-design 1안 700)을 넘는 것 없음.
 - tools/face-design.py — chest 명령 · check_chest(값은 CHEST 열쇠 · 노출 줄에 cleavage 마디가 있어 정말 바뀌나 · 두 안 같은 값 아님) — --check 에 들어간다.
 - lib/prompt-ui.js · lib/words.js — 설계 칸에 「가슴 재단 · 언더붑/사이드붑」 한 줄(값이 있을 때만). prompt.html 다섯 스크립트 ?v=chest1.
-- tests/face-design.cjs — 8-2 가슴 재단(chestCut 낱낱 · 전 종 두 안 · 끄면 없음 · GPT 주문 노출 · 도구 검사가 틀린 값 · 닫힌 가슴 창 · 같은 값을 건다).
+- tests/face-design.cjs — 8-2 가슴 재단(chestCut 낱낱 · 전 종 두 안 · 끄면 없음 · GPT 주문 노출 · 도구 검사가 틀린 값 · 닫힌 가슴 창 · 같은 값을 건다). 가슴 재단을 받은 뒤 그려진 설계는 그 값이 맞으니 「그림 있는 설계는 비었나」 는 검사에서 안 본다 — 나누는 도구가 잠근다.
 - tests/prompt-screen.cjs — 2안에 가슴 재단이 있는 종: 1안엔 줄 없음 · 2안을 고르면 「가슴 재단 · …」 한 줄과 노출 줄 CHEST 글.
 - 검사: face-design(8-2 까지 통과 — 9 「고오스 그린 종 · 고른 안 2 는 2안 갑옷색을 안 받는다」 는 바꾸기 전에도 실패, 자동 등록으로 새 판에 그린 종이 갑옷색을 쥔 채) · prompt-sections · prompt-engine · prompt-pack · prompt-screen(ESM_DIR Preact 사본) · guard · words · patch 통과. concept-mecha-screen 은 바꾸기 전에도 「두 타입 = lines · 오라는 비행」 에서 실패.
 
