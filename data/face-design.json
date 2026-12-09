@@ -10268,7 +10268,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 계피(cinnamon brown) · 금속 청동 · 덧색 silver grey · 1안 첫 색 red 은 둘째 색으로"
 }
 },
-"age":"mid_20s"
+"age":"mid_20s",
+"pick":{
+"light":2
+}
 },
 "108":{
 "name":"내루미",
