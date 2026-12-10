@@ -10558,7 +10558,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 라벤더(lavender purple) · 금속 놋쇠 · 덧색 pearl white"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"pick":{
+"light":2
+}
 },
 "111":{
 "name":"뿔카노",
