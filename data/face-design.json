@@ -10753,7 +10753,10 @@
 },
 "chest":"underboob"
 },
-"age":"early_20s"
+"age":"early_20s",
+"pick":{
+"light":2
+}
 },
 "113":{
 "name":"럭키",

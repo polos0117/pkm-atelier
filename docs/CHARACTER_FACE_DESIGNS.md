@@ -82,7 +82,7 @@
 - 서로 다른 얼굴 1025 / 1025 · 넷 이상 같은 쌍 0 · 규칙 위반 0
 - 직접 쓴 설계 651종, 원작 단서 규칙으로 고른 것 372종 · 겹침을 풀며 옮긴 종 903 · 머리를 옮긴 종 444
 - 그림이 이미 있는 종(①이 정본) 737
-- 2안 1025종 · 2안을 고른 종 22
+- 2안 1025종 · 2안을 고른 종 23
 - 의상 디테일: 1안 288종(그림 없는 종) · 2안 1025종
 - 2안 갑옷색 짜임: 934종(그린 종은 2안 잠금 — 1안 색 그대로)
 - 체형 분포(1안 설계 · 2안): hourglass 67/52 · voluptuous 72/77 · curvy_athletic 74/78 · busty_slender 62/74 · curvy 38/48 · tall_curvy 69/83 · strong_curvy 6/1 · petite_curvy 42/57 · pear_curvy 68/67 · willowy_curvy 77/87 · lean_toned 69/47 · petite_voluptuous 12/36 · athletic_hourglass 11/57 · soft_plush 10/59 · long_legged_curvy 20/89 · muscular_curvy 4/30 · wasp_waist 4/46 · top_heavy_slim 3/37
@@ -6676,7 +6676,7 @@ FACE (her own structure, not the style's default face): angular face; angular de
 HAIR: high ponytail.
 ```
 
-**2안**: 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 silver · 체형 pear_curvy · 피부 bronze · 디테일 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판
+**2안** — **고른 안**(pick): 분위기 과묵 · 머리 바위 단층 머리(층 낸 컷) · 머리색 black · 눈 silver · 체형 pear_curvy · 피부 bronze · 디테일 어깨 위로 솟은 작은 날개판 어깨 · 허리·골반 앞으로 늘어진 두 장 허리판
 
 | 2안 | 설계 |
 |---|---|
