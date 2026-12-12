@@ -12785,7 +12785,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 옅은 황갈(light tan brown) · 금속 구리 · 덧색 warm cream"
 }
 },
-"age":"baby_faced"
+"age":"baby_faced",
+"pick":{
+"light":2
+}
 },
 "134":{
 "name":"샤미드",
