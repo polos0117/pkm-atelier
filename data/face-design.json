@@ -13560,7 +13560,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 모카(mocha brown) · 금속 건메탈 · 덧색 ocean blue · 1안 첫 색 light gray 은 둘째 색으로"
 }
 },
-"age":"late_20s"
+"age":"late_20s",
+"pick":{
+"light":2
+}
 },
 "142":{
 "name":"프테라",
