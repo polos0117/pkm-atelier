@@ -13660,7 +13660,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 purple · 주색 제비꽃(violet purple) · 금속 옅은 금 · 덧색 white · 1안 첫 색 light blue-gray 은 둘째 색으로"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"pick":{
+"light":2
+}
 },
 "143":{
 "name":"잠만보",
