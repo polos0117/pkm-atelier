@@ -12884,7 +12884,10 @@
 },
 "chest":"sideboob"
 },
-"age":"late_20s"
+"age":"late_20s",
+"pick":{
+"light":2
+}
 },
 "135":{
 "name":"쥬피썬더",
