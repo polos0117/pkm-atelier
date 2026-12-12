@@ -12189,7 +12189,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 캐러멜(warm caramel brown) · 금속 로즈골드 · 덧색 warm cream"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"pick":{
+"light":2
+}
 },
 "128":{
 "name":"켄타로스",
