@@ -12290,7 +12290,10 @@
 "why":"2안 갑옷색(2026-12-07) — 계열 brown · 주색 계피(cinnamon brown) · 금속 윤낸 금 · 덧색 black"
 }
 },
-"age":"early_20s"
+"age":"early_20s",
+"pick":{
+"light":2
+}
 },
 "129":{
 "name":"잉어킹",
