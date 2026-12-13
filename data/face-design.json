@@ -13860,7 +13860,10 @@
 },
 "chest":"sideboob"
 },
-"age":"early_20s"
+"age":"early_20s",
+"pick":{
+"light":2
+}
 },
 "145":{
 "name":"썬더",
