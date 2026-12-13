@@ -55,7 +55,9 @@ try {
   checks += 3;
 
   /* 3. 지시문 묶음 — casual90 한 자리. 표의 글 · PROP 줄의 도구 · 기록의 own */
-  const b = planned(['럭키', '--session', 'u'], OWN), tool = b.plan.characters[0].cuts[11];
+  /* 앞에서 예약한 잠만보 컷을 비교 대상으로(계획기 solve 가 장부 view 를 넘기는 것과 같다 — 2026-12-13, 전엔 비교 대상 없이 짜고 장부 check 의 겹침에 운으로 맞췄는데 공통 장소 · 옷이 늘자 40번 안에 안 맞았다) */
+  const seen = ledger('view', '--fresh'); assert.equal(seen.status, 0, seen.stdout + seen.stderr);
+  const b = planned(['럭키', '--session', 'u'], OWN, JSON.parse(seen.stdout).entries), tool = b.plan.characters[0].cuts[11];
   assert.deepEqual([tool.use, tool.right, tool.left, tool.prop, tool.ownProp], ['sig_both', 'prop', 'prop', '0', OWN.cards['럭키'].worlds.all.prop]);
   const dir = path.join(tmp, 'pack'), c = cards.find(x => x.name === '럭키');
   const log = console.log; console.log = () => {};
