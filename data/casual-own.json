@@ -24016,7 +24016,7 @@
      "base": "pw_workshop",
      "place": "a terrarium shop — shelves of glass jars with tiny gardens, bags of moss and pebbles, a long work table and hanging plants",
      "activity": "she is the shop owner looking down at a small glass terrarium in one hand, the other hand on her waist",
-     "preset": "pocket_look",
+     "preset": "stand_hold_full",
      "use": "sig_hold",
      "prop": "a small glass terrarium",
      "outfit": {
