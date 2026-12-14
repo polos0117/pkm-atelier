@@ -12,6 +12,12 @@
 
 
 
+## 2026-12-14 · claude · 공통 옷 11 · 장소 4 · 자세 · 세계 원단 · 배색 위치(사용자 xlsx 검토 「응 순서대로 진행해줘」 2번)
+- data/casual-tree.json · data/casual-tree-v2.json — 화풍공방 공통 원본 동기화(장소 4 · 옷 11 · 자세 · 손 · 추천 · start_median), 배색 위치 축(세계가 없어 세계 원단은 안 넣음)
+- lib/casual-tree-v2.js — 공용 모듈 사본
+- tests/casual-plan.cjs — 한 색 고르기 쏠림 한도 3×최소+2 → +3(아이보리는 자유로 안 뽑혀 최소가 0 — 새 옷 열하나로 한 색 컷이 22→26 이 되어 한 칸 넘침)
+- prompt.html — casual-tree-v2.js ?v=wfab1
+
 ## 2026-12-13 · claude · 공방 공통 일상컷 장소 16 · 옷 20 넣기
 - data/casual-tree.json — 공통 장소 16(라벤더 들판 · 벚꽃 길 · 은행나무 길 · 과수원 · 포도밭 · 등대 절벽 · 항구 잔교 · 갯바위 · 도예 공방 · 피아노 연습실 · 레코드 가게 · 빈티지 옷가게 · 옥상 영화관 · 천문관 · 와인 셀러 · 향초 공방)을 같은 묶음 뒤에, 하는 일 places 에 그 장소, 옷 갈래 끝에 공통 옷(작업복 · 실내복 · 평상복 — 비옷 둘 · 계절 넷). 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」. 원본은 화풍공방 shared/data/casual-common.json, node shared/sync-casual.cjs 가 쓴다 — 손으로 고치지 않는다
 - data/casual-tree-v2.json — 그 장소의 장소 특징(places), 옷의 손 · 활동 특징(outfit_features.add)
