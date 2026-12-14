@@ -176,9 +176,11 @@ let gcn = 0;
 {
   /* 6a. 고르기 — 목록 · 쓴 기록만으로(계획기 없이) */
   const seq = (list, used, k, opts) => { const out = []; let r = 0.37; const rnd = () => (r = (r * 9301 + 49297) % 233280 / 233280); for (let i = 0; i < k; i++) { const x = G.pickCosplay(list, used.concat(out), rnd, opts); if (!x) break; out.push(x); } return out; };
-  /* 무게 고르기(2026-11-15 「케릭터 수 많은 게임일수록 더 많이」 → B) — 남은 인원의 제곱근. 빈 기록에서 LoL 이 주인공 하나 게임보다 훨씬 자주, 주인공 하나 게임도 나온다 */
-  { let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}; for (let i = 0; i < 4000; i++) { const k = G.pickCosplay(LIST, [], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
-    assert((cnt.league_of_legends || 0) > 5 * (cnt.super_mario_bros || 0) && (cnt.super_mario_bros || 0) > 0 && (cnt.league_of_legends || 0) > (cnt.street_fighter_2 || 0), '무게 고르기 ' + JSON.stringify(cnt)); }
+  /* 캐릭터 위주(2026-12-14 사용자 「케릭터 위주로 변경해줘」) — 빈 기록에서 게임이 나오는 비율 = 그 게임 캐릭터 무게(여자 2 · 남자 1) 합의 비율 */
+  { let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}, N = 20000; for (let i = 0; i < N; i++) { const k = G.pickCosplay(LIST, [], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
+    const wOf = g => g.many ? g.characters.reduce((s, c) => s + (c.female ? 2 : 1), 0) : (g.female ? 2 : 1), W = LIST.games.reduce((s, g) => s + wOf(g), 0);
+    for (const k of ['league_of_legends', 'street_fighter_2', 'tomb_raider']) { const want = wOf(LIST.games.find(g => g.key === k)) / W, got = (cnt[k] || 0) / N; assert(Math.abs(got - want) < Math.max(0.01, want * 0.25), `캐릭터 위주 ${k} ${(got * 100).toFixed(2)}% · 기대 ${(want * 100).toFixed(2)}%`); }
+    assert(LIST.games.every(g => g.many || typeof g.female === 'boolean'), '주인공 하나 게임에 female'); }
   /* 주인공 하나 게임 — 재단 겹침 없이 열하나, 다 입으면 그 게임은 빠진다 */
   const mario = Object.assign({}, LIST, { games: LIST.games.filter(g => g.key === 'super_mario_bros') });
   const m = seq(mario, [], 40);
