@@ -12,6 +12,11 @@
 
 
 
+## 2026-12-15 · claude · 검사 손질 — 느린 곳 둘 · 낡은 단언(사용자 「검사 수정 실제로 진행해줘」)
+- lib/casual-tree-v2.js — 공용 원본(화풍공방 shared/) 맞춤: `by()` 가 표 배열을 처음 볼 때 열쇠 색인을 지어 둔다(줄 하나 찾을 때마다 배열을 훑던 것 — tests/casual-events.cjs 185초 → 121초). `freeCheck` 의 틀린 것 글은 영어로 — 화면이 싣는 모듈에 한글 문장이 들어가 tests/words.cjs 가 깨져 있었다
+- tools/casual-tree-v2.py — `preset_places` 가 소품 · 동작의 장소 목록을 추천마다 한 번만 편다(장소마다 다시 펴고 있었다). `places-all` 출력은 그대로, tests/casual-tree-v2.py 36초 → 3초 · `check` 2초 → 0.3초
+- tests/casual-expand.cjs — 새 갈래 옷 수의 위쪽 한도(20벌)를 뺐다. 옷을 더 넣으며(스트리트 21 · 클럽 22) 깨져 있었다 — 모자라지 않은지만 본다
+
 ## 2026-12-15 · claude · 자세 모순 고치기 5 — 남은 직업컷 줄 · 시선(C-7)(사용자 「남은것 작업해줘」)
 - tests/own-check.cjs — 공용 원본(화풍공방 shared/tests) 맞춤: C-7 시선 규칙을 더했다. 자세 추천 시선이 카메라인데 글이 「watching · surveying · looking over …」, 든 것인데 「watching the …」, 위인데 「looking down」 이면 틀림(하이픈 낱말 「bird-watching」 은 뺀다)
 - data/casual-own.json — 시선 어긋난 직업컷 57줄(hip_contra · clasp_low 「looking over …」 → 장면은 남기고 카메라, 다꼬리 손전등 · 사다이사 모래시계는 든 것을 본다)
