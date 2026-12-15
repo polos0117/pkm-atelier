@@ -12,6 +12,13 @@
 
 
 
+## 2026-12-15 · claude · 자세 모순 고치기 2 — 뒷모습 상황(D) · 옆모습 카메라 쪽 소품(E) · 이것만 든다 × 반응 물건(F) · 조립 지시문 검사(H-2)(사용자 작업 지시문 「자세-모순-고치기」)
+- lib/casual-tree-v2.js — 공용 원본 동기화: (D) situOk — 상황 표 front 줄(앞에서만 보이는 상황)은 뒤쪽 몸(뒤 3/4 · 등) 컷에 안, (E) useFits — 「toward / at the camera」 소품 동작(건배 · 내밀기 · 전단 · 물총 · 의자 돌리기)은 옆모습 컷에 안
+- lib/temper.js · data/temper.json — 공용 원본 동기화: (F) tags.gives — 다른 물건을 쥐여 주는 행 · 덧손 25(폰 · 페이스트리 · 물 한 잔 · 수첩 · 동전 · 찻잔 …)은 소품을 든 컷(hold · work)에 안
+- lib/prompt-spec.js — 상황 노출 undone · knot · tie_loose · sleeves_up · snow_flurry · dryer_gust 에 front: true
+- tests/casual-events.cjs — 틀 + 갈래 사건 3 → 2(열두 명 1 + 1 — 서른여섯 명으론 틀 8 → 10 · 갈래 3 → 3, 무작위 차례 몫)
+- prompt.html — ?v=pose2
+
 ## 2026-12-15 · claude · 자세 모순 고치기 1 — 기질 반응 방향 · 뒤쪽 몸 손(A · B) · 직업컷 반응 몸만(C-6) · 직업컷 글 맞추기(C-1 · C-2)(사용자 작업 지시문 「자세-모순-고치기」)
 - lib/temper.js · data/temper.json — 공용 원본(화풍공방 shared) 동기화, 7판: (A-1) 뒤 3/4 컷에서 반응은 카메라 쪽 팔만 쓴다(nearArm — 공용 rearNear 와 같은 셈, 먼 팔은 몸 뒤로 숨는다) · (A-2 · B) 컷 꼬리표 square · headfront · angled · rear · lookback 과 표 tags.dir_square · dir_look_back · dir_turn 으로 반응 글의 몸 · 고개 방향이 구도 줄과 부딪히는 행을 거른다(뒤 3/4 컷엔 얼굴 행도 안) · (C-6) 직업컷은 반응이 몸 · 얼굴 행만, 덧손 없이. 표본(삼국 1008 · 도시 738장): A-1 22 · 10 → 0, A-2 16 · 9 → 0, B 26 · 18 → 0, 반응 붙는 컷 수 그대로
 - lib/prompt-anthro.js — dropSides 에 t.v2
