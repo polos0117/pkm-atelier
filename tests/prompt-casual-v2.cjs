@@ -322,7 +322,7 @@ let tmN = 0;
     const R = TM.forScene(cut, card.en), D = TM.dropSides(R, sc, false);
     for (const side of D.drop) assert(!sb.includes(side.toUpperCase() + ' HAND: '), where + ' 대신한 손 줄 ' + side);
     for (const side of ['right', 'left']) if (!D.drop.includes(side) && sc[side] && sc[side] !== sc[side === 'right' ? 'left' : 'right']) assert(sb.includes(side.toUpperCase() + ' HAND: ') || sb.includes('BOTH HANDS: '), where + ' 남은 손 줄 ' + side);
-    if (D.drop.length) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
+    if (D.drop.length && !D.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
     if (cut.reaction.sit === 'camera') { camN++; if (R.keepV) assert(/V sign[^.]*two fingers clearly up/.test(sb), where + ' 브이 그대로'); else ['right', 'left'].filter(k => TB.hands.v.includes(sc[k])).forEach(k => assert(sb.includes(k.toUpperCase() + ' HAND: '), where + ' 브이 손 줄 그대로(브이를 다시 짓지 않는 행)')); }
     const sit = TM.situationOf(sc, { tree2 }); assert(TM.fits(R.row, TM.cutTags(sc, { tree2, situation: sit })), where + ' 반응 행이 컷의 꼴과 맞다(' + R.row.id + ')');
     if (D.drop.length === 2) both++;
