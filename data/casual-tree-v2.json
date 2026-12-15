@@ -38627,7 +38627,6 @@
    "en": "she has fallen asleep stretched out on a sun-warmed boulder, a lizard basking right beside her",
    "exprs": [
     "sleepy",
-    "calm",
     "soft_smile"
    ],
    "traits": [
@@ -38653,7 +38652,6 @@
    "world": "the stranger has frozen stiffly",
    "exprs": [
     "sleepy",
-    "calm",
     "exhausted"
    ],
    "traits": [
@@ -39341,7 +39339,7 @@
    "en": "she has fallen asleep over her open book — her cheek resting on the pages, one hand still holding her place, the lamp beside her still lit",
    "exprs": [
     "sleepy",
-    "calm"
+    "soft_smile"
    ],
    "needs": [
     "indoor"
