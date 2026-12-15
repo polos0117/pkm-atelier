@@ -12,6 +12,12 @@
 
 
 
+## 2026-12-15 · claude · 검사 고르개 — 바꾼 파일에 걸린 검사만(사용자 「검사 비율 줄여줘」)
+- tools/check.cjs — 새 도구(화풍공방 `shared/tools/` 사본). `node tools/check.cjs` 한 줄이 바꾼 파일(origin/main 과 견줘 커밋한 것 + 아직 안 한 것)에 걸린 검사만 골라 돌린다. 걸린 파일은 검사 글에 적힌 파일 이름을 따라가 찾고(실제로 읽는 파일과 견줘 놓친 것 없음), 같은 입력으로 이미 통과한 검사는 건너뛰고(`.git/atelier-check.json` — 커밋 안 됨), 무거운 검사는 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 이름만 알린다(`--heavy` · `--all` · `--list` · `--why`). 전체 95개 21분(계획기 v2 검사 9분 반 포함) — 트리 표 하나를 바꾸면 70개 20분 → 52개 102초
+- tests/check.json — 이 공방 설정: 무거운 검사(10초 넘는 것) 23개와 잰 시간 · 짝(pair) — lib/prompt-*.js → prompt-* · 혼자 안 도는 도우미 — browser-harness.cjs · prompt-dom-harness.cjs · 폴더를 통째로 읽는 검사 — words.cjs(*.html lib/*.js) · workspace-theme.cjs(*.html lib/*.js lib/*.css)
+- AGENTS.md — 「검사」 절 머리에 규칙: 검사는 이 한 줄로 일 한 묶음 끝에 한 번, 고치는 중간마다 돌리지 않고 아래 목록을 줄줄이 돌리지 않는다(「바꾼 만큼만」 이 CLAUDE.md 에만 있어 GPT 세션이 읽는 이 문서에는 검사 목록만 있었다)
+- CLAUDE.md — 같은 규칙 한 줄
+
 ## 2026-12-15 · claude · 검사 손질 — 느린 곳 둘 · 낡은 단언(사용자 「검사 수정 실제로 진행해줘」)
 - lib/casual-tree-v2.js — 공용 원본(화풍공방 shared/) 맞춤: `by()` 가 표 배열을 처음 볼 때 열쇠 색인을 지어 둔다(줄 하나 찾을 때마다 배열을 훑던 것 — tests/casual-events.cjs 185초 → 121초). `freeCheck` 의 틀린 것 글은 영어로 — 화면이 싣는 모듈에 한글 문장이 들어가 tests/words.cjs 가 깨져 있었다
 - tools/casual-tree-v2.py — `preset_places` 가 소품 · 동작의 장소 목록을 추천마다 한 번만 편다(장소마다 다시 펴고 있었다). `places-all` 출력은 그대로, tests/casual-tree-v2.py 36초 → 3초 · `check` 2초 → 0.3초
