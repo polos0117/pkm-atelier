@@ -52,7 +52,7 @@
       "moderate": "a florist look — a linen apron over a short-sleeved dress to the knee, a ribbon-reel belt at her hip",
       "low": "a florist look — a linen apron over a long-sleeved blouse and trousers, a ribbon-reel belt at her hip"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of floral shears"
     }
    }
@@ -93,7 +93,7 @@
      "place": "a wood-fired bakery — a brick oven glowing orange, wire racks of loaves, a flour-dusted counter and a stack of baskets",
      "activity": "she is a baker's apprentice nervously sliding her first tray of dough into the oven with the peel",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long wooden bread peel",
      "outfit": {
       "bold": "a baker look fitted to her body — a short flour-dusted apron over a fitted tank top and short shorts, bare shoulders and legs, a small plain paper hat",
@@ -235,7 +235,7 @@
      "place": "a weaving studio — a tall wooden loom, shelves of dyed yarn spools, a spinning wheel and a table of woven cloth",
      "activity": "she is an apprentice sitting sideways at the loom clumsily tangling her first thread on the shuttle",
      "preset": "side_chair_read",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a shuttle wound with thread",
      "outfit": {
       "bold": "a weaver look fitted to her body — a fitted linen smock with a short hem over a halter top and shorts, bare shoulders and legs, a single green thread looped on her wrist",
@@ -264,7 +264,8 @@
       "moderate": "a weaver look — a linen smock apron over a short-sleeved dress to the knee, a pin cushion on her wrist",
       "low": "a weaver look — a linen smock apron over a long-sleeved dress and leggings, a pin cushion on her wrist"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -287,7 +288,7 @@
       "moderate": "a weaver look — a linen smock apron over a short-sleeved dress to the knee, a rainbow-dyed silk ribbon in her hair",
       "low": "a weaver look — a linen smock apron over a long-sleeved dress and leggings, a rainbow-dyed silk ribbon in her hair"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a folded length of shimmering patterned cloth"
     }
    }
@@ -450,7 +451,7 @@
      "place": "a cheese shop — a glass counter of cheese wheels, wooden shelves, a cheese wire and a small tasting table",
      "activity": "she is a shop clerk hugging a wrapped wedge of cheese she has just cut",
      "preset": "wrap_close",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a wrapped wedge of cheese",
      "outfit": {
       "bold": "a cheesemonger look fitted to her body — a short striped apron over a fitted camisole and short skirt, bare shoulders and legs, a small cheese-wedge charm on her apron",
@@ -573,7 +574,8 @@
       "moderate": "a knot crafter look — a sleeveless knit tunic and knee-length skirt with a cord belt, a patterned cord bracelet",
       "low": "a knot crafter look — a long-sleeved knit tunic and long skirt with a cord belt, a patterned cord bracelet"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -1445,7 +1447,7 @@
       "moderate": "a potter look — a clay-stained apron over a short-sleeved top and a knee-length skirt, a thick leather forearm guard",
       "low": "a potter look — a clay-stained apron over a long-sleeved shirt and long trousers, a thick leather forearm guard"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a lump of wet clay"
     }
    }
@@ -2160,7 +2162,7 @@
       "moderate": "a haunted house actress look — a tattered white sleeveless dress to the knee, a ghostly white veil hanging off her shoulders",
       "low": "a haunted house actress look — a long-sleeved tattered white dress to the ankle, a ghostly white veil hanging off her shoulders"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small paper lantern"
     }
    }
@@ -2271,7 +2273,7 @@
      "place": "a barber shop — a leather barber chair, a wall mirror, a rack of combs and a hot towel steamer",
      "activity": "she is an apprentice holding shears with both hands, snipping carefully at nothing",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of silver hair-cutting shears",
      "outfit": {
       "bold": "a barber look fitted to her body — a fitted black vest over a white shirt rolled at the shoulder and a short skirt, bare legs, a plain white towel on her shoulder",
@@ -2346,7 +2348,7 @@
       "moderate": "a bowling alley staff look — a short-sleeved bowling shirt and a knee-length skirt with lane shoes, a red-and-white pin and shiny ball-shaped earrings",
       "low": "a bowling alley staff look — a long-sleeved bowling shirt and long trousers with lane shoes, a red-and-white pin and shiny ball-shaped earrings"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a bowling ball"
     }
    }
@@ -2622,7 +2624,7 @@
       "moderate": "a nurse look — a short-sleeved nurse dress to the knee with a cap, a small egg-shaped pin on her cap",
       "low": "a nurse look — a long-sleeved nurse uniform with long trousers and a cap, a small egg-shaped pin on her cap"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a folded warm blanket"
     }
    }
@@ -2927,7 +2929,7 @@
       "moderate": "a blacksmith look — a leather apron over a short-sleeved top and knee-length trousers with boots, a scorched leather glove",
       "low": "a blacksmith look — a long-sleeved shirt, thick leather apron and gloves, a scorched leather glove"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a smith's hammer"
     }
    }
@@ -3202,7 +3204,7 @@
      "place": "a pottery studio — a spinning potter's wheel, shelves of spiral-ribbed vases, a clay-dusted workbench",
      "activity": "she is a potter's apprentice standing at the workbench, clumsily pressing a lump of clay with both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a lump of wet clay",
      "outfit": {
       "bold": "a potter look fitted to her body — a clay-smudged apron over a fitted sleeveless top and short shorts, bare arms and legs, hair tied up, a plain cloth headband",
@@ -3277,7 +3279,7 @@
       "moderate": "a helmet fitter look — a fitted shop vest over a short-sleeved tee and knee-length shorts, a pair of small shears clipped at her hip",
       "low": "a helmet fitter look — a fitted shop vest over a long-sleeved tee and long trousers, a pair of small shears clipped at her hip"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a glossy full-face helmet"
     }
    }
@@ -3340,7 +3342,7 @@
      "place": "a cold ice sculpture studio — a big block of clear ice on a table, shaved ice on the floor, a rack of chisels, frosted windows",
      "activity": "she is an ice sculptor carving a block of clear ice with a chisel and mallet in both hands, calm and exact",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a chisel and wooden mallet",
      "outfit": {
       "bold": "an ice sculptor look fitted to her body — a heavy work apron over a fitted sleeveless top and short shorts with leg warmers, bare shoulders and thighs, fingerless gloves, a pale blue scarf wrapped at her neck",
@@ -3598,7 +3600,7 @@
      "place": "a wood-fired pizza kitchen — a domed brick oven with glowing embers, a dough table dusted with flour, stacked firewood, hanging copper pans",
      "activity": "she is an apprentice pizza cook holding the long peel in both hands, nervously sliding a pizza toward the oven",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long wooden pizza peel with a pizza",
      "outfit": {
       "bold": "a pizza cook look fitted to her body — a flour-dusted apron over a fitted sleeveless top and short shorts, bare arms and legs, hair tied up, a plain paper cook's cap",
@@ -3627,7 +3629,7 @@
       "moderate": "a pizza cook look — a flour-dusted apron over a short-sleeved top and knee-length shorts, hair tied up, a heat-proof glove tucked at her belt",
       "low": "a pizza cook look — a flour-dusted apron over a long-sleeved top and long trousers, hair tied up, a heat-proof glove tucked at her belt"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a long wooden pizza peel with a pizza"
     }
    }
@@ -3906,7 +3908,7 @@
       "moderate": "a puppeteer look — a dark vest over a short-sleeved top and knee-length skirt, fingerless gloves, a six-pointed web-pattern brooch",
       "low": "a puppeteer look — a dark vest over a long-sleeved top and long skirt, fingerless gloves, a six-pointed web-pattern brooch"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a wooden puppet control bar with strings"
     }
    }
@@ -4088,7 +4090,8 @@
       "moderate": "a wedding planner look — a fitted pastel suit jacket over a knee-length dress, a pair of tiny feather-shaped earrings",
       "low": "a wedding planner look — a pastel suit jacket over a long-sleeved blouse and long skirt, a pair of tiny feather-shaped earrings"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -4179,7 +4182,7 @@
       "moderate": "a bedding shop clerk look — a soft cardigan over a short-sleeved dress to the knee, a tufted wool collar",
       "low": "a bedding shop clerk look — a soft cardigan over a long-sleeved dress to the ankle, a tufted wool collar"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a fluffy folded blanket"
     }
    }
@@ -4225,7 +4228,7 @@
       "moderate": "a tea blender look — a green apron over a short-sleeved blouse and a knee-length skirt, a ring of small pink blossoms in her hair",
       "low": "a tea blender look — a green apron over a long-sleeved blouse and long skirt, a ring of small pink blossoms in her hair"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small bundle of dried petals"
     }
    }
@@ -4455,7 +4458,8 @@
       "moderate": "a seed shop clerk look — a yellow apron over a short-sleeved dress to the knee, a sunflower-petal collar",
       "low": "a seed shop clerk look — a yellow apron over a long-sleeved blouse and long skirt, a sunflower-petal collar"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -4566,7 +4570,8 @@
       "moderate": "a barista look — a café apron over a short-sleeved blouse and a knee-length skirt, a set of golden ring marks on her sleeves",
       "low": "a barista look — a café apron over a long-sleeved blouse and long trousers, a set of golden ring marks on her sleeves"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -4757,7 +4762,8 @@
       "moderate": "a packing worker look — a work vest over a short-sleeved tee and knee-length work shorts, sneakers, a steel-gray armored shoulder pad on the vest",
       "low": "a packing worker look — a work vest over a long-sleeved tee and long work trousers, sneakers, a steel-gray armored shoulder pad on the vest"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -5571,7 +5577,7 @@
      "place": "a blacksmith forge — a glowing coal hearth, an iron anvil, hanging tongs and a quench trough",
      "activity": "she is an apprentice holding a smith's hammer with both hands, timidly striking the anvil",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a smith's hammer",
      "outfit": {
       "bold": "a blacksmith look fitted to her body — a fitted leather apron over a tank top and short shorts with boots, bare shoulders and legs, a plain soot-black bandana",
@@ -5744,7 +5750,8 @@
       "moderate": "a stonemason look — a canvas apron over a short-sleeved top and knee-length work shorts, a dust scarf, work boots, a stone-gray shoulder guard",
       "low": "a stonemason look — a canvas apron over a long-sleeved top and long work trousers, a dust scarf, work boots, a stone-gray shoulder guard"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -5951,7 +5958,7 @@
       "moderate": "a sauna attendant look — a short-sleeved sauna uniform top and knee-length shorts, a towel crown on her head, a red sports headband",
       "low": "a sauna attendant look — a long-sleeved sauna uniform top and long pants, a towel crown on her head, a red sports headband"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a folded towel"
     }
    }
@@ -5975,7 +5982,7 @@
       "moderate": "a sauna attendant look — a short-sleeved sauna uniform top and knee-length shorts, a towel crown on her head, a red-and-white striped manager's sash",
       "low": "a sauna attendant look — a long-sleeved sauna uniform top and long pants, a towel crown on her head, a red-and-white striped manager's sash"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a folded towel"
     }
    }
@@ -6023,7 +6030,8 @@
       "moderate": "a fish market seller look — a waterproof apron over a short-sleeved top and knee-length shorts, rubber boots, a bandana, a mud-brown apron strap",
       "low": "a fish market seller look — a waterproof apron over a long-sleeved top and long trousers, rubber boots, a bandana, a mud-brown apron strap"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -6159,7 +6167,7 @@
      "place": "a silk workshop — a reeling frame, steaming basins of cocoons, bolts of dyed silk, a wooden workbench",
      "activity": "she is a silk workshop apprentice standing at the bench, clumsily winding a spool of thread with both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a spool of silk thread",
      "outfit": {
       "bold": "a silk worker look fitted to her body — a light apron over a fitted sleeveless blouse and short skirt, bare shoulders and legs, a silk scarf, a plain red thread spool at her waist",
@@ -6188,7 +6196,7 @@
       "moderate": "a silk worker look — a light apron over a short-sleeved blouse and knee-length skirt, a silk scarf, a white silk ribbon bow",
       "low": "a silk worker look — a light apron over a long-sleeved blouse and long skirt, a silk scarf, a white silk ribbon bow"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a spool of silk thread"
     }
    }
@@ -6212,7 +6220,7 @@
       "moderate": "a silk worker look — a light apron over a short-sleeved blouse and knee-length skirt, a silk scarf, a butterfly-wing-patterned scarf",
       "low": "a silk worker look — a light apron over a long-sleeved blouse and long skirt, a silk scarf, a butterfly-wing-patterned scarf"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a spool of silk thread"
     }
    }
@@ -6378,7 +6386,7 @@
       "moderate": "a fan maker look — a sleeveless indigo vest over a short-sleeved top and a knee-length skirt, a leaf-shaped hairpin",
       "low": "a fan maker look — a long-sleeved indigo vest over a blouse and long trousers, a leaf-shaped hairpin"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a large folding fan"
     }
    }
@@ -6540,7 +6548,8 @@
       "moderate": "a ballet dancer look — a sleeveless leotard with a knee-length tulle skirt, a small satin choker",
       "low": "a ballet dancer look — a long-sleeved leotard with a long chiffon skirt, a small satin choker"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -6844,7 +6853,8 @@
       "moderate": "a singer look — a short-sleeved stage dress to the knee, a glittering earring",
       "low": "a singer look — a long-sleeved stage dress with long sleeves and trousers, a glittering earring"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -6886,7 +6896,7 @@
      "place": "a hearty hot-pot restaurant — a big iron pot, long wooden tables, stacked bowls",
      "activity": "she is a kitchen helper stirring a big pot with a ladle in both hands",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a large ladle",
      "outfit": {
       "bold": "a restaurant cook look fitted to her body — a short chef apron over a sleeveless top and short shorts, a headband, bare shoulders and legs, a white headband",
@@ -6915,7 +6925,8 @@
       "moderate": "a restaurant cook look — a chef apron over a short-sleeved top and a knee-length skirt, a thick red sash tied at her waist",
       "low": "a restaurant cook look — a chef apron over a long-sleeved top and long trousers, a thick red sash tied at her waist"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -7077,7 +7088,7 @@
      "place": "a village forge — an anvil, a glowing brick furnace, racks of iron tools",
      "activity": "she is a smith's apprentice at the workbench holding a hammer in both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a forging hammer",
      "outfit": {
       "bold": "a blacksmith look fitted to her body — a short leather apron over a bandeau top and short shorts, bare shoulders and legs, heavy boots, a scuffed iron bracelet",
@@ -7106,7 +7117,8 @@
       "moderate": "a blacksmith look — a leather apron over a sleeveless shirt and a knee-length skirt, a heavy leather glove",
       "low": "a blacksmith look — a leather apron over a long-sleeved shirt and long trousers, a heavy leather glove"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -7358,7 +7370,7 @@
      "place": "a recycling depot — sorting bins, a conveyor belt, bundled cardboard",
      "activity": "she is a new sorter lifting a sack of recyclables with both hands",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a sack of recyclables",
      "outfit": {
       "bold": "a recycling worker look fitted to her body — a short work vest over a cropped top and short shorts, bare midriff and legs, work gloves, a green sorting glove",
@@ -7826,12 +7838,13 @@
      "place": "a knife-sharpening shop — whetstones, a water basin, hanging blades",
      "activity": "she is a sharpener on a stool honing a small blade on a whetstone",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a knife sharpener look fitted to her body — a short leather apron over a halter top and short shorts, bare shoulders and legs, work gloves, a purple-striped work glove",
       "moderate": "a knife sharpener look — a leather apron over a short-sleeved shirt and knee-length skirt, a purple-striped work glove",
       "low": "a knife sharpener look — a leather apron over a long-sleeved shirt and long trousers, a purple-striped work glove"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -7974,7 +7987,8 @@
       "moderate": "a seafood cook look — a bib apron over a short-sleeved top and knee-length shorts, a dark crimson neckerchief",
       "low": "a seafood cook look — a bib apron over a long-sleeved top and long trousers, a dark crimson neckerchief"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -7992,7 +8006,7 @@
      "place": "a pottery studio — a spinning wheel, shelves of glazed bowls, a clay bin",
      "activity": "she is a trainee potter at the bench, kneading a lump of clay with both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a lump of clay",
      "outfit": {
       "bold": "a potter look fitted to her body — a short clay-spattered apron over a halter top and short shorts, bare shoulders and legs, a muddy cloth wristband",
@@ -8021,7 +8035,7 @@
       "moderate": "a potter look — a clay-spattered apron over a short-sleeved top and knee-length skirt, an ochre-and-brown glazed tile brooch",
       "low": "a potter look — a clay-spattered apron over a long-sleeved top and long trousers, an ochre-and-brown glazed tile brooch"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a lump of clay"
     }
    }
@@ -8040,12 +8054,13 @@
      "place": "a museum restoration lab — fossil slabs, a work lamp, trays of fine brushes",
      "activity": "she is an apprentice on a stool carefully dusting a small fossil slab",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a fossil restorer look fitted to her body — a short lab apron over a camisole and short shorts, bare shoulders and legs, work gloves, a lavender hair ribbon",
       "moderate": "a fossil restorer look — a lab apron over a short-sleeved blouse and knee-length skirt, a lavender hair ribbon",
       "low": "a fossil restorer look — a lab coat over a long-sleeved blouse and long trousers, a lavender hair ribbon"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -8162,7 +8177,8 @@
       "moderate": "a makeup artist look — a short-sleeved smock to the knee, a shimmering scale-pattern brooch",
       "low": "a makeup artist look — a long-sleeved smock to the ankle, a shimmering scale-pattern brooch"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -8202,7 +8218,7 @@
      "place": "a paint shop — rows of paint cans, a color swatch rack, a mixing machine",
      "activity": "she is a paint mixer rolling paint with both hands, in a changing shade",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a paint roller",
      "outfit": {
       "bold": "a paint mixer look fitted to her body — a short paint-splattered apron over a cropped top and short shorts, bare midriff and legs, a rainbow-streaked headband",
@@ -8447,7 +8463,8 @@
       "moderate": "an ice cream parlor staff look — a pastel apron over a short-sleeved blouse and knee-length skirt, a frosted silver snowflake pin",
       "low": "an ice cream parlor staff look — a pastel apron over a long-sleeved blouse and long skirt, a frosted silver snowflake pin"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -8791,7 +8808,7 @@
      "place": "a stone mason's workshop — a chiseled block, a mallet rack, a dust-covered bench",
      "activity": "she is a stonemason at the bench carving a block with a chisel in both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a stone chisel",
      "outfit": {
       "bold": "a stonemason look fitted to her body — a short dust-covered apron over a bandeau top and short shorts, bare shoulders and legs, heavy boots, a stone-gray bandana",
@@ -9363,7 +9380,7 @@
      "place": "a music classroom — a wooden xylophone, a small upright piano, music stands and a shelf of hand percussion",
      "activity": "she is an assistant teacher tapping out a simple tune on the xylophone",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of xylophone mallets",
      "outfit": {
       "bold": "a music teacher look fitted to her body — a fitted cardigan worn off one shoulder over a camisole and a short pleated skirt, bare legs, a small treble clef brooch",
@@ -10029,7 +10046,7 @@
       "moderate": "a haunted house actor look — a tattered dark dress with short sleeves to the knee, loose hair, a witch hat with a purple ribbon",
       "low": "a haunted house actor look — a tattered dark dress with long sleeves to the ankle, loose hair, a witch hat with a purple ribbon"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a paper lantern"
     }
    }
@@ -10099,7 +10116,7 @@
       "moderate": "a gift wrapper look — a satin apron tied with a big bow over a short-sleeved dress to the knee, a wide ribbon sash at her waist",
       "low": "a gift wrapper look — a satin apron tied with a big bow over a long-sleeved blouse and a long skirt, a wide ribbon sash at her waist"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a ribboned gift box"
     }
    }
@@ -10355,12 +10372,13 @@
      "place": "a jeweler's workshop — a bench with a small anvil, magnifying loupes, trays of loose gemstones and a soldering torch",
      "activity": "she is an apprentice sitting on a stool and clumsily setting a gem into a small ring",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a jeweler look fitted to her body — a short leather apron over a fitted off-shoulder top and a short skirt, bare shoulders and legs, a plain brass loupe on a cord",
       "moderate": "a jeweler look — a leather apron over a short-sleeved blouse and a knee-length skirt, a plain brass loupe on a cord",
       "low": "a jeweler look — a leather apron over a long-sleeved blouse and long trousers, a plain brass loupe on a cord"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -10477,7 +10495,8 @@
       "moderate": "a counselor look — a short-sleeved blouse with a knee-length skirt and a light cardigan, a pair of steel-framed glasses on a chain",
       "low": "a counselor look — a long-sleeved blouse with a long skirt and a cardigan, a pair of steel-framed glasses on a chain"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -10784,7 +10803,8 @@
       "moderate": "a locksmith look — a dark leather apron over a short-sleeved top and knee-length shorts, boots, a claw-shaped silver key pin",
       "low": "a locksmith look — a dark leather apron over a long-sleeved top and long trousers, boots, a claw-shaped silver key pin"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -11192,12 +11212,13 @@
      "place": "an appliance repair shop — a workbench scattered with circuit boards, a half-opened toaster, a tangle of cables and an old television",
      "activity": "she is the repair shop owner sitting on a stool and mischievously tinkering with a small appliance on the bench",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "an appliance repairer look fitted to her body — a short work apron over a fitted tank top and short shorts, bare shoulders and legs, a headlamp on her forehead, a small spark-shaped pin on her apron",
       "moderate": "an appliance repairer look — a work apron over a short-sleeved shirt and knee-length trousers, a headlamp on her forehead, a small spark-shaped pin on her apron",
       "low": "an appliance repairer look — a work apron over a long-sleeved shirt and long trousers, a headlamp on her forehead, a small spark-shaped pin on her apron"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -11331,7 +11352,7 @@
      "place": "a forge — a glowing brick furnace, an iron anvil, a rack of tongs and a bucket of quenching water",
      "activity": "she is a blacksmith gripping a heavy hammer in both hands, about to strike a glowing piece of iron",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a blacksmith hammer",
      "outfit": {
       "bold": "a blacksmith look fitted to her body — a scorched leather apron over a fitted tank top and short shorts, bare shoulders and arms, heavy boots, a red hot-iron-colored headband",
@@ -11493,7 +11514,7 @@
      "place": "a stationery shop — a wall of letter paper, ink bottles, a writing desk, a spinning card rack and a window of plants",
      "activity": "she is the shop owner leaning over the desk, carefully writing a thank-you note on a greeting card",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a greeting card",
      "outfit": {
       "bold": "a stationery shop clerk look fitted to her body — a short cotton apron over a fitted camisole and a short skirt, bare shoulders and legs, a little green leaf brooch",
@@ -11847,7 +11868,8 @@
       "moderate": "a barber look — a sleeveless barber's smock over a short-sleeved shirt and a knee-length skirt, a pair of scissors in her belt loop",
       "low": "a barber look — a long-sleeved barber's smock over a shirt and long trousers, a pair of scissors in her belt loop"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -11935,7 +11957,7 @@
      "place": "a herbal tea shop — jars of dried leaves, a scale, a kettle, tiny drawers and a wooden counter",
      "activity": "she is a trainee blender leaning over the counter, measuring dried leaves with a small scoop",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small tea scoop",
      "outfit": {
       "bold": "a tea shop clerk look fitted to her body — a short apron over a fitted camisole and a short skirt, bare shoulders and legs, a plain green cloth tie in her hair",
@@ -12943,12 +12965,13 @@
      "place": "a doll workshop — rows of round red tumbler dolls, small paint pots, fine brushes and a drying shelf",
      "activity": "she is an apprentice sitting on a stool and carefully painting the face of a small round doll",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a doll painter look fitted to her body — a paint-splashed apron over a strappy crop top and short shorts, bare shoulders, a red headband",
       "moderate": "a doll painter look — a paint-splashed apron over a short-sleeved top and a knee-length skirt, a red headband",
       "low": "a doll painter look — a paint-splashed apron over a long-sleeved blouse and a long skirt, a red headband"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -13043,7 +13066,8 @@
       "moderate": "a real estate agent look — a fitted short-sleeved blazer and a knee-length pencil skirt, a thick gray stone brooch at her collar",
       "low": "a real estate agent look — a tailored long-sleeved jacket, blouse and long trousers, a thick gray stone brooch at her collar"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -13061,7 +13085,7 @@
      "place": "a leather workshop — hides on a rack, stitching tools on a worktable, a hanging row of belts and a small sewing lamp",
      "activity": "she is an apprentice leaning over the table and clumsily stitching a leather belt with both hands",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a half-stitched leather belt",
      "outfit": {
       "bold": "a leatherworker look fitted to her body — a heavy leather apron over a cropped tank top and short shorts, bare shoulders and arms, a thin strip of tan leather around her wrist",
@@ -13181,12 +13205,13 @@
      "place": "a fossil preparation lab — rock slabs on a bench, a magnifying lamp, small picks and brushes and shelves of labeled boxes",
      "activity": "she is an assistant sitting on a stool and gently chipping rock off a small fossil",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a fossil researcher look fitted to her body — a white lab coat tied open over a crop top and short shorts, bare shoulders and legs, a plain canvas field badge",
       "moderate": "a fossil researcher look — a white lab coat over a short-sleeved shirt and a knee-length skirt, a plain canvas field badge",
       "low": "a fossil researcher look — a long white lab coat over a long-sleeved shirt and long pants, a plain canvas field badge"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -13353,7 +13378,8 @@
       "moderate": "a costume shop staff look — a short fitted vest over a short-sleeved top and a knee-length skirt, a measuring tape around her neck, a long flowing red mane-like scarf",
       "low": "a costume shop staff look — a fitted vest over a long-sleeved blouse and a long skirt, a measuring tape around her neck, a long flowing red mane-like scarf"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -13448,7 +13474,8 @@
       "moderate": "a fortune teller look — a dark short-sleeved lace blouse and a knee-length layered skirt with a choker, a pair of ribbon bows on her hair",
       "low": "a fortune teller look — a dark long-sleeved lace blouse and a long layered skirt with a choker, a pair of ribbon bows on her hair"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -13519,7 +13546,8 @@
       "moderate": "a pharmacist look — a short-sleeved white coat over a blouse and a knee-length skirt, a pair of small matching pins on her coat collar",
       "low": "a pharmacist look — a long white coat over a long-sleeved blouse and long trousers, a pair of small matching pins on her coat collar"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -13588,7 +13616,7 @@
       "moderate": "a ballerina look — a short-sleeved leotard with a knee-length soft skirt and ballet slippers, a white feathered headpiece",
       "low": "a ballerina look — a long-sleeved leotard with a long chiffon skirt and ballet slippers, a white feathered headpiece"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a ballet shoe"
     }
    }
@@ -13636,7 +13664,7 @@
       "moderate": "an ice cream parlor staff look — a pastel apron over a short-sleeved top and a knee-length skirt, a pastel pink bow at her collar",
       "low": "an ice cream parlor staff look — a pastel apron over a long-sleeved top and a long skirt, a pastel pink bow at her collar"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an ice cream cone"
     }
    }
@@ -13824,7 +13852,7 @@
       "moderate": "a mushroom farmer look — a rubber apron over a short-sleeved shirt and knee-length pants with rubber boots, a big red-capped mushroom brooch",
       "low": "a mushroom farmer look — a rubber apron over a long-sleeved shirt and long pants with rubber boots, a big red-capped mushroom brooch"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a wicker basket of mushrooms"
     }
    }
@@ -14061,7 +14089,7 @@
       "moderate": "a clock repairer look — a leather apron over a short-sleeved top and knee-length shorts with a magnifier visor, a trio of interlocking gear pins on her apron strap",
       "low": "a clock repairer look — a leather apron over a long-sleeved shirt and long trousers with a magnifier visor, a trio of interlocking gear pins on her apron strap"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of tweezers"
     }
    }
@@ -14109,7 +14137,8 @@
       "moderate": "a grill cook look — a short-sleeved happi-style coat and knee-length pants with a head towel, a yellow bolt-shaped apron tie",
       "low": "a grill cook look — a long-sleeved happi-style coat and long pants with a head towel, a yellow bolt-shaped apron tie"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -14298,7 +14327,8 @@
       "moderate": "a carpenter look — a canvas apron over a sleeveless top and knee-length work pants with a tool belt, a pair of tusk-shaped metal clips on her belt",
       "low": "a carpenter look — a canvas apron over a long-sleeved shirt and long work pants with a tool belt, a pair of tusk-shaped metal clips on her belt"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -14505,7 +14535,7 @@
       "moderate": "a martial artist look — a short-sleeved training jacket and knee-length training pants, a black belt with a golden stripe",
       "low": "a martial artist look — a long-sleeved training jacket and long training pants, a black belt with a golden stripe"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a cloth belt"
     }
    }
@@ -14548,12 +14578,13 @@
      "place": "a pottery studio — a potter's wheel, shelves of unfired pots, a kiln in the corner and clay buckets",
      "activity": "she is an apprentice sitting on a stool and carefully shaping a small clay cup on the table",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a potter look fitted to her body — a clay-smudged apron over a cropped top and short shorts, bare shoulders and legs, a clay-colored headscarf",
       "moderate": "a potter look — a clay-smudged apron over a short-sleeved top and knee-length pants, a clay-colored headscarf",
       "low": "a potter look — a clay-smudged apron over a long-sleeved shirt and long pants, a clay-colored headscarf"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -14624,7 +14655,8 @@
       "moderate": "a knife sharpener look — a dark leather apron over a short-sleeved top and knee-length pants, a crimson sash tied at her waist",
       "low": "a knife sharpener look — a dark leather apron over a long-sleeved top and long pants, a crimson sash tied at her waist"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -15060,7 +15092,7 @@
      "place": "a small music club stage — a black amplifier, a mic stand, colored stage lights and a drum riser",
      "activity": "she is a guitarist standing at the stage and playing an electric guitar with both hands, lit by blue stage lights",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an electric guitar",
      "outfit": {
       "bold": "a guitarist look fitted to her body — a black fitted crop top and a short studded skirt with fingerless gloves, bare shoulders and legs, a lightning-patterned strap",
@@ -15106,7 +15138,7 @@
      "place": "an ice sculpture hall — blocks of clear ice on stands, chips of ice on the floor, cold white lights and a cold storage door",
      "activity": "she is an ice sculptor standing at a block of ice and carving a rough form with a chisel in both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an ice chisel",
      "outfit": {
       "bold": "an ice sculptor look fitted to her body — a fitted insulated vest over a crop top and short shorts with mittens and boots, bare shoulders and legs, a frosty blue shawl",
@@ -15869,7 +15901,7 @@
       "moderate": "a sound engineer look — a short-sleeved fitted top and a knee-length skirt with a small pocket for a cable, a studio badge clip with a tiny slider charm",
       "low": "a sound engineer look — a long-sleeved loose shirt and long trousers with a small pocket for a cable, a studio badge clip with a tiny slider charm"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of studio headphones"
     }
    }
@@ -15917,7 +15949,8 @@
       "moderate": "a knife sharpener look — a leather work apron over a short-sleeved top and a knee-length skirt, a twin-blade pin on her apron strap",
       "low": "a knife sharpener look — a leather work apron over a long-sleeved shirt and long work trousers, a twin-blade pin on her apron strap"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -16510,7 +16543,7 @@
       "moderate": "a kindergarten teacher look — a soft apron over a short-sleeved top and a knee-length skirt, a dewdrop-shaped pin on her apron",
       "low": "a kindergarten teacher look — a soft apron over a long-sleeved top and a long skirt, a dewdrop-shaped pin on her apron"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a handful of crayons"
     }
    }
@@ -16624,7 +16657,7 @@
      "place": "a pumpkin lantern workshop — carved pumpkins glowing in rows, a wooden bench with scoops, stacks of straw",
      "activity": "she is an apprentice carving her very first grin into a pumpkin with both hands",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small carving knife",
      "outfit": {
       "bold": "a lantern carver look fitted to her body — a rust-orange apron over a fitted crop top and short shorts, bare shoulders, a plain orange kerchief",
@@ -16653,7 +16686,7 @@
       "moderate": "a lantern carver look — a rust-orange apron over a short-sleeved top and a knee-length skirt, a lantern-shaped charm on her apron strap",
       "low": "a lantern carver look — a rust-orange apron over a long-sleeved top and long trousers, a lantern-shaped charm on her apron strap"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small carving knife"
     }
    }
@@ -16884,7 +16917,7 @@
      "place": "a laundry shop — a long pressing table, hanging garments in plastic, a steam press, folded stacks",
      "activity": "she is the owner pressing a shirt at her table with a steam iron in both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a steam iron",
      "outfit": {
       "bold": "a laundry presser look fitted to her body — a light apron over a fitted tank top and short shorts, bare shoulders and sandals, a small cloud-shaped brooch on her apron",
@@ -17147,7 +17180,7 @@
       "moderate": "a drum teacher look — a short-sleeved band t-shirt and a knee-length skirt with a studded belt, a horn-shaped silver pick on her belt",
       "low": "a drum teacher look — a long-sleeved band shirt and long trousers with a studded belt, a horn-shaped silver pick on her belt"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of drumsticks"
     }
    }
@@ -17424,7 +17457,7 @@
      "place": "a stone carving workshop — blocks of stone, a workbench with chisels and a mallet, white dust on the floor",
      "activity": "she is an apprentice tapping a chisel carefully against a block",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a stone chisel",
      "outfit": {
       "bold": "a stonemason look fitted to her body — a leather apron over a fitted tank top and short work shorts, bare shoulders and boots, a plain gray dust scarf",
@@ -17776,12 +17809,13 @@
      "place": "a teddy bear workshop — a sewing machine, shelves of fluffy bears, bolts of brown fabric, a stuffing bin",
      "activity": "she is an apprentice perched on a stool, stitching a little bear's ear with great care",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a bear toy maker look fitted to her body — a patched apron over a fitted camisole and a short skirt, bare shoulders, a plain pincushion on her wrist",
       "moderate": "a bear toy maker look — a patched apron over a short-sleeved top and a knee-length skirt, a plain pincushion on her wrist",
       "low": "a bear toy maker look — a patched apron over a long-sleeved top and long trousers, a plain pincushion on her wrist"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -17992,7 +18026,8 @@
       "moderate": "a fencer look — a short-sleeved fencing top and a knee-length fencing skirt, an armor-plated shoulder guard",
       "low": "a fencer look — a long-sleeved fencing jacket and long fencing trousers, an armor-plated shoulder guard"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -18555,7 +18590,8 @@
       "moderate": "a planetarium guide look — a short-sleeved star-patterned shirt and a knee-length skirt, a crescent-moon-shaped silver pin on her collar",
       "low": "a planetarium guide look — a long-sleeved star-patterned shirt and a long skirt, a crescent-moon-shaped silver pin on her collar"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -18975,7 +19011,7 @@
      "place": "a rehearsal studio — a drum kit, an amplifier, a stack of speakers, string lights on a brick wall",
      "activity": "she is a drumming student holding her drumsticks in both hands, tapping out a simple beat on a practice pad",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of drumsticks",
      "outfit": {
       "bold": "a band drummer look fitted to her body — a fitted sleeveless band tee knotted at the hem over short shorts, bare shoulders and midriff, sneakers, a plain green wristband",
@@ -19550,7 +19586,7 @@
       "moderate": "a dental staff look — a short-sleeved scrub top and knee-length scrub skirt, a white coat with a gold pin",
       "low": "a dental staff look — a long-sleeved scrub top, long scrub pants and a coat, a white coat with a gold pin"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a dental mirror"
     }
    }
@@ -19740,7 +19776,8 @@
       "moderate": "an apple baker look — a short-sleeved apron dress to the knee with a ribbon, a honey-colored bow",
       "low": "an apple baker look — a long-sleeved blouse with an apron and a long skirt, a honey-colored bow"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -19876,7 +19913,7 @@
      "place": "a small live music club — a low stage, amplifier stacks, colored spotlights, a drum riser",
      "activity": "she is a trainee guitarist holding her guitar with both hands, nervously strumming a simple chord",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "an electric guitar",
      "outfit": {
       "bold": "a punk guitarist look fitted to her body — a ripped cropped band tee off one shoulder and a short studded skirt with fishnet-free bare legs, boots, a plain purple spike band",
@@ -20722,12 +20759,13 @@
      "place": "a bicycle frame workshop — frames on a stand, a rack of tubes, a welding bench, a parts shelf",
      "activity": "she is an apprentice sitting on a stool, carefully filing a small joint on a light frame",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a bike frame builder look fitted to her body — a work apron over a fitted tank top and short shorts, bare shoulders and legs, sneakers, a plain silver bolt pin",
       "moderate": "a bike frame builder look — a work apron over a short-sleeved shirt and knee-length shorts, a plain silver bolt pin",
       "low": "a bike frame builder look — a work apron over a long-sleeved shirt and long trousers, a plain silver bolt pin"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -20772,7 +20810,7 @@
       "moderate": "a daycare teacher look — a soft apron over a short-sleeved top and a knee-length skirt, a name-tag lanyard",
       "low": "a daycare teacher look — a soft apron over a long-sleeved top and long trousers, a name-tag lanyard"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a basket of wooden toy blocks"
     }
    }
@@ -21266,7 +21304,8 @@
       "moderate": "a stage magician look — a short-sleeved tailcoat dress to the knee, a small top hat",
       "low": "a stage magician look — a long-sleeved tailcoat dress to the ankle, a small top hat"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -21683,7 +21722,7 @@
       "moderate": "a studio photographer look — a black vest over a short-sleeved blouse and a knee-length skirt, a camera strap across the shoulder, a gold camera-shaped pin on the vest",
       "low": "a studio photographer look — a black vest over a long-sleeved blouse and long trousers, a camera strap across the shoulder, a gold camera-shaped pin on the vest"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a compact film camera"
     }
    }
@@ -22178,12 +22217,13 @@
      "place": "a broom workshop — bundles of dried grass hanging from beams, a low workbench, wooden handles and twine spools",
      "activity": "she is an apprentice sitting on a stool at the workbench, clumsily tying a small grass whisk",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a broom maker look fitted to her body — a canvas apron over a fitted camisole and short shorts, a twine bracelet, a loop of rough twine on the apron",
       "moderate": "a broom maker look — a canvas apron over a short-sleeved top and a knee-length skirt, a twine bracelet, a loop of rough twine on the apron",
       "low": "a broom maker look — a canvas apron over a long-sleeved top and long trousers, a twine bracelet, a loop of rough twine on the apron"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -22254,7 +22294,8 @@
       "moderate": "a mushroom grower look — a rubber apron over a short-sleeved top and a knee-length skirt, rubber boots and a headscarf, a mushroom-cap button on the apron strap",
       "low": "a mushroom grower look — a rubber apron over a long-sleeved top and long trousers, rubber boots and a headscarf, a mushroom-cap button on the apron strap"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -22438,7 +22479,7 @@
      "place": "a village smithy — a glowing forge, an anvil, hanging tongs, a quenching barrel and bundles of iron bars",
      "activity": "she is a smith's apprentice standing at the workbench, tapping a bar with a small hammer in both hands",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small forging hammer",
      "outfit": {
       "bold": "a blacksmith look fitted to her body — a leather apron over a fitted tube top and short shorts, thick work gloves and a bandana, a plain cloth bandana",
@@ -22467,7 +22508,7 @@
       "moderate": "a blacksmith look — a leather apron over a short-sleeved top and a knee-length skirt, thick work gloves and a bandana, a tong-shaped tool loop at the apron",
       "low": "a blacksmith look — a leather apron over a long-sleeved top and long trousers, thick work gloves and a bandana, a tong-shaped tool loop at the apron"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small forging hammer"
     }
    }
@@ -22491,7 +22532,7 @@
       "moderate": "a blacksmith look — a leather apron over a short-sleeved top and a knee-length skirt, thick work gloves and a bandana, a pink-gold stamped plate on the apron",
       "low": "a blacksmith look — a leather apron over a long-sleeved top and long trousers, thick work gloves and a bandana, a pink-gold stamped plate on the apron"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a small forging hammer"
     }
    }
@@ -22934,7 +22975,7 @@
      "place": "a small bento shop — a counter with neat lunch boxes, a rice cooker, a row of colorful side-dish trays and wooden chopsticks",
      "activity": "she is a shop clerk holding a freshly wrapped lunch box against her chest, smiling",
      "preset": "wrap_close",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a neatly wrapped lunch box",
      "outfit": {
       "bold": "a bento shop clerk look fitted to her body — a kerchief and a short apron over a fitted tank top and short shorts, a red kerchief tied in a bow",
@@ -22985,7 +23026,8 @@
       "moderate": "a spa aesthetician look — a spa tunic with short sleeves over knee-length pants, a purple herb-sachet pouch at her belt",
       "low": "a spa aesthetician look — a long-sleeved spa tunic over long pants, a purple herb-sachet pouch at her belt"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -23117,12 +23159,13 @@
      "place": "an umbrella repair shop — hanging umbrellas open from the ceiling, a small workbench of spare ribs and fabric, a spool of thread",
      "activity": "she is an umbrella repairer sitting on a stool, mending a bent rib at the workbench with focused eyes",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "an umbrella repairer look fitted to her body — a dark apron over a fitted tube top and short shorts, a pincushion on the wrist, a mushroom-cap-shaped pincushion",
       "moderate": "an umbrella repairer look — a dark apron over a short-sleeved top and a knee-length skirt, a pincushion on the wrist, a mushroom-cap-shaped pincushion",
       "low": "an umbrella repairer look — a dark apron over a long-sleeved top and long trousers, a pincushion on the wrist, a mushroom-cap-shaped pincushion"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -23140,7 +23183,7 @@
      "place": "a hair salon — a big mirror with lights, a styling chair, a rolling cart of combs and a shampoo basin",
      "activity": "she is a hair stylist holding a pair of scissors in both hands, mid-snip with a flourish",
      "preset": "camera_shot",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a pair of hair scissors",
      "outfit": {
       "bold": "a hair stylist look fitted to her body — a short salon apron over a fitted halter top and short shorts, a comb in the hair, a feather-like ribbon in the hair",
@@ -23188,7 +23231,7 @@
      "place": "a leatherwork studio — a thick workbench, rolled hides, hanging belts, stitching tools and a wooden last",
      "activity": "she is a leatherworker standing at the bench, punching holes in a belt with an awl",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a leather awl",
      "outfit": {
       "bold": "a leatherworker look fitted to her body — a leather apron over a fitted tank top and short shorts, a cord belt of tools, a sand-colored fringe on the apron",
@@ -23236,7 +23279,7 @@
      "place": "a gift wrapping shop — rolls of patterned paper, ribbon reels, a wide wrapping table and shelves of small gifts",
      "activity": "she is a gift wrapper holding a ribbon-tied box against her chest with both hands, beaming",
      "preset": "wrap_close",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a ribbon-tied gift box",
      "outfit": {
       "bold": "a gift wrapper look fitted to her body — a ribbon-trimmed apron over a fitted camisole and a short skirt, a bow-shaped hairpin",
@@ -23384,7 +23427,8 @@
       "moderate": "a skate sharpener look — a work apron over a short-sleeved top and knee-length pants, safety glasses on the head, a fin-shaped patch on the apron",
       "low": "a skate sharpener look — a work apron over a long-sleeved top and long pants, safety glasses on the head, a fin-shaped patch on the apron"
      },
-     "use": "tool_fix"
+     "use": "sig_work",
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -23542,12 +23586,13 @@
      "place": "a glass bead studio — a small torch on a bench, glass rods in color jars, trays of finished beads and heat-proof tiles",
      "activity": "she is a bead maker sitting on a stool at the bench, shaping a glowing glass bead",
      "preset": "bench_fix",
-     "use": "tool_fix",
+     "use": "sig_work",
      "outfit": {
       "bold": "a glass bead maker look fitted to her body — a heat-proof apron over a fitted tank top and short shorts, protective goggles, a red bead string at the wrist",
       "moderate": "a glass bead maker look — a heat-proof apron over a short-sleeved top and a knee-length skirt, protective goggles, a red bead string at the wrist",
       "low": "a glass bead maker look — a heat-proof apron over a long-sleeved top and long trousers, protective goggles, a red bead string at the wrist"
-     }
+     },
+     "prop": "the piece in front of her"
     }
    }
   },
@@ -23760,7 +23805,7 @@
       "moderate": "a tea master look — a short-sleeved kimono-style top with a knee-length skirt and an obi sash, white socks, a gold-thread obi knot",
       "low": "a tea master look — a long-sleeved kimono-style robe to the floor with an obi sash, white socks, a gold-thread obi knot"
      },
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a bamboo tea whisk"
     }
    }
@@ -23849,7 +23894,7 @@
      "place": "a mask workshop — a workbench with carving tools, a wall of painted masks, wood shavings and paint pots",
      "activity": "she is a mask carver standing at the bench, holding a half-carved mask in both hands, gently smoothing the edge",
      "preset": "counter_work",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a half-carved wooden mask",
      "outfit": {
       "bold": "a mask carver look fitted to her body — a wood-shaving-dusted apron over a fitted tank top and short shorts, a headband, a small mask-shaped charm at the belt",
@@ -23993,7 +24038,7 @@
      "place": "a town hall office — a wide desk with a stack of paper trays, a wall clock, filing cabinets and a service window",
      "activity": "she is a town hall clerk leaning over the desk, pressing a rubber stamp down on a form with both hands",
      "preset": "table_lean_use",
-     "use": "sig_both",
+     "use": "sig_work",
      "prop": "a rubber stamp",
      "outfit": {
       "bold": "a town hall clerk look fitted to her body — a fitted blazer over a sleeveless blouse and a short pencil skirt, a lanyard, a small metal cap-shaped pin on the blazer",

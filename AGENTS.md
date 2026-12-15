@@ -132,6 +132,12 @@ Preact 가 그리는 `#app` 이 사이에 끼면 키도 같이 물려줘야 한�
 - 줄의 꼴은 `cards.<카드>.worlds.all = { job_ko, base, place, activity, preset, use?, prop?, outfit:{bold,moderate,low} }` — `prop` 을 쓰면 소품 손이 있는 자세 추천이어야 한다. `node tests/casual-own.cjs` 와 `node tools/casual-plan.cjs <카드> --own --session <이름>` 으로 90번이 짜지는지 본다(절차는 `IMAGE_RULES.md` 「캐릭터만의 컷」).
 - 영어 글에는 작품의 고유 낱말(종 이름 · 도구 · 지명)과 동물 · 둘째 인물을 쓰지 않는다. 목록 파일(`docs/casual-own-list.md`)에도 한 줄 더한다. 직업은 설계하는 쪽이 하나로 정하고 사용자는 목록을 훑어 짚는다.
 
+### 자세 · 손 · 직업컷 글을 같이 본다(2026-12-15 — 사용자 작업 지시문 「자세-모순-고치기」 H-4)
+값 하나를 고치면 그 값을 믿고 쓴 다른 글이 안 따라온다(2026-11-23 `kneel_clasp` 를 한 손 무릎으로 바꾸고 직업컷 「hands clasped」 줄이 남았던 것).
+- 자세 추천 · 손 · 소품 동작의 값을 바꾸면 그 열쇠를 쓰는 직업컷 줄(`data/casual-own.json` 의 `preset` · `use`)을 다 뽑아 활동 글과 견준다 — `node tests/own-check.cjs`(글 × 추천 대조 · 추천 한글 이름의 방향, 공용 원본 화풍공방 `shared/tests/`)가 잡히는 것을 말한다.
+- 직업컷 활동 글은 그 추천의 손 · 자세 · 시선 줄을 옆에 풀어 놓고 쓴다. 두 손으로 일하는 직업은 `sig_work`(쥐는 자리를 장면 메모가 정한다 — 직업컷만), 한 손에 든 물건은 `sig_hold` · `sig_raise` · `sig_low`, 도구를 말하면 `use` 를 꼭 단다.
+- 기질 행 · 상황 노출 · 소품 동작을 더하면 같이 나가는 줄(구도 · 손 · PROP)과 한 지시문으로 지어 읽어 본다 — `node tests/prompt-casual-v2.cjs`(기질 반응) — 포켓몬 계획기는 그림 저장소 · 장부가 있어야 돌아 `pose-scan` 은 없다.
+
 ## 2026-09-21 · claude · 무엇을 바꿨나
 - lib/foo.js — 왜 고쳤나
 ```
