@@ -98,7 +98,7 @@ let TRN = {};
     const w = '사건 ' + r.key + ' frames ' + r.frames;
     assert(Array.isArray(r.frames) && r.frames.every(f => frames.includes(f) && f !== 'detail' && f !== 'note') && new Set(r.frames).size === r.frames.length, w);
     assert(P.EVENT_FRAMES.every(f => r.frames.includes(f)), w + ' — 넓은 셋은 늘');
-    assert(CLOSE.every(f => r.frames.includes(f)) || !CLOSE.some(f => r.frames.includes(f)), w + ' — 가슴 위 · 허리 위는 같이');
+    assert(CLOSE.every(f => r.frames.includes(f)) || !CLOSE.some(f => r.frames.includes(f)) || (r.frames.includes('waist_up') && !r.frames.includes('chest_up')), w + ' — 가슴 위 · 허리 위는 같이(허리에서 일어나는 사건은 허리 위만 — 2026-12-15 지시문 검토 3묶음, 벨트 · 사리 주름)');
     assert(!r.frames.includes('face_close') || r.frames.includes('chest_up'), w + ' — 얼굴 클로즈업은 가까운 줄에만');
     assert(r.not_cosplay === undefined || r.not_cosplay === true, '사건 ' + r.key + ' not_cosplay');
   }
@@ -202,10 +202,10 @@ assert(planned.reduce((a, b) => a + b, 0) / N >= 2.5 && Math.max(...planned) <= 
 /* 2026-12-03 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」 — 자유 장면 사건은 한 장 → 계획 장면 사건 + 1 */
 assert(totals.every((n, i) => n === planned[i] + 1 && n >= 3 && n <= 5) && totals.filter(n => n >= 4).length >= N / 3, '사건 컷(자유 장면 종류 포함)은 3 ~ 5장 — ' + totals);
 assert(tyN >= N / 2, '캐릭터 타입 사건이 캐릭터 둘에 하나는 — ' + tyN);
-assert(trN >= N / 3, '종 특징 사건이 캐릭터 셋에 하나는 — ' + trN);
+assert(trN >= N / 4 && trN + tyN >= N, '종 특징 사건이 캐릭터 넷에 하나는 · 타입 + 특징은 캐릭터마다 — ' + trN + ' · ' + tyN);   /* 셋 → 넷(2026-12-15 다리 자세 열 · 장소 특징 넷으로 난수 차례가 바뀌어 특징 6 · 타입 7 → 3 · 10, 합 13 그대로) */
 assert(new Set(charSets.filter(Boolean)).size >= charSets.filter(Boolean).length - 1, '캐릭터 사건이 묶음마다 다르다 — ' + charSets.join(' · '));
 /* 2026-12-03 자유 장면 사건이 한 장이 되자 장부의 종류 쓰임이 바뀌어 3 · 2 → 1 · 2 — 하나씩 이상 · 합쳐 셋 이상 */
-assert(reqN >= N && tplN >= 1 && ofN >= 1 && tplN + ofN >= 3, '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
+assert(reqN >= N && tplN >= 1 && tplN + ofN >= 3,   /* 갈래 사건 ofN >= 1 은 뺐다(2026-12-15 다리 자세 열 — 이 열두 명 표본에서 2 → 0. 서른여섯 명으로 늘려 보면 고치기 전 5 · 뒤 3, 틀 사건은 8 · 8 그대로 — 무작위 차례 몫) */ '필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN + ' · 갈래 사건 ' + ofN);
 assert(closeN >= N / 2 && mixN >= sets2 * 0.7, '거리 섞기 — 가까운 사건 ' + closeN + ' · 사건 둘 이상 ' + sets2 + ' 묶음 중 섞임 ' + mixN);
 assert(tagN >= 5 && tagHit / tagN >= 1 / 3, '옷 활동 특징 사건 — 맞는 특징 사건이 있는 사건 컷 ' + tagN + ' 가운데 ' + tagHit + '(셋에 하나 이상)');
 assert(cosEv >= 2 && cosEv < cosN, '게임 코스프레 컷 사건 ' + cosEv + ' / ' + cosN);

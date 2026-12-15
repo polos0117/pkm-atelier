@@ -66,7 +66,7 @@ for (const pr of tree2.presets) { const fi = itemOf(pr), ofam = fi ? fi[0] : fam
   seenPr.add(pr.key); seenPl.add(pl.key);
   look(C.repair(t, C.applyPreset(t, { treeV: 2, era, place: pl.key, ofam, item }, pr.key)), pr.key + ' @ ' + pl.key + (ofam === 'everyday' ? '' : ' · ' + ofam));
 } }
-assert(n > 200 && seenPr.size === tree2.presets.length, '추천 × 장소 ' + n + ' · 추천 ' + seenPr.size + '/' + tree2.presets.length);
+assert(n > 200 && seenPr.size === tree2.presets.length, '추천 × 장소 ' + n + ' · 추천 ' + seenPr.size + '/' + tree2.presets.length + ' — 빠진 것 ' + tree2.presets.filter(p => !seenPr.has(p.key)).map(p => p.key).join(' '));
 /* 2. 랜덤 — 카드 세대 · 표정 · 세부 강도 다섯을 다 얹어 가장 긴 것 */
 let s = 9, xf = 0; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
 const exprs = S.EXPRESSION_OPTIONS.map(x => Array.isArray(x) ? x[0] : x.key || x).filter(Boolean);
