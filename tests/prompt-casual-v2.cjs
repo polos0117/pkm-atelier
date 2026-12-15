@@ -319,7 +319,7 @@ let tmN = 0;
     assert(/^REACTION: .+\. Her face shape and features stay exactly as in the attached image\.$/m.test(sb), where + ' REACTION 줄\n' + sb);
     assert(!/^GAZE: /m.test(sb) && !/^EXPRESSION: /m.test(sb) && !after.includes('\nTemperament: '), where + ' 시선 · 표정 줄은 반응이 대신');
     assert(!/\{hand\}|\{other\}/.test(after), where + ' 손 자리');
-    const R = TM.forScene(cut, card.en), D = TM.dropSides(R, sc, false);
+    const R = TM.forScene(cut, card.en), D = TM.dropSides(R, sc, false, t.v2);
     for (const side of D.drop) assert(!sb.includes(side.toUpperCase() + ' HAND: '), where + ' 대신한 손 줄 ' + side);
     for (const side of ['right', 'left']) if (!D.drop.includes(side) && sc[side] && sc[side] !== sc[side === 'right' ? 'left' : 'right']) assert(sb.includes(side.toUpperCase() + ' HAND: ') || sb.includes('BOTH HANDS: '), where + ' 남은 손 줄 ' + side);
     if (D.drop.length && !D.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(sb), where + ' 팔 한 줄');
