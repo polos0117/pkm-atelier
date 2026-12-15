@@ -12,6 +12,14 @@
 
 
 
+## 2026-12-15 · claude · 지시문 검토 1묶음 — 작은 확실한 수정(사용자 「1번부터 시작」)
+- lib/prompt-spec.js · lib/prompt-anthro.js — 크롭 줄 끝 「Both shoulders and upper arms show…」 를 casualCropArms 로 떼어 가슴 위 · 허리 위만(얼굴 클로즈업 「어깨 아래는 안 보인다」 와 107/107 부딪혔다 — 검토 P005)
+- lib/prompt-spec.js — 일상컷 화풍 글(CASUAL_STYLE_CORES) 「FACE line below」 → 「FACE line」(일상컷은 FACE 가 STYLE 위 — 검토 610건, 세계컷은 그대로)
+- lib/prompt-spec.js — 상황 knot · waist_tied 는 허리 위 이상 구도만(frames), waist_tied 의 옷 조건에서 coat · parka · trench 빼기(검토 S008 — 코트 입은 채 허리에도 묶음)
+- data/casual-tree-v2.json — 손 hip 글 「rests on her hip」 → 「rests at her waist, elbow out」(허리 위 컷의 「골반은 화면 밖」 과 부딪혔다)
+- tools/guard-check.cjs — 새 칸 casualCropArms 를 일상컷 칸(open)에
+- prompt.html — prompt-spec.js · prompt-anthro.js ?v=audit1
+
 ## 2026-12-14 · claude · 동물 무늬 · 가죽 · 페이크 퍼 옷 열일곱(사용자 「레오파드 가죽이랑 털옷 넣어줘. 비슷한 계열 옷 더 넣어도 좋을거 같은데」)
 - data/casual-tree.json · data/casual-tree-v2.json — 화풍공방 공통 원본 동기화(레오파드 아홉 · 지브라 · 파이톤 · 스네이크 · 크록 · 타이거 · 카우 · 화이트 폭스 · 밍크 — 털은 faux-fur, start_median)
 
