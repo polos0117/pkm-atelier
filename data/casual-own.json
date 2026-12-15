@@ -211,7 +211,7 @@
      "job_ko": "세차장 점장",
      "base": "pw_town",
      "place": "a self-service car wash — open wash bays with foam brushes, a coiled high-pressure hose, wet tiled floor and a vacuum post",
-     "activity": "she is the manager of the car wash standing with a hand on her hip, looking over a row of gleaming cars",
+     "activity": "she is the manager of the car wash standing with a hand on her hip before a row of gleaming cars, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a car wash attendant look fitted to her body — a cropped waterproof jacket tied under the chest over short denim shorts and rubber boots, bare midriff and legs, a gold-trimmed visor",
@@ -1580,7 +1580,7 @@
      "job_ko": "이삿짐센터 팀장",
      "base": "pw_town",
      "place": "a moving company truck in front of an apartment — an open cargo bed, stacks of boxes, a hand trolley and a rope",
-     "activity": "she is the moving team leader standing with a hand on her hip, looking over the stacked boxes after the load is done",
+     "activity": "she is the moving team leader standing with a hand on her hip beside the stacked boxes after the load is done, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a mover look fitted to her body — a fitted sleeveless work vest over a tank top and short work shorts with work boots, bare arms and legs, a golden buckle and a team armband",
@@ -1764,7 +1764,7 @@
      "job_ko": "정원 조경 소장",
      "base": "pw_town",
      "place": "a landscaping yard — stacked rocks, a wheelbarrow, gravel piles and a half-finished stone garden path",
-     "activity": "she is the head landscaper standing with a hand on her hip, looking over the finished stone garden path",
+     "activity": "she is the head landscaper standing with a hand on her hip on the finished stone garden path, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a landscaper look fitted to her body — a short-sleeved work shirt tied at the waist and short work shorts with boots and gloves, bare legs, a gold-stitched work glove tag",
@@ -1854,7 +1854,7 @@
      "job_ko": "낚시터 관리인",
      "base": "pw_town",
      "place": "a quiet fishing pond — a wooden dock, rental rods in a rack, a bucket, reeds and calm still water",
-     "activity": "she is the daytime pond keeper standing on the wooden dock with her hands folded, patiently watching the still water",
+     "activity": "she is the daytime pond keeper standing on the wooden dock over the still water with her hands folded, patiently looking at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a fishing pond keeper look fitted to her body — a short-sleeved fishing vest over a fitted tank top and short shorts, bare legs with feet in the water, a lure-shaped hair clip",
@@ -2433,7 +2433,7 @@
      "job_ko": "발굴 조사단장",
      "base": "pw_town",
      "place": "an archaeological dig site — a square excavation pit, string grids, buckets of soil, a canvas tent and a sieve",
-     "activity": "she is the dig leader standing with her hands folded at the pit edge, surveying the string grids",
+     "activity": "she is the dig leader standing with her hands folded at the pit edge beside the string grids, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "an archaeologist look fitted to her body — a short-sleeved field shirt tied at the waist and short khaki shorts with boots and a hat, bare legs, a small bone-shaped pendant",
@@ -2806,7 +2806,7 @@
      "job_ko": "등대장",
      "base": "pw_town",
      "place": "a seaside lighthouse — a white tower with a spiral stair, a railing, rocky shore and a starry sunset sea",
-     "activity": "she is the keeper standing by the railing with her hands folded, gazing out at the starry sunset sea",
+     "activity": "she is the keeper standing by the railing with her hands folded, the starry sunset sea behind her, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a lighthouse keeper look fitted to her body — a fitted sleeveless sailor top and short pleated skirt with deck shoes, bare shoulders and legs, a glowing gem-like brooch with a gold star",
@@ -3016,7 +3016,7 @@
      "job_ko": "워터파크 슬라이드 점장",
      "base": "pw_town",
      "place": "a water park — colorful waterslides, a splash pool, wet tiled decks and striped parasols",
-     "activity": "she is the slide manager standing with her hands folded on the wet tiled deck, watching over the splash pool",
+     "activity": "she is the slide manager standing with her hands folded on the wet tiled deck by the splash pool, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a water park attendant look fitted to her body — a fitted short rash-guard top and short swim shorts with sandals, bare midriff and legs, a coiled blue serpent-pattern armband",
@@ -3038,7 +3038,7 @@
      "job_ko": "유람선 선장",
      "base": "work_dock",
      "place": "a harbor ferry deck — a polished railing, life rings, rope coils and calm blue water with distant islands",
-     "activity": "she is the captain sitting on the deck railing with both hands resting on it, watching passengers board",
+     "activity": "she is the captain sitting on the deck railing with both hands resting on it as passengers board, looking straight at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a ferry captain look fitted to her body — a fitted sleeveless captain's jacket with gold buttons over short shorts, bare shoulders and legs, a captain's cap with a shell-shaped badge",
@@ -3226,7 +3226,7 @@
      "job_ko": "도예 장인",
      "base": "pw_lodge",
      "place": "a pottery studio — a spinning potter's wheel, shelves of spiral-ribbed vases, a clay-dusted workbench",
-     "activity": "she is a master potter sitting upright with her ankles crossed, resting calmly and eyeing the spiral-ribbed vases on the shelf before the next piece",
+     "activity": "she is a master potter sitting upright with her ankles crossed beside the spiral-ribbed vases on the shelf, resting calmly before the next piece and looking at the camera",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a potter look fitted to her body — a clay-smudged apron over a fitted sleeveless top and short shorts, bare arms and legs, hair tied up, a spiral-patterned sash at her waist",
@@ -3458,7 +3458,7 @@
      "job_ko": "여객선 선장",
      "base": "pw_town",
      "place": "a harbor pier — a passenger ferry with a carved wooden figurehead at its bow, mooring bollards, coiled rope, a boarding ramp",
-     "activity": "she is the ferry captain standing on the pier with one hand on her hip, looking over the ferry and the boarding ramp, proud and steady before departure",
+     "activity": "she is the ferry captain standing on the pier by the ferry and the boarding ramp with one hand on her hip, proud and steady before departure, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a ferry crew look fitted to her body — a fitted navy crew jacket over a short sailor-collar top and short pleated skirt, bare legs, white deck shoes, a gold-braided cap and shoulder cords",
@@ -3764,7 +3764,7 @@
      "job_ko": "경비 반장",
      "base": "pw_lodge",
      "place": "a quiet office building lobby at night — a security desk with a row of monitors, a key cabinet, a revolving door, a long dim hallway",
-     "activity": "she is the head guard sitting back at the security desk with her legs crossed, one hand holding a flashlight, watching the dim hallway",
+     "activity": "she is the head guard sitting back at the security desk with her legs crossed, one hand holding a flashlight, eyes on it as she checks the beam",
      "preset": "chair_cross_prop",
      "outfit": {
       "bold": "a security guard look fitted to her body — a fitted guard uniform jacket over a short pencil skirt with a belt, bare legs, a visor cap, a braided shoulder cord",
@@ -4267,7 +4267,7 @@
      "job_ko": "세차장 점장",
      "base": "pw_town",
      "place": "a hand car wash bay — a soapy car, a tall water hose reel, foam buckets, a drying rack of towels",
-     "activity": "she is the car wash manager standing with one hand on her hip, looking over a gleaming car with a proud smile",
+     "activity": "she is the car wash manager standing with one hand on her hip beside a gleaming car, looking at the camera with a proud smile",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a car wash attendant look fitted to her body — a short wet-look vest over a fitted bikini-style crop top and short denim shorts, bare shoulders and legs, rubber sandals, a bubble-shaped pin on her vest",
@@ -5249,7 +5249,7 @@
      "job_ko": "서핑 스쿨 강사",
      "base": "pw_town",
      "place": "a sunny beach — rolling waves, a wooden lifeguard-style stand, a rack of boards, soft sand",
-     "activity": "she is the surf school instructor standing on the soft sand with her hands clasped in front, relaxed, watching the waves roll in",
+     "activity": "she is the surf school instructor standing on the soft sand with her hands clasped in front as the waves roll in, relaxed, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a surf instructor look fitted to her body — a short zip-front rash vest over a fitted bikini-style top and short board shorts, bare shoulders and legs, bare feet, a wide wave-pattern sash",
@@ -5435,7 +5435,7 @@
      "job_ko": "미술관 스태프",
      "base": "pw_workshop",
      "place": "an art gallery — white walls with abstract paintings, a polished floor, a sculpture on a plinth, spot lights on tracks",
-     "activity": "she is a gallery staff member standing with one hand on her hip, watching over a painting with a gentle poise",
+     "activity": "she is a gallery staff member standing with one hand on her hip beside a painting with a gentle poise, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a gallery curator look fitted to her body — a fitted blazer over a short sleeveless dress cut high at the thigh, bare legs, heeled shoes, a plain antler-shaped pin",
@@ -5767,7 +5767,7 @@
      "job_ko": "석공 장인",
      "base": "pw_lodge",
      "place": "a stonemason's workshop — a block of rough stone on a bench, stone dust on the floor, racks of chisels, a half-carved statue",
-     "activity": "she is a master stone carver sitting upright with her ankles crossed, hands on her knees, eyeing the half-carved statue with quiet satisfaction",
+     "activity": "she is a master stone carver sitting upright with her ankles crossed, hands on her knees, beside the half-carved statue, looking at the camera with quiet satisfaction",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a stonemason look fitted to her body — a canvas apron over a fitted sleeveless top and short work shorts, bare arms and legs, a dust scarf, work boots, a green armored plate sewn to her apron",
@@ -6613,7 +6613,7 @@
      "job_ko": "시럽 카페 점장",
      "base": "pw_workshop",
      "place": "a syrup cafe — shelves of syrup bottles, a pancake griddle, small round tables",
-     "activity": "she is the cafe manager standing with a hand on her hip, surveying the tidy griddle and syrup shelves",
+     "activity": "she is the cafe manager standing with a hand on her hip before the tidy griddle and syrup shelves, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a cafe server look fitted to her body — a short cafe apron over a camisole and a flared mini skirt, bare shoulders and legs, a golden whisk-shaped brooch",
@@ -6659,7 +6659,7 @@
      "job_ko": "버섯 농장 주인",
      "base": "pw_town",
      "place": "a mushroom farm yard — log racks, wicker baskets, a misting hose",
-     "activity": "she is the farm owner standing with a hand on her hip, looking over the log racks with satisfaction",
+     "activity": "she is the farm owner standing with a hand on her hip beside the log racks, looking at the camera with satisfaction",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a mushroom farmer look fitted to her body — a short denim apron over a tied-up checked shirt and short shorts, bare midriff and legs, boots, a straw hat with a mushroom cap pin",
@@ -6800,7 +6800,7 @@
      "job_ko": "빈 인형 전문가",
      "base": "pw_workshop",
      "place": "a doll workshop — rows of porcelain dolls, a workbench with tiny tools, shelves of fabric",
-     "activity": "she is a specialist standing with a hand on her hip, looking over a restored hollow doll shell, quiet and satisfied",
+     "activity": "she is a specialist standing with a hand on her hip beside a restored hollow doll shell, quiet and satisfied, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a doll repairer look fitted to her body — a short work apron over a halter top and short shorts, bare shoulders and legs, a tool belt, a pale cloth ribbon at her collar",
@@ -7440,7 +7440,7 @@
      "job_ko": "인명구조대장",
      "base": "pw_town",
      "place": "a beach lifeguard post — a high chair, red flags, a rescue board",
-     "activity": "she is the head lifeguard standing with a hand on her hip, scanning the surf from the foot of the high chair",
+     "activity": "she is the head lifeguard standing with a hand on her hip at the foot of the high chair above the surf, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a lifeguard look fitted to her body — a fitted red swimsuit with a short wrap skirt and a whistle, bare shoulders and legs, a sharp-finned silver badge",
@@ -8124,7 +8124,7 @@
      "job_ko": "발굴 책임자",
      "base": "pw_town",
      "place": "an excavation pit — a rope grid, a wheelbarrow, a wooden sieve",
-     "activity": "she is the chief excavator standing with a hand on her hip, surveying the rope grid of the pit",
+     "activity": "she is the chief excavator standing with a hand on her hip beside the rope grid of the pit, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "an excavator look fitted to her body — a short field vest over a cropped top and short shorts with boots, bare midriff and legs, a worn leather map case at her hip",
@@ -8714,7 +8714,7 @@
      "job_ko": "비행 교관 팀장",
      "base": "pw_town",
      "place": "a grassy cliff launch hill — folded canopies, a bright wind sleeve, a helmet rack",
-     "activity": "she is the chief flight instructor standing with her hands folded in front, watching the wind sleeve",
+     "activity": "she is the chief flight instructor standing with her hands folded in front, the wind sleeve behind her, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a paragliding instructor look fitted to her body — a fitted sleeveless flight suit top and short shorts, bare shoulders and legs, a harness, boots, a pair of blue wing-shaped shoulder badges",
@@ -8784,7 +8784,7 @@
      "job_ko": "수석 엔지니어",
      "base": "pw_workshop",
      "place": "a computer repair shop — benches with open towers, a tool tray, cable bins",
-     "activity": "she is the chief engineer standing with a hand on her hip, looking over a bench of finished repairs",
+     "activity": "she is the chief engineer standing with a hand on her hip beside a bench of finished repairs, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a computer technician look fitted to her body — a short sleeveless smock over a camisole and short shorts, bare shoulders and legs, a lanyard, a glowing circuit-pattern armband",
@@ -9306,7 +9306,7 @@
      "job_ko": "지상 조업 책임자",
      "base": "pw_town",
      "place": "an airport apron — a parked passenger jet, orange traffic cones, a baggage cart and a long runway beyond",
-     "activity": "she is the ground crew chief hugging a pair of orange signal wands to her chest, watching the jet settle into its bay",
+     "activity": "she is the ground crew chief hugging a pair of orange signal wands to her chest as the jet settles into its bay behind her, looking straight at the camera",
      "preset": "wrap_close",
      "outfit": {
       "bold": "a ramp marshaller look fitted to her body — a hi-vis vest zipped over a cropped fitted top, short work shorts and boots, with ear defenders around her neck, a white chief's helmet strap at her chin",
@@ -9615,7 +9615,7 @@
      "job_ko": "복원 책임자",
      "base": "pw_room",
      "place": "a museum restoration lab — a large worktable, magnifying lamps, trays of bone fragments and shelves of plaster casts",
-     "activity": "she is the chief restorer standing with her hands folded in front, looking over the pieced-together bone fragments",
+     "activity": "she is the chief restorer standing with her hands folded in front beside the pieced-together bone fragments, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a fossil restorer look fitted to her body — a short work smock worn open over a fitted camisole and shorts, bare shoulders and soft shoes, a magnifier on a cord around her neck",
@@ -9733,7 +9733,7 @@
      "job_ko": "양봉장 주인",
      "base": "pw_town",
      "place": "an apiary meadow — rows of white wooden hives, wildflowers, a smoker can and a honey-extractor drum",
-     "activity": "she is the apiary owner standing with a hand on her hip, looking over the white hives with pride",
+     "activity": "she is the apiary owner standing with a hand on her hip before the white hives, looking at the camera with pride",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a beekeeper look fitted to her body — a short white beekeeper smock cinched at the waist over cycling shorts, bare legs and boots, a wide hat with a net pushed back, a golden crown-shaped pin on her hat",
@@ -10418,7 +10418,7 @@
      "job_ko": "보석점 주인",
      "base": "pw_workshop",
      "place": "a jeweler's workshop — a bench with a small anvil, magnifying loupes, trays of loose gemstones and a soldering torch",
-     "activity": "she is the owner standing with a hand on her hip, looking over a tray of finished gemstones",
+     "activity": "she is the owner standing with a hand on her hip beside a tray of finished gemstones, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a jeweler look fitted to her body — a short leather apron over a fitted off-shoulder top and a short skirt, bare shoulders and legs, a large polished gem brooch at her collar",
@@ -10866,7 +10866,7 @@
      "job_ko": "건설 현장 소장",
      "base": "pw_town",
      "place": "a construction site — a crane, orange cones, a pile of rubble, a half-built wall and a cement mixer",
-     "activity": "she is the site foreman standing with a hand on her hip, looking over the half-built wall, powerful and sure",
+     "activity": "she is the site foreman standing with a hand on her hip before the half-built wall, powerful and sure, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a construction operator look fitted to her body — a fitted sleeveless hi-vis vest over a tank top and short work shorts with boots, bare shoulders and legs, a gold-striped helmet and shoulder armor-like pads",
@@ -11024,7 +11024,7 @@
      "job_ko": "카페 빙수 · 아이스 전문",
      "base": "pw_workshop",
      "place": "a cozy café — a wooden counter, an espresso machine, glass pastry cases and hanging pendant lamps",
-     "activity": "she is an iced-drink specialist standing with one hand on her hip, looking over the café after a busy rush of cold drinks",
+     "activity": "she is an iced-drink specialist standing with one hand on her hip in the café after a busy rush of cold drinks, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a barista look fitted to her body — a short café apron over a fitted tank top and short skirt, bare shoulders and legs, an icy blue crystal hairpin",
@@ -11398,7 +11398,7 @@
      "job_ko": "등대지기",
      "base": "work_dock",
      "place": "a lighthouse gallery — a round iron railing, a huge lamp room behind, a stormy gray sea and a flock of distant clouds",
-     "activity": "she is a lighthouse keeper sitting on the railing with both hands braced, watching the sea quietly",
+     "activity": "she is a lighthouse keeper sitting on the railing above the sea with both hands braced, quietly looking at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a lighthouse keeper look fitted to her body — a fitted dark pea coat worn open over a camisole and a short skirt, bare legs and boots, a small brass lantern pin on her coat",
@@ -11676,7 +11676,7 @@
      "job_ko": "구이 담당",
      "base": "pw_town",
      "place": "a street grill stall — a charcoal grill, a row of skewers, a wooden serving counter and paper lanterns",
-     "activity": "she is a grill cook standing with one hand on her hip, looking over the skewers on the charcoal grill after the rush",
+     "activity": "she is a grill cook standing with one hand on her hip beside the skewers on the charcoal grill after the rush, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a street grill cook look fitted to her body — a short cotton apron over a fitted crop top and short shorts, bare shoulders and legs, a towel round her neck, a pair of long tongs at her belt",
@@ -11817,7 +11817,7 @@
      "job_ko": "경비 팀장",
      "base": "pw_workshop",
      "place": "a shopping mall at night — a long dim corridor, closed shutters, a security desk and an escalator",
-     "activity": "she is the guard captain standing in the dim corridor with one hand on her hip, looking over the closed shutters",
+     "activity": "she is the guard captain standing in the dim corridor by the closed shutters with one hand on her hip, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a security guard look fitted to her body — a fitted short-sleeved guard shirt knotted at the waist over short shorts, bare legs and boots, a radio on her shoulder, a silver whistle on a cord",
@@ -11979,7 +11979,7 @@
      "job_ko": "허브차 가게 주인",
      "base": "pw_workshop",
      "place": "a herbal tea shop — jars of dried leaves, a scale, a kettle, tiny drawers and a wooden counter",
-     "activity": "she is the shop owner standing with one hand on her hip, looking over her jars of dried leaves with a satisfied look",
+     "activity": "she is the shop owner standing with one hand on her hip beside her jars of dried leaves, giving the camera a satisfied look",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a tea shop clerk look fitted to her body — a short apron over a fitted camisole and a short skirt, bare shoulders and legs, a spiky leaf-shaped brooch at her collar",
@@ -12281,7 +12281,7 @@
      "job_ko": "클라이밍 강사",
      "base": "pw_lodge",
      "place": "an indoor climbing wall — colorful holds on a tall wall, crash mats, chalk buckets and hanging ropes",
-     "activity": "she is an instructor sitting upright on a chair beside the crash mats, resting for a moment and watching the wall",
+     "activity": "she is an instructor sitting upright on a chair beside the crash mats and the wall, resting for a moment, looking straight at the camera",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a climbing instructor look fitted to her body — a fitted crop climbing top and short climbing shorts, bare midriff and legs, a chalk bag at the waist, a bright rope coil on her shoulder",
@@ -12753,7 +12753,7 @@
      "job_ko": "역장",
      "base": "pw_town",
      "place": "a railway platform — a long train at the platform, a yellow safety line, a station clock and a footbridge",
-     "activity": "she is the station master standing with her hands folded in front, calmly watching the long train at the platform",
+     "activity": "she is the station master standing with her hands folded in front by the long train at the platform, calmly looking at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a station attendant look fitted to her body — a fitted short-sleeved station jacket with a short skirt, bare legs and low boots, a gold-trimmed cap, a gold braid on her cap and a red sash",
@@ -13275,7 +13275,7 @@
      "job_ko": "탐조 안내원",
      "base": "pw_town",
      "place": "a forest bird-watching trail — a wooden lookout deck, tall trees, a hanging feeder and a trail marker post",
-     "activity": "she is a bird-watching guide holding a pair of binoculars against her chest, resting after scanning the tall trees",
+     "activity": "she is a bird-watching guide holding a pair of binoculars against her chest under the tall trees, resting between sightings, looking straight at the camera",
      "preset": "wrap_close",
      "outfit": {
       "bold": "a bird-watching guide look fitted to her body — a cropped olive vest over a fitted tank top and short shorts with a bucket hat, bare shoulders and legs, a wing-shaped patch on her vest",
@@ -14884,7 +14884,7 @@
      "job_ko": "치과 원장",
      "base": "pw_workshop",
      "place": "a dental clinic — a treatment chair with a lamp, a tray of instruments, a model of teeth and a bright white wall",
-     "activity": "she is the head dentist standing with one hand on her hip, looking over her bright clinic after a job well done",
+     "activity": "she is the head dentist standing with one hand on her hip in her bright clinic after a job well done, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a dental staff look fitted to her body — a short fitted scrub top with a short skirt and a surgical mask pulled down, bare legs, a set of three dark blue stripes on her sleeve cuff",
@@ -14928,7 +14928,7 @@
      "job_ko": "캠핑장 지기",
      "base": "pw_town",
      "place": "a campsite at dusk — a crackling campfire ring, stacked firewood, a canvas tent and string lights in the trees",
-     "activity": "she is the campsite keeper standing with one hand on her hip, looking over the campfire ring and the tent at dusk",
+     "activity": "she is the campsite keeper standing with one hand on her hip by the campfire ring and the tent at dusk, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a campsite keeper look fitted to her body — a fitted flannel shirt tied above the waist and short shorts with boots, bare midriff edge and legs, a wide sun-patterned shawl",
@@ -15732,7 +15732,7 @@
      "job_ko": "허브차 가게 주인",
      "base": "pw_workshop",
      "place": "an herbal tea shop — shelves of dried herb jars, hanging herb bundles, a small teapot table and a sunny window",
-     "activity": "she is the shop owner standing with one hand on her hip, looking over her shelves of herb jars with serene satisfaction",
+     "activity": "she is the shop owner standing with one hand on her hip before her shelves of herb jars, looking at the camera with serene satisfaction",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a tea shop staff look fitted to her body — a fitted floral apron over a bare-shouldered top and a short flared skirt, bare legs, a lush flower garland draped over her shoulders",
@@ -16254,7 +16254,7 @@
      "job_ko": "세차장 팀장",
      "base": "pw_town",
      "place": "a car wash bay — a wide spray bay, foam brushes, a hose reel, a gleaming parked car",
-     "activity": "she is the lead washer holding a pressure washer wand close to her chest with both hands, looking over a gleaming car",
+     "activity": "she is the lead washer holding a pressure washer wand close to her chest with both hands beside a gleaming car, looking straight at the camera",
      "preset": "wrap_close",
      "outfit": {
       "bold": "a car wash attendant look fitted to her body — a wet-look waterproof crop top with a short utility skirt, bare shoulders and rubber boots, a metallic claw-shaped hose clip at her belt",
@@ -17197,7 +17197,7 @@
      "job_ko": "드럼 마스터",
      "base": "pw_workshop",
      "place": "a drum classroom — a drum kit with cymbals, sound-proof panels, a music stand, a stack of practice pads",
-     "activity": "she is the master drummer standing with one hand on her hip, looking over her drum kit with a satisfied smile",
+     "activity": "she is the master drummer standing with one hand on her hip beside her drum kit, looking at the camera with a satisfied smile",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a drum teacher look fitted to her body — a fitted sleeveless band top and short denim shorts with a studded belt, bare shoulders, a big golden beak-shaped pendant",
@@ -17503,7 +17503,7 @@
      "job_ko": "수족관 사육사",
      "base": "pw_room",
      "place": "an aquarium hall — a huge tank with a swirling shoal of fish, blue light on the floor, a railing, a staff door",
-     "activity": "she is a keeper standing before the tank with her hands clasped, calmly watching a shoal",
+     "activity": "she is a keeper standing before the tank with her hands clasped as a shoal drifts past behind her, calmly looking at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "an aquarium keeper look fitted to her body — a fitted sleeveless wetsuit top with short shorts, bare shoulders and sandals, a small blue fish-shaped clip on her collar",
@@ -17737,7 +17737,7 @@
      "job_ko": "무드등 점장",
      "base": "pw_lodge",
      "place": "a lamp shop — shelves of glowing table lamps, a dim wooden counter, mushroom-shaped night lights, a rug",
-     "activity": "she is the manager sitting upright on a chair with her ankles crossed and hands on her knees, gazing at the soft glow of the lamps",
+     "activity": "she is the manager sitting upright on a chair with her ankles crossed and hands on her knees in the soft glow of the lamps, looking straight at the camera",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a lamp shop clerk look fitted to her body — a soft knit apron over a fitted camisole and a short skirt, bare shoulders, a spotted mushroom cap brooch on her apron",
@@ -18159,7 +18159,7 @@
      "job_ko": "기상 관측원",
      "base": "work_dock",
      "place": "a weather station roof — a wind vane, a white instrument box, a small anemometer, a wide open sky",
-     "activity": "she is an observer sitting on the railing with both hands on it, watching the clouds",
+     "activity": "she is an observer sitting on the railing with both hands on it, the clouds drifting behind her, looking straight at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a weather observer look fitted to her body — a fitted sleeveless windbreaker vest over a short pleated skirt, bare shoulders, a small colored-ball-shaped pin on her collar",
@@ -19199,7 +19199,7 @@
      "job_ko": "양궁 에이스",
      "base": "pw_town",
      "place": "an outdoor archery range — round straw targets on stands, a shooting line, a quiver rack, a flag in the wind",
-     "activity": "she is the ace archer standing at ease on the shooting line with one hand on her hip, surveying the straw targets after a flawless round",
+     "activity": "she is the ace archer standing at ease on the shooting line with one hand on her hip, the straw targets behind her after a flawless round, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "an archer look fitted to her body — a fitted sleeveless athletic top and short shorts with an arm guard, bare shoulders and legs, a medal on a ribbon",
@@ -19315,7 +19315,7 @@
      "job_ko": "항공 택시 기장",
      "base": "pw_town",
      "place": "a small airfield — a light airplane, boarding stairs, a windsock, a hangar door",
-     "activity": "she is the captain glancing back over her shoulder with binoculars raised beside her face, scanning the sky past the windsock",
+     "activity": "she is the captain glancing back over her shoulder at the camera with binoculars raised beside her face, the windsock and the sky behind her",
      "preset": "lookback_raise",
      "outfit": {
       "bold": "an air taxi pilot look fitted to her body — a fitted short-sleeved pilot shirt tied at the waist with short shorts, bare midriff and legs, a captain's cap with gold stripes",
@@ -19817,7 +19817,7 @@
      "job_ko": "모래시계 장인",
      "base": "pw_lodge",
      "place": "an hourglass workshop — shelves of hourglasses in all sizes, jars of colored sand, a glassblowing torch, a wooden bench",
-     "activity": "she is a master leaning on the wooden bench with a small hourglass in one hand, watching the sand settle with a practiced eye",
+     "activity": "she is a master leaning on the wooden bench with a small hourglass in one hand, her practiced eye on the sand settling in the glass",
      "preset": "counter_cup",
      "outfit": {
       "bold": "a hourglass maker look fitted to her body — a leather apron over a fitted halter top and short shorts, bare shoulders and legs, a coiled leather belt",
@@ -20335,7 +20335,7 @@
      "job_ko": "거리 공연 대표",
      "base": "pw_town",
      "place": "a street performance plaza — a painted chalk square, a folding stool, a small collection hat and a row of benches",
-     "activity": "she is the star of the plaza standing with a hand on her hip, looking over the benches after a polished act",
+     "activity": "she is the star of the plaza standing with a hand on her hip before the benches after a polished act, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a street performer look fitted to her body — a fitted striped top with white gloves and a short skirt with tights, bare shoulders, a pair of icy blue tap shoes with silver ribbons",
@@ -20357,7 +20357,7 @@
      "job_ko": "문양 벽화 화가",
      "base": "pw_town",
      "place": "a town side street — a tall blank wall half covered in a mural, a scaffold, paint buckets and drop cloths",
-     "activity": "she is a pattern muralist standing with one hand on her hip, looking over the wall of swirling patterns she has finished",
+     "activity": "she is a pattern muralist standing with one hand on her hip before the wall of swirling patterns she has finished, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a mural painter look fitted to her body — a paint-splashed cropped overall top and short shorts with a bandana, bare shoulders and legs, a rune-patterned strip on her sleeve",
@@ -20851,7 +20851,7 @@
      "job_ko": "펜싱 클럽 코치",
      "base": "pw_workshop",
      "place": "a fencing club — a long strip mat, a rack of masks, a scoring box, fencing foils on the wall",
-     "activity": "she is a fencing coach standing with a hand on her hip and one foot angled, watching her fencers",
+     "activity": "she is a fencing coach standing with a hand on her hip and one foot angled, her fencers sparring behind her, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a fencing coach look fitted to her body — a fitted white fencing jacket with a plunging neckline over short fencing shorts, bare legs, a small blue sash",
@@ -20873,7 +20873,7 @@
      "job_ko": "경호원",
      "base": "pw_town",
      "place": "a plaza in front of a hotel — a red carpet, brass posts, a revolving door, a black car",
-     "activity": "she is a bodyguard standing with her hands clasped at her waist, scanning the crowd calmly",
+     "activity": "she is a bodyguard standing with her hands clasped at her waist before the crowd, calmly looking at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a bodyguard look fitted to her body — a fitted black sleeveless vest top and a short black skirt, bare shoulders and legs, boots, a silver shield pin at her lapel",
@@ -21157,7 +21157,7 @@
      "job_ko": "양봉장 주인",
      "base": "pw_town",
      "place": "a hillside apiary — rows of wooden beehive boxes, a smoker can, a flowering meadow, a honey stand table",
-     "activity": "she is the apiary owner standing with one hand on her hip, looking over the rows of beehive boxes, warm and sturdy under the sun",
+     "activity": "she is the apiary owner standing with one hand on her hip before the rows of beehive boxes, warm and sturdy under the sun, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a beekeeper look fitted to her body — a short beekeeper smock tied at the waist over a fitted sleeveless top and short shorts, bare shoulders and legs, a veil hat pushed back, boots, a crescent-shaped bronze brooch",
@@ -21505,7 +21505,7 @@
      "job_ko": "정육점 주인",
      "base": "pw_workshop",
      "place": "a butcher shop — a refrigerated display case, hanging sausages, a chopping block, a scale",
-     "activity": "she is the shop owner standing with one hand on her hip, looking over the display case after finishing the day's sausage batch",
+     "activity": "she is the shop owner standing with one hand on her hip beside the display case after finishing the day's sausage batch, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a butcher look fitted to her body — a short striped apron over a fitted tank top and short shorts, bare shoulders and legs, a pink bow with a gold clasp",
@@ -21551,7 +21551,7 @@
      "job_ko": "양장점 주인",
      "base": "pw_workshop",
      "place": "a tailor's shop — a sewing machine, a dress form, bolts of fabric, a spool rack",
-     "activity": "she is the shop owner standing with one hand on her hip, looking over the dress form after finishing a custom dress",
+     "activity": "she is the shop owner standing with one hand on her hip beside the dress form after finishing a custom dress, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a tailor look fitted to her body — a fitted vest with a plunging neckline over a short skirt, a measuring tape around her neck, bare shoulders and legs, a pincushion at her wrist",
@@ -21835,7 +21835,7 @@
      "job_ko": "착유장 주인",
      "base": "pw_town",
      "place": "an olive grove on a sunny hillside — rows of silvery trees, wooden harvest crates, a stone pressing hut and a dirt path",
-     "activity": "she is the grove's owner standing with one hand on her hip, looking over the silvery trees and the stone pressing hut with a contented look",
+     "activity": "she is the grove's owner standing with one hand on her hip before the silvery trees and the stone pressing hut, giving the camera a contented look",
      "preset": "hip_contra",
      "outfit": {
       "bold": "an olive farmer look fitted to her body — a straw hat, a knotted linen shirt over a short wrap skirt, bare legs and leather boots, a woven olive-leaf wreath on her hat",
@@ -22191,7 +22191,7 @@
      "job_ko": "벽화 작가",
      "base": "pw_town",
      "place": "an alley wall full of color — a big half-finished mural, a ladder, paint buckets and masking tape rolls",
-     "activity": "she is a mural artist walking along the alley wall with a spray paint can at her side, looking over the big half-finished mural",
+     "activity": "she is a mural artist walking along the alley wall past the big half-finished mural with a spray paint can at her side, glancing at the camera",
      "preset": "stride_prop",
      "outfit": {
       "bold": "a mural artist look fitted to her body — a paint-splattered cropped hoodie and short denim shorts, a bandana on the head, a bold finger-print stamp patch",
@@ -22997,7 +22997,7 @@
      "job_ko": "클라이밍 짐 센터장",
      "base": "pw_room",
      "place": "an indoor climbing gym — colorful bouldering walls, crash mats, a rope belay area and a chalk bucket",
-     "activity": "she is the gym director standing with her hands folded before the bouldering walls, calmly surveying the routes",
+     "activity": "she is the gym director standing with her hands folded before the bouldering walls and their routes, calmly looking at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a climbing instructor look fitted to her body — a fitted sports bra top and short climbing shorts with chalk-dusted hands, bare midriff and legs, a red headband and a rope coil on her shoulder",
@@ -23444,7 +23444,7 @@
      "job_ko": "연마 장인",
      "base": "pw_workshop",
      "place": "a skate sharpening shop — a grinding wheel, rows of skates on pegs, a blade jig and a rubber mat",
-     "activity": "she is the master sharpener standing with one hand on her hip, looking over the rows of skates on the pegs after a flawless sharpening",
+     "activity": "she is the master sharpener standing with one hand on her hip beside the rows of skates on the pegs after a flawless sharpening, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a skate sharpener look fitted to her body — a fitted work apron over a long-sleeve crop top and short shorts, safety glasses on the head, a pale icy-blue cape-style apron tie",
