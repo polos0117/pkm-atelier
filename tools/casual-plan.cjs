@@ -58,6 +58,9 @@ const GENERATOR = 'https://polos0117.github.io/pkm-atelier/prompt.html';
 const HUB = 'https://polos0117.github.io/prompt.html?a=pkm';
 const TREE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'casual-tree.json'), 'utf8'));
 const TREE2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'casual-tree-v2.json'), 'utf8'));
+/* 일상컷 반복 줄이기(2026-12-19 — 신수 · 원소 공방의 다섯 단계를 옮김) — 이 공방 몫 표 data/casual-variety.json. 버전2 새 묶음에 판(vary)을 적고 계획기(lib/casual-plan.js planV2 o.variety)가
+   비슷한 장소 · 같은 자세 꼴 · 쏠림 벌점 · 보조 축 · 방향형 컷 · 장소 조각을 쓴다. 표가 없거나 version 0 이면 예전 그대로 */
+const VARIETY = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'casual-variety.json'), 'utf8')); } catch (e) { return null; } })();
 /* 고른 안의 머리색(2026-11-29 우리 2안 — 설계표 pick 이 2 면 alt.hair_color 글, lib/prompt-state.js designOf). 1안은 없음 — 머리 hue 는 도감 색(lib/casual-plan.js hairHue) */
 let FACES = null;
 function hairOf(cardRow, faces) {   /* faces — 설계표 faces(검사가 고른 안을 넣어 볼 때), 없으면 data/face-design.json */
@@ -318,13 +321,13 @@ function planBatch(o, S, entries, look, cards, attempt) {
     /* 게임 코스프레 — 쓴 기록 + 예약 + 이 배치에서 앞 카드가 고른 것 */
     const gc = cosplayOf(o, entries);
     if (gc) for (const b of batch) batchCosplay(gc, b.card, b.cuts);
-    const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|') });
+    const p = (o.v2 ? P.planV2 : P.plan)({ S, tree: TREE, tree2: TREE2, subject: subjectOf(cardRow), entries: comparisonEntries, card, batch, fixed, look, refill, kept, avoid, count, cosplay: gc, shade: shadeOf(o, entries), seed: [o.seed || o.session || 'plan', card, attempt].join('|'), ...(o.v2 && VARIETY ? { variety: VARIETY } : {}) });
     if (o.often && o.often.length) for (const c of p.cuts) if ((c.sfree || c.xfree) && !c.kept) c.often = [...o.often];   /* 공방 안 자주 쓴 것(2026-12-03) */
     if (o.v2) temperCuts(card, p.cuts, [o.seed || o.session || 'plan', card, attempt, 'temper'].join('|'), avoid);   /* 기질 반응(2026-12-03 — data/temper-cast.json 에 있는 캐릭터만) */
-    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, count, ...(o.v2 ? { freeEvents: 1 } : {}), cuts: p.cuts, why: p.why, claims: p.claims });   /* freeEvents — 자유 장면 사건은 한 칸(2026-12-03, 장부 check 가 이 표시가 있는 계획만 본다 — 옛 계획은 둘이어도 통과) */   /* count — 묶음 장 수(2026-11-30, 장부 check 가 본다 — 없는 옛 계획은 컷 수로) */
+    batch.push({ card, species: refill ? mine.species : speciesOf(cards, card), style: refill ? mine.style || undefined : S.DEFAULT_STYLE, refill: refill || undefined, count, ...(o.v2 ? { freeEvents: 1 } : {}), ...(p.why && p.why.vary ? { vary: p.why.vary } : {}), cuts: p.cuts, why: p.why, claims: p.claims });   /* freeEvents — 자유 장면 사건은 한 칸(2026-12-03, 장부 check 가 이 표시가 있는 계획만 본다 — 옛 계획은 둘이어도 통과) */   /* count — 묶음 장 수(2026-11-30, 장부 check 가 본다 — 없는 옛 계획은 컷 수로) */
   }
   /* 캐릭터만의 컷은 묶음을 다 정한 뒤 끝에 붙인다 — 뒤 카드의 묶음 비교(batch)에 섞이지 않게 */
-  return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', characters: batch.concat(only).map(ch => {
+  return { session: o.session || 'dry-run', planner: 'tools/casual-plan.cjs', ...(o.readInfo ? { read: o.readInfo } : {}), characters: batch.concat(only).map(ch => {
     const own = owns[ch.card];
     if (own.cut && o.v2) temperCuts(ch.card, [own.cut], [o.seed || o.session || 'plan', ch.card, 'own', 'temper'].join('|'), [], ch.own_only ? ownBefore[ch.card] : ch.cuts);   /* 캐릭터만의 컷도 기질 반응(익숙한 일 — familiar) */
     return own.cut ? { ...ch, cuts: ch.cuts.concat([own.cut]) } : { ...ch, own_note: own.note };
@@ -334,8 +337,30 @@ function check(o, planFile) {
   try { return { ok: true, out: ledgerPy(o, 'check', planFile, '--fresh') }; }
   catch (e) { return { ok: false, out: String(e.stdout || '') + String(e.stderr || '') }; }
 }
+/* 기록 참조 검증(2026-12-19 일상컷 반복 줄이기 1단계 — 삼국 · 원소 readGaps 꼴): 그림 저장소(--repos)를 못 읽으면 장부 view 가 0 칸을 주고 계획기는 쓴 기록 없이 조용히 짰다
+   (덜 쓴 장소 · 자세 · 사건이 모두 처음부터 — 겹친다). 장부 · 예약 자리([1] — pkm-atelier-img-2)가 없거나 일상컷 기록 꼴(records/<폴더>/casualN-ui.json · records/casual-ledger.json)이 없으면,
+   또는 읽을 수 있는 저장소가 하나도 없으면 멈춘다. 나머지 저장소가 빠진 것은 알리기만 한다(게임 코스프레 읽기와 같게). → { errs: 걸림 글(비면 통과), warn: 알림 } */
+function readGaps(repos) {
+  const list = [].concat(repos || []).filter(Boolean), fix = '그림 저장소(pkm-atelier-img ~ -6)를 코드 저장소 옆에 받고 git pull 한 뒤 --repos 없이 다시';
+  if (!list.length) return { errs: ['일상컷 기록 — 읽을 그림 저장소가 없다 — ' + fix], warn: [] };
+  const out = [];
+  for (const r of list) {
+    if (!fs.existsSync(r)) { out.push('일상컷 기록 — 그림 저장소 ' + r + ' 가 없다 — ' + fix); continue; }
+    const rec = path.join(r, 'records');
+    let ok = fs.existsSync(path.join(rec, 'casual-ledger.json')) || fs.existsSync(path.join(rec, 'casual-reservations'));
+    if (!ok) { let ds = []; try { ds = fs.readdirSync(rec); } catch (e) { ds = []; }
+      ok = ds.some(d => { try { return fs.readdirSync(path.join(rec, d)).some(f => /^casual\d+(-refill)?-ui\.json$/.test(f)); } catch (e) { return false; } }); }
+    if (!ok) out.push('일상컷 기록 — ' + r + ' 에 일상컷 기록 꼴(records/<폴더>/casualN-ui.json · records/casual-ledger.json)이 하나도 없다(사본 · 요약 폴더?) — ' + fix);
+  }
+  const ledgerBad = list.length > 1 && out.some(m => m.includes(list[1] + ' '));
+  return out.length === list.length || ledgerBad ? { errs: out, warn: [] } : { errs: [], warn: out };
+}
 function solve(o, S, cards) {
+  const gaps = readGaps(o.repos);
+  if (gaps.errs.length) throw new Error(gaps.errs.join('\n'));
+  if (gaps.warn.length) console.error('알림 — ' + gaps.warn.join('\n알림 — '));
   const entries = view(o), look = lookCrowd(entries);
+  o.readInfo = { repos: o.repos.map(r => path.basename(r)), entries: entries.length, cuts: entries.reduce((a, e) => a + (e.cuts || []).length, 0) };   /* 읽은 것 — 계획 파일에 남긴다 */
   const file = o.out || path.join(require('node:os').tmpdir(), 'casual-plan-' + process.pid + '.json');
   for (let attempt = 0; attempt < 40; attempt++) {
     /* 그 씨앗으로 짝을 못 찾아 계획기가 멈추면(드물다 — 장부가 바뀌면 고르는 길이 바뀐다) 장부 check 에 걸린 것처럼 다음 씨앗으로 */
@@ -516,4 +541,4 @@ if (require.main === module) {
     process.stdout.write((o.json ? JSON.stringify(res.plan, null, 1) : show(o, res) + (o.reserve ? '\n예약 ' + (o.push ? '— push 했다. 이제 생성한다' : '— 그림 저장소에 그 파일만 commit·push 한 뒤 생성한다') : o.ownOnly ? '\n(캐릭터만의 컷은 예약이 없다 — 90번은 장부에 안 센다)' : '\n(예약 안 함 — --reserve --push 로 적는다)')) + '\n');
   } catch (e) { process.stderr.write('✗ ' + e.message + '\n'); process.exit(1); }
 }
-module.exports = { reposeEvents, temperCuts, TM, TREE2, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };
+module.exports = { VARIETY, readGaps, reposeEvents, temperCuts, TM, TREE2, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, args, planBatch, lookCrowd, show, pathText, ownStep, ownDone, cosplayOf, shadeOf, recosplay, recosplayList, subjectOf };

@@ -357,4 +357,30 @@ let tmN = 0;
     assert.deepEqual(['a white feather fan', 'a cup of tea', 'a glass sphere', 'a long spear', ''].map(h => TM.heldKind(h, x => /spear/.test(x)).kind), ['item', 'vessel', 'tool', 'weapon', 'empty'], '든 것 가르기'); }
   TM.use({ table: null, cast: null });
 }
-console.log(`PASS 일상컷 버전2 지시문: ${n}개 · 가장 긴 것 ${most[0]}낱말(${most[1]}) · 상한 ${LIMIT} · 역할 · 동료 · 첫 등장의 해 · 자유 장면 ${xf} · 버전1 기록 · 게임 코스프레 · 기질 ${tmN}`);
+/* 일상컷 반복 줄이기(2026-12-19) — 방향형 컷(staging 'free'): 받침 · 다리 · 손 줄 대신 MOMENT(어느 손인지 말하지 않는다) · STAGING, 소품은 「she …」(어느 손 · 「it is all she holds」 없음).
+   장소 조각(placeParts): Place 줄이 「core, layout — d1 and d2」. 칸이 없는 장면은 지금 글 그대로 */
+let vg = 0;
+{
+  const NO = T.stagingNoMomentV2, VT = JSON.parse(fs.readFileSync('data/casual-variety.json', 'utf8'));
+  const sc0 = C.repair(t, { treeV: 2, era: 'now', place: 'home_living', ofam: 'everyday' }, { gen: 1 });
+  const pick = test => { for (const p of tree2.presets) { if (!C.presetOk(t, sc0, p.key, { gen: 1 })) continue; const x = C.repair(t, C.applyPreset(t, sc0, p.key), { gen: 1 }); if (test(x)) return x; } return null; };
+  const handy = pick(x => x.right && x.right !== 'prop' && !NO.includes(x.right) && x.right !== x.left && f2(x)), withProp = pick(x => x.use && (C.use(t, x.use) || {}).hands !== 'both' && f2(x));
+  function f2(x) { return (tree2.frames[x.frame] || {}).legs; }
+  for (const x of [handy, withProp]) {
+    assert(x, '시험할 장면');
+    const off = L.buildSingle(Object.assign({}, base, x)), on = L.buildSingle(Object.assign({}, base, x, { staging: 'free', vary: 1 }));
+    assert(/\nSTAGING: /.test(on) && !/\nSTAGING: /.test(off), '방향형만 STAGING');
+    assert(!/\n(SUPPORT|LEGS|RIGHT HAND|LEFT HAND|BOTH HANDS): /.test(on), '방향형엔 받침 · 다리 · 손 줄이 없다');
+    assert(!/it is all she holds/.test(on) && !/her own (left|right) hand/.test((on.match(/\nMOMENT: [^\n]*/) || [''])[0]), '순간 · 소품 글에 어느 손 없음');
+    assert(/\nPOSTURE: /.test(on) && /\nCOMPOSITION: /.test(on), '자세 · 구도 줄은 그대로');
+    vg++;
+  }
+  assert(/\nMOMENT: one /.test(L.buildSingle(Object.assign({}, base, handy, { staging: 'free' }))), '뜻이 있는 손은 MOMENT 「one …」');
+  assert(/\nPROP: she /.test(L.buildSingle(Object.assign({}, base, withProp, { staging: 'free' }))), '소품은 「she …」');
+  const pp = VT.place_parts.places.home_living['*'], parts = { core: pp.core, layout: pp.layouts[0], details: pp.details.slice(0, 2) };
+  const pl = L.buildSingle(Object.assign({}, base, sc0, { placeParts: parts }));
+  assert(pl.includes('\nPlace: ' + pp.core + ', ' + pp.layouts[0] + ' — ' + pp.details[0] + ' and ' + pp.details[1] + '\n'), '장소 조각 Place 줄');
+  assert(L.buildSingle(Object.assign({}, base, sc0)).includes('\nPlace: ' + C.place(t, 'home_living').en + '\n'), '조각 없으면 지금 글');
+  vg += 2;
+}
+console.log(`PASS 일상컷 버전2 지시문(방향형 · 장소 조각 ${vg}): ${n}개 · 가장 긴 것 ${most[0]}낱말(${most[1]}) · 상한 ${LIMIT} · 역할 · 동료 · 첫 등장의 해 · 자유 장면 ${xf} · 버전1 기록 · 게임 코스프레 · 기질 ${tmN}`);

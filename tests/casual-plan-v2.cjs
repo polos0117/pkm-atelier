@@ -496,5 +496,69 @@ let shn = 0;
   assert.deepEqual(T2.subjectOf(c, FD), { gen: c.gen, color: c.color, types, traits }, '1안 — 머리색 글 없음');
   assert.deepEqual(T2.subjectOf(c, picked), { gen: c.gen, color: c.color, types, traits, hair: FD[c.no].alt.hair_color }, '2안을 고르면 2안 머리색');
 }
+/* 일상컷 반복 줄이기(2026-12-19 — 표 data/casual-variety.json, 명령줄이 o.variety 로 준다): 판이 적힌 새 묶음 — 장부 check 그대로 통과 · 그려 놓으면 같은 곳 · 같은 자세 꼴 둘 없음 ·
+   방향형 컷(사건 · 자유 설계 · 두 손 소품 · 운동 빼고)은 모듈이 고칠 칸 없음 · 뒷모습 · 돌아보기는 방향 그대로 · 보조 축 부딪힘 없음 · 장소 조각은 표의 글 · 쉼표 없는 조각 · 메아리 없음 · 길이 안.
+   표가 없으면(옛 길) 판 · 방향형 · 조각 칸이 하나도 없다 */
+let vn = 0;
+{
+  const VT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/casual-variety.json'), 'utf8')), cli = require('../tools/casual-plan.cjs');
+  assert(VT.version > 0 && cli.VARIETY && cli.VARIETY.version === VT.version, '명령줄이 표를 읽는다');
+  const allPl = new Map(tree.places.concat(tree2.extra_places || []).map(p => [p.key, p]));
+  for (const [k, g] of Object.entries(VT.similar_places.groups)) assert(g.places.length >= 2 && g.places.every(x => tree2.places[x]), '비슷한 장소 묶음 ' + k);
+  let live = 0;
+  for (const [k, w] of Object.entries(VT.place_parts.places)) {
+    const x = w['*'], pl = allPl.get(k);
+    assert(x && pl, '조각 장소 ' + k);
+    for (const d of [x.core].concat(x.layouts || [], x.details)) assert(d && !/,/.test(d), k + ' 쉼표 든 조각: ' + d);
+    const Wd = P.partWordsOf(VT.place_parts), cw = Wd(x.core);   /* 메아리 — core 와 같은 이름 낱말을 공간 구조 · 선택 요소가 다시 대지 않고, 선택 요소끼리도(공간 구조 ~ 선택 요소는 계획기가 피한다) */
+    for (const d of (x.layouts || []).concat(x.details)) assert(!Wd(d).some(w => cw.includes(w)), k + ' 조각 메아리(core): ' + d);
+    x.details.forEach((d, i) => x.details.slice(i + 1).forEach(e => assert(!Wd(d).some(w => Wd(e).includes(w)), k + ' 조각 메아리: ' + d + ' ~ ' + e)));
+    if (x.from === pl.en) live++;
+  }
+  assert(live >= 40, '지금 장소 글과 같은 조각 ' + live);
+  const ents = [], V = { variety: VT };
+  for (let i = 0; i < 5; i++) {
+    const card = 'VV' + i, r = batchPlan(ents, [card], 'vary', true, { [card]: V }), cs = r.plan.characters[0].cuts;
+    assert(cs.every(x => x.vary === VT.version), card + ' 판');
+    const vis = cs.filter(x => !x.sfree && !x.xfree);
+    for (let a = 0; a < vis.length; a++) for (let b = a + 1; b < vis.length; b++) {
+      assert(!P.vSame(VT, vis[a].place, vis[b].place), card + ' 그려 놓으면 같은 곳 ' + vis[a].place + ' ~ ' + vis[b].place);
+      if (!vis[a].event && !vis[b].event) assert.notEqual(P.vShape(t, VT, vis[a]), P.vShape(t, VT, vis[b]), card + ' 같은 자세 꼴 ' + vis[a].cut + ' ~ ' + vis[b].cut);
+    }
+    for (const x of cs) {
+      validV2(x, card + ' ' + x.cut);
+      if (x.staging) {
+        assert.equal(x.staging, 'free'); assert(!x.event && !x.sfree && !x.xfree && (C2.use(t, x.use) || {}).hands !== 'both', card + ' ' + x.cut + ' 방향형이 아닌 컷');
+        const pr = C2.preset(t, x.preset);
+        if (pr && ((t.v2.head.find(h => h.key === pr.head) || {}).look_back || (t.v2.body.find(b => b.key === pr.body) || {}).far)) assert(x.body === pr.body && x.head === pr.head, card + ' ' + x.cut + ' 뒷모습 · 돌아보기는 방향 그대로');
+      } else if (!x.event && !x.sfree && !x.xfree && !x.sport) assert(!P.stageable(t, VT, x), card + ' ' + x.cut + ' 방향형이 될 컷');
+      if (!x.sfree && !x.xfree) for (const ax of Object.keys(VT.aux.axes)) if (x[ax] && !P.auxKept(t, x, ax)) assert.equal(P.auxClash(VT, x, ax), '', card + ' ' + x.cut + ' 보조 축 부딪힘 ' + ax);
+      if (x.placeParts) {
+        const pp = VT.place_parts.places[x.place]['*'], W = P.wordCount, txt = P.partsText(x.placeParts), orig = W(allPl.get(x.place).en);
+        assert(x.placeParts.core === pp.core && (!x.placeParts.layout || pp.layouts.includes(x.placeParts.layout)) && x.placeParts.details.every(d => pp.details.includes(d)) && x.placeParts.details.length, card + ' 조각은 표의 글');
+        assert.equal(P.partsEcho(VT, x.placeParts), '', card + ' ' + x.cut + ' 조각 메아리 ' + txt);
+        assert(W(txt) <= Math.max(orig * VT.place_parts.len[1], orig + VT.place_parts.slack) + 6, card + ' ' + x.cut + ' 조각 길이 ' + txt);
+      }
+    }
+    assert(vis.filter(x => x.light).length >= vis.length - 1, card + ' 빛 방향이 거의 늘');
+    ents.push({ card, status: 'done', at: at(ents.length), cuts: cs }); vn++;
+  }
+  assert(ents.some(e => e.cuts.some(x => x.staging)) && ents.some(e => e.cuts.some(x => x.placeParts)), '방향형 · 조각이 나온다');
+  /* 생성기 주소 — 판 · 방향형 · 조각이 넘어가고 잠기지 않는다 */
+  const sx = ents.flatMap(e => e.cuts).find(x => x.staging && x.placeParts) || ents.flatMap(e => e.cuts).find(x => x.staging);
+  const st2 = ST.initial(S, CT, P, {}, tree, { name: '피카츄', gen: 1 }, new URLSearchParams(P.generatorQuery('피카츄', sx)).get('casual'), { C2, tree2 });
+  assert(st2.plan && !st2.plan.bad.length, '주소 값 ' + JSON.stringify(st2.plan && st2.plan.bad));
+  for (const k of P.VARY_FIELDS) if (sx[k]) { assert.deepEqual(st2.st.scenes.casual[k], sx[k], '주소 ' + k); assert(!st2.st.scenes.casual.randomLocks[k], '잠그지 않는다 ' + k); }
+  /* 표 없이(옛 길) — 같은 씨앗의 묶음에 판 · 방향형 · 조각 칸이 없다 */
+  const old = P.planV2({ S, tree, tree2, subject, entries: [], card: 'VV0', batch: [], seed: 'vary|VV0|0' });
+  assert(old.cuts.every(x => !('vary' in x) && !('staging' in x) && !('placeParts' in x)) && !old.why.vary, '표 없이는 옛 칸 그대로');
+  /* 기록 읽기 구멍(1단계) — 없는 폴더 · 기록 꼴 없는 폴더는 멈추고, 장부 자리가 아닌 저장소가 빠진 것은 알리기만 */
+  assert(cli.readGaps([]).errs.length && cli.readGaps(['/nope-a', '/nope-b']).errs.length === 2, '읽을 폴더 없음');
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'pkm-gap-')), ok1 = fs.mkdtempSync(path.join(os.tmpdir(), 'pkm-gap-'));
+  fs.mkdirSync(path.join(ok1, 'records', 'x'), { recursive: true }); fs.writeFileSync(path.join(ok1, 'records', 'x', 'casual3-ui.json'), '{}');
+  assert(cli.readGaps([empty, ok1]).errs.length === 0 && cli.readGaps([empty, ok1]).warn.length === 1, '장부 자리가 아닌 빈 저장소는 알림');
+  assert(cli.readGaps([ok1, empty]).errs.length === 1, '장부 자리(둘째)가 비면 멈춘다');
+  fs.rmSync(empty, { recursive: true, force: true }); fs.rmSync(ok1, { recursive: true, force: true });
+}
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('PASS 계획기 버전2(고른 2안 머리색 subject 포함): 버전1 열 명 위에 ' + N_V2 + '명(다시 정한 횟수 ' + tries + ') · 묶음 ' + groups.size + ' · 장소 ' + places.size + ' · 생성기 주소 · 피할 값 · 만든 컷 · 장부 비교 열쇠 · 예약 칸 · 게임 코스프레 ' + gcn + '가지(옛 구성 열여섯 명 그대로) · 구체 색 ' + shn + '가지');
+console.log('PASS 계획기 버전2(일상컷 반복 줄이기 ' + vn + '명 · 고른 2안 머리색 subject 포함): 버전1 열 명 위에 ' + N_V2 + '명(다시 정한 횟수 ' + tries + ') · 묶음 ' + groups.size + ' · 장소 ' + places.size + ' · 생성기 주소 · 피할 값 · 만든 컷 · 장부 비교 열쇠 · 예약 칸 · 게임 코스프레 ' + gcn + '가지(옛 구성 열여섯 명 그대로) · 구체 색 ' + shn + '가지');

@@ -1,0 +1,1663 @@
+{
+ "note": "일상컷 반복 줄이기(2026-12-19 — 신수 · 원소 공방에 들인 다섯 단계를 옮김. 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「일전에 신수, 원소공방에 일상컷 반복을 줄이는 5단계 개선안을 도시, 삼국지, 포켓몬에도 적용해줘」). 이 표는 포켓몬 공방 몫 — data/casual-tree.json · casual-tree-v2.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 새 칸을 따로 둔다. 명령줄 tools/casual-plan.cjs 가 읽어 계획기(lib/casual-plan.js planV2 — o.variety)에 준다. version — 새로 짜는 묶음의 판(장면 칸 vary). 판이 적힌 컷에만 아래 규칙이 걸리고 옛 계획 · 옛 기록(vary 없음)은 그대로다. 0 이나 없으면 꺼진다. 다시 채우기(--refill)는 등록된 묶음 규칙 그대로(판 없음). 판 1 — 다섯 단계를 한 번에(비슷한 장소 · 자세 꼴 · 쏠림 벌점 · 보조 축 · 방향형 · 장소 조각)",
+ "version": 1,
+ "similar_places": {
+  "note": "그려 놓으면 같은 곳 — 열쇠는 다른데 그림이 사실상 같은 장소 묶음. 원소 공방 묶음 가운데 이 공방 버전2 장소에 둘 이상 있는 것(장소 글이 공통 원본이라 같다) + 포켓몬 세계 · 직업 현장 · 나무열매 장소를 장소 글을 읽고 손으로 더했다(2026-12-19). 이 공방은 한 묶음 열한 장이 이미 서로 다른 장소 묶음(group)이라, 여기 묶음은 장소 묶음이 다른데 같은 그림인 짝(나무열매 부엌 ~ 집 부엌 · 포켓몬 세계 노천탕 ~ 노천탕 …). 계획기가 한 묶음에 같은 묶음의 장소 둘을 안 두고, 쓴 횟수 점수에 식구가 쓴 횟수의 반을 더한다",
+  "groups": {
+   "carousel": {
+    "places": [
+     "amuse_carousel",
+     "ride_carousel",
+     "pw_amusement"
+    ],
+    "why": "회전목마 — 놀이공원 회전목마 · 회전목마 타기, 놋쇠 기둥 목마와 둥근 전구 지붕이 같은 그림 · 포켓몬 세계 놀이공원 — 둥근 좌석 회전목마"
+   },
+   "wave_pool": {
+    "places": [
+     "waterpark_wave",
+     "wave_pool_surf"
+    ],
+    "why": "워터파크 파도풀 · 서핑 풀 — 타일 물가에 밀려오는 기계 파도"
+   },
+   "river_cycle": {
+    "places": [
+     "bike_riverside",
+     "street_bike_path"
+    ],
+    "why": "강변 자전거 길 둘 — 한글 이름까지 같고 갈대 · 낮은 돌담 · 물가 자전거 글이 같다"
+   },
+   "ski_run": {
+    "places": [
+     "ski_slope",
+     "snowboard_slope"
+    ],
+    "why": "눈 덮인 슬로프와 소나무 — 스키 · 스노보드 차이는 장비뿐"
+   },
+   "book_shelves": {
+    "places": [
+     "street_shop",
+     "record_shop",
+     "bookstore_aisle"
+    ],
+    "why": "빽빽한 선반 사이 작은 가게(서점 · 레코드 · 책 서가)"
+   },
+   "photo_backdrop": {
+    "places": [
+     "fx_studio",
+     "photo_studio"
+    ],
+    "why": "이음매 없는 배경지와 조명 스탠드의 촬영 스튜디오"
+   },
+   "runway": {
+    "places": [
+     "fx_runway",
+     "stage_show"
+    ],
+    "why": "흰 조명 아래 패션쇼 런웨이"
+   },
+   "grand_stair": {
+    "places": [
+     "fx_castle",
+     "evening_opera"
+    ],
+    "why": "웅장한 대계단 — 옛 성 · 오페라 극장 로비"
+   },
+   "event_photo": {
+    "places": [
+     "stage_event",
+     "stage_convention"
+    ],
+    "why": "코스튬 행사장 포토존 — 소품 · 포토월 · 링 조명"
+   },
+   "city_rooftop": {
+    "places": [
+     "street_rooftop",
+     "night_rooftop"
+    ],
+    "why": "줄 전구와 도시 스카이라인의 옥상"
+   },
+   "rooftop_pool": {
+    "places": [
+     "water_infinity",
+     "pool_party"
+    ],
+    "why": "도시 옥상 수영장 — 인피니티 풀 · 풀 파티"
+   },
+   "subway": {
+    "places": [
+     "street_station",
+     "subway_platform",
+     "subway_car"
+    ],
+    "why": "전철 승강장 · 객차 안 — 「역 · 전철」 이 둘 다 덮는다"
+   },
+   "hot_spring": {
+    "places": [
+     "spa_onsen",
+     "hotspring_pool",
+     "pw_bath"
+    ],
+    "why": "김 오르는 바위 가 노천 온천 · 온천 리조트 야외 풀 · 포켓몬 세계 산마을 노천탕 — 김 오르는 바위"
+   },
+   "hotel_view": {
+    "places": [
+     "evening_hotel",
+     "evening_penthouse"
+    ],
+    "why": "도시 야경이 보이는 호텔 스위트 · 펜트하우스 창"
+   },
+   "car_wash": {
+    "places": [
+     "car_wash_home",
+     "car_wash"
+    ],
+    "why": "거품 묻은 작은 차 · 양동이 · 감긴 호스 · 젖은 콘크리트"
+   },
+   "workbench": {
+    "places": [
+     "maintenance_shed",
+     "repair_kiosk"
+    ],
+    "why": "긴 작업대 · 벽에 건 공구 · 열린 문의 작업실"
+   },
+   "market_street": {
+    "places": [
+     "street_market",
+     "stage_festival"
+    ],
+    "why": "노점 · 차양 · 걸린 등불이 늘어선 시장 · 축제 거리"
+   },
+   "tide_pools": {
+    "places": [
+     "travel_coast",
+     "rock_pools"
+    ],
+    "why": "갯바위와 물웅덩이의 바닷가"
+   },
+   "sand_beach": {
+    "places": [
+     "water_beach",
+     "surf_beach"
+    ],
+    "why": "젖은 모래와 밀려오는 파도의 해변"
+   },
+   "yacht": {
+    "places": [
+     "water_yacht",
+     "yacht_helm"
+    ],
+    "why": "흰 요트 갑판 — 앞갑판 · 조타석"
+   },
+   "timber_jetty": {
+    "places": [
+     "water_river",
+     "harbour_jetty"
+    ],
+    "why": "잔잔한 물 위로 뻗은 나무 선착장 · 잔교"
+   },
+   "pottery": {
+    "places": [
+     "studio_art",
+     "pottery_studio"
+    ],
+    "why": "점토 · 작업대 · 구운 그릇 선반의 도예 공방"
+   },
+   "cloud_isle": {
+    "places": [
+     "fx_skygarden",
+     "fx_cloudpavilion"
+    ],
+    "why": "구름 바다 위에 뜬 땅 — 공중 정원 · 떠 있는 섬 가장자리 · 구름 위 정자"
+   },
+   "pw_cycle_road": {
+    "places": [
+     "pw_cycling",
+     "pw_cycling_road"
+    ],
+    "why": "바닷가 자전거 길 둘 — 자전거 · 바닷바람"
+   },
+   "balloon": {
+    "places": [
+     "balloon_basket",
+     "pw_balloon"
+    ],
+    "why": "열기구 바구니 — 해 뜰 녘 골짜기 위"
+   },
+   "sled": {
+    "places": [
+     "sled_hill",
+     "pw_snow"
+    ],
+    "why": "썰매 언덕 — 꼭대기의 나무 썰매 · 눈 덮인 소나무"
+   },
+   "flower_shop": {
+    "places": [
+     "flower_shop",
+     "pw_flower"
+    ],
+    "why": "꽃집 — 생화 양동이 · 나무 작업대"
+   },
+   "skate": {
+    "places": [
+     "skate_park",
+     "pw_skate"
+    ],
+    "why": "스케이트 경사로 — 매끈한 램프 · 보드"
+   },
+   "home_kitchen": {
+    "places": [
+     "home_kitchen",
+     "berry_kitchen"
+    ],
+    "why": "집 부엌 — 카운터 · 그릇(나무열매 부엌도 그려 놓으면 집 부엌)"
+   },
+   "balcony": {
+    "places": [
+     "home_balcony",
+     "pw_balcony"
+    ],
+    "why": "집 발코니 — 난간 · 화분 · 작은 탁자"
+   },
+   "bedroom": {
+    "places": [
+     "home_bedroom",
+     "pw_room"
+    ],
+    "why": "자기 방 — 침대 · 창가(포켓몬 세계 마을 집의 방도)"
+   },
+   "village_market": {
+    "places": [
+     "pw_market",
+     "berry_market"
+    ],
+    "why": "마을 시장 노점 — 차양 · 바구니에 쌓인 것"
+   },
+   "contest_stage": {
+    "places": [
+     "stage_contest",
+     "pw_contest"
+    ],
+    "why": "대회 무대 — 조명 아래 무대(콘테스트 홀)"
+   },
+   "battle_court": {
+    "places": [
+     "pw_stadium",
+     "work_league"
+    ],
+    "why": "배틀 코트 경기장 — 선 그은 코트 · 관중석"
+   },
+   "park_path": {
+    "places": [
+     "street_park",
+     "partner_park"
+    ],
+    "why": "공원 길 — 벤치 · 나무"
+   },
+   "lodge_fire": {
+    "places": [
+     "travel_lodge",
+     "pw_lodge"
+    ],
+    "why": "산장 라운지 — 벽난로 · 작은 카운터"
+   },
+   "small_station": {
+    "places": [
+     "travel_rural_station",
+     "pw_platform"
+    ],
+    "why": "작은 역 승강장 — 벤치 하나 · 승강장"
+   },
+   "workbench_shop": {
+    "places": [
+     "pw_workshop",
+     "work_workshop"
+    ],
+    "why": "공방 작업대 — 작업대 · 손 공구"
+   }
+  }
+ },
+ "similar_presets": {
+  "note": "자세 꼴 열쇠 — 신수 · 원소 공방과 같은 잣대: 자세 · 받침 그대로, 몸 방향은 앞(front · front_3q) · 옆 · 뒤(rear_3q · back) 셋, 카메라는 눈높이 · 위(high · top) · 아래(low · worm · floor) 셋, 두 손은 손의 자리(zone, 소품 prop) 짝(좌우 무관), 시선은 카메라 · 딴 데 둘. 구도 · 머리 기울기 · 다리는 뺐다. 이 공방 후보엔 추천 없는 조합(모듈 random)도 있어 컷 칸 그대로 센다. 계획기가 한 묶음에 같은 꼴 둘을 안 둔다(몸 고르기 둘째 걸음까지 — 막히면 푼다)",
+  "fields": [
+   "posture",
+   "support",
+   "body",
+   "camera",
+   "hands",
+   "gaze"
+  ],
+  "body": {
+   "front": "front",
+   "front_3q": "front",
+   "side": "side",
+   "rear_3q": "rear",
+   "back": "rear"
+  },
+  "camera": {
+   "eye": "eye",
+   "high": "high",
+   "top": "high",
+   "low": "low",
+   "worm": "low",
+   "floor": "low"
+  },
+  "gaze": {
+   "camera": "camera",
+   "*": "away"
+  }
+ },
+ "caps": {
+  "note": "쏠림 벌점 — 한 묶음(열한 장)에서 그 꼴이 이 장 수에 차면 그 뒤 컷이 그 꼴을 고를 점수에 penalty 를 더한다(필수 갈래 · 코스튬 · 게임 코스프레 칸은 반). 막지 않는다(신수에서 막기는 두 배 반 느렸다). 2026-12-19 재기(새 계획 24 묶음 216 장면 컷 — 자유 설계 둘 뺀 아홉 장): 서기 50.0%(묶음 평균 4.5장) · 받침 없음 76.4%(6.9) · 눈높이 카메라 33.8%(3.0) · 카메라 보기 29.2%(2.6) · 머리 = 몸 방향 37.0%(3.3) → 평균 언저리 아래로. 이 공방은 이미 「서기 · 정면 · 눈높이」 짝 벌점(sfe)이 있어 눈높이는 낮다",
+  "stand": 4,
+  "support_none": 6,
+  "camera_eye": 3,
+  "gaze_camera": 3,
+  "head_with_body": 3,
+  "penalty": 2
+ },
+ "aux": {
+  "note": "보조 축 늘 고르기 — 판이 적힌 새 컷(자유 설계 sfree · xfree 빼고)은 axes 차례로 그 컷에서 되는 값(공용 모듈 aux — 트리 표 light · spot · depth · view 조건, 날씨는 ambience 의 하늘 · 창 · 시간대 · 어색한 옷, 순간은 moments 조건) 가운데 덜 쓴 것(묶음 × 4 → 그 장소 → 그 자세 꼴 → 공방 전체 — 장부 기록)을 늘 고르고, 되는 값이 없으면 비운다. 전엔 4c(ambience) · 4d(순간 40%)가 확률로만 붙였다 — 재기: 빛 55.6% · 깊이 45.4% · 화면 자리 25.5% · 시점 16.7% · 날씨 21.8% · 순간 15.3%. none: 「없음」 도 돌아가며 고르는 한 값(날씨 · 시점 — 늘 붙이면 그 구도가 되레 반복). 사건 컷의 날씨 · 순간은 사건이 정하고, 순간은 4d 와 같은 컷(사건 · 옷 자유 · 코스프레 · 포켓몬 코스튬 빼고 묶음 세 장까지). avoid — 한 컷에 같이 두지 않는 조합(칸 값 목록, '*' 는 비지 않은 아무 값) — 원소 공방과 같다",
+  "axes": {
+   "weather": {
+    "none": true
+   },
+   "light": {},
+   "depth": {},
+   "view": {
+    "none": true
+   },
+   "spot": {},
+   "moment": {}
+  },
+  "avoid": [
+   {
+    "light": [
+     "back"
+    ],
+    "body": [
+     "rear_3q",
+     "back"
+    ],
+    "why": "뒤 3/4 · 등 돌린 몸에 역광 — 얼굴 · 몸 앞이 그림자로 묻힌다"
+   },
+   {
+    "view": [
+     "glass",
+     "glass_water",
+     "glass_space",
+     "door_frame"
+    ],
+    "depth": [
+     "flat",
+     "layered"
+    ],
+    "why": "유리 · 문틀 너머로 보는 구도에 「바로 뒤 벽」 · 「문 너머 한 겹 더」 — 틀이 둘 겹친다"
+   },
+   {
+    "spot": [
+     "low_small"
+    ],
+    "depth": [
+     "flat"
+    ],
+    "why": "화면 아래 작게 둔 사람 바로 뒤에 벽 — 「장소가 위로 솟는」 구도와 안 맞는다"
+   },
+   {
+    "spot": [
+     "low_small"
+    ],
+    "event": [
+     "*"
+    ],
+    "why": "사건 컷은 몸짓이 읽혀야 한다 — 화면 아래 작게 두지 않는다"
+   },
+   {
+    "light": [
+     "dappled"
+    ],
+    "weather": [
+     "rain",
+     "snow",
+     "fog",
+     "night_snow"
+    ],
+    "why": "햇빛 얼룩 그림자에 비 · 눈 · 안개"
+   },
+   {
+    "light": [
+     "back",
+     "dappled",
+     "two_tone"
+    ],
+    "weather": [
+     "night_snow"
+    ],
+    "why": "낮빛(역광 · 얼룩 그림자 · 두 색 빛)에 눈 오는 밤"
+   }
+  ]
+ },
+ "staging": {
+  "note": "방향형 컷(4단계 — 신수 공방이 같은 장면을 두 판으로 그려 본 뒤 들인 것: 손 · 다리 · 기대는 곳을 맡기면 동작이 자연스럽고 손 오류가 없었지만 방향을 안 정하면 앞 3/4 · 카메라 쪽으로 모였다 → 「묶음 안의 다양성은 계획기가, 한 장 안의 자연스러움은 모델이」). 판 from 이상의 새 컷 가운데 고정형이 아닌 컷에 scene.staging 'free' — 지시문(lib/prompt-anthro.js)은 두 손 · 다리 · 받침 세부 줄 대신 MOMENT(손동작이 뜻인 손 — 어느 손인지 말하지 않는다) · STAGING 한 줄, 소품은 「무엇을 한다」 만(어느 손 · 「그것만 든다」 없음 — 사용자 「시키지 않은 소품 방지는 빼줘봐」). 계획기는 몸 방향 · 머리 · 카메라 높이 · 시선을 장부 조건(몸+머리 두 장까지 · 짝 · 비교 대상 · 새 값) 안에서 다시 뽑는다. 고정형: 사건 · 90번 · 자유 설계(sfree · xfree) · 두 손 소품 동작 + 아래 갈래(이 공방 표 286 추천 · 상황 16 을 세어 — 원소와 같은 갈래)",
+  "fixed_acts": [
+   "sport"
+  ],
+  "note_fixed_acts": "운동 · 놀이 추천 29(운동 컷 cut.sport 도) — 몸 방향 · 쥐는 법이 동작이라 고정형",
+  "fixed_view": true,
+  "note_fixed_view": "구도를 못박는 추천 6(presets[].view — 유리 너머)은 고정형",
+  "fixed_situ": [
+   "slit",
+   "sheer_light"
+  ],
+  "note_fixed_situ": "자세가 상황의 일부인 상황 — 트임(걷거나 앉은 다리가 열리는 것 · 상황 표 postures) · 역광 실루엣(빛을 등진 몸). 나머지 상황 14 는 방향형이 된다 — 앞에서만 보이는 상황(상황 표 front 다섯)은 front_situ 로 뒤쪽 몸만 뺀다",
+  "front_situ": true,
+  "keep_pose_gaze": true,
+  "note_keep_pose_gaze": "카메라용 몸짓 추천 50(presets[].pose — 쉿 · 브이 …)은 카메라를 보는 것이 뜻이라 시선은 그대로(몸 · 머리 · 카메라만 다시)",
+  "keep_rear": true,
+  "note_keep_rear": "뒷모습 · 돌아보기(몸이 뒤 3/4 이거나 머리가 어깨 너머)는 그 방향이 뜻이라 몸 · 머리는 그대로, 카메라 · 시선만 다시. 이 공방은 완전 뒷모습(back)을 안 쓴다(표 banned)",
+  "cap_keys": [
+   "camera_eye",
+   "gaze_camera",
+   "head_with_body"
+  ],
+  "note_cap_keys": "쏠림 상한(caps) 가운데 다시 뽑는 칸이 정하는 셋 — 방향형 컷에선 상한에 찬 값을 후보에서 뺀다(무게가 아니라 거르기 — 다 빠지면 상한만 푼다). 서기 · 받침 없음은 자세 몫이라 여기서 못 줄인다",
+  "not_bodies": {
+   "face_close": [
+    "rear_3q",
+    "back"
+   ],
+   "chest_up": [
+    "back"
+   ]
+  },
+  "note_not_bodies": "구도마다 다시 뽑지 않는 몸 방향 — 얼굴 클로즈업에 뒷모습 · 뒤 3/4, 가슴 위에 등(얼굴 · 표정이 그 컷의 뜻)",
+  "most": {
+   "body": {
+    "back": 1
+   }
+  },
+  "note_most": "묶음에 그 값 몇 장까지(다시 뽑는 컷만 거른다) — 이 공방은 back 이 표 banned 라 실제로는 안 걸린다(원소 표 그대로 둔다)",
+  "weights": {
+   "camera": {
+    "floor": 0.35,
+    "worm": 0.35,
+    "top": 0.5
+   },
+   "body": {
+    "back": 0.3
+   },
+   "gaze": {
+    "camera": 4
+   }
+  },
+  "note_weights": "다시 뽑을 때 값마다 곱하는 무게 — 신수 첫 재기에서 묶음 안에서 고르게만 뽑으니 바닥 · 벌레 눈 카메라가 8.8 · 3.7% → 18.1 · 10.2% 로 몰렸다. 눈높이 · 위 · 아래를 고르게 두고 극단 높이는 가끔. 완전 뒷모습은 BACK_WEIGHT 위에 한 번 더 · 시선 카메라 4(2026-12-19 포켓몬 재기 — 다시 뽑는 시선이 아홉 값에 퍼져 사건 아닌 컷의 카메라 보기가 50% → 18% 로 줄었다. 계획기가 시선 값마다 몫을 고르게 하고 그 위에 4 — 원소 공방 결과(30%) 언저리로)",
+  "note_moment": "순간 글을 만들지 않는 손 · 좌우가 박힌 두 손 값의 순간 글 · STAGING 줄 글은 지시문 글 표 lib/prompt-spec.js PROMPT_LINES(stagingNoMomentV2 · stagingMomentEnV2 · stagingV2 · propStageV2) — 이 표는 계획기만 읽는다",
+  "from": 1
+ },
+ "place_parts": {
+  "note": "장소 세부 조각(5단계). 같은 장소가 뽑히면 Place 줄이 늘 같은 한 문장이던 것(재기: 두 번 이상 쓴 장소 42 곳의 Place 줄 1.00 가지)을 필수(core — 그 공간이 무엇인지, 늘) + 공간 구조(layouts — 하나) + 선택 요소(details — 둘이나 셋)로. 조각은 places.<장소>['*'], from 은 조각을 나눈 그 장소 글(트리 글 — 공통 원본이 바뀌면 조각은 안 쓰이고 지금 글 그대로). implied — core 가 이름은 안 대도 품은 장소 특징. 판 from 이상의 새 컷만(계획기 partize — 따로 된 난수, 덜 쓴 조각부터, 묶음 안 같은 곳 · 그려 놓으면 같은 곳은 같은 조각 · 같은 이름 낱말을 피함). 꼭 싣는 것: 자세 · 받침 · 손 · 다리 · 소품 동작 · 추천 · 순간 · 깊이 · 시점 · 빛이 기대는 장소 특징(needs)이 core 에 없으면 그 특징 낱말(feature_words)이 든 조각, 사건 · 순간 · 소품 · 상황 · 자세 · 손 · 시선 글에 이름이 나오는 선택 요소. 길이 — 지금 문장 낱말 수의 len 몫 안(위는 slack 낱말까지). 조립 「core, layout — d1, d2 and d3」(마침표 없이 — 이 공방 Place 줄 꼴). 범위(2026-12-19) — 색인(data/casual-index.json) 장면 컷 4,645 장의 장소 쓰임 차례로 많이 쓰는 34 곳 + 원소 공방 조각 가운데 장소 글이 같은 무대 · 환상 14 곳(그대로 가져옴) = 48 곳(쓰임의 약 35%))",
+  "from": 1,
+  "details": [
+   2,
+   3
+  ],
+  "len": [
+   0.75,
+   1.25
+  ],
+  "slack": 3,
+  "feature_words": {
+   "wall": "walls?|pillars?|columns?|panelling|bulkheads?|lockers|hedges?",
+   "chair": "chairs?|armchairs?|sofas?|settees?|couch|benches|bench|seats?|stools?|chaise|loungers?|banquettes?|booths?|pews?|thrones?",
+   "lie": "beds?|berths?|bunks?|loungers?|hammocks?|sofas?|couch|daybeds?|chaise|futons?|cushions|mattress|lawns?|moss|bedrolls?",
+   "edge": "ledges?|edge|steps?|rim|kerb|curb|parapet|sills?|stairs|benches|bench|logs?",
+   "rail_waist": "rails?|railings?|balustrades?|counters?|sills?|bar|parapet|ledges?|handrails?",
+   "table": "tables?|desks?",
+   "worktable": "worktables?|workbench(?:es)?|bench|counters?|tables?|desks?",
+   "water": "water|pools?|ponds?|lakes?|sea|river|canal|surf|lagoon|bay|spring|tubs?|bath|fountains?|stream|brook",
+   "deep_water": "water|pools?|ponds?|lakes?|sea|river|canal|surf|lagoon|bay",
+   "shallow_water": "water|pools?|ponds?|shallows|shallow|brine|tubs?|basins?|channel|stream|spring|fountains?|runnels?",
+   "window": "windows?|portholes?|viewports?|panes?",
+   "glass_wall": "glass|windows?",
+   "stairs": "stairs?|staircases?|steps|stairways?",
+   "doorway": "doors?|doorways?|arch(?:es)?|archways?|gates?|hatch(?:way)?",
+   "shelf_high": "shel(?:f|ves)|bookshel(?:f|ves)|racks?|hooks?|line|beams",
+   "stool": "stools?|bench(?:es)?",
+   "bench": "bench(?:es)?",
+   "fire": "fire|hearth|brazier|stove|oven|fireplace|campfire",
+   "hammock": "hammocks?"
+  },
+  "stop_words": [
+   "with",
+   "from",
+   "into",
+   "onto",
+   "over",
+   "under",
+   "above",
+   "below",
+   "along",
+   "behind",
+   "beside",
+   "around",
+   "between",
+   "across",
+   "through",
+   "their",
+   "there",
+   "where",
+   "which",
+   "while",
+   "small",
+   "little",
+   "great",
+   "large",
+   "tall",
+   "long",
+   "wide",
+   "huge",
+   "tiny",
+   "soft",
+   "softly",
+   "warm",
+   "cold",
+   "cool",
+   "white",
+   "black",
+   "green",
+   "blue",
+   "red",
+   "pink",
+   "gold",
+   "golden",
+   "amber",
+   "pale",
+   "dark",
+   "bright",
+   "brass",
+   "wooden",
+   "wood",
+   "timber",
+   "glass",
+   "stone",
+   "iron",
+   "steel",
+   "copper",
+   "silver",
+   "glowing",
+   "light",
+   "lights",
+   "half",
+   "full",
+   "other",
+   "each",
+   "every",
+   "some",
+   "near",
+   "beyond",
+   "inside",
+   "outside",
+   "overhead",
+   "slowly",
+   "gently",
+   "faintly",
+   "them",
+   "they",
+   "that",
+   "this",
+   "more",
+   "just",
+   "like",
+   "only",
+   "still",
+   "open",
+   "back",
+   "side",
+   "front",
+   "down",
+   "away",
+   "toward",
+   "towards",
+   "against",
+   "hand",
+   "hands",
+   "head",
+   "hair",
+   "face",
+   "eyes",
+   "body",
+   "arm",
+   "arms",
+   "foot",
+   "feet",
+   "camera",
+   "frame",
+   "image",
+   "scene",
+   "place",
+   "world",
+   "herself",
+   "around",
+   "almost",
+   "already",
+   "beside",
+   "something",
+   "someone",
+   "nothing",
+   "another"
+  ],
+  "places": {
+   "fx_starstage": {
+    "*": {
+     "from": "a stage under a painted night sky of crystal stars",
+     "core": "a stage under a painted night sky",
+     "layouts": [
+      "at the very center",
+      "on the front steps",
+      "near the wings"
+     ],
+     "details": [
+      "crystal stars",
+      "velvet curtains",
+      "a tin crescent moon",
+      "a row of footlights",
+      "the footlit rim",
+      "cotton clouds",
+      "a silver ladder"
+     ]
+    }
+   },
+   "fx_studio": {
+    "*": {
+     "from": "an editorial photo studio with a seamless backdrop and dramatic lights",
+     "core": "an editorial photo studio",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "out on the white sweep",
+      "between two light stands",
+      "by the open set wall"
+     ],
+     "details": [
+      "a seamless backdrop",
+      "dramatic lights",
+      "a tall softbox",
+      "a posing stool",
+      "a low daybed",
+      "a wind machine",
+      "a rolling clothes rack",
+      "a few low steps"
+     ]
+    }
+   },
+   "fx_runway": {
+    "*": {
+     "from": "a fashion runway under white spotlights",
+     "core": "a fashion runway",
+     "layouts": [
+      "at the turn",
+      "midway down",
+      "by the stage steps"
+     ],
+     "details": [
+      "white spotlights",
+      "a glossy floor",
+      "rows of seats",
+      "camera flashes",
+      "a mirror wall",
+      "confetti",
+      "a light haze",
+      "velvet ropes"
+     ]
+    }
+   },
+   "fx_ballroom": {
+    "*": {
+     "from": "a chandelier ballroom at a masquerade",
+     "core": "a masquerade ballroom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the dance floor",
+      "by the balustrade",
+      "beneath the gallery"
+     ],
+     "details": [
+      "crystal chandeliers",
+      "gilded chairs",
+      "marble balustrades",
+      "masked dancers",
+      "tall mirrors",
+      "musicians",
+      "silk drapes",
+      "candelabra"
+     ]
+    }
+   },
+   "fx_circus": {
+    "*": {
+     "from": "a circus tent ring under a striped canopy",
+     "core": "a circus tent ring",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the curtain",
+      "at the center pole",
+      "beside the low rim"
+     ],
+     "details": [
+      "a striped canopy",
+      "sawdust",
+      "a trapeze",
+      "a star-painted pedestal",
+      "hoops",
+      "a rope ladder",
+      "a spotlight beam",
+      "a padded curb"
+     ]
+    }
+   },
+   "fx_castle": {
+    "*": {
+     "from": "the grand staircase of an old castle",
+     "core": "a grand castle staircase",
+     "implied": [
+      "edge"
+     ],
+     "layouts": [
+      "on the landing",
+      "at the foot",
+      "halfway up"
+     ],
+     "details": [
+      "a carved balustrade",
+      "tapestries",
+      "suits of armour",
+      "a red runner",
+      "stone walls",
+      "torch sconces",
+      "tall windows",
+      "a newel post"
+     ]
+    }
+   },
+   "fx_retro_home": {
+    "*": {
+     "from": "a retro-futurist home of rounded chrome appliances and soft panels",
+     "core": "a retro-futurist home",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the porthole window",
+      "in the sunken lounge",
+      "at the kitchen counter"
+     ],
+     "details": [
+      "rounded chrome appliances",
+      "soft panels",
+      "an egg chair",
+      "a curved sofa",
+      "a tulip table",
+      "a bubble lamp",
+      "a breakfast bar",
+      "a round window"
+     ]
+    }
+   },
+   "fx_chapel": {
+    "*": {
+     "from": "an old stone chapel lit by candles",
+     "core": "an old stone chapel",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the altar steps",
+      "along the pews",
+      "under a rose window"
+     ],
+     "details": [
+      "flickering candles",
+      "wooden pews",
+      "a stained-glass window",
+      "an arched doorway",
+      "worn steps",
+      "flower garlands",
+      "stone pillars",
+      "a small organ"
+     ]
+    }
+   },
+   "fx_mirror": {
+    "*": {
+     "from": "a mirrored labyrinth of endless reflections and soft coloured light",
+     "core": "a mirrored labyrinth",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at a bend in the corridors",
+      "in a round chamber",
+      "at a dead end"
+     ],
+     "details": [
+      "endless reflections",
+      "soft coloured light",
+      "a velvet bench",
+      "a brass handrail",
+      "glass panels",
+      "rainbow glints",
+      "a hidden door",
+      "a hanging prism"
+     ]
+    }
+   },
+   "fx_spa": {
+    "*": {
+     "from": "a futuristic spa of white curves and soft light",
+     "core": "a futuristic spa",
+     "layouts": [
+      "beside the plunge pool",
+      "in a curved alcove",
+      "on the lounging deck"
+     ],
+     "details": [
+      "white curves",
+      "soft light",
+      "a heated lounger",
+      "a pool rim",
+      "folded towels",
+      "floating orbs",
+      "a waterfall wall",
+      "a steam vent"
+     ]
+    }
+   },
+   "fx_skygarden": {
+    "*": {
+     "from": "a floating sky garden of hanging vines and flowering terraces above the clouds",
+     "core": "a floating sky garden above the clouds",
+     "layouts": [
+      "on a flowering terrace",
+      "at the island's edge",
+      "on a mossy stair"
+     ],
+     "details": [
+      "hanging vines",
+      "flowering terraces",
+      "a soft lawn",
+      "stone steps",
+      "a pergola of beams",
+      "a low wall",
+      "wind chimes",
+      "a cascading waterfall"
+     ]
+    }
+   },
+   "fx_observatory": {
+    "*": {
+     "from": "a night observatory under an open dome",
+     "core": "a night observatory",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beneath the open dome",
+      "on the gallery ring",
+      "at the eyepiece"
+     ],
+     "details": [
+      "a brass telescope",
+      "a star globe",
+      "a curved railing",
+      "a swivel chair",
+      "a slot window",
+      "an orrery",
+      "drifting stardust",
+      "a spiral stair"
+     ]
+    }
+   },
+   "fx_ice": {
+    "*": {
+     "from": "an ice palace hall of carved crystal pillars, frosted light and a grand frozen staircase",
+     "core": "an ice palace hall",
+     "layouts": [
+      "on a grand frozen staircase",
+      "between crystal pillars",
+      "on a frosted balcony"
+     ],
+     "details": [
+      "carved crystal pillars",
+      "shimmering light",
+      "a frozen staircase",
+      "an icicle chandelier",
+      "a clear balustrade",
+      "glassy steps",
+      "a glittering throne",
+      "glowing lanterns"
+     ]
+    }
+   },
+   "fx_forest": {
+    "*": {
+     "from": "a misty enchanted garden of moss, ivy and lanterns",
+     "core": "a misty enchanted garden",
+     "layouts": [
+      "on a mossy path",
+      "beside an old stone arch",
+      "in a fern hollow"
+     ],
+     "details": [
+      "soft moss",
+      "trailing ivy",
+      "hanging lanterns",
+      "a fallen log",
+      "a crumbling wall",
+      "glowing toadstools",
+      "a stone bench",
+      "fireflies"
+     ]
+    }
+   },
+   "arcade_hall": {
+    "*": {
+     "from": "an arcade hall of upright cabinets whose screens show only coloured glow",
+     "core": "an arcade hall of upright cabinets whose screens show only coloured glow",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "down a narrow aisle between two machine rows",
+      "at the end of a long row",
+      "out on the open floor by the prize corner"
+     ],
+     "details": [
+      "a row of claw machines",
+      "a token changer",
+      "a neon ceiling strip",
+      "a pair of drum-game stations",
+      "a padded stool",
+      "a glowing air-hockey table",
+      "a striped carpet"
+     ]
+    }
+   },
+   "arcade_photo": {
+    "*": {
+     "from": "an arcade photo-sticker booth under bright ring lights",
+     "core": "an arcade photo-sticker booth under bright ring lights",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "inside behind the drawn curtain",
+      "at the decorating counter outside",
+      "at the entrance curtain"
+     ],
+     "details": [
+      "a plain white backdrop",
+      "a touch-pen decorating counter",
+      "a basket of costume headbands",
+      "a mirror for touch-ups",
+      "a strip of printed stickers",
+      "a pastel valance"
+     ]
+    }
+   },
+   "boardgame_lounge": {
+    "*": {
+     "from": "a cozy board-game lounge with shelves of game boxes and low tables",
+     "core": "a cozy board-game lounge",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at a low table by the shelves",
+      "in a corner nook with floor cushions",
+      "beside a tall shelf wall"
+     ],
+     "details": [
+      "shelves of game boxes",
+      "low tables",
+      "scattered dice and cards",
+      "a warm pendant lamp",
+      "floor cushions",
+      "a half-built tile tower",
+      "a chalkboard of house rules"
+     ]
+    }
+   },
+   "stage_contest": {
+    "*": {
+     "from": "a contest or tournament stage under spotlights",
+     "core": "a contest or tournament stage under spotlights",
+     "layouts": [
+      "at the centre mark",
+      "near the front edge",
+      "at the top of a few low steps"
+     ],
+     "details": [
+      "a trophy on a draped stand",
+      "a judges’ table below",
+      "a big banner backdrop",
+      "confetti on the boards",
+      "a standing microphone"
+     ]
+    }
+   },
+   "stage_convention": {
+    "*": {
+     "from": "a convention photo zone under ring lights",
+     "core": "a convention photo zone under ring lights",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "in front of the printed backdrop",
+      "by the photo-zone rope line",
+      "beside a prop stand"
+     ],
+     "details": [
+      "a printed backdrop wall",
+      "a tall softbox",
+      "a low prop crate",
+      "a rope barrier on stands",
+      "a stack of flyers",
+      "a painted cardboard arch"
+     ]
+    }
+   },
+   "night_karaoke": {
+    "*": {
+     "from": "a private karaoke room with spinning coloured lights",
+     "core": "a private karaoke room with spinning coloured lights",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the long padded sofa",
+      "standing by the low table",
+      "by the door"
+     ],
+     "details": [
+      "a long padded sofa",
+      "a low table of drinks",
+      "a pair of microphones",
+      "a song-book binder",
+      "a tambourine",
+      "a mirror-ball glint"
+     ]
+    }
+   },
+   "home_living": {
+    "*": {
+     "from": "her living room with a deep sofa, floor cushions and a low table",
+     "core": "her living room",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the deep sofa",
+      "on the rug by the low table",
+      "near the window"
+     ],
+     "details": [
+      "a deep sofa",
+      "floor cushions",
+      "a low table",
+      "a woven rug",
+      "a reading lamp",
+      "a window",
+      "a bookshelf"
+     ]
+    }
+   },
+   "tailor_room": {
+    "*": {
+     "from": "a sewing and alteration room with a cutting table, a dress form and rolls of fabric",
+     "core": "a sewing and alteration room",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the long cutting table",
+      "beside the dress form",
+      "by the window"
+     ],
+     "details": [
+      "a cutting table",
+      "a dress form",
+      "rolls of fabric",
+      "a stitching machine",
+      "a pincushion",
+      "a tape measure",
+      "a window"
+     ]
+    }
+   },
+   "night_rooftop": {
+    "*": {
+     "from": "a city rooftop party under string lights",
+     "core": "a city rooftop party under string lights",
+     "layouts": [
+      "by the low parapet",
+      "by the bar cart",
+      "by a cluster of lounge seats"
+     ],
+     "details": [
+      "a low parapet",
+      "a bar cart",
+      "potted palms",
+      "a few lounge seats",
+      "the lit skyline"
+     ]
+    }
+   },
+   "studio_art": {
+    "*": {
+     "from": "an art or pottery studio of easels, clay and paint-splattered tables",
+     "core": "an art or pottery studio",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at a paint-splattered table",
+      "between two easels",
+      "by the potter’s wheel"
+     ],
+     "details": [
+      "easels",
+      "clay",
+      "paint-splattered tables",
+      "a potter’s wheel",
+      "jars of brushes",
+      "a shelf of glazed pots",
+      "a window"
+     ]
+    }
+   },
+   "night_jazz": {
+    "*": {
+     "from": "a dim jazz bar with a grand piano",
+     "core": "a dim jazz bar",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beside the grand piano",
+      "at the bar counter",
+      "at a small round table"
+     ],
+     "details": [
+      "a grand piano",
+      "a bar counter",
+      "a small round table",
+      "a candle lamp",
+      "a standing microphone",
+      "a velvet curtain"
+     ]
+    }
+   },
+   "night_bar": {
+    "*": {
+     "from": "a neon-lit bar counter with backlit bottles",
+     "core": "a neon-lit bar counter",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "halfway along the bar",
+      "on a high stool",
+      "at the far end of the bar"
+     ],
+     "details": [
+      "backlit bottles",
+      "a cocktail shaker",
+      "a neon sign",
+      "a bowl of citrus",
+      "a brass foot rail"
+     ]
+    }
+   },
+   "bakery_kitchen": {
+    "*": {
+     "from": "a small bakery workroom with a floury wooden worktable and warm ovens",
+     "core": "a small bakery workroom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the floury wooden worktable",
+      "by the warm ovens",
+      "by the cooling racks"
+     ],
+     "details": [
+      "a floury wooden worktable",
+      "warm ovens",
+      "cooling racks of bread",
+      "a bag of flour",
+      "a rolling pin",
+      "baskets of rolls"
+     ]
+    }
+   },
+   "evening_gala": {
+    "*": {
+     "from": "a candlelit gala dinner hall",
+     "core": "a candlelit gala dinner hall",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at one long table",
+      "by a tall window",
+      "at the foot of a low stage"
+     ],
+     "details": [
+      "candelabra",
+      "white table linen",
+      "a chandelier",
+      "tall windows",
+      "a string quartet stage",
+      "white roses"
+     ]
+    }
+   },
+   "evening_museum": {
+    "*": {
+     "from": "a grand museum hall with marble statues at night",
+     "core": "a grand museum hall with marble statues at night",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "between two plinths",
+      "by a pillar",
+      "at the foot of the main stairs"
+     ],
+     "details": [
+      "tall pillars",
+      "a bronze bust",
+      "a wide stair",
+      "a velvet rope",
+      "a gilded frame",
+      "a polished floor"
+     ]
+    }
+   },
+   "home_bedroom": {
+    "*": {
+     "from": "her bedroom, an unmade bed and soft window light",
+     "core": "her bedroom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beside the unmade bed",
+      "by the window",
+      "at the foot of the bed"
+     ],
+     "details": [
+      "an unmade bed",
+      "a bedside lamp",
+      "a window",
+      "a small dresser",
+      "a plush throw"
+     ]
+    }
+   },
+   "stage_event": {
+    "*": {
+     "from": "a themed costume event venue with props and a photo wall",
+     "core": "a themed costume event venue",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "in front of the photo wall",
+      "by the prop table",
+      "by a decorated archway"
+     ],
+     "details": [
+      "a photo wall",
+      "a prop table",
+      "a decorated archway",
+      "a balloon garland",
+      "a cardboard set piece",
+      "a ring light"
+     ]
+    }
+   },
+   "evening_penthouse": {
+    "*": {
+     "from": "a penthouse window wall over the city at night",
+     "core": "a penthouse window wall over the city at night",
+     "implied": [
+      "wall",
+      "window",
+      "glass_wall"
+     ],
+     "layouts": [
+      "right at the glass",
+      "by the low sofa",
+      "beside the bar"
+     ],
+     "details": [
+      "a low sofa",
+      "a glass coffee table",
+      "a small bar",
+      "a floor lamp",
+      "sheer curtains"
+     ]
+    }
+   },
+   "night_livehouse": {
+    "*": {
+     "from": "a small live house with a low stage, a crowd barrier and amps",
+     "core": "a small live house",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the low stage",
+      "at the crowd barrier",
+      "beside the amps"
+     ],
+     "details": [
+      "a low stage",
+      "a crowd barrier",
+      "amps",
+      "a drum kit",
+      "tangled cables",
+      "a hazy spotlight"
+     ]
+    }
+   },
+   "home_entry": {
+    "*": {
+     "from": "the entryway of her home with a shoe bench, coat hooks and a long mirror",
+     "core": "the entryway of her home",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the front door",
+      "at the long mirror",
+      "by the shoe bench"
+     ],
+     "details": [
+      "a shoe bench",
+      "coat hooks",
+      "a long mirror",
+      "a key bowl",
+      "a small rug",
+      "a door"
+     ]
+    }
+   },
+   "home_kitchen": {
+    "*": {
+     "from": "her home kitchen with a counter, open shelves and hanging pans",
+     "core": "her home kitchen",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the counter",
+      "by the stove",
+      "by the window over the sink"
+     ],
+     "details": [
+      "a counter",
+      "open shelves",
+      "hanging pans",
+      "a small table",
+      "a window",
+      "a kettle",
+      "a fruit bowl"
+     ]
+    }
+   },
+   "evening_opera": {
+    "*": {
+     "from": "the grand lobby and staircase of an opera house",
+     "core": "the grand lobby of an opera house",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the wide sweeping stairs",
+      "by the marble balustrade",
+      "beneath the chandelier"
+     ],
+     "details": [
+      "a sweeping staircase",
+      "a marble balustrade",
+      "a chandelier",
+      "red carpet",
+      "gilded columns",
+      "tall mirrors"
+     ]
+    }
+   },
+   "evening_hotel": {
+    "*": {
+     "from": "a hotel suite with a city view and an open suitcase",
+     "core": "a hotel suite with a city view",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the window",
+      "at the foot of the bed",
+      "by the desk"
+     ],
+     "details": [
+      "an open suitcase",
+      "a wide bed",
+      "a window",
+      "a writing desk",
+      "an armchair",
+      "a room-service tray"
+     ]
+    }
+   },
+   "berry_market": {
+    "*": {
+     "from": "a village market stall piled with fresh berries",
+     "core": "a village market stall",
+     "implied": [],
+     "layouts": [
+      "in front of the display",
+      "under the awning",
+      "beside the crates"
+     ],
+     "details": [
+      "piles of fresh berries",
+      "a striped canopy",
+      "wooden crates",
+      "a hanging scale",
+      "paper bags",
+      "a chalk price board"
+     ]
+    }
+   },
+   "berry_camp": {
+    "*": {
+     "from": "an outdoor cooking site at a campsite with a camp stove and a folding table",
+     "core": "an outdoor cooking site at a campsite",
+     "implied": [],
+     "layouts": [
+      "at the folding table",
+      "by the camp stove",
+      "near the tent"
+     ],
+     "details": [
+      "a camp stove",
+      "a folding table",
+      "a tent",
+      "a dented kettle",
+      "a cooler box",
+      "a string of lanterns"
+     ]
+    }
+   },
+   "home_bath": {
+    "*": {
+     "from": "a bright bathroom with a mirror, tiles and folded towels",
+     "core": "a bright bathroom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the mirror",
+      "beside the tub",
+      "by the sink"
+     ],
+     "details": [
+      "a mirror",
+      "tiles",
+      "folded towels",
+      "a bathtub",
+      "a sink",
+      "a potted fern"
+     ]
+    }
+   },
+   "berry_kitchen": {
+    "*": {
+     "from": "a sunny home kitchen in a Pokémon-world town, bowls of berries on the counter",
+     "core": "a sunny home kitchen in a Pokémon-world town",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the counter",
+      "by the window",
+      "at the small table"
+     ],
+     "details": [
+      "bowls of berries on the counter",
+      "a window",
+      "a small table",
+      "a juicer",
+      "hanging herbs",
+      "a jar of jam"
+     ]
+    }
+   },
+   "home_balcony": {
+    "*": {
+     "from": "a small balcony with potted plants, a railing and the city beyond",
+     "core": "a small balcony",
+     "implied": [],
+     "layouts": [
+      "at the railing",
+      "by the potted plants",
+      "by the glass door"
+     ],
+     "details": [
+      "potted plants",
+      "a railing",
+      "the city beyond",
+      "a folding chair",
+      "a small table",
+      "a string of lights"
+     ]
+    }
+   },
+   "night_club": {
+    "*": {
+     "from": "a nightclub with a dance floor under moving coloured lights and a velvet-rope queue at its door",
+     "core": "a nightclub",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the dance floor",
+      "by the velvet rope at the door",
+      "at the edge of the DJ booth"
+     ],
+     "details": [
+      "moving coloured lights",
+      "a dance floor",
+      "a velvet rope",
+      "a DJ booth",
+      "a haze of smoke",
+      "a mirrored pillar"
+     ]
+    }
+   },
+   "street_park": {
+    "*": {
+     "from": "a city park with benches, old trees and a fountain",
+     "core": "a city park",
+     "implied": [],
+     "layouts": [
+      "on the path by the fountain",
+      "by a bench under the trees",
+      "on the lawn"
+     ],
+     "details": [
+      "benches",
+      "old trees",
+      "a fountain",
+      "a lamp post",
+      "a flower bed",
+      "a gravel path"
+     ]
+    }
+   },
+   "backstage_dressing": {
+    "*": {
+     "from": "a backstage dressing room with a bulb-lit mirror, a vanity table and costume racks",
+     "core": "a backstage dressing room",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the vanity table",
+      "by the costume racks",
+      "by the door"
+     ],
+     "details": [
+      "a bulb-lit mirror",
+      "a vanity table",
+      "costume racks",
+      "a makeup kit",
+      "a folding chair",
+      "a bouquet"
+     ]
+    }
+   },
+   "water_pool": {
+    "*": {
+     "from": "an outdoor pool with lounge chairs and clear blue water",
+     "core": "an outdoor pool",
+     "implied": [
+      "water"
+     ],
+     "layouts": [
+      "at the water’s edge",
+      "by the lounge chairs",
+      "on the shallow steps"
+     ],
+     "details": [
+      "lounge chairs",
+      "clear blue water",
+      "a striped umbrella",
+      "a steel ladder",
+      "a rolled towel",
+      "potted palms"
+     ]
+    }
+   },
+   "water_beach": {
+    "*": {
+     "from": "a sunny beach with wet sand and shallow surf",
+     "core": "a sunny beach",
+     "implied": [
+      "water"
+     ],
+     "layouts": [
+      "at the waterline",
+      "up on the dry part of the shore",
+      "by a striped umbrella"
+     ],
+     "details": [
+      "wet sand",
+      "shallow surf",
+      "a striped umbrella",
+      "a spread towel",
+      "a few shells",
+      "a grassy dune"
+     ]
+    }
+   },
+   "sports_range": {
+    "*": {
+     "from": "an archery range of targets on a green field",
+     "core": "an archery range on a green field",
+     "implied": [],
+     "layouts": [
+      "at the shooting line",
+      "by the bow rack",
+      "by the targets"
+     ],
+     "details": [
+      "targets",
+      "a bow rack",
+      "a quiver stand",
+      "a shooting line",
+      "a canvas shade",
+      "a scoreboard"
+     ]
+    }
+   }
+  }
+ }
+}

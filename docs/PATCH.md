@@ -12,6 +12,16 @@
 
 
 
+
+## 2026-12-19 · claude · 일상컷 반복 줄이기 다섯 단계(신수 · 원소 공방에서 옮김) — 기록 읽기 구멍 · 비슷한 장소 · 자세 꼴 · 쏠림 벌점 · 보조 축 · 방향형 컷 · 장소 조각
+- data/casual-variety.json — 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「일전에 신수, 원소공방에 일상컷 반복을 줄이는 5단계 개선안을 도시, 삼국지, 포켓몬에도 적용해줘」. 이 공방 몫 새 표(판 version 1): similar_places(원소 묶음 가운데 이 공방 장소 23 + 포켓몬 세계 · 직업 현장 · 나무열매 짝 15 = 38 묶음) · similar_presets(신수 · 원소와 같은 잣대) · caps(재기 24 묶음 평균 언저리 — 서기 4 · 받침 없음 6 · 눈높이 3 · 카메라 보기 3 · 머리 = 몸 3, 벌점 2) · aux(원소와 같은 축 · 부딪힘) · staging(원소와 같은 고정형 갈래 + 시선 카메라 무게 4) · place_parts(색인 장면 컷 4,645 장의 많이 쓰는 34 곳 + 원소 조각 가운데 장소 글이 같은 14 곳 — 쓰임의 약 35%)
+- lib/casual-plan.js — planV2 에 o.variety 가 오면(다시 채우기 빼고) 컷에 vary: 장소 고르기에서 그려 놓으면 같은 곳은 한 묶음에 하나 · 식구 쓴 횟수 반, 몸 고르기에서 같은 자세 꼴 하나(둘째 걸음까지) · 쏠림 벌점, 4f 단계(따로 된 난수 셋) — stagize(방향형 — 장부 조건(몸+머리 두 장 · 짝 · 비교 대상 · 새 값) 안에서 몸 · 머리 · 카메라 · 시선을 고르게, 시선은 값마다 몫을 고르게 · 사건 · 자유 설계 칸은 세지 않음, 카메라 쪽으로 기우는 자세는 카메라 · 시선 그대로) · auxize · partize. 생성기 주소에 vary · staging · placeParts(VARY_FIELDS — V2_FIELDS 는 그대로). 표 없이 부르면(검사 · 화면 · 옛 길) 예전과 같다
+- tools/casual-plan.cjs — 표를 읽어 planV2 에 주고 묶음에 vary, 기록 읽기 구멍(readGaps — 장부 자리나 모든 그림 저장소가 기록 꼴 없이 비면 멈춤, 나머지는 알림) · 계획 파일 read(읽은 저장소 · 칸 수)
+- lib/prompt-anthro.js · lib/prompt-spec.js · lib/prompt-state.js — 방향형 컷은 받침 · 다리 · 손 줄 대신 MOMENT · STAGING · 소품 「she …」(원소 글 그대로 — 시키지 않은 소품 막는 글 없음) · 기질 반응은 손 좌우 없이, placeParts 면 Place 줄 「core, layout — d1 and d2」. 장면 칸 vary · staging · placeParts 는 넘기되 잠그지 않는다. 옛 계획 264 컷 지시문이 고치기 전 코드와 글자까지 같음
+- tools/casual-ledger.py — 기록 · 예약에 vary · staging · placeParts 를 칸이 있을 때만 싣는다(계획기가 보조 축 · 조각의 쓴 횟수를 센다 — 장부 비교 · 도장은 그대로)
+- tests/casual-plan-v2.cjs · tests/prompt-casual-v2.cjs — 표(묶음 장소 · 조각 쉼표 · 메아리 · 장소 글), 판이 적힌 다섯 명(장부 check · 같은 곳 · 자세 꼴 · 방향형 대상 · 뒷모습 방향 · 보조 축 부딪힘 · 조각 길이 · 주소), 표 없는 옛 길, readGaps, 방향형 · 조각 지시문 줄
+- IMAGE_RULES.md · AGENTS.md — 규칙 한 문단 · 표 자리
+
 ## 2026-12-15 · claude · 검사 고르개 — 바꾼 파일에 걸린 검사만(사용자 「검사 비율 줄여줘」)
 - tools/check.cjs — 새 도구(화풍공방 `shared/tools/` 사본). `node tools/check.cjs` 한 줄이 바꾼 파일(origin/main 과 견줘 커밋한 것 + 아직 안 한 것)에 걸린 검사만 골라 돌린다. 걸린 파일은 검사 글에 적힌 파일 이름을 따라가 찾고(실제로 읽는 파일과 견줘 놓친 것 없음), 같은 입력으로 이미 통과한 검사는 건너뛰고(`.git/atelier-check.json` — 커밋 안 됨), 무거운 검사는 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 이름만 알린다(`--heavy` · `--all` · `--list` · `--why`). 전체 95개 21분(계획기 v2 검사 9분 반 포함) — 트리 표 하나를 바꾸면 70개 20분 → 52개 102초
 - tests/check.json — 이 공방 설정: 무거운 검사(10초 넘는 것) 23개와 잰 시간 · 짝(pair) — lib/prompt-*.js → prompt-* · 혼자 안 도는 도우미 — browser-harness.cjs · prompt-dom-harness.cjs · 폴더를 통째로 읽는 검사 — words.cjs(*.html lib/*.js) · workspace-theme.cjs(*.html lib/*.js lib/*.css)
