@@ -273,6 +273,13 @@
      "work_workshop"
     ],
     "why": "공방 작업대 — 작업대 · 손 공구"
+   },
+   "hill_car": {
+    "places": [
+     "travel_cablecar",
+     "funicular_car"
+    ],
+    "why": "산비탈을 오르며 창밖을 내려다보는 객차 — 케이블카 · 푸니쿨라"
    }
   }
  },

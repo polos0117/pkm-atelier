@@ -362,8 +362,8 @@ st=m.storage_of(json.load(open(sys.argv[1]))); c=st['cards'][st['last']]['scenes
     r = run('build', '--dir', d7); assert.equal(r.status, 1);
     assert(/mecha\.set\.silhouette — 표에 없는 값/.test(r.stderr) && /타입은 electric/.test(r.stderr) && /aura 가 두 번/.test(r.stderr), r.stderr);
     /* 옷 색(2026-11-07) — 계획 색이 지시문 줄로, 옷 직접 쓰기 글은 그 색 낱말을 쓴다 */
-    /* 2026-11-16 구체 색(shade) — 지시문 줄은 묶음 글(「… and …」) 대신 계획의 shade 하나, 안내 · 차례표에도 shade */
-    const cc = p7.cuts.find(x => x.shade), slotC = 'casual' + cc.cut, colRow = S.OUTFIT_COLORS.find(x => x.key === cc.ocolor), shRow = colRow.shades.find(x => x.key === cc.shade);
+    /* 2026-11-16 구체 색(shade) — 지시문 줄은 묶음 글(「… and …」) 대신 계획의 shade 하나, 안내 · 차례표에도 shade(색 나누기 block 은 줄 꼴이 달라 — 「colour-blocked in …」 — 뺀다, 2026-12-22) */
+    const cc = p7.cuts.find(x => x.shade && x.ocolor !== 'block'), slotC = 'casual' + cc.cut, colRow = S.OUTFIT_COLORS.find(x => x.key === cc.ocolor), shRow = colRow.shades.find(x => x.key === cc.shade);
     /* 2026-11-29 무늬 축 — 계획이 무늬(ostyle.pattern)를 얹었으면 같은 줄에 「<색> with <무늬>」(lib/prompt-anthro.js colorLine) */
     const patC = C2.patternText(T2, cc, cc.ocolor), withPat = en => en + (patC ? (/ with /.test(en) ? ' and ' : ' with ') + patC : '');
     { const txtC = fs.readFileSync(path.join(d7b, '..', 'pikachu-7', slotC + '-prompt.txt'), 'utf8');

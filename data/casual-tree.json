@@ -3172,6 +3172,45 @@
    "start_median": true
   },
   {
+   "key": "puppet_theatre",
+   "group": "play",
+   "ko": "인형극장",
+   "en": "a small puppet theatre — a few short rows of wooden benches facing a little curtained stage, marionettes hanging from a rail at its side and warm footlights along the stage lip",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "evening",
+    "subculture",
+    "gothic",
+    "dongtan",
+    "streetwear"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "mini_golf",
+   "group": "play",
+   "ko": "미니 골프장",
+   "en": "a playful indoor miniature golf course — winding strips of green carpet with low wooden borders, a tiny windmill and a little tunnel hazard, a waist-high rail and a bench under warm lights",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "active",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "subculture"
+   ],
+   "start_median": true
+  },
+  {
    "key": "ice_rink",
    "group": "winter",
    "ko": "아이스링크",
@@ -3382,6 +3421,24 @@
     "adventure",
     "outdoor",
     "active"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "sea_pool",
+   "group": "water",
+   "ko": "바다 풀",
+   "en": "a seaside tidal swimming pool cut into the rocky shore — calm clear sea water, a broad stone deck with a low edge, steps with a handrail and small waves breaking beyond the outer wall",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "swimwear",
+    "resort",
+    "active",
+    "everyday",
+    "outdoor"
    ],
    "start_median": true
   },
@@ -3623,6 +3680,67 @@
    "start_median": true
   },
   {
+   "key": "ferry_terminal",
+   "group": "travel",
+   "ko": "페리 대합실",
+   "en": "a waterfront ferry waiting hall — long polished benches, tall windows onto the moored boats, a waist-high rail by the boarding gate and a big round clock",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "streetwear",
+    "dongtan",
+    "winter_knit",
+    "traditional"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "funicular_car",
+   "group": "travel",
+   "ko": "푸니쿨라 객차",
+   "en": "inside a hillside funicular car climbing a steep green slope — stepped rows of wooden bench seats, polished grab poles and wide windows looking down over the rooftops and the bay",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "streetwear",
+    "dongtan",
+    "winter_knit",
+    "traditional"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "dining_car",
+   "group": "travel",
+   "ko": "기차 식당칸",
+   "en": "the dining car of a long-distance train — small tables with white cloths beside wide windows, upholstered booth seats, a narrow aisle and a little service counter at the far end, the landscape rushing past",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "evening",
+    "office",
+    "dongtan",
+    "traditional",
+    "winter_knit",
+    "roleplay"
+   ],
+   "start_median": true
+  },
+  {
    "key": "suite_balcony",
    "group": "evening",
    "ko": "호텔 스위트 발코니",
@@ -3705,6 +3823,25 @@
    "group": "home",
    "ko": "천창 다락 침실",
    "en": "a cosy attic bedroom under a sloped ceiling — a large skylight window above a low bed piled with quilts, wooden beams, a floor cushion and a small bookshelf under the eaves",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "homewear",
+    "everyday",
+    "lingerie",
+    "retro",
+    "dongtan",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "breakfast_corner",
+   "group": "home",
+   "ko": "아침 식탁 창가",
+   "en": "a sunlit breakfast corner in the early morning — a cushioned bench under a wide window, a small round table laid with a teapot, toast and fruit, and glass doors open to a little terrace",
    "eras": [
     "now",
     "release"
@@ -3912,6 +4049,27 @@
     "swimwear",
     "streetwear",
     "office",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "listening_room",
+   "group": "shop",
+   "ko": "음악 감상실",
+   "en": "a hushed music listening room — deep armchairs and a long sofa facing a pair of tall wooden speakers, a turntable on a low cabinet, a wall of record sleeves without readable text and amber lamps",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "evening",
+    "office",
+    "subculture",
+    "gothic",
+    "dongtan",
     "winter_knit"
    ],
    "start_median": true
@@ -5177,6 +5335,26 @@
    "start_median": true
   },
   {
+   "key": "sculpture_park",
+   "group": "street",
+   "ko": "조각 공원",
+   "en": "an open-air sculpture park — a wide lawn with tall smooth stone arches and curved abstract forms, a huge bronze listening bowl as high as a person that throws sound back, a gravel path and a long stone bench",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "streetwear",
+    "dongtan",
+    "outdoor",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
    "key": "dojang",
    "group": "sports",
    "ko": "태권도 · 유도 도장",
@@ -5779,7 +5957,9 @@
     "scooter_cafe",
     "golf_cart",
     "rooftop_cinema",
-    "planetarium"
+    "planetarium",
+    "puppet_theatre",
+    "listening_room"
    ],
    "en": "resting on a seat for a moment, catching her breath",
    "seat": [
@@ -5826,7 +6006,10 @@
     "ginkgo_avenue",
     "lighthouse_cliff",
     "harbour_jetty",
-    "lighthouse_stair"
+    "lighthouse_stair",
+    "ferry_terminal",
+    "funicular_car",
+    "breakfast_corner"
    ],
    "en": "looking out at the view, one hand resting on the nearest ledge"
   },
@@ -5957,7 +6140,8 @@
     "pw_balloon",
     "pw_cycling",
     "harbour_jetty",
-    "rock_pools"
+    "rock_pools",
+    "sculpture_park"
    ],
    "en": "taking a photo of the scenery with a small camera"
   },
@@ -6112,7 +6296,8 @@
     "ryokan_room",
     "campus_lawn",
     "piano_room",
-    "skylight_attic"
+    "skylight_attic",
+    "breakfast_corner"
    ],
    "en": "reading an unlettered book, one page about to turn"
   },
@@ -6240,7 +6425,8 @@
     "record_shop",
     "vintage_shop",
     "wine_cellar",
-    "candle_workshop"
+    "candle_workshop",
+    "listening_room"
    ],
    "en": "browsing a shelf and pulling one item out for a closer look"
   },
@@ -6354,7 +6540,8 @@
     "lavender_field",
     "blossom_lane",
     "ginkgo_avenue",
-    "lighthouse_cliff"
+    "lighthouse_cliff",
+    "sculpture_park"
    ],
    "en": "sketching the scenery in a small notebook"
   },
@@ -6471,7 +6658,8 @@
     "wave_pool_surf",
     "sup_cove",
     "jetski_jetty",
-    "sea_cave_skylight"
+    "sea_cave_skylight",
+    "sea_pool"
    ],
    "en": "swimming breaststroke, her head and shoulders above the water",
    "outfits": [
@@ -6520,7 +6708,8 @@
     "beach_club",
     "surf_beach",
     "rock_pools",
-    "sea_cave_skylight"
+    "sea_cave_skylight",
+    "sea_pool"
    ],
    "en": "walking along the water's edge, shallow water at her ankles",
    "hands": "free"
@@ -6552,7 +6741,8 @@
     "waterpark_slide",
     "jetski_jetty",
     "yacht_helm",
-    "harbour_jetty"
+    "harbour_jetty",
+    "sea_pool"
    ],
    "en": "sitting on the edge with her feet over the water",
    "seat": [
@@ -6645,7 +6835,8 @@
     "banana_boat",
     "raft_river",
     "jetski_jetty",
-    "sup_cove"
+    "sup_cove",
+    "sea_pool"
    ],
    "en": "pushing her wet hair back with both hands"
   },
@@ -6719,7 +6910,8 @@
     "fx_moonpond",
     "fx_marble_bath",
     "ryokan_room",
-    "boudoir_set"
+    "boudoir_set",
+    "breakfast_corner"
    ],
    "en": "pouring herbal tea, relaxed and unhurried",
    "seat": [
@@ -7247,7 +7439,8 @@
    "ko": "촛불 만찬",
    "family": "sit",
    "places": [
-    "evening_gala"
+    "evening_gala",
+    "dining_car"
    ],
    "en": "seated at a candlelit table, raising a champagne glass",
    "prefer": [
@@ -7315,7 +7508,8 @@
     "street_station",
     "travel_lookout",
     "travel_airport",
-    "fx_oasis"
+    "fx_oasis",
+    "ferry_terminal"
    ],
    "en": "comparing a folded map with the way ahead"
   },
@@ -7407,7 +7601,8 @@
    "places": [
     "pw_town",
     "travel_rural_station",
-    "travel_ferry"
+    "travel_ferry",
+    "ferry_terminal"
    ],
    "en": "looking back once before leaving, bag on her shoulder",
    "hands": "free"
@@ -8957,7 +9152,8 @@
     "amuse_night",
     "amuse_parade",
     "pw_amusement",
-    "festival_booth"
+    "festival_booth",
+    "dining_car"
    ],
    "en": "nibbling a sweet treat from a paper sleeve, a little sugar on her lip"
   },
@@ -9017,7 +9213,8 @@
     "ballpark_stands",
     "football_stands",
     "esports_arena",
-    "pw_theatre"
+    "pw_theatre",
+    "puppet_theatre"
    ],
    "en": "checking her ticket before going in, glancing around for the right gate"
   },
@@ -9040,7 +9237,8 @@
     "football_stands",
     "esports_arena",
     "pc_bang",
-    "ice_rink"
+    "ice_rink",
+    "mini_golf"
    ],
    "en": "cheering a great moment with both fists up and a wide grin",
    "hands": "free",
@@ -9328,7 +9526,8 @@
    "ko": "퍼팅 라인 읽기",
    "family": "low",
    "places": [
-    "golf_course"
+    "golf_course",
+    "mini_golf"
    ],
    "en": "crouching to read the line of a putt on the green"
   },
