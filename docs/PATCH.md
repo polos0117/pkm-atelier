@@ -19,6 +19,7 @@
 - lib/prompt-spec.js — 옷 색 묶음 셋과 구체 색을 더한 casual-colors 블록(화풍공방 shared/sync-casual.cjs 가 쓴다)
 - lib/casual-plan.js — 계획기가 겨울 옷을 물가 · 목욕 자리에서 안 고른다
 - tests/casual-expand.cjs · tests/prompt-casual-v2.cjs — 구체 색 수 위쪽 한도 뺌
+- tests/prompt-pack.cjs · tests/casual-plan-v2.cjs — 여러 색 묶음 줄도 보고, 색 고르기 기대값은 색 표에서 센다
 - prompt.html — 바뀐 js 의 캐시 번호 wear1
 
 ## 2026-12-22 · claude · 일상컷 — GPT 세션이 지은 장면에서 장소 열 · 사건 열, 피하기 소재 넷

@@ -462,9 +462,9 @@ let shn = 0;
   let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const runN = (used, color, subj) => { const n = {}; for (let i = 0; i < 1000; i++) { const cuts = { 1: { ofam: 'everyday', item: '', ocolor: color } }; P.chooseShades(S, tree, [1], cuts, [], subj || { gen: 1, color: 'blue' }, used, [], () => false, rnd); n[cuts[1].shade] = (n[cuts[1].shade] || 0) + 1; } return n; };
   const even = runN({}, 'red'), reds = P.shadesOf(S, 'red').map(x => x.key);
-  for (const k of reds) assert(even[k] > 140 && even[k] < 260, '고르게 ' + JSON.stringify(even));
+  for (const k of reds) assert(even[k] > 700 / reds.length && even[k] < 1300 / reds.length, '고르게 ' + JSON.stringify(even));
   const less = runN({ cherry: 4, crimson: 1 }, 'red');
-  assert(!less.cherry && !less.crimson && reds.filter(k => k !== 'cherry' && k !== 'crimson').every(k => less[k] > 250), '많이 쓴 shade 는 덜 ' + JSON.stringify(less));
+  assert(!less.cherry && !less.crimson && reds.filter(k => k !== 'cherry' && k !== 'crimson').every(k => less[k] > 750 / (reds.length - 2)), '많이 쓴 shade 는 덜 ' + JSON.stringify(less));
   /* 머리 hue — 그 묶음이 다 머리 hue 면 피하지 않는다(남는 게 없으면) */
   assert.equal(Object.keys(runN({}, 'pink', { gen: 1, hair: 'pink' })).length, P.shadesOf(S, 'pink').length, '다 피하면 피하지 않는다');
   /* 한 계획 안 같은 묶음 두 컷 — shade 는 다르게 · 피할 값 */
