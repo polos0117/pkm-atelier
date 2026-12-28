@@ -178,8 +178,8 @@ assert(/Activity: /.test(v1) && !/POSTURE: /.test(v1) && v1.includes(T.handsCasu
   /* 여러 색 묶음(2026-12-07) — 줄은 묶음 line(앞 「 — 」 뗌, {color} 자리에 shade en) */
   const want = (g, x) => g.line ? g.line.replace(/^\s*—\s*/, '').replace('{color}', x.en) : x.en;
   for (const g of S.OUTFIT_COLORS) {
-    if (g.multi) assert(g.shades.length >= 5 && g.shades.length <= 8 && g.line && g.line.includes('{color}') && !g.words.length, g.key + ' 여러 색 묶음 칸');
-    else assert(g.shades.length >= 4 && g.shades.length <= 6, g.key + ' shade 넷 ~ 여섯');   /* 여섯 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */
+    if (g.multi) assert(g.shades.length >= 5 && g.line && g.line.includes('{color}') && !g.words.length, g.key + ' 여러 색 묶음 칸');
+    else assert(g.shades.length >= 4, g.key + ' shade 넷 넘게');   /* 위쪽 한도는 2026-12-28 색 더하기에서 뺐다 */   /* 여섯 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */
     for (const x of g.shades) {
       assert(x.key && x.ko && x.en && x.hue, g.key + ' shade 칸');
       if (g.multi) {
