@@ -293,7 +293,9 @@ let realN = 0;
   /* 무늬(2026-11-29 「1~5 다 해줘」 4) — 옷 색 줄에 「with <무늬>」(민무늬 · 색 줄 없는 컷엔 없음) */
   for (const x of cuts) { const p = text(x.cut), o = x.ostyle && tree2.outfit_style.axes.pattern.options.find(y => y.key === x.ostyle.pattern), ln = (p.match(/^Outfit colours: .*$/m) || [''])[0];
     if (ln && o && o.en) assert([' — ', ', ', '; '].some(e => ln.includes(' with ' + o.en + e) || ln.includes(' and ' + o.en + e)), x.cut + '번 옷 색 줄에 무늬 — ' + ln);   /* 여러 색 묶음(2026-12-07)은 「<색들> with <무늬>, <묶음 글> — 」 · 포인트 한 색은 「<색> and <무늬>; the single accent piece …」(2026-12-29) */
-    if (o && !o.en) assert(!/ with (a|an|small|soft|delicate) [^—]*— her own colour/.test(ln), x.cut + '번 민무늬엔 무늬 글 없음 — ' + ln); }
+    /* 배색 위치(2026-12-14 — 「with a contrasting trim at the neckline and hems」)는 무늬가 아니다: 그 글을 뺀 줄로 본다(2026-12-29) · 무늬 표의 글이 하나도 없어야 한다 */
+    const noPl = ((tree2.outfit_style.axes.placement || {}).options || []).filter(y => y.en).reduce((l, y) => l.split(' with ' + y.en).join('').split(' and ' + y.en).join(''), ln);
+    if (o && !o.en) assert(!tree2.outfit_style.axes.pattern.options.some(y => y.en && noPl.includes(' ' + y.en)) && !/ with (a|an|small|soft|delicate) [^—]*— her own colour/.test(noPl), x.cut + '번 민무늬엔 무늬 글 없음 — ' + ln); }
   for (const x of plain) { const p = text(x.cut); assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && /^POSTURE: /m.test(p) && !/her eyes are on whatever the event/.test(p) && (!/^EXPRESSION: /m.test(p) || /Show it mildly/.test(p)), x.cut + '번 보통 컷은 그대로'); }
 }
 /* 3b. 게임 코스프레 컷의 사건(2026-11-30) — 지시문 조립(lib/prompt-lifestyle.js)으로: 사건이 있어도 코스프레 줄(OUTPUT · WARDROBE · Outfit)은 글자 그대로, EVENT 줄이 더해진다.
