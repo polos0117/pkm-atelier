@@ -693,6 +693,138 @@
    "start_median": true
   },
   {
+   "key": "weaving_studio",
+   "group": "studio",
+   "ko": "직조 · 염색 공방",
+   "en": "a bright weaving and dyeing studio — a tall wooden floor loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of thread bobbins and a wide window of daylight",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "work",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "smithy_visit",
+   "group": "studio",
+   "ko": "대장간 체험 공방",
+   "en": "a tidy hands-on smithy — a glowing brick forge behind a low rail, an anvil on a wooden block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall open window",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "work",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "jewel_bench",
+   "group": "studio",
+   "ko": "보석 세공 공방",
+   "en": "a small jeweller's studio — a curved wooden bench with a stool and a bright angled lamp, trays of loose coloured stones, a glass cabinet of finished rings along the wall and a tall window of soft daylight",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "streetwear",
+    "work"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "doll_hospital",
+   "group": "studio",
+   "ko": "인형 수선실",
+   "en": "a cosy doll and teddy-bear repair shop — shelves of mended bears and porcelain dolls waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the window",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "work",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "wood_shop",
+   "group": "studio",
+   "ko": "목공방",
+   "en": "a sunlit woodworking studio — a long workbench with a vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide window",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "work",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "glass_workshop",
+   "group": "studio",
+   "ko": "유리 공방",
+   "en": "a glassblowing studio open to visitors — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high window",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "work",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "radio_booth",
+   "group": "studio",
+   "ko": "라디오 부스",
+   "en": "a small radio booth at night — a round table with a big studio microphone on a swing arm, foam-panelled walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "streetwear",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
    "key": "water_pool",
    "group": "water",
    "ko": "수영장",
@@ -4074,6 +4206,61 @@
    "start_median": true
   },
   {
+   "key": "clock_repair",
+   "group": "shop",
+   "ko": "시계방",
+   "en": "an old clock shop — dozens of wall clocks and tall pendulum clocks ticking along dark wood panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a bay window",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "herb_shop",
+   "group": "shop",
+   "ko": "약초방",
+   "en": "an old herbalist's shop — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny shopfront window",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "homewear",
+    "dongtan",
+    "winter_knit",
+    "office"
+   ],
+   "start_median": true
+  },
+  {
+   "key": "perfume_lab",
+   "group": "shop",
+   "ko": "조향실",
+   "en": "a perfumer's studio — tiered shelves of small amber bottles curving around a semicircular desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight",
+   "eras": [
+    "now",
+    "release"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "homewear"
+   ],
+   "start_median": true
+  },
+  {
    "key": "ballpark_stands",
    "group": "stadium",
    "ko": "야구장 응원석",
@@ -6140,7 +6327,10 @@
     "pw_cycling",
     "harbour_jetty",
     "rock_pools",
-    "sculpture_park"
+    "sculpture_park",
+    "smithy_visit",
+    "glass_workshop",
+    "radio_booth"
    ],
    "en": "taking a photo of the scenery with a small camera"
   },
@@ -6425,7 +6615,15 @@
     "vintage_shop",
     "wine_cellar",
     "candle_workshop",
-    "listening_room"
+    "listening_room",
+    "weaving_studio",
+    "smithy_visit",
+    "jewel_bench",
+    "doll_hospital",
+    "clock_repair",
+    "glass_workshop",
+    "herb_shop",
+    "perfume_lab"
    ],
    "en": "browsing a shelf and pulling one item out for a closer look"
   },
@@ -6540,7 +6738,10 @@
     "blossom_lane",
     "ginkgo_avenue",
     "lighthouse_cliff",
-    "sculpture_park"
+    "sculpture_park",
+    "smithy_visit",
+    "jewel_bench",
+    "wood_shop"
    ],
    "en": "sketching the scenery in a small notebook"
   },
@@ -6620,7 +6821,8 @@
    "family": "stand",
    "places": [
     "studio_art",
-    "studio_sound"
+    "studio_sound",
+    "wood_shop"
    ],
    "en": "painting at an easel, brush raised"
   },
@@ -7786,7 +7988,9 @@
    "family": "stand",
    "places": [
     "street_grocery",
-    "record_shop"
+    "record_shop",
+    "clock_repair",
+    "herb_shop"
    ],
    "en": "picking up a small parcel at the counter"
   },
@@ -7831,7 +8035,13 @@
    "places": [
     "home_kitchen",
     "street_shop",
-    "pottery_studio"
+    "pottery_studio",
+    "weaving_studio",
+    "doll_hospital",
+    "wood_shop",
+    "clock_repair",
+    "herb_shop",
+    "perfume_lab"
    ],
    "en": "reaching up for a box on a high shelf"
   },
@@ -7971,7 +8181,9 @@
     "street_cafe",
     "street_office",
     "street_diner",
-    "studio_sound"
+    "studio_sound",
+    "jewel_bench",
+    "doll_hospital"
    ],
    "en": "threading beads into a small charm with tidy craft tools",
    "seat": [
@@ -7989,7 +8201,8 @@
     "street_park",
     "studio_sound",
     "piano_room",
-    "conductor_podium"
+    "conductor_podium",
+    "radio_booth"
    ],
    "en": "practising a small acoustic instrument"
   },
@@ -8065,7 +8278,8 @@
     "home_living",
     "home_bedroom",
     "travel_lodge",
-    "pw_room"
+    "pw_room",
+    "weaving_studio"
    ],
    "en": "knitting a soft scarf, a ball of yarn in a basket at her side",
    "seat": [
@@ -9411,7 +9625,8 @@
    "ko": "그림 감상",
    "family": "stand",
    "places": [
-    "gallery_white"
+    "gallery_white",
+    "glass_workshop"
    ],
    "en": "standing before a large painting, head tilted as she takes it in"
   },
@@ -9422,7 +9637,8 @@
    "places": [
     "flower_shop",
     "flower_market",
-    "pw_flower"
+    "pw_flower",
+    "perfume_lab"
    ],
    "en": "choosing stems from the buckets of fresh flowers"
   },

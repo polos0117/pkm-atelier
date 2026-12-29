@@ -7377,6 +7377,122 @@
    "rail_waist",
    "wfeat",
    "glass_wall"
+  ],
+  "weaving_studio": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "smithy_visit": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "jewel_bench": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "doll_hospital": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "wood_shop": [
+   "stool",
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "clock_repair": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_public",
+   "upright"
+  ],
+  "glass_workshop": [
+   "worktable",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright",
+   "rail_waist"
+  ],
+  "herb_shop": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_public",
+   "upright"
+  ],
+  "radio_booth": [
+   "chair",
+   "soft",
+   "table",
+   "glass_wall",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
+  ],
+  "perfume_lab": [
+   "stool",
+   "table",
+   "shelf_high",
+   "window",
+   "wall",
+   "floor",
+   "indoor",
+   "k_work",
+   "upright"
   ]
  },
  "props": [
@@ -7426,7 +7542,10 @@
     "airship_cabin",
     "tram_stop",
     "scooter_cafe",
-    "car_kerb"
+    "car_kerb",
+    "herb_shop",
+    "listening_room",
+    "clock_repair"
    ]
   },
   {
@@ -7524,7 +7643,9 @@
     "ride_carousel",
     "ride_teacup",
     "canal_gondola",
-    "swan_boat"
+    "swan_boat",
+    "clock_repair",
+    "perfume_lab"
    ]
   },
   {
@@ -7631,7 +7752,9 @@
     "pedicab",
     "canal_gondola",
     "tram_stop",
-    "pw_balloon"
+    "pw_balloon",
+    "smithy_visit",
+    "glass_workshop"
    ]
   },
   {
@@ -7947,7 +8070,10 @@
     "studio_sound",
     "gallery_white",
     "campus_lawn",
-    "flower_market"
+    "flower_market",
+    "jewel_bench",
+    "wood_shop",
+    "glass_workshop"
    ]
   },
   {
@@ -8056,7 +8182,8 @@
     "berry_kitchen",
     "street_office",
     "street_diner",
-    "ryokan_room"
+    "ryokan_room",
+    "herb_shop"
    ]
   },
   {
@@ -8083,7 +8210,11 @@
     "escape_room",
     "orbit_lounge",
     "orbit_cupola",
-    "orbit_berth"
+    "orbit_berth",
+    "perfume_lab",
+    "herb_shop",
+    "clock_repair",
+    "listening_room"
    ]
   },
   {
@@ -8135,7 +8266,9 @@
     "flower_shop",
     "flower_market",
     "pw_flower",
-    "bike_basket"
+    "bike_basket",
+    "perfume_lab",
+    "herb_shop"
    ]
   },
   {
@@ -8147,7 +8280,9 @@
     "home_living",
     "train_sleeper",
     "travel_lodge",
-    "home_bedroom"
+    "home_bedroom",
+    "weaving_studio",
+    "doll_hospital"
    ]
   },
   {
@@ -8245,7 +8380,8 @@
     "street_diner",
     "travel_airport",
     "pc_bang",
-    "esports_arena"
+    "esports_arena",
+    "listening_room"
    ]
   },
   {
@@ -8616,7 +8752,9 @@
    "ko": "돋보기",
    "en": "a magnifying glass",
    "places": [
-    "work_trail"
+    "work_trail",
+    "jewel_bench",
+    "clock_repair"
    ]
   },
   {
@@ -8756,7 +8894,8 @@
    "ko": "시향지",
    "en": "a scent blotter",
    "places": [
-    "work_workshop"
+    "work_workshop",
+    "perfume_lab"
    ]
   },
   {
@@ -9030,7 +9169,8 @@
     "pw_laundry",
     "home_veranda",
     "home_closet",
-    "car_wash"
+    "car_wash",
+    "clock_repair"
    ]
   },
   {
@@ -9088,7 +9228,10 @@
     "stair_landing",
     "home_closet",
     "street_bookstall",
-    "pw_workshop"
+    "pw_workshop",
+    "clock_repair",
+    "herb_shop",
+    "perfume_lab"
    ]
   },
   {
@@ -9549,7 +9692,8 @@
    "places": [
     "flower_shop",
     "flower_market",
-    "pw_flower"
+    "pw_flower",
+    "perfume_lab"
    ]
   },
   {
@@ -9916,7 +10060,11 @@
    "en": "a pair of thin-framed glasses",
    "places": [
     "#k_private",
-    "!#water"
+    "!#water",
+    "jewel_bench",
+    "clock_repair",
+    "doll_hospital",
+    "herb_shop"
    ],
    "eras": [
     "now",
@@ -46639,6 +46787,216 @@
     "theme_cafe"
    ],
    "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_loom_thread",
+   "kind": "mishap",
+   "ko": "옷소매에 걸려 방을 가로지른 실 한 가닥",
+   "en": "a loose thread from the loom has caught on her cuff and unspooled halfway across the room — she is holding her wrist up and following the trail back with her eyes",
+   "exprs": [
+    "surprised",
+    "amused",
+    "flustered"
+   ],
+   "places": [
+    "weaving_studio"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_smithy_bell",
+   "kind": "discovery",
+   "ko": "직접 두드린 작은 종의 첫소리",
+   "en": "the little bell she hammered herself has just rung for the first time — she is holding it up by its loop close to her ear, listening until the note fades",
+   "exprs": [
+    "proud",
+    "soft_smile",
+    "curious"
+   ],
+   "places": [
+    "smithy_visit"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_jewel_roll",
+   "kind": "mishap",
+   "ko": "핀셋에서 튀어 나간 작은 보석",
+   "en": "a tiny gem has sprung out of her tweezers and skittered across the bench — she has clapped a cupped hand over it just before the edge",
+   "exprs": [
+    "surprised",
+    "relieved",
+    "focused"
+   ],
+   "places": [
+    "jewel_bench"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_doll_button",
+   "kind": "stillness",
+   "ko": "낡은 곰 인형에 달아 준 새 단추 눈",
+   "en": "she has just finished sewing a new button eye onto an old teddy bear and is holding it out at arm's length, straightening one of its ears",
+   "exprs": [
+    "gentle",
+    "soft_smile",
+    "proud"
+   ],
+   "places": [
+    "doll_hospital"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_wood_ribbon",
+   "kind": "discovery",
+   "ko": "끊기지 않고 말려 나온 대팻밥",
+   "en": "a long curl of wood shaving has come off the plane in one unbroken ribbon — she is holding it up stretched between both hands against the light",
+   "exprs": [
+    "proud",
+    "amused",
+    "curious"
+   ],
+   "places": [
+    "wood_shop"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_clock_chorus",
+   "kind": "mishap",
+   "ko": "한꺼번에 울린 벽시계들",
+   "en": "every clock on the wall has just struck the hour at once — she has flinched with her shoulders up and one hand over an ear, looking around at them all",
+   "exprs": [
+    "surprised",
+    "amused",
+    "half_smile"
+   ],
+   "places": [
+    "clock_repair"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_glass_lopsided",
+   "kind": "craft_fail",
+   "ko": "한쪽으로 기운 유리 장식",
+   "en": "the glass ornament she blew has come out comically lopsided — she is turning it by its stem in the light, one eyebrow raised at it",
+   "exprs": [
+    "amused",
+    "half_smile",
+    "unimpressed"
+   ],
+   "places": [
+    "glass_workshop"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_herb_sneeze",
+   "kind": "mishap",
+   "ko": "약초 서랍 앞에서 나오려는 재채기",
+   "en": "she has leaned too close to an open drawer of ground pepper and is holding back a sneeze, nose wrinkled, one finger pressed under it",
+   "exprs": [
+    "flustered",
+    "amused",
+    "surprised"
+   ],
+   "places": [
+    "herb_shop"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_radio_onair",
+   "kind": "work_moment",
+   "ko": "말하는 도중에 켜진 빨간 불",
+   "en": "the little red lamp above the door has just come on while she was still chatting across the table — she has stopped mid-word with one finger raised, glancing up at the lamp",
+   "exprs": [
+    "surprised",
+    "half_smile",
+    "flustered"
+   ],
+   "places": [
+    "radio_booth"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
+  },
+  {
+   "key": "pl_perfume_wrong",
+   "kind": "mishap",
+   "ko": "향이 너무 센 종이 한 장",
+   "en": "she has sniffed the wrong scent strip and pulled her head back sharply, nose wrinkled, holding it away between two fingers",
+   "exprs": [
+    "mildly_annoyed",
+    "amused",
+    "surprised"
+   ],
+   "places": [
+    "perfume_lab"
+   ],
+   "frames": [
+    "chest_up",
     "waist_up",
     "three_quarter",
     "full_body",
